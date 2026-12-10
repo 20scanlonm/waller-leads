@@ -1,0 +1,5 @@
+# Corrections to the matcher, written by people (and later by the app's buttons).
+# same:      lists of project names that are one job
+# different: pairs of names that look alike but are different jobs
+same: []
+different: []

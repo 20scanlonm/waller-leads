@@ -60,6 +60,14 @@ jobs:
           WL_MAX_USD_PER_RUN: "2.00"
         run: python -m wl.reader
 
+      - name: Merge mentions into projects and rank them
+        if: always()
+        working-directory: collectors
+        run: |
+          python -m wl.match
+          echo '### Ranking check against the 2026 Butler answer key' >> "$GITHUB_STEP_SUMMARY"
+          python -m wl.evaluate | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Save what was found
         if: always()
         run: |

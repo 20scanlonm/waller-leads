@@ -1,0 +1,325 @@
+"""The matcher and the scorer: merge mentions of the same job into one project, then rank projects.
+
+    python -m wl.match          # writes data/projects.json
+
+How mentions are tied together (any one is enough):
+  1. the county's plan number (Butler's "#26060")
+  2. a tax parcel number
+  3. the same street address in the same town
+  4. the same project name in the same town (one name fully inside the other counts, so
+     "Holy Sepulcher" matches "Holy Sepulcher School building addition"), unless one is
+     house lots and the other is a commercial job
+Corrections from people go in state/corrections.yaml: "same" lists mention names to join,
+"different" lists names to keep apart. The app's "same project" button will write there.
+
+Scoring is a plain points table, so every score comes with its reasons. There are no hard
+filters except single-family houses: everything else is ranked, and Waller's feedback will
+tune the points.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+STATE = ROOT / "state"
+
+GENERIC = set("""a an and of the at on in for to by with plan plans land development developments subdivision
+subdivisions lot lots line lines revision revised rev phase ph final preliminary sketch minor major
+consolidation application project site no number township twp borough boro city llc inc co company
+corp corporation lp proposed new parcel parcels plat replot re request amendment""".split())
+
+STREET = {"road": "rd", "street": "st", "drive": "dr", "avenue": "ave", "lane": "ln", "boulevard": "blvd",
+          "highway": "hwy", "route": "rt", "court": "ct", "place": "pl", "pike": "pk", "east": "e",
+          "west": "w", "north": "n", "south": "s"}
+
+CASE_NO = re.compile(r"#\s?(\d{5})\b")
+STAGE_FIX = {"land_development_application": "preliminary"}
+HOUSE_WORK = {"residential_subdivision"}
+HOUSE_USE = {"single_family"}
+
+
+def norm_muni(m: dict) -> str:
+    raw = (m.get("municipality") or "").lower()
+    if not raw:
+        raw = {"middlesex-twp-butler": "middlesex", "cecil-twp": "cecil", "south-fayette-twp": "south fayette",
+               "peters-twp-plans-under-review": "peters", "morgantown-wv": "morgantown",
+               "pittsburgh-planning-notices": "pittsburgh", "wheeling-planning": "wheeling"}.get(m["source_id"], "")
+    raw = raw.split("/")[0]
+    raw = re.sub(r"\b(township|twp|borough|boro|city of|city|town of|village of)\b", " ", raw)
+    return " ".join(re.sub(r"[^a-z ]", " ", raw).split())
+
+
+def name_tokens(name: str) -> frozenset[str]:
+    name = CASE_NO.sub(" ", name.lower())
+    words = re.sub(r"[^a-z0-9 ]", " ", name.replace("'", "")).split()
+    return frozenset(w for w in words if w not in GENERIC)
+
+
+def norm_parcel(p: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", p.upper())
+
+
+def norm_address(a: str) -> str:
+    a = re.sub(r"[^a-z0-9 ]", " ", a.lower().split(",")[0])
+    words = [STREET.get(w, w) for w in a.split()]
+    return " ".join(words[:4]) if words and words[0][:1].isdigit() else ""
+
+
+def is_house(m: dict) -> bool:
+    return m.get("work_type") in HOUSE_WORK or m.get("building_use") in HOUSE_USE
+
+
+class UnionFind:
+    def __init__(self, n: int):
+        self.parent = list(range(n))
+
+    def find(self, i: int) -> int:
+        while self.parent[i] != i:
+            self.parent[i] = self.parent[self.parent[i]]
+            i = self.parent[i]
+        return i
+
+    def union(self, a: int, b: int) -> None:
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.parent[max(ra, rb)] = min(ra, rb)
+
+
+def load_mentions() -> list[dict]:
+    out = []
+    for path in sorted((DATA / "mentions").glob("*.jsonl")):
+        for line in path.read_text().splitlines():
+            if line.strip():
+                out.append(json.loads(line))
+    return out
+
+
+def match(mentions: list[dict], corrections: dict | None = None) -> list[list[int]]:
+    corrections = corrections or {}
+    uf = UnionFind(len(mentions))
+    keys: dict[str, int] = {}
+    toks = [name_tokens(m.get("name", "")) for m in mentions]
+    munis = [norm_muni(m) for m in mentions]
+    apart = {frozenset(name_tokens(n) for n in pair) for pair in corrections.get("different", [])}
+
+    def keep_apart(i: int, j: int) -> bool:
+        return frozenset((toks[i], toks[j])) in apart or is_house(mentions[i]) != is_house(mentions[j])
+
+    def tie(key: str, i: int, strong: bool = True) -> None:
+        if key in keys:
+            j = keys[key]
+            if strong or not keep_apart(i, j):
+                uf.union(i, j)
+        else:
+            keys[key] = i
+
+    for i, m in enumerate(mentions):
+        county = (m.get("county") or "").lower()
+        for num in CASE_NO.findall(m.get("name", "")):
+            tie(f"case|{county}|{num}", i)
+        for p in m.get("parcel_ids") or []:
+            if len(norm_parcel(p)) >= 6:
+                tie(f"parcel|{county}|{norm_parcel(p)}", i, strong=False)
+        if m.get("address") and norm_address(m["address"]):
+            tie(f"addr|{county}|{munis[i]}|{norm_address(m['address'])}", i, strong=False)
+        if len(toks[i]) >= 1:
+            tie(f"name|{county}|{munis[i]}|{' '.join(sorted(toks[i]))}", i, strong=False)
+
+    # Name containment within a county and town: "holy sepulcher" inside "holy sepulcher school addition".
+    groups: dict[tuple, list[int]] = defaultdict(list)
+    for i, m in enumerate(mentions):
+        groups[((m.get("county") or "").lower(), munis[i])].append(i)
+    for idx in groups.values():
+        for a_pos, i in enumerate(idx):
+            for j in idx[a_pos + 1:]:
+                small, big = sorted((toks[i], toks[j]), key=len)
+                if len(small) >= 2 and small <= big and not keep_apart(i, j):
+                    uf.union(i, j)
+    # Same names across towns, when one mention didn't say its town.
+    by_tokens: dict[frozenset, list[int]] = defaultdict(list)
+    for i, t in enumerate(toks):
+        if len(t) >= 2:
+            by_tokens[t].append(i)
+    for idx in by_tokens.values():
+        for j in idx[1:]:
+            if (not munis[idx[0]] or not munis[j]) and mentions[idx[0]].get("county") == mentions[j].get("county"):
+                uf.union(idx[0], j)
+    for names in corrections.get("same", []):
+        wanted = [name_tokens(n) for n in names]
+        hits = [i for i, t in enumerate(toks) if t in wanted]
+        for j in hits[1:]:
+            uf.union(hits[0], j)
+
+    clusters: dict[int, list[int]] = defaultdict(list)
+    for i in range(len(mentions)):
+        clusters[uf.find(i)].append(i)
+    return list(clusters.values())
+
+
+def most_common(values, skip=("unknown", "other", None, "")):
+    vals = [v for v in values if v not in skip]
+    return Counter(vals).most_common(1)[0][0] if vals else next((v for v in values if v), None)
+
+
+def build_project(ms: list[dict]) -> dict:
+    ms = sorted(ms, key=lambda m: (m.get("meeting_date") or "", m.get("source_id")))
+    names = [m["name"] for m in ms]
+    clean = [CASE_NO.sub("", n).strip(" #-") for n in names]
+    key = min(f"{m.get('doc_id')}|{m.get('name')}" for m in ms)
+    timeline = []
+    seen = set()
+    for m in ms:
+        row = (m.get("meeting_date"), m.get("source_id"), m.get("action"))
+        if row in seen:
+            continue
+        seen.add(row)
+        timeline.append({"date": m.get("meeting_date"), "source": m.get("source_name"), "doc_type": m.get("doc_type"),
+                         "stage": STAGE_FIX.get(m.get("stage"), m.get("stage")), "action": m.get("action"),
+                         "next_date": m.get("next_date"), "url": m.get("doc_url"),
+                         "quote": (m.get("evidence_quote") or "")[:300]})
+    nums = lambda f: [m.get(f) for m in ms if isinstance(m.get(f), (int, float))]
+    dates = [m["meeting_date"] for m in ms if m.get("meeting_date")]
+    nexts = sorted(m["next_date"] for m in ms if m.get("next_date"))
+    return {
+        "id": hashlib.sha1(key.encode()).hexdigest()[:12],
+        "name": Counter(clean).most_common(1)[0][0] if clean else names[0],
+        "other_names": sorted(set(names))[:8],
+        "county": most_common([m.get("county") for m in ms]),
+        "state": most_common([m.get("state") for m in ms]),
+        "municipality": most_common([m.get("municipality") for m in ms]),
+        "address": most_common([m.get("address") for m in ms]),
+        "parcel_ids": sorted({p for m in ms for p in (m.get("parcel_ids") or [])}),
+        "county_plan_numbers": sorted({n for m in ms for n in CASE_NO.findall(m.get("name", ""))}),
+        "applicant": most_common([m.get("applicant") for m in ms]),
+        "owner": most_common([m.get("owner") for m in ms]),
+        "engineer": most_common([m.get("engineer") for m in ms]),
+        "architect": most_common([m.get("architect") for m in ms]),
+        "contractor": most_common([m.get("contractor") for m in ms]),
+        "work_type": most_common([m.get("work_type") for m in ms]),
+        "building_use": most_common([m.get("building_use") for m in ms]),
+        "size_text": most_common([m.get("size_text") for m in ms]),
+        "building_sqft": max(nums("building_sqft"), default=None),
+        "acres": max(nums("acres"), default=None),
+        "est_value_usd": max(nums("est_value_usd"), default=None),
+        "gc_relevant": any(m.get("gc_relevant") for m in ms),
+        "first_seen": min(dates) if dates else None,
+        "last_seen": max(dates) if dates else None,
+        "next_date": next((d for d in nexts if d >= date.today().isoformat()), None),
+        "sources": sorted({m.get("source_name") for m in ms if m.get("source_name")}),
+        "mention_count": len(ms),
+        "timeline": timeline,
+    }
+
+
+# ---- scoring -----------------------------------------------------------------------------
+
+USE_POINTS = {**dict.fromkeys(["church", "school", "college", "nonprofit", "medical", "senior_living", "office",
+                               "warehouse", "industrial", "mixed_use", "hotel", "bank", "auto_dealer"], 30),
+              **dict.fromkeys(["retail", "restaurant", "government", "public_safety", "recreation", "data_center"], 20),
+              "multifamily": 10, "other": 8, "unknown": 8, "utility": 0, "single_family": 0}
+WORK_POINTS = {"new_building": 30, "addition": 25, "rezoning": 15, "change_of_use": 12, "commercial_subdivision": 12,
+               "renovation": 10, "other": 8, "site_work": 5, "lot_line_revision": 3, "ordinance_or_policy": 0,
+               "residential_subdivision": 0}
+STAGE_POINTS = {"concept": 8, "sketch": 8, "conditional_use": 8, "special_exception": 8, "variance": 6, "rezoning": 8,
+                "preliminary": 5, "final": 2, "permit": -5, "under_construction": -15, "stalled_or_bond_issue": 5}
+NICHE = re.compile(r"\b(church|parish|ministr|chapel|cathedral|catholic|baptist|methodist|lutheran|presbyterian|"
+                   r"school(?!\s+(road|rd|street|st)\b)|academy|ymca|ywca|foundation|haven|mission|daycare|day care|"
+                   r"child care|childcare|preschool)\w*", re.I)
+CHILDCARE = re.compile(r"\b(daycare|day care|child ?care|preschool|early learning)\b", re.I)
+PUBLIC_OWNER = re.compile(r"\b(area high school|area school district|school district|jr-sr high|junior-senior high|"
+                          r"county 911|housing authority|county authority|municipal authority|\bauthority\b|"
+                          r"county (garage|courthouse|jail|prison)|township building|borough building)", re.I)
+PAPERWORK = {"lot_line_revision", "commercial_subdivision"}
+CHAINS = re.compile(r"\b(sheetz|wawa|getgo|costco|wegmans|meijer|walmart|target|aldi|giant eagle|kroger|starbucks|"
+                    r"dunkin|seven brew|7 brew|scooter'?s|dutch bros|mcdonald'?s|chick-fil-a|taco bell|wendy'?s|"
+                    r"burger king|chipotle|valvoline|caliber collision|dollar general|family dollar|tractor supply|"
+                    r"cvs|walgreens|take 5|tidal wave|autozone|o'reilly|harbor freight|home depot|lowe'?s)\b", re.I)
+PUBLIC_UTILITY = re.compile(r"\b(sewage|sewer|water authority|pump station|treatment plant|american water)\b", re.I)
+
+
+def score(p: dict, today: date | None = None) -> dict:
+    today = today or date.today()
+    reasons: list[str] = []
+    text = " ".join([p["name"], *p["other_names"], p.get("owner") or "", p.get("applicant") or ""])
+    if (p["building_use"] in HOUSE_USE and p["work_type"] in HOUSE_WORK | {None}) \
+            or (p["work_type"] in HOUSE_WORK and p["building_use"] in ("unknown", "single_family", "multifamily", None)
+                and not NICHE.search(text)):
+        return {"score": 0, "fit": "Skip", "reasons": ["House lots, not a job for a commercial builder"]}
+    pts = 0
+
+    def add(n: int, why: str) -> None:
+        nonlocal pts
+        pts += n
+        if n:
+            reasons.append(f"{'+' if n > 0 else ''}{n} {why}")
+
+    use = "school" if CHILDCARE.search(text) else (p["building_use"] or "unknown")
+    add(USE_POINTS.get(use, 8), f"{'childcare' if CHILDCARE.search(text) else use.replace('_', ' ')} building")
+    if not p["gc_relevant"] or p["work_type"] in PAPERWORK:
+        add(-15, "paperwork so far (lots or land changes, no building named yet)")
+    add(WORK_POINTS.get(p["work_type"] or "other", 8), (p["work_type"] or "other").replace("_", " "))
+    if NICHE.search(text):
+        add(10, "church, school or nonprofit owner (Waller's niche)")
+    sqft = p.get("building_sqft") or 0
+    if sqft >= 20000:
+        add(15, f"{int(sqft):,} sq ft")
+    elif sqft >= 8000:
+        add(8, f"{int(sqft):,} sq ft")
+    elif 0 < sqft < 3000:
+        add(-10, f"small: {int(sqft):,} sq ft")
+    if (p.get("acres") or 0) >= 2:
+        add(5, f"{p['acres']} acres")
+    val = p.get("est_value_usd") or 0
+    if 2_000_000 <= val <= 40_000_000:
+        add(10, f"${val/1e6:.1f}M stated")
+    last_stage = next((t["stage"] for t in reversed(p["timeline"]) if t.get("stage") and t["stage"] != "other"), None)
+    if last_stage in STAGE_POINTS:
+        add(STAGE_POINTS[last_stage], f"stage: {last_stage.replace('_', ' ')}")
+    if CHAINS.search(text):
+        add(-20, "national chain (often brings its own builder)")
+    if PUBLIC_UTILITY.search(text) or p["building_use"] == "utility":
+        add(-20, "utility work")
+    if PUBLIC_OWNER.search(text):
+        add(-10, "public owner (usually a public bid)")
+    if p.get("contractor"):
+        add(-15, f"builder already named: {p['contractor']}")
+    if p["last_seen"]:
+        age = (today - date.fromisoformat(p["last_seen"][:10] if len(p["last_seen"]) >= 10 else p["last_seen"] + "-01")).days
+        if age <= 120:
+            add(10, "active in the last 4 months")
+        elif age > 300:
+            add(-5, "no news in 10 months")
+    if len(p["sources"]) >= 2:
+        add(5, f"seen in {len(p['sources'])} sources")
+    fit = "Strong" if pts >= 60 else "Maybe" if pts >= 40 else "Long shot"
+    return {"score": pts, "fit": fit, "reasons": reasons}
+
+
+def main() -> int:
+    corrections = yaml.safe_load((STATE / "corrections.yaml").read_text()) if (STATE / "corrections.yaml").exists() else {}
+    mentions = load_mentions()
+    clusters = match(mentions, corrections)
+    projects = []
+    for c in clusters:
+        p = build_project([mentions[i] for i in c])
+        p.update(score(p))
+        projects.append(p)
+    projects.sort(key=lambda p: -p["score"])
+    (DATA / "projects.json").write_text(json.dumps(projects, indent=1) + "\n")
+    fits = Counter(p["fit"] for p in projects)
+    print(f"{len(mentions)} mentions became {len(projects)} projects: "
+          + ", ".join(f"{fits[k]} {k}" for k in ("Strong", "Maybe", "Long shot", "Skip")))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
