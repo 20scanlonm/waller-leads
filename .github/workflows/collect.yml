@@ -14,6 +14,10 @@ on:
         description: "Skip collecting and reading; only research who's behind the leads"
         type: boolean
         default: false
+      sweep:
+        description: "Run the news sweep now (it runs on its own on Mondays)"
+        type: boolean
+        default: false
       research_cap:
         description: "Research spending cap for this run in dollars (blank = $2)"
         required: false
@@ -73,6 +77,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WL_MAX_USD_PER_RUN: "2.00"
         run: python -m wl.reader
+
+      - name: News sweep (Mondays)
+        if: ${{ !inputs.research_only }}
+        continue-on-error: true
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_SWEEP: "1.50"
+          FORCE: ${{ inputs.sweep }}
+        run: |
+          if [ "$(date -u +%u)" = "1" ] || [ "$FORCE" = "true" ]; then python -m wl.websweep; else echo "Not Monday; skipped."; fi
 
       - name: Merge mentions into projects and rank them
         if: always()
