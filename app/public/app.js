@@ -124,10 +124,69 @@ async function api(path, body) {
 
 // ---------- Marks ----------
 
+/**
+ * "Same job" marks join leads the matcher kept apart: the best-scored one stays, the others fold into it (their
+ * meetings, names and sources), and their ids point to it from then on.
+ */
+function applyMerges() {
+  const raw = state.rawProjects || [];
+  const idx = new Map();
+  for (const p of raw) for (const k of [p.id, ...(p.keys || [])]) idx.set(k, p.id);
+  const parent = new Map(raw.map((p) => [p.id, p.id]));
+  const find = (x) => { while (parent.get(x) !== x) x = parent.get(x); return x; };
+  for (const r of state.marksRaw || []) {
+    if (r.kind !== "same_as") continue;
+    const a = idx.get(r.project_id), b = idx.get(r.value);
+    if (a && b && a !== b) parent.set(find(a), find(b));
+  }
+  const groups = new Map();
+  for (const p of raw) {
+    const root = find(p.id);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(p);
+  }
+  const out = [];
+  state.keyIndex = new Map();
+  state.byId = new Map();
+  for (const members of groups.values()) {
+    let p = members[0];
+    if (members.length > 1) {
+      const sorted = [...members].sort((x, y) => y.score - x.score || (x.first_seen || "").localeCompare(y.first_seen || ""));
+      const main = sorted[0];
+      const rest = sorted.slice(1);
+      const all = [main, ...rest];
+      const dates = (f) => all.map((x) => x[f]).filter(Boolean).sort();
+      const today = todayStr();
+      p = {
+        ...main,
+        keys: [...new Set(all.flatMap((x) => [x.id, ...(x.keys || [])]))],
+        other_names: [...new Set([...(main.other_names || []), ...rest.flatMap((x) => [x.name, ...(x.other_names || [])])])],
+        sources: [...new Set(all.flatMap((x) => x.sources || []))],
+        timeline: all.flatMap((x) => x.timeline || []),
+        mention_count: all.reduce((n, x) => n + (x.mention_count || 0), 0),
+        first_seen: dates("first_seen")[0] || main.first_seen,
+        last_seen: dates("last_seen").at(-1) || main.last_seen,
+        next_date: dates("next_date").find((d) => d >= today) || main.next_date,
+        parcel_ids: [...new Set(all.flatMap((x) => x.parcel_ids || []))],
+        county_plan_numbers: [...new Set(all.flatMap((x) => x.county_plan_numbers || []))],
+        address: main.address || rest.find((x) => x.address)?.address || null,
+        merged: rest.map((x) => ({ id: x.id, name: x.name })),
+      };
+    }
+    out.push(p);
+    for (const k of p.keys || [p.id]) { state.keyIndex.set(k, p.id); state.byId.set(k, p); }
+    state.keyIndex.set(p.id, p.id);
+    state.byId.set(p.id, p);
+  }
+  state.projects = out;
+}
+
 function setMarks(rows) {
   state.marksRaw = rows;
+  applyMerges();
   state.marks.clear();
   for (const r of rows) {
+    if (r.kind === "same_as") continue;
     const pid = state.keyIndex.get(r.project_id) || r.project_id;
     const m = state.marks.get(pid) || { notes: [] };
     if (r.kind === "note") m.notes.push(r);
@@ -486,6 +545,12 @@ function renderLead(id) {
             <div class="btns" style="margin-top:6px"><button class="btn primary" id="addNote">Add note</button></div>` : ""}
             <ul class="notes">${m.notes.slice().reverse().map((n) => `<li><b>${esc(n.by_name)}</b> · ${esc(fmtDate(n.at))}<br>${esc(n.detail)}${canEdit ? ` <a href="#" data-del="${n.id}" class="small">remove</a>` : ""}</li>`).join("")}</ul>
           </div>
+          <div class="panel act">
+            <div class="q">Same job as another lead?</div>
+            ${(p.merged || []).length ? `<p class="small" style="margin:0 0 6px">Joined here: ${p.merged.map((x) => `${esc(x.name)}${canEdit ? ` <a href="#" data-unmerge="${esc(x.id)}" class="small">undo</a>` : ""}`).join("; ")}</p>` : ""}
+            ${canEdit ? `<input id="sameq" class="inp" placeholder="Type part of the other lead's name">
+              <div id="samehits" class="btns" style="flex-direction:column;align-items:stretch"></div>` : ""}
+          </div>
           <div class="err" id="err"></div>
         </div>
       </div>
@@ -533,6 +598,35 @@ function renderLead(id) {
         b.textContent = "Find email";
         delete b.dataset.sure;
       }
+    }),
+  );
+  const sameq = document.getElementById("sameq");
+  if (sameq) {
+    sameq.addEventListener("input", () => {
+      const q = sameq.value.trim().toLowerCase();
+      const hits = q.length < 3 ? [] : state.projects
+        .filter((x) => x.id !== p.id && [x.name, ...(x.other_names || [])].join(" ").toLowerCase().includes(q))
+        .sort((a, b) => (b.county === p.county) - (a.county === p.county) || b.score - a.score)
+        .slice(0, 6);
+      const box = document.getElementById("samehits");
+      box.innerHTML = hits.map((x) => `<button class="btn" data-same="${esc(x.id)}" style="text-align:left">${esc(x.name)} <span class="small muted">· ${esc(place(x))} · ${esc(x.fit)}</span></button>`).join("");
+      box.querySelectorAll("[data-same]").forEach((b) =>
+        b.addEventListener("click", () => {
+          if (!b.dataset.sure) { b.dataset.sure = "1"; b.classList.add("primary"); b.insertAdjacentText("afterbegin", "Join? "); return; }
+          send("/api/marks", { project_id: p.id, also_ids, kind: "same_as", value: b.dataset.same });
+        }),
+      );
+    });
+  }
+  document.querySelectorAll("[data-unmerge]").forEach((a) =>
+    a.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const other = state.rawProjects.find((x) => x.id === a.dataset.unmerge);
+      const otherKeys = new Set([other.id, ...(other.keys || [])]);
+      const links = state.marksRaw.filter((r) => r.kind === "same_as" && (otherKeys.has(r.project_id) || otherKeys.has(r.value)));
+      for (const r of links) await api("/api/marks/remove", { id: r.id }).catch(() => null);
+      setMarks(state.marksRaw.filter((r) => !links.includes(r)));
+      renderLead(p.id);
     }),
   );
   document.querySelectorAll("[data-knew]").forEach((b) =>
@@ -1007,7 +1101,8 @@ async function start() {
     state.apolloReady = !!lookups.apollo_ready;
     state.research = research || {};
     state.me = me;
-    state.projects = Array.isArray(projects) ? projects : projects.projects || [];
+    state.rawProjects = Array.isArray(projects) ? projects : projects.projects || [];
+    state.projects = state.rawProjects;
     state.byId = new Map(state.projects.map((p) => [p.id, p]));
     state.meta = meta;
     for (const p of state.projects) for (const k of [p.id, ...(p.keys || [])]) state.keyIndex.set(k, p.id);

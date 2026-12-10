@@ -68,7 +68,7 @@ export function whoIs(email: string, env: Pick<Env, "OWNER_EMAIL" | "OWNER_NAME"
   return null;
 }
 
-const MARK_KINDS = ["knew", "not_for_us", "watching", "note"] as const;
+const MARK_KINDS = ["knew", "not_for_us", "watching", "note", "same_as"] as const;
 type MarkKind = (typeof MARK_KINDS)[number];
 const KNEW_HOW = ["New to us", "ConstructConnect", "Builders Exchange", "Dodge", "Word of mouth", "Already bidding", "Other"];
 const NOT_FOR_US_WHY = ["Too small", "Too far", "Wrong kind of work", "Builder already picked", "Already over", "Other"];
@@ -82,9 +82,12 @@ export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; 
   if (!MARK_KINDS.includes(kind)) return `kind must be one of ${MARK_KINDS.join(", ")}.`;
   const value = typeof b.value === "string" ? b.value.trim().slice(0, 60) : "";
   const detail = typeof b.detail === "string" ? b.detail.trim().slice(0, 2000) : "";
-  if (kind === "knew" && value && !KNEW_HOW.includes(value)) return `How Waller knew must be one of ${KNEW_HOW.join(", ")}.`;
+  if (kind === "same_as") {
+    // value is the other lead's id; it's checked below
+  } else if (kind === "knew" && value && !KNEW_HOW.includes(value)) return `How Waller knew must be one of ${KNEW_HOW.join(", ")}.`;
   if (kind === "not_for_us" && value && !NOT_FOR_US_WHY.includes(value)) return `Why must be one of ${NOT_FOR_US_WHY.join(", ")}.`;
   if (kind === "note" && !detail) return "A note needs some text.";
+  if (kind === "same_as" && (!/^[a-z0-9]{6,40}$/i.test(value) || value === project_id)) return "Pick the other lead this is the same job as.";
   const also_ids = Array.isArray(b.also_ids)
     ? b.also_ids.filter((x): x is string => typeof x === "string" && /^[a-z0-9]{6,40}$/i.test(x)).slice(0, 200)
     : [];
@@ -585,7 +588,7 @@ export class Board extends DurableObject<Env> {
   add(m: { project_id: string; kind: string; value: string; detail: string; also_ids: string[] }, who: Person) {
     // "knew", "not_for_us" and "watching" are one-per-project switches: a new one replaces the old one.
     // also_ids: older ids the same project had, so a switch set under an old id is replaced too.
-    if (m.kind !== "note") {
+    if (m.kind !== "note" && m.kind !== "same_as") {
       for (const pid of [m.project_id, ...m.also_ids]) {
         this.sql.exec(`UPDATE marks SET removed = 1 WHERE project_id = ? AND kind = ? AND removed = 0`, pid, m.kind);
       }
