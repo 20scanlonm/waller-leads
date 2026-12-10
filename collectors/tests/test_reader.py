@@ -69,3 +69,11 @@ def test_main_reads_pending_docs_and_respects_the_cap(tmp_path, monkeypatch):
     calls.clear()
     reader.main([])
     assert calls == []
+
+
+def test_normalize_handles_text_shaped_output():
+    good = {"name": "A", "gc_relevant": True}
+    assert reader.normalize([good, json.dumps(good), "not json", {"no_name": 1}]) == [good, good]
+    assert reader.normalize(json.dumps([good])) == [good]
+    assert reader.normalize(json.dumps({"projects": [good]})) == [good]
+    assert reader.normalize("garbage") == []

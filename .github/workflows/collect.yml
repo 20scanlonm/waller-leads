@@ -53,6 +53,7 @@ jobs:
           fi
 
       - name: Read new documents with AI
+        continue-on-error: true   # a reader problem must never stop the collector results from saving
         working-directory: collectors
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -60,6 +61,7 @@ jobs:
         run: python -m wl.reader
 
       - name: Save what was found
+        if: always()
         run: |
           git config user.name "waller-leads-bot"
           git config user.email "waller-leads-bot@users.noreply.github.com"

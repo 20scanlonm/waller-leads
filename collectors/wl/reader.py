@@ -133,6 +133,27 @@ def estimate_cost(chars: int) -> float:
     return (tokens_in * PRICE_IN + tokens_out * PRICE_OUT) / 1_000_000
 
 
+def normalize(projects) -> list[dict]:
+    """The model sometimes hands back the list, or one project, as JSON text. Turn it all into records."""
+    if isinstance(projects, str):
+        try:
+            projects = json.loads(projects)
+        except json.JSONDecodeError:
+            return []
+    if isinstance(projects, dict):
+        projects = projects.get("projects", [projects])
+    out = []
+    for p in projects if isinstance(projects, list) else []:
+        if isinstance(p, str):
+            try:
+                p = json.loads(p)
+            except json.JSONDecodeError:
+                continue
+        if isinstance(p, dict) and p.get("name"):
+            out.append(p)
+    return out
+
+
 def call_claude(api_key: str, header: str, text: str, post=requests.post) -> tuple[list[dict], float]:
     body = {
         "model": MODEL,
@@ -154,7 +175,7 @@ def call_claude(api_key: str, header: str, text: str, post=requests.post) -> tup
         cost = (usage.get("input_tokens", 0) * PRICE_IN + usage.get("output_tokens", 0) * PRICE_OUT) / 1_000_000
         for block in data.get("content", []):
             if block.get("type") == "tool_use" and block.get("name") == "record_projects":
-                return block.get("input", {}).get("projects", []), cost
+                return normalize(block.get("input", {}).get("projects", [])), cost
         return [], cost
     raise RuntimeError(f"Claude API kept failing ({resp.status_code})")
 
@@ -222,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         read[doc["id"]] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "mentions": len(mentions)}
         n_docs += 1
         n_mentions += len(mentions)
+        if n_docs % 10 == 0:
+            save_json(STATE / "read.json", read)  # keep progress if the run stops partway
 
     save_json(STATE / "read.json", read)
     report = (f"\n## AI reader\n\nRead {n_docs} documents and found {n_mentions} project mentions. "
