@@ -85,3 +85,17 @@ def test_page_watch_whole_page_changes_make_a_new_item():
     a = PLATFORMS["page_watch"](src, '<div id="moduleContent"><h2>Porsche Dealership Land Development Plan</h2><p>Plan will be reviewed by Planning Commission on Thursday, December 10, 2026</p></div>')
     b = PLATFORMS["page_watch"](src, '<div id="moduleContent"><h2>Porsche Dealership Land Development Plan</h2><p>Plan will be reviewed by Planning Commission on Thursday, January 14, 2027</p></div>')
     assert a[0].id != b[0].id and a[0].meeting_date == "2026-12-10"
+
+
+def test_table_links_reads_board_and_date_from_the_row():
+    from wl.platforms.table_links import list_items
+    html = """<table>
+      <tr><td>Board of Supervisors - Regular Meeting</td><td>12/10/2026</td><td><a href="/agenda/c/c/meeting/details/879">Details</a> <a href="/ical/879">ICal</a></td></tr>
+      <tr><td>General Authority Board of Directors</td><td>10/27/2026</td><td><a href="/agenda/c/c/meeting/details/884">Details</a></td></tr>
+      <tr><td>Planning Advisory Commission Meeting</td><td>12/07/2026</td><td><a href="/agenda/c/c/meeting/details/909">Details</a></td></tr>
+    </table>"""
+    src = {"id": "cranberry-twp", "name": "Cranberry", "url": "https://agenda.example.org/agenda/c/c/meeting/list",
+           "link_href": "meeting/details/", "boards": ["planning advisory", "supervisors - regular"]}
+    items = list_items(src, html)
+    assert [(i.url.rsplit("/", 1)[-1], i.meeting_date) for i in items] == [("879", "2026-12-10"), ("909", "2026-12-07")]
+    assert "Planning Advisory" in items[1].title and "Details" not in items[1].title

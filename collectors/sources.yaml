@@ -106,3 +106,23 @@ sources:
     link_href: "(\\.pdf|/media/|/files/)"
     skip_text: "calendar"
     may_be_empty: true   # files show up only around each meeting
+
+  - id: lawrence-county-planning
+    name: Lawrence County Planning Commission
+    county: Lawrence
+    state: PA
+    kind: county_plan_list
+    platform: linked_docs
+    url: https://lawrencecountypa.gov/Departments/Planning-Community-Development/Planning-Commission
+    link_href: "LCPC"
+
+  - id: cranberry-twp
+    name: Cranberry Township (Butler County)
+    county: Butler
+    state: PA
+    kind: town_agenda
+    platform: table_links
+    url: https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/list
+    link_href: "meeting/details/"
+    boards: ["planning advisory", "supervisors - regular"]
+
