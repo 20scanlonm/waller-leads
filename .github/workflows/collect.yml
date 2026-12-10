@@ -14,6 +14,10 @@ on:
         description: "Skip collecting and reading; only research who's behind the leads"
         type: boolean
         default: false
+      research_cap:
+        description: "Research spending cap for this run in dollars (blank = $2)"
+        required: false
+        default: ""
       research_limit:
         description: "Research at most this many leads (blank = as many as the cap allows)"
         required: false
@@ -83,7 +87,7 @@ jobs:
         working-directory: collectors
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          WL_MAX_USD_RESEARCH: "2.00"
+          WL_MAX_USD_RESEARCH: ${{ inputs.research_cap || '2.00' }}
           LIMIT: ${{ inputs.research_limit }}
         run: |
           if [ -n "$LIMIT" ]; then

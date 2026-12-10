@@ -333,6 +333,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=4, help="leads researched at the same time")
     args = ap.parse_args(argv)
 
     projects = load_json(DATA / "projects.json", [])
@@ -354,30 +355,39 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     spent, n_done, n_names = 0.0, 0, 0
-    for p in todo:
-        if spent + EST_PER_LEAD > budget:
-            print(f"Stopping: the next lead could pass the ${budget:.2f} cap.")
-            break
+    from concurrent.futures import ThreadPoolExecutor
+
+    def run(p):
         try:
-            found, cost, dropped = research_one(api_key, p)
+            return p, *research_one(api_key, p), None
         except Exception as e:  # one bad lead shouldn't stop the rest
-            print(f"  ! {p['name']}: {e}")
-            continue
-        spent += cost
-        old = find_done(p, research)
-        if old:  # drop the entry filed under an older id
-            for k in [p["id"], *(p.get("keys") or [])]:
-                research.pop(k, None)
-        research[p["id"]] = {
-            **found, "project_id": p["id"], "keys": p.get("keys") or [p["id"]], "project_name": p["name"],
-            "researched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": MODEL,
-            "cost_usd": round(cost, 4), "dropped_unsourced": dropped, "last_seen_at_research": p.get("last_seen"),
-        }
-        names = len(found["people"]) + len(found["firms"]) + (1 if found["owner"] else 0)
-        n_names += names
-        n_done += 1
-        print(f"  {p['name']}: {names} names, {dropped} dropped without a source, ${cost:.3f}")
-        if n_done % 5 == 0:
+            return p, None, 0.0, 0, e
+
+    workers = max(1, args.workers)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for start in range(0, len(todo), workers):
+            batch = todo[start:start + workers]
+            if spent + EST_PER_LEAD * len(batch) > budget:
+                print(f"Stopping: the next {len(batch)} leads could pass the ${budget:.2f} cap.")
+                break
+            for p, found, cost, dropped, err in pool.map(run, batch):
+                spent += cost
+                if err:
+                    print(f"  ! {p['name']}: {err}")
+                    continue
+                old = find_done(p, research)
+                if old:  # drop the entry filed under an older id
+                    for k in [p["id"], *(p.get("keys") or [])]:
+                        research.pop(k, None)
+                research[p["id"]] = {
+                    **found, "project_id": p["id"], "keys": p.get("keys") or [p["id"]], "project_name": p["name"],
+                    "researched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": MODEL,
+                    "cost_usd": round(cost, 4), "dropped_unsourced": dropped, "last_seen_at_research": p.get("last_seen"),
+                }
+                names = len(found["people"]) + len(found["firms"]) + (1 if found["owner"] else 0)
+                n_names += names
+                n_done += 1
+                print(f"  {p['name']}: {names} names, {dropped} dropped without a source, ${cost:.3f}")
             OUT.write_text(json.dumps(research, indent=1, sort_keys=True))
     OUT.write_text(json.dumps(research, indent=1, sort_keys=True))
     print(f"Researched {n_done} leads, found {n_names} owners, people and firms, spent ${spent:.2f}.")
