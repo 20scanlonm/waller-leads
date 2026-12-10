@@ -7,7 +7,28 @@ Corporation's team turn them into conversations.
 The plan behind it is the build plan doc ("Waller Early Lead System: Build Plan and Skeptic
 Review"), and every source is tracked in the Waller Data Source Map sheet.
 
-## What's here so far
+## The whole system in one picture
+
+1. **Every morning** (GitHub Actions, `.github/workflows/collect.yml`): collect new agendas, minutes, notices and posted
+   plans from county and town websites; read them with Claude; merge mentions of the same job into one project; score
+   it; read owner, engineer and architect names off posted plan drawings; and research who's behind each Strong and
+   Maybe lead on the web (every name with its source). Results are committed to `data/`.
+2. **The app** (`app/`, a Cloudflare Worker behind Cloudflare Access) rebuilds on every commit and shows:
+   Today, All leads, each lead's card (score and why, every meeting, who's behind it, Apollo email lookups),
+   Outreach (Claude drafts an email, follow-up, call card and letter; a person approves once; first emails wait for a
+   tap; follow-ups go a week later unless someone answers; replies are read and sorted every hour once Outlook is
+   connected), and the Scorecard for Mr. Waller's 13-week test.
+3. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/HANDOVER.md` (move it to Waller's own accounts).
+
+## The app on Cloudflare
+
+Workers & Pages → Create → Import a repository → this repo. Project name `waller-leads`, build command
+`npm run build`, deploy command `npx wrangler deploy`, root directory `app`, preview builds off, Protect with
+Cloudflare Access on. Then: the Access policy (who may sign in), `ACCESS_AUD` (the Access application's AUD tag),
+`MEMBERS` (`email:member:Name, ...`), and only after the sign-in works, the secrets `ANTHROPIC_API_KEY` and
+`APOLLO_API_KEY`. Outlook adds `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_TENANT` (docs/MAILBOX.md).
+
+## The collectors in detail
 
 - `collectors/` checks county and town websites and saves every new agenda, set of minutes
   and notice, with its text.
