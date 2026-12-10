@@ -726,13 +726,32 @@ function renderOutreach() {
   const empty = (t) => `<div class="empty">${t}</div>`;
   main(`
     <h1>Outreach</h1>
-    <p class="small muted">${state.out.mailbox_connected ? "" : "Waller's shared mailbox isn't connected yet, so <b>Send</b> opens the email in your own mail app, ready to go. Press <b>I sent it</b> after, so the follow-up gets scheduled."}</p>
+    <p class="small muted">${state.out.mailbox_connected ? `Emails go out from ${esc(state.out.mailbox.email)}. Replies are read every hour${state.out.settings.auto_first_emails === "on" ? ", and approved emails send on their own on weekdays, 8 to 5 Eastern" : ""}.` : "Waller's mailbox isn't connected yet, so <b>Send</b> opens the email in your own mail app, ready to go. Press <b>I sent it</b> after, so the follow-up gets scheduled."}</p>
+
+    ${(() => {
+      const open = (state.out.replies || []).filter((r) => r.status === "new");
+      if (!state.out.mailbox_connected && !open.length) return "";
+      const KIND = { interested: "Interested", not_now: "Not now", wrong_person: "Pointed to someone else", not_interested: "Not interested", out_of_office: "Out of office", bounce: "Bounced", other: "Other" };
+      return `<h2>Replies to answer (${open.length})</h2>
+        ${state.out.mailbox_connected && state.me.can_edit ? `<p><button class="btn" id="syncNow">Check for replies now</button></p>` : ""}
+        ${open.length ? open.map((r) => `<div class="panel box" style="margin-bottom:8px">
+          <div class="small muted">${esc(KIND[r.kind] || r.kind)} · ${esc(r.from_addr)} · ${esc(fmtDate(r.date))} · ${lead(r)}</div>
+          <p style="margin:6px 0"><b>${esc(r.summary)}</b>${r.refer_to ? `<br>Talk to: ${esc(r.refer_to)}` : ""}${r.when_text ? `<br>When: ${esc(r.when_text)}` : ""}</p>
+          <pre class="msg">${esc(r.text)}</pre>
+          ${state.me.can_edit ? (r.answer
+            ? `<textarea id="ans-${r.id}" rows="6">${esc(r.answer)}</textarea><div class="btns"><button class="btn primary" data-sendans="${r.id}">Send this answer</button><button class="btn" data-handled="${r.id}">Handled another way</button></div>`
+            : `<div class="btns"><button class="btn primary" data-draftans="${r.id}">Draft an answer (about ${Math.max(1, Math.round((state.out.answer_estimate_usd || 0.02) * 100))}¢)</button><button class="btn" data-handled="${r.id}">Handled another way</button></div>`) : ""}
+        </div>`).join("") : empty("No replies waiting.")}`;
+    })()}
 
     <h2>Emails waiting for your tap (${waiting.length})</h2>
     ${waiting.length ? waiting.map((m) => `<div class="panel box" style="margin-bottom:8px">
         <div class="small muted">${m.kind === "first" ? "First email" : "Follow-up"} for ${lead(m)} · to ${esc(m.to_email)}</div>
         <b>${esc(m.subject)}</b><pre class="msg">${esc(m.body)}</pre>
-        ${state.me.can_edit ? `<div class="btns"><a class="btn primary" href="${esc(mailto(m))}" data-open="${m.id}">Send</a><button class="btn" data-sent="${m.id}">I sent it</button><button class="btn" data-skipm="${m.id}">Skip</button></div>` : ""}
+        ${m.error ? `<p class="err">Outlook didn't send it: ${esc(m.error)}</p>` : ""}
+        ${state.me.can_edit ? (state.out.mailbox_connected
+          ? `<div class="btns"><button class="btn primary" data-sendnow="${m.id}">Send from ${esc(state.out.mailbox.email)}</button><button class="btn" data-skipm="${m.id}">Skip</button></div>`
+          : `<div class="btns"><a class="btn primary" href="${esc(mailto(m))}" data-open="${m.id}">Send</a><button class="btn" data-sent="${m.id}">I sent it</button><button class="btn" data-skipm="${m.id}">Skip</button></div>`) : ""}
       </div>`).join("") : empty("Nothing waiting. Approve a plan on a lead to add one.")}
 
     <h2>Calls to make (${calls.length})</h2>
@@ -763,6 +782,13 @@ function renderOutreach() {
     }
   };
   document.querySelectorAll("[data-sent]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/sent", { message_id: Number(b.dataset.sent) })));
+  const busy = (b, f) => async () => { b.disabled = true; b.textContent = "Working…"; await f(); };
+  document.querySelectorAll("[data-sendnow]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/send", { message_id: Number(b.dataset.sendnow) }))));
+  document.querySelectorAll("[data-draftans]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/answer", { reply_id: Number(b.dataset.draftans) }))));
+  document.querySelectorAll("[data-sendans]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/answer/send", { reply_id: Number(b.dataset.sendans), body: document.getElementById("ans-" + b.dataset.sendans).value }))));
+  document.querySelectorAll("[data-handled]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/reply/done", { reply_id: Number(b.dataset.handled) })));
+  const sync = document.getElementById("syncNow");
+  if (sync) sync.addEventListener("click", busy(sync, () => run("/api/outreach/sync", {})));
   document.querySelectorAll("[data-skipm]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/skip", { message_id: Number(b.dataset.skipm) })));
 }
 
@@ -791,8 +817,19 @@ function settingsHtml() {
       ${f("sender_name", "Name", "Jane Smith")}${f("sender_title", "Title", "Business Development")}${f("sender_phone", "Phone", "724-555-0100")}${f("sender_email", "Email", "jane@wallercorporation.com")}
       <label class="small">Signature (optional; replaces the lines above)<textarea data-set="signature" rows="4">${esc(s.signature || "")}</textarea></label>
       <label class="small">Return address for letters<textarea data-set="letter_return_address" rows="3" placeholder="Waller Corporation&#10;2051 W. Chestnut St.&#10;Washington, PA 15301">${esc(s.letter_return_address || "")}</textarea></label>
-      <label class="small"><input type="checkbox" disabled> Send first emails without a tap (turns on after the mailbox is connected and two weeks of approved emails)</label>
       <div class="btns"><button class="btn primary" id="saveSettings">Save</button><span class="small muted" id="savedNote"></span></div>
+    </div>
+    <h2>Waller's mailbox (Outlook)</h2>
+    <div class="panel box">
+      ${state.out.mailbox
+        ? `<p style="margin:0 0 8px">Connected: <b>${esc(state.out.mailbox.email)}</b> since ${esc(fmtDate(state.out.mailbox.connected_at))}. Approved emails go out from it and replies are read every hour.</p>
+           <label class="small"><input type="checkbox" id="autoSend" ${s.auto_first_emails === "on" ? "checked" : ""} ${!state.out.auto_allowed_from || state.out.auto_allowed_from > new Date().toISOString() ? "disabled" : ""}> Send approved emails and follow-ups without a tap (weekdays, 8 to 5 Eastern). Replies to real people always wait for a person.</label>
+           ${!state.out.auto_allowed_from ? `<p class="small muted">This switch opens two weeks after the first email goes out from Outlook.</p>` : state.out.auto_allowed_from > new Date().toISOString() ? `<p class="small muted">This switch opens ${esc(fmtDate(state.out.auto_allowed_from))}.</p>` : ""}
+           <p><button class="btn" id="disconnectMs">Disconnect Outlook</button></p>`
+        : state.out.outlook_ready
+          ? `<p style="margin:0 0 8px">Not connected. Sign in with the Waller mailbox the emails should come from.</p><a class="btn primary" href="/api/microsoft/connect">Connect Outlook</a>`
+          : `<p class="small muted" style="margin:0">Not set up yet. Waller's IT person registers the app in Microsoft 365 once (about 15 minutes, steps in docs/MAILBOX.md), then a Connect button shows up here. Until then, Send opens each email in your own mail app.</p>`}
+      <p class="small muted" id="msNote">${esc(new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") === "connected" ? "Outlook is connected." : new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") || "")}</p>
     </div>`;
 }
 
@@ -899,6 +936,19 @@ function renderHelp() {
     ${settingsHtml()}
     <p class="small muted">Signed in as ${esc(state.me.email)} (${esc(state.me.role)}).</p>
   </div>`);
+  document.getElementById("autoSend")?.addEventListener("change", async (e) => {
+    try {
+      const { settings } = await api("/api/settings", { auto_first_emails: e.target.checked ? "on" : "off" });
+      state.out.settings = settings;
+    } catch (err) {
+      e.target.checked = !e.target.checked;
+      document.getElementById("msNote").textContent = err.message;
+    }
+  });
+  document.getElementById("disconnectMs")?.addEventListener("click", async () => {
+    setOut(await api("/api/microsoft/disconnect", {}));
+    renderHelp();
+  });
   document.getElementById("saveSettings")?.addEventListener("click", async () => {
     const body = {};
     document.querySelectorAll("[data-set]").forEach((x) => (body[x.dataset.set] = x.value));

@@ -23,5 +23,7 @@
     "OWNER_NAME": "Marty Scanlon",
     "ACCESS_TEAM_DOMAIN": "https://mute-wildflower-49d2.cloudflareaccess.com"
   },
+  // Every hour: read replies to outreach and send what's allowed to go on its own.
+  "triggers": { "crons": ["41 * * * *"] },
   "observability": { "enabled": true }
 }

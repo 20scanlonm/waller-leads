@@ -5,6 +5,9 @@ import { DurableObject } from "cloudflare:workers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { ApolloError, bareDomain, findEmail, splitName, type Found } from "./apollo";
 import { DRAFT_ESTIMATE_USD, signed, writeOutreach, type Contact, type Draft, type Sender } from "./outreach";
+import { MicrosoftError, microsoftReady, msAuthUrl, msBases, msExchangeCode, msSendMime, msThread, type MicrosoftAuth } from "./microsoft";
+import { buildMime, emailOf, newPart } from "./mime";
+import { ANSWER_ESTIMATE_USD, REPLY_LABEL, draftAnswer, sortReply, type ReplyKind } from "./replies";
 
 interface Env {
   ASSETS: Fetcher;
@@ -18,6 +21,11 @@ interface Env {
   APOLLO_API_BASE?: string;
   ANTHROPIC_API_KEY?: string;
   ANTHROPIC_API_BASE?: string;
+  MS_CLIENT_ID?: string;
+  MS_CLIENT_SECRET?: string;
+  MS_TENANT?: string;
+  MS_GRAPH_BASE?: string;
+  MS_LOGIN_BASE?: string;
 }
 
 export type Role = "owner" | "member" | "viewer";
@@ -92,6 +100,7 @@ export class Board extends DurableObject<Env> {
   sql: SqlStorage;
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    msBases(env);
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS marks (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -165,6 +174,31 @@ export class Board extends DurableObject<Env> {
       at TEXT NOT NULL
     )`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+    for (const col of ["thread_id TEXT", "rfc822 TEXT", "error TEXT"]) {
+      try {
+        this.sql.exec(`ALTER TABLE messages ADD COLUMN ${col}`);
+      } catch {
+        // already there
+      }
+    }
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS replies (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      graph_id TEXT NOT NULL UNIQUE,
+      message_id INTEGER NOT NULL,
+      plan_id INTEGER NOT NULL,
+      project_id TEXT NOT NULL,
+      from_addr TEXT NOT NULL,
+      rfc822 TEXT,
+      thread_id TEXT,
+      date TEXT NOT NULL,
+      text TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      summary TEXT NOT NULL DEFAULT '',
+      refer_to TEXT,
+      when_text TEXT,
+      status TEXT NOT NULL DEFAULT 'new',
+      answer TEXT
+    )`);
   }
 
   settings(): Record<string, string> {
@@ -189,7 +223,16 @@ export class Board extends DurableObject<Env> {
     }));
     const messages = this.sql.exec(`SELECT * FROM messages ORDER BY id DESC`).toArray();
     const events = this.sql.exec(`SELECT * FROM events ORDER BY id DESC LIMIT 2000`).toArray();
-    return { plans, messages, events, settings: this.settings() };
+    const replies = this.sql.exec(`SELECT * FROM replies ORDER BY date DESC LIMIT 300`).toArray();
+    const settings = this.settings();
+    const auth = this.auth();
+    const { ms_auth: _a, ms_state: _s, ...shown } = settings;
+    const firstSent = this.sql.exec(`SELECT MIN(sent_at) AS d FROM messages WHERE status = 'sent'`).toArray()[0]?.d as string | null;
+    return {
+      plans, messages, events, replies, settings: shown,
+      mailbox: auth ? { email: auth.email, name: auth.name, connected_at: auth.connected_at } : null,
+      auto_allowed_from: firstSent ? new Date(Date.parse(firstSent) + 14 * 86_400_000).toISOString() : null,
+    };
   }
 
   event(plan_id: number | null, project_id: string, kind: string, detail: string, who: Person) {
@@ -287,6 +330,173 @@ export class Board extends DurableObject<Env> {
     return this.outreach();
   }
 
+  // ---------- the mailbox (Microsoft 365) ----------
+
+  auth(): MicrosoftAuth | null {
+    const raw = this.settings().ms_auth;
+    return raw ? (JSON.parse(raw) as MicrosoftAuth) : null;
+  }
+
+  keepAuth = (a: MicrosoftAuth) => {
+    this.saveSettings({ ms_auth: JSON.stringify(a) });
+  };
+
+  startConnect(): string {
+    const state = crypto.randomUUID();
+    this.saveSettings({ ms_state: `${state}|${Date.now() + 15 * 60_000}` });
+    return state;
+  }
+
+  async finishConnect(code: string, state: string, redirectUri: string, who: Person) {
+    const [want, exp] = (this.settings().ms_state ?? "").split("|");
+    if (!want || want !== state || Number(exp) < Date.now()) throw new Error("That sign-in link expired. Start again from How it works.");
+    const auth = await msExchangeCode(this.env, code, redirectUri);
+    this.saveSettings({ ms_auth: JSON.stringify(auth), ms_state: "" });
+    this.event(null, "-", "mailbox_connected", `Outlook connected: ${auth.email}`, who);
+    return auth;
+  }
+
+  disconnect(who: Person) {
+    this.ensureOutreach();
+    this.sql.exec(`DELETE FROM settings WHERE key IN ('ms_auth', 'auto_first_emails')`);
+    this.event(null, "-", "mailbox_disconnected", "Outlook disconnected", who);
+    return this.outreach();
+  }
+
+  /** Send one waiting message through Outlook, then do what "I sent it" does. */
+  async sendNow(message_id: number, sender: Sender, who: Person) {
+    this.ensureOutreach();
+    const auth = this.auth();
+    if (!auth) throw new Error("Outlook isn't connected yet. Use Send to open the email in your own mail app.");
+    const m = this.sql.exec(`SELECT * FROM messages WHERE id = ?`, message_id).toArray()[0];
+    if (!m) throw new Error("That message is gone.");
+    if (m.status === "sent") return this.outreach();
+    if (m.status !== "waiting") throw new Error("That message isn't waiting to go.");
+    // A follow-up goes in the same conversation as the first email.
+    const first = m.kind === "follow_up"
+      ? this.sql.exec(`SELECT rfc822 FROM messages WHERE plan_id = ? AND kind = 'first' AND status = 'sent'`, m.plan_id).toArray()[0]
+      : null;
+    const p = this.plan(Number(m.plan_id));
+    const mime = buildMime({ from: auth.email, fromName: sender.name || auth.name, to: String(m.to_email), toName: p?.contact.name ?? null, subject: String(m.subject), body: String(m.body), inReplyTo: (first?.rfc822 as string) || null });
+    try {
+      const out = await msSendMime(this.env, auth, this.keepAuth, mime);
+      this.sql.exec(`UPDATE messages SET thread_id = ?, rfc822 = ?, error = NULL WHERE id = ?`, out.threadId, out.rfc822, message_id);
+    } catch (e) {
+      this.sql.exec(`UPDATE messages SET error = ? WHERE id = ?`, e instanceof Error ? e.message : String(e), message_id);
+      throw e;
+    }
+    return this.markSent(message_id, sender, who);
+  }
+
+  /** Every hour: read replies, and send what's allowed to go on its own. */
+  async tick(force = false) {
+    this.ensureOutreach();
+    const auth = this.auth();
+    if (!auth) return { replies: 0, sent: 0 };
+    const robot: Person = { email: auth.email, name: "Waller Leads (automatic)", role: "member" };
+    let found = 0;
+    // 1. Replies, in every conversation a sent email started in the last 60 days.
+    const since = new Date(Date.now() - 60 * 86_400_000).toISOString();
+    const threads = this.sql.exec(`SELECT DISTINCT thread_id, plan_id, project_id FROM messages WHERE status = 'sent' AND thread_id IS NOT NULL AND sent_at >= ?`, since).toArray();
+    for (const t of threads) {
+      let msgs;
+      try {
+        msgs = await msThread(this.env, auth, this.keepAuth, String(t.thread_id));
+      } catch (e) {
+        if (e instanceof MicrosoftError && e.status === 401) break;
+        continue;
+      }
+      for (const mm of msgs) {
+        const from = emailOf(mm.from);
+        if (!from || from === auth.email.toLowerCase()) continue;
+        if (this.sql.exec(`SELECT 1 FROM replies WHERE graph_id = ?`, mm.id).toArray().length) continue;
+        const ours = this.sql.exec(`SELECT * FROM messages WHERE thread_id = ? AND status = 'sent' ORDER BY id DESC LIMIT 1`, t.thread_id).toArray()[0];
+        const text = newPart(mm.text || mm.snippet);
+        let kind: ReplyKind = "other";
+        let summary = "";
+        let refer: string | null = null;
+        let when: string | null = null;
+        try {
+          const r = await sortReply({ key: this.env.ANTHROPIC_API_KEY, base: this.env.ANTHROPIC_API_BASE }, String(ours?.subject ?? ""), text);
+          ({ kind, summary } = r);
+          refer = r.refer_to;
+          when = r.when;
+          this.sql.exec(`INSERT INTO spend (at, kind, what, credits, usd, by_name) VALUES (?, 'claude', ?, 0, ?, ?)`, new Date().toISOString(), `Sorted a reply from ${from}`, r.usd, robot.name);
+        } catch {
+          summary = "Couldn't sort this one automatically. Read it.";
+        }
+        this.sql.exec(
+          `INSERT INTO replies (graph_id, message_id, plan_id, project_id, from_addr, rfc822, thread_id, date, text, kind, summary, refer_to, when_text, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          mm.id, Number(ours?.id ?? 0), Number(t.plan_id), String(t.project_id), mm.from, mm.rfc822, mm.threadId, mm.date, text, kind, summary, refer, when,
+          kind === "out_of_office" || kind === "bounce" ? "done" : "new",
+        );
+        found++;
+        const asOutcome: Partial<Record<ReplyKind, string>> = { interested: "replied_interested", not_now: "replied_not_now", wrong_person: "wrong_person", not_interested: "not_interested" };
+        if (asOutcome[kind]) this.outcome(Number(t.plan_id), asOutcome[kind]!, `Email reply: ${summary}`, robot);
+        else this.event(Number(t.plan_id), String(t.project_id), kind === "bounce" ? "bounced" : "reply", `${REPLY_LABEL[kind]}: ${summary}`, robot);
+        if (kind === "bounce") this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting')`, t.plan_id);
+        if (kind === "other") this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting') AND kind = 'follow_up'`, t.plan_id);
+      }
+    }
+    // 2. Sending on its own: only when the owner turned it on, never at night or on weekends (Eastern time).
+    let sent = 0;
+    const s = this.settings();
+    const nowEt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false, weekday: "short" }).formatToParts(new Date());
+    const hour = Number(nowEt.find((x) => x.type === "hour")?.value ?? 0);
+    const weekday = nowEt.find((x) => x.type === "weekday")?.value ?? "Sun";
+    const open = force || (hour >= 8 && hour < 17 && !["Sat", "Sun"].includes(weekday));
+    if (s.auto_first_emails === "on" && open) {
+      const sender: Sender = { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "" };
+      const due = this.sql.exec(`SELECT id FROM messages WHERE status = 'waiting' ORDER BY id LIMIT 10`).toArray();
+      for (const d of due) {
+        try {
+          await this.sendNow(Number(d.id), sender, robot);
+          sent++;
+        } catch {
+          // left waiting, with the error shown on the Outreach page
+        }
+      }
+    }
+    return { replies: found, sent };
+  }
+
+  async answer(reply_id: number, senderName: string, who: Person) {
+    this.ensureOutreach();
+    const r = this.sql.exec(`SELECT * FROM replies WHERE id = ?`, reply_id).toArray()[0];
+    if (!r) throw new Error("That reply is gone.");
+    const ours = this.sql.exec(`SELECT * FROM messages WHERE id = ?`, r.message_id).toArray()[0];
+    const { body, usd } = await draftAnswer({ key: this.env.ANTHROPIC_API_KEY, base: this.env.ANTHROPIC_API_BASE }, {
+      project: String(r.project_id), sentBody: String(ours?.body ?? ""), replyText: String(r.text), senderName,
+    });
+    this.sql.exec(`UPDATE replies SET answer = ? WHERE id = ?`, body, reply_id);
+    this.sql.exec(`INSERT INTO spend (at, kind, what, credits, usd, by_name) VALUES (?, 'claude', ?, 0, ?, ?)`, new Date().toISOString(), `Drafted an answer to ${r.from_addr}`, usd, who.name);
+    return this.outreach();
+  }
+
+  async sendAnswer(reply_id: number, body: string, sender: Sender, who: Person) {
+    this.ensureOutreach();
+    const auth = this.auth();
+    if (!auth) throw new Error("Outlook isn't connected yet.");
+    const r = this.sql.exec(`SELECT * FROM replies WHERE id = ?`, reply_id).toArray()[0];
+    if (!r) throw new Error("That reply is gone.");
+    const ours = this.sql.exec(`SELECT subject FROM messages WHERE id = ?`, r.message_id).toArray()[0];
+    const subject = String(ours?.subject ?? "");
+    const mime = buildMime({ from: auth.email, fromName: sender.name || auth.name, to: emailOf(String(r.from_addr)) ?? String(r.from_addr), subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`, body: signed(body, sender), inReplyTo: (r.rfc822 as string) || null });
+    await msSendMime(this.env, auth, this.keepAuth, mime);
+    this.sql.exec(`UPDATE replies SET status = 'answered', answer = ? WHERE id = ?`, body, reply_id);
+    this.event(Number(r.plan_id), String(r.project_id), "answered", `Answered ${r.from_addr}`, who);
+    return this.outreach();
+  }
+
+  replyDone(reply_id: number, who: Person) {
+    this.ensureOutreach();
+    const r = this.sql.exec(`SELECT * FROM replies WHERE id = ?`, reply_id).toArray()[0];
+    if (!r) throw new Error("That reply is gone.");
+    this.sql.exec(`UPDATE replies SET status = 'done' WHERE id = ?`, reply_id);
+    this.event(Number(r.plan_id), String(r.project_id), "reply_handled", `Reply from ${r.from_addr} marked handled`, who);
+    return this.outreach();
+  }
+
   lookups(): Lookup[] {
     return this.sql.exec(`SELECT key, project_id, asked_name, asked_org, found, by_name, at FROM lookups ORDER BY at`).toArray()
       .map((r) => ({
@@ -346,7 +556,14 @@ function json(data: unknown, status = 200) {
 }
 
 export default {
+  // Every hour: read replies and send what's allowed to go on its own (nothing, until the owner turns it on).
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    msBases(env);
+    ctx.waitUntil(env.BOARD.get(env.BOARD.idFromName("waller")).tick());
+  },
+
   async fetch(req: Request, env: Env): Promise<Response> {
+    msBases(env);
     const email = await signedInEmail(req, env);
     if (!email) return new Response("Sign-in required. Turn on Cloudflare Access for this Worker.", { status: 401 });
     const who = whoIs(email, env);
@@ -398,7 +615,27 @@ export default {
         return json({ error: e instanceof Error ? e.message : "Apollo lookup failed." }, status >= 400 && status < 600 ? status : 500);
       }
     }
-    if (url.pathname.startsWith("/api/outreach") || url.pathname === "/api/settings") {
+    if (url.pathname === "/api/microsoft/connect" && req.method === "GET") {
+      if (who.role !== "owner") return new Response("Only the owner connects Outlook.", { status: 403 });
+      try {
+        const state = await board.startConnect();
+        return Response.redirect(msAuthUrl(env, `${url.origin}/api/microsoft/callback`, state), 302);
+      } catch (e) {
+        return new Response(e instanceof Error ? e.message : "Outlook isn't set up.", { status: 503 });
+      }
+    }
+    if (url.pathname === "/api/microsoft/callback" && req.method === "GET") {
+      if (who.role !== "owner") return new Response("Only the owner connects Outlook.", { status: 403 });
+      const err = url.searchParams.get("error_description") || url.searchParams.get("error");
+      if (err) return Response.redirect(`${url.origin}/#/help?mailbox=${encodeURIComponent(err.slice(0, 200))}`, 302);
+      try {
+        await board.finishConnect(url.searchParams.get("code") ?? "", url.searchParams.get("state") ?? "", `${url.origin}/api/microsoft/callback`, who);
+        return Response.redirect(`${url.origin}/#/help?mailbox=connected`, 302);
+      } catch (e) {
+        return Response.redirect(`${url.origin}/#/help?mailbox=${encodeURIComponent((e instanceof Error ? e.message : "failed").slice(0, 200))}`, 302);
+      }
+    }
+    if (url.pathname.startsWith("/api/outreach") || url.pathname === "/api/settings" || url.pathname === "/api/microsoft/disconnect") {
       return outreachApi(req, url, env, board, who);
     }
     if (url.pathname === "/api/spend" && req.method === "GET") {
@@ -459,7 +696,8 @@ async function ownerKindOf(req: Request, env: Env, p: { id: string; keys?: strin
 async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjectStub<Board>, who: Person): Promise<Response> {
   const fail = (e: unknown, status = 400) => json({ error: e instanceof Error ? e.message : String(e) }, status);
   if (req.method === "GET" && url.pathname === "/api/outreach") {
-    return json({ ...(await board.outreach()), mailbox_connected: false, draft_estimate_usd: DRAFT_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY });
+    const o = await board.outreach();
+    return json({ ...o, mailbox_connected: !!o.mailbox, outlook_ready: microsoftReady(env), draft_estimate_usd: DRAFT_ESTIMATE_USD, answer_estimate_usd: ANSWER_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY });
   }
   if (req.method !== "POST") return json({ error: "Not found" }, 404);
   if (who.role === "viewer") return json({ error: "Viewers can look but not run outreach." }, 403);
@@ -470,7 +708,14 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         if (who.role !== "owner") return json({ error: "Only the owner changes these settings." }, 403);
         const values: Record<string, string> = {};
         for (const k of SETTING_KEYS) if (typeof b[k] === "string") values[k] = str(b[k], 1500);
-        return json({ settings: await board.saveSettings(values) });
+        if (values.auto_first_emails === "on") {
+          const o = await board.outreach();
+          if (!o.mailbox) return json({ error: "Connect Outlook first." }, 400);
+          if (!o.auto_allowed_from || o.auto_allowed_from > new Date().toISOString())
+            return json({ error: "Automatic sending opens two weeks after the first email goes out from Outlook, so the team sees how they land first." }, 400);
+        }
+        await board.saveSettings(values);
+        return json({ settings: (await board.outreach()).settings });
       }
       case "/api/outreach/draft": {
         const project_id = str(b.project_id, 40);
@@ -504,6 +749,20 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
       }
       case "/api/outreach/stop":
         return json(await board.stopPlan(Number(b.plan_id), who));
+      case "/api/outreach/send":
+        return json(await board.sendNow(Number(b.message_id), await senderOf(board), who));
+      case "/api/outreach/sync":
+        await board.tick();
+        return json(await board.outreach());
+      case "/api/outreach/answer":
+        return json(await board.answer(Number(b.reply_id), (await senderOf(board)).name, who));
+      case "/api/outreach/answer/send":
+        return json(await board.sendAnswer(Number(b.reply_id), str(b.body, 6000), await senderOf(board), who));
+      case "/api/outreach/reply/done":
+        return json(await board.replyDone(Number(b.reply_id), who));
+      case "/api/microsoft/disconnect":
+        if (who.role !== "owner") return json({ error: "Only the owner connects or disconnects Outlook." }, 403);
+        return json(await board.disconnect(who));
     }
   } catch (e) {
     return fail(e);
