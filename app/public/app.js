@@ -5,6 +5,8 @@ const state = {
   projects: [],
   byId: new Map(),
   meta: null,
+  lookups: [], // Apollo lookups already paid for
+  apolloReady: false,
   research: {}, // project id (or an older id) -> who's behind it, from the web research step
   marks: new Map(), // project id -> { knew, not_for_us, watching, notes: [] }
   marksRaw: [],
@@ -323,6 +325,36 @@ const tel = (ph) => (ph ? ` · <a href="tel:${esc(String(ph).replace(/[^\d+]/g, 
 const mail = (em) => (em ? ` · <a href="mailto:${esc(em)}">${esc(em)}</a>` : "");
 const site = (w) => (w ? ` · <a href="${esc(safeUrl(/^https?:/.test(w) ? w : "https://" + w))}" target="_blank" rel="noopener">website</a>` : "");
 
+function domainOf(u) {
+  if (!u) return null;
+  try {
+    return new URL(/^https?:/.test(u) ? u : "https://" + u).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+const letters = (x) => String(x || "").toLowerCase().replace(/[^a-z]/g, "");
+/** The website domain for a researched person: their firm's, else the owner's. */
+function personDomain(r, x) {
+  const org = letters(x.organization);
+  const pool = [...(r.firms || []), ...(r.owner ? [r.owner] : [])];
+  const hit = pool.find((f) => org && letters(f.name).length >= 4 && (letters(f.name).includes(org.slice(0, 12)) || org.includes(letters(f.name).slice(0, 12))));
+  return domainOf(hit?.website) || (x.email ? x.email.split("@")[1] : null) || domainOf(r.owner?.website);
+}
+function lookupFor(name) {
+  const n = String(name).toLowerCase();
+  return state.lookups.find((l) => l.asked_name.toLowerCase() === n) || null;
+}
+function lookupHtml(x, i) {
+  const l = lookupFor(x.name);
+  if (l) {
+    if (l.found?.email) return ` · <a href="mailto:${esc(l.found.email)}">${esc(l.found.email)}</a> <span class="small muted">(Apollo${l.found.email_status ? ", " + esc(l.found.email_status) : ""})</span>`;
+    return ` · <span class="small muted">Apollo didn't have an email</span>`;
+  }
+  if (x.email || !state.me?.can_edit || !state.apolloReady) return "";
+  return ` · <button class="btn small-btn" data-find="${i}">Find email</button>`;
+}
+
 function whoPanel(p) {
   const docPeople = [["Owner", p.owner], ["Applicant", p.applicant], ["Architect", p.architect], ["Engineer", p.engineer], ["Builder", p.contractor]].filter((x) => x[1]);
   const r = researchFor(p);
@@ -335,7 +367,7 @@ function whoPanel(p) {
     if (r.builder_already_chosen) parts.push(`<p class="err" style="margin:8px 0">A page says a builder has already been picked. Check before reaching out.</p>`);
     const rows = [];
     if (r.owner) rows.push(`<li><b>${esc(r.owner.name)}</b> · owner${site(r.owner.website)}${tel(r.owner.phone)}${r.owner.mailing_address ? ` · ${esc(r.owner.mailing_address)}` : ""}${src(r.owner.source_url)}</li>`);
-    for (const x of r.people || []) rows.push(`<li><b>${esc(x.name)}</b>${x.title ? ", " + esc(x.title) : ""}${x.organization ? ", " + esc(x.organization) : ""} · ${esc(ROLE_LABEL[x.role] || x.role)}${tel(x.phone)}${mail(x.email)}${src(x.source_url)}</li>`);
+    (r.people || []).forEach((x, i) => rows.push(`<li><b>${esc(x.name)}</b>${x.title ? ", " + esc(x.title) : ""}${x.organization ? ", " + esc(x.organization) : ""} · ${esc(ROLE_LABEL[x.role] || x.role)}${tel(x.phone)}${mail(x.email)}${src(x.source_url)}${lookupHtml(x, i)}</li>`));
     for (const x of r.firms || []) rows.push(`<li><b>${esc(x.name)}</b> · ${esc(ROLE_LABEL[x.role] || x.role)}${x.city ? ", " + esc(x.city) : ""}${site(x.website)}${tel(x.phone)}${src(x.source_url)}</li>`);
     if (r.address) rows.push(`<li>${esc(r.address.street)}${r.address.parcel ? ` · parcel ${esc(r.address.parcel)}` : ""}${src(r.address.source_url)}</li>`);
     parts.push(`<div class="small muted" style="margin-top:${docPeople.length ? 10 : 0}px">From web research, ${esc(fmtDate(r.researched_at))}</div>
@@ -462,6 +494,31 @@ function renderLead(id) {
   const remove = (mark) => mark && send("/api/marks/remove", { id: mark.id });
   const also_ids = (p.keys || []).filter((k) => k !== p.id);
 
+  document.querySelectorAll("[data-find]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (!b.dataset.sure) {
+        b.dataset.sure = "1";
+        b.textContent = "Spend 1 Apollo credit?";
+        b.classList.add("primary");
+        return;
+      }
+      const r = researchFor(p);
+      const x = r.people[Number(b.dataset.find)];
+      b.disabled = true;
+      b.textContent = "Looking…";
+      err.textContent = "";
+      try {
+        const { lookup } = await api("/api/lookup", { project_id: p.id, name: x.name, organization: x.organization || r.owner?.name || "", domain: personDomain(r, x) || "" });
+        state.lookups = [...state.lookups.filter((l) => l.key !== lookup.key), lookup];
+        renderLead(p.id);
+      } catch (e) {
+        err.textContent = e.message;
+        b.disabled = false;
+        b.textContent = "Find email";
+        delete b.dataset.sure;
+      }
+    }),
+  );
   document.querySelectorAll("[data-knew]").forEach((b) =>
     b.addEventListener("click", () => (m.knew?.value === b.dataset.knew ? remove(m.knew) : send("/api/marks", { project_id: p.id, also_ids, kind: "knew", value: b.dataset.knew }))),
   );
@@ -529,13 +586,16 @@ function route() {
 
 async function start() {
   try {
-    const [me, projects, meta, marks, research] = await Promise.all([
+    const [me, projects, meta, marks, research, lookups] = await Promise.all([
       api("/api/me"),
       fetch("/data/projects.json").then((r) => r.json()),
       fetch("/data/meta.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       api("/api/marks"),
       fetch("/data/research.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      api("/api/lookups").catch(() => ({ lookups: [], apollo_ready: false })),
     ]);
+    state.lookups = lookups.lookups || [];
+    state.apolloReady = !!lookups.apollo_ready;
     state.research = research || {};
     state.me = me;
     state.projects = Array.isArray(projects) ? projects : projects.projects || [];

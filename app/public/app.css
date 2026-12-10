@@ -112,3 +112,4 @@ textarea { width: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--
 .help p, .help li { max-width: 720px; }
 ul.who-list { margin: 4px 0 0; padding-left: 18px; }
 ul.who-list li { margin: 4px 0; }
+.btn.small-btn { padding: 2px 8px; font-size: 12px; }

@@ -3,6 +3,7 @@
 // Team marks on leads ("Waller already knew", "Not for us", "Watching", notes) live in one Durable Object (SQLite).
 import { DurableObject } from "cloudflare:workers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import { ApolloError, bareDomain, findEmail, splitName, type Found } from "./apollo";
 
 interface Env {
   ASSETS: Fetcher;
@@ -12,6 +13,9 @@ interface Env {
   OWNER_EMAIL: string;
   OWNER_NAME: string;
   MEMBERS?: string; // "email:role:Name,..." set in the dashboard. role: member or viewer.
+  APOLLO_API_KEY?: string;
+  APOLLO_API_BASE?: string;
+  ANTHROPIC_API_KEY?: string;
 }
 
 export type Role = "owner" | "member" | "viewer";
@@ -77,6 +81,8 @@ export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; 
   return { project_id, kind, value, detail, also_ids };
 }
 
+export type Lookup = { key: string; project_id: string; asked_name: string; asked_org: string; found: Found | null; by_name: string; at: string };
+
 export class Board extends DurableObject<Env> {
   sql: SqlStorage;
   constructor(ctx: DurableObjectState, env: Env) {
@@ -94,6 +100,52 @@ export class Board extends DurableObject<Env> {
       removed INTEGER NOT NULL DEFAULT 0
     )`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS marks_project ON marks(project_id)`);
+    // Apollo lookups: one row per person asked about, found or not, so nobody pays twice for the same person.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS lookups (
+      key TEXT PRIMARY KEY,
+      project_id TEXT NOT NULL,
+      asked_name TEXT NOT NULL,
+      asked_org TEXT NOT NULL DEFAULT '',
+      found TEXT,
+      by_name TEXT NOT NULL,
+      at TEXT NOT NULL
+    )`);
+    // Every action that spends money: what, how much, who, when.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS spend (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      at TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      what TEXT NOT NULL,
+      credits REAL NOT NULL DEFAULT 0,
+      usd REAL NOT NULL DEFAULT 0,
+      by_name TEXT NOT NULL
+    )`);
+  }
+
+  lookups(): Lookup[] {
+    return this.sql.exec(`SELECT key, project_id, asked_name, asked_org, found, by_name, at FROM lookups ORDER BY at`).toArray()
+      .map((r) => ({
+        key: String(r.key), project_id: String(r.project_id), asked_name: String(r.asked_name), asked_org: String(r.asked_org),
+        found: r.found ? (JSON.parse(String(r.found)) as Found) : null, by_name: String(r.by_name), at: String(r.at),
+      }));
+  }
+
+  getLookup(key: string): Lookup | null {
+    return this.lookups().find((r) => r.key === key) ?? null;
+  }
+
+  saveLookup(key: string, project_id: string, asked_name: string, asked_org: string, found: Found | null, who: Person) {
+    const at = new Date().toISOString();
+    this.sql.exec(
+      `INSERT OR REPLACE INTO lookups (key, project_id, asked_name, asked_org, found, by_name, at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      key, project_id, asked_name, asked_org, found ? JSON.stringify(found) : null, who.name, at,
+    );
+    this.sql.exec(`INSERT INTO spend (at, kind, what, credits, usd, by_name) VALUES (?, 'apollo', ?, 1, 0, ?)`, at, `Email for ${asked_name}`, who.name);
+    return this.getLookup(key);
+  }
+
+  spendLog() {
+    return this.sql.exec(`SELECT at, kind, what, credits, usd, by_name FROM spend ORDER BY id DESC LIMIT 500`).toArray();
   }
 
   list() {
@@ -157,6 +209,32 @@ export default {
       const b = (await req.json().catch(() => null)) as { id?: unknown } | null;
       if (!b || typeof b.id !== "number") return json({ error: "Send the mark's id." }, 400);
       return json({ marks: await board.remove(b.id) });
+    }
+    if (url.pathname === "/api/lookups" && req.method === "GET") {
+      return json({ lookups: await board.lookups(), apollo_ready: !!env.APOLLO_API_KEY });
+    }
+    if (url.pathname === "/api/lookup" && req.method === "POST") {
+      if (who.role === "viewer") return json({ error: "Viewers can look but not spend credits." }, 403);
+      const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+      const name = typeof b?.name === "string" ? b.name.trim().slice(0, 120) : "";
+      const project_id = typeof b?.project_id === "string" ? b.project_id : "";
+      const organization = typeof b?.organization === "string" ? b.organization.trim().slice(0, 160) : "";
+      const domain = bareDomain(typeof b?.domain === "string" ? b.domain : null);
+      if (!name || !/^[a-z0-9]{6,40}$/i.test(project_id)) return json({ error: "Send the person's name and the project." }, 400);
+      const key = `${name.toLowerCase()}|${(domain || organization).toLowerCase()}`;
+      const prior = await board.getLookup(key);
+      if (prior) return json({ lookup: prior, reused: true });
+      const { first, last } = splitName(name);
+      try {
+        const found = await findEmail(env, { first, last, domain, organization: organization || null });
+        return json({ lookup: await board.saveLookup(key, project_id, name, organization, found, who) });
+      } catch (e) {
+        const status = e instanceof ApolloError ? e.status : 500;
+        return json({ error: e instanceof Error ? e.message : "Apollo lookup failed." }, status >= 400 && status < 600 ? status : 500);
+      }
+    }
+    if (url.pathname === "/api/spend" && req.method === "GET") {
+      return json({ spend: await board.spendLog() });
     }
     return json({ error: "Not found" }, 404);
   },
