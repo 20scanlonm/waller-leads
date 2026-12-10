@@ -79,3 +79,11 @@ def test_due_rules():
     assert not r.due(PROJECT, done, today)
     assert r.due({**PROJECT, "last_seen": "2026-12-05"}, done, today)
     assert r.due(PROJECT, {**done, "researched_at": "2026-10-01T00:00:00+00:00"}, today)
+
+
+def test_drops_placeholder_address_and_repeat_of_own_documents():
+    url = PROJECT["timeline"][0]["url"]
+    found, dropped = r.clean({"address": {"street": "Not stated in the documents", "source_url": url},
+                              "news": [{"headline": "Agenda", "what_it_says": "x", "url": url}],
+                              "people": [], "firms": [], "summary": "s"}, {r.norm_url(url)}, {r.norm_url(url)})
+    assert found["address"] is None and found["news"] == [] and dropped == 0

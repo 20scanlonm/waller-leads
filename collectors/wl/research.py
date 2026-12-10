@@ -41,7 +41,7 @@ PRICE_SHORT = (0.10, 0.50)
 PRICE_LONG = (0.50, 2.50)
 LONG_PROMPT = 100_000
 SEARCH_USD = 0.01
-EST_PER_LEAD = 0.08          # a careful guess for the --dry-run line; the real cost is reported after each lead
+EST_PER_LEAD = 0.10          # first 5 leads averaged $0.09; the real cost is reported after each lead
 MAX_SEARCHES = 5
 MAX_FETCHES = 3
 REFRESH_DAYS = 45
@@ -194,7 +194,10 @@ PHONE = re.compile(r"^[\d\s().+\-x,ext]{7,30}$", re.I)
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.I)
 
 
-def clean(found: dict, seen: set[str]) -> tuple[dict, int]:
+NOT_STATED = re.compile(r"^\s*(not (stated|found|given|listed)|unknown|n/?a)\b", re.I)
+
+
+def clean(found: dict, seen: set[str], own_docs: set[str] | None = None) -> tuple[dict, int]:
     """Keep only items whose source page was seen in this research; tidy phones and emails. Returns (kept, dropped)."""
     dropped = 0
 
@@ -228,13 +231,16 @@ def clean(found: dict, seen: set[str]) -> tuple[dict, int]:
             firms.append(tidy(f))
         else:
             dropped += 1
+    own_docs = own_docs or set()
     for n in (found.get("news") or [])[:3]:
+        if isinstance(n, dict) and norm_url(n.get("url")) in own_docs:
+            continue  # the meeting document itself is already on the lead's timeline
         if isinstance(n, dict) and n.get("headline") and ok(n.get("url")):
             news.append(tidy(n))
         else:
             dropped += 1
     addr = found.get("address")
-    if isinstance(addr, dict) and addr.get("street") and ok(addr.get("source_url")):
+    if isinstance(addr, dict) and addr.get("street") and not NOT_STATED.match(addr["street"]) and ok(addr.get("source_url")):
         addr = tidy(addr)
     else:
         addr = None
@@ -274,7 +280,8 @@ def research_one(api_key: str, p: dict, post=requests.post) -> tuple[dict, float
              {"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": MAX_FETCHES, "max_content_tokens": 4000},
              SAVE]
     messages = [{"role": "user", "content": brief(p)}]
-    seen: set[str] = {n for n in (norm_url(t.get("url")) for t in p.get("timeline") or []) if n}
+    own_docs: set[str] = {n for n in (norm_url(t.get("url")) for t in p.get("timeline") or []) if n}
+    seen: set[str] = set(own_docs)
     cost = 0.0
     forced = False
     for _step in range(6):
@@ -294,7 +301,7 @@ def research_one(api_key: str, p: dict, post=requests.post) -> tuple[dict, float
         collect_seen(content, seen)
         for b in content:
             if b.get("type") == "tool_use" and b.get("name") == "save_findings":
-                kept, dropped = clean(b.get("input") or {}, seen)
+                kept, dropped = clean(b.get("input") or {}, seen, own_docs)
                 return kept, cost, dropped
         messages.append({"role": "assistant", "content": content})
         if data.get("stop_reason") == "pause_turn":
