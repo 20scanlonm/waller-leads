@@ -51,3 +51,14 @@ def test_extract_html_and_unknown():
     assert "Holy Sepulcher" in text and "menu" not in text and facts["kind"] == "html"
     text, facts = extract(b"\x00\x01", "application/octet-stream")
     assert text == "" and "error" in facts
+
+
+def test_signed_minutes_row_is_minutes_and_images_need_ocr():
+    html = ('<div id="cat3"><h2>Board of Supervisors</h2></div><div id="category-panel-3"><table>'
+            '<tr class="catAgendaRow"><td><h3 id="_11202026-1"></h3>'
+            '<a href="/AgendaCenter/ViewFile/Agenda/_11202026-1">11.4.2026 BOS WS Signed Meeting Minutes</a></td></tr>'
+            '</table></div>')
+    items = PLATFORMS["agenda_center"]({"id": "m", "url": "https://x/AgendaCenter"}, html)
+    assert items[0].doc_type == "minutes"
+    assert extract(b"\xff\xd8\xff", "image/jpeg")[1]["needs_ocr"] is True
+    assert extract(b"PK\x03\x04", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")[1]["needs_conversion"]

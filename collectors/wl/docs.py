@@ -32,6 +32,10 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
             tag.decompose()
         text = "\n".join(line.strip() for line in soup.get_text("\n").splitlines() if line.strip())
         return text, {"kind": "html", "pages": None, "needs_ocr": False}
+    if content_type.startswith("image/"):
+        return "", {"kind": content_type, "pages": 1, "needs_ocr": True}
+    if "word" in content_type or content[:4] == b"\xd0\xcf\x11\xe0" or content[:2] == b"PK":
+        return "", {"kind": "word", "pages": None, "needs_ocr": False, "needs_conversion": True}
     return "", {"kind": content_type or "unknown", "pages": None, "needs_ocr": False, "error": "not a PDF or web page"}
 
 

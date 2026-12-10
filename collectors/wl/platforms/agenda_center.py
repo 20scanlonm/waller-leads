@@ -57,7 +57,9 @@ def _rows(container, board: str, source: dict, base: str) -> list[Item]:
             title = f"{board} agenda"
         date = _date(href)
         agenda_url = urljoin(base, href.split("?")[0])
-        items.append(Item(source["id"], agenda_url, title, board, date, "agenda"))
+        # Some towns post signed minutes as their own row; call those minutes.
+        kind = "minutes" if re.search(r"\bminutes\b", title, re.I) else "agenda"
+        items.append(Item(source["id"], agenda_url, title, board, date, kind))
         minutes = row.select_one("a[href*='/ViewFile/Minutes/']")
         if minutes:
             items.append(Item(source["id"], urljoin(base, minutes["href"].split("?")[0]),

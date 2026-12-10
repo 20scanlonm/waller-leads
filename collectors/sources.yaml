@@ -54,7 +54,7 @@ sources:
     url: https://beavercountypa.gov/departments/planning-commission/planning-redevelopment-board
     link_text: "(meeting|agenda)"
     link_href: "\\.pdf"
-    skip_text: "(dates|notice|template|application|map|plan$|presentation|dictionary|distribution|ordinance)"
+    skip_text: "(dates|schedule|notice|template|application|map|plan$|presentation|dictionary|distribution|ordinance)"
 
   - id: greene-county-planning
     name: Greene County Planning Commission
