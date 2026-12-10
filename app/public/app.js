@@ -973,6 +973,29 @@ async function renderScorecard() {
     </div>
     ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : `<p class="small muted">Answer "Did Waller already know?" on each Strong lead to fill this in.</p>`}
 
+    ${(() => {
+      const bySource = new Map();
+      for (const x of knew) for (const src of new Set(x.p.sources || [])) {
+        const row = bySource.get(src) || { checked: 0, fresh: 0 };
+        row.checked++;
+        if (x.v === "New to us") row.fresh++;
+        bySource.set(src, row);
+      }
+      if (!bySource.size) return "";
+      const rows = [...bySource.entries()].sort((a, b) => b[1].fresh - a[1].fresh || b[1].checked - a[1].checked);
+      return `<h3>Which sources find what Waller didn't know</h3>
+        <table class="score-table"><thead><tr><th>Source</th><th class="num">Checked</th><th class="num">New to Waller</th></tr></thead><tbody>
+        ${rows.map(([src, r]) => `<tr><td>${esc(src)}</td><td class="num">${r.checked}</td><td class="num">${r.fresh}</td></tr>`).join("")}</tbody></table>`;
+    })()}
+    ${(() => {
+      const no = [...state.marks.values()].filter((m) => m.not_for_us).map((m) => m.not_for_us.value || "No reason given");
+      if (!no.length) return "";
+      const counts = {};
+      for (const v of no) counts[v] = (counts[v] || 0) + 1;
+      return `<h3>Why leads were marked "Not for us"</h3><p class="small">${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)}: ${v}`).join(" · ")}</p>
+        <p class="small muted">If one reason keeps coming up, the scoring can be changed to rank those leads lower.</p>`;
+    })()}
+
     <h2>2. Does the team reach the people behind them?</h2>
     ${table([
       row("Outreach plans approved", count("approved"), count("approved", 7)),
