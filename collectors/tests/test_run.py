@@ -42,3 +42,24 @@ def test_first_run_saves_2026_items_and_second_run_finds_nothing_new(tmp_path, m
     assert "Holy Sepulcher" in (tmp_path / rec["text_file"]).read_text()
     r2 = run.run_source(src, FakeFetcher(), seen, list_only=False)
     assert r2["new"] == 0 and r2["downloaded"] == 0
+
+
+def test_page_watch_text_is_saved_without_downloading(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run, "DATA", tmp_path / "data")
+
+    class PageFetcher:
+        calls = []
+
+        def get(self, url):
+            self.calls.append(url)
+            return FakeResp('<div id="moduleContent"><h2>Porsche Dealership Land Development Plan</h2>'
+                            '<p>Plan will be reviewed by Planning Commission on Thursday, December 10, 2026</p></div>')
+
+    src = {"id": "peters", "name": "Peters", "url": "https://peterstownship.com/525", "platform": "page_watch",
+           "selector": "#moduleContent"}
+    f = PageFetcher()
+    r = run.run_source(src, f, set(), list_only=False)
+    assert r["new"] == 1 and f.calls == ["https://peterstownship.com/525"]
+    rec = json.loads((tmp_path / "data/items/peters.jsonl").read_text())
+    assert "text" not in rec["extra"] and "Porsche" in (tmp_path / rec["text_file"]).read_text()

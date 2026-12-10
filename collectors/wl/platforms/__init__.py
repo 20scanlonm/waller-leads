@@ -2,8 +2,10 @@
 
 from .agenda_center import list_items as agenda_center
 from .linked_docs import list_items as linked_docs
+from .page_watch import list_items as page_watch
 
 PLATFORMS = {
     "agenda_center": agenda_center,
     "linked_docs": linked_docs,
+    "page_watch": page_watch,
 }

@@ -14,8 +14,11 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
   - `collectors/sources.yaml` lists every source. Adding a town is a copy-and-edit there,
     not new code, when the town uses a website type we already handle.
   - `collectors/wl/platforms/` has one reader per type of website: `agenda_center`
-    (any site whose agenda page ends in /AgendaCenter) and `linked_docs` (any page that
-    links to agenda files).
+    (any site whose agenda page ends in /AgendaCenter), `linked_docs` (any page that
+    links to agenda files) and `page_watch` (pages that describe projects in their own
+    words, like Peters Township's "Plans Under Review" or Pittsburgh's notices table).
+  - Scanned PDFs and images are read with OCR, and Word files are read too. Anything that
+    couldn't be read is retried on later runs.
 - `.github/workflows/collect.yml` runs the collectors every morning on GitHub's computers.
   To run it now: Actions tab, "Collect public records", Run workflow.
 - `data/items/` (one line per document found), `data/text/` (each document's text) and

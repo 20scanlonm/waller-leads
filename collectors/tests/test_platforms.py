@@ -62,3 +62,26 @@ def test_signed_minutes_row_is_minutes_and_images_need_ocr():
     assert items[0].doc_type == "minutes"
     assert extract(b"\xff\xd8\xff", "image/jpeg")[1]["needs_ocr"] is True
     assert extract(b"PK\x03\x04", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")[1]["needs_conversion"]
+
+
+def test_page_watch_splits_rows_and_reads_full_dates():
+    html = """<main><table>
+      <tr><th>Meeting</th><th>Description</th></tr>
+      <tr><td>City Council Public Hearing November 30, 2026 2.30 PM</td>
+          <td>Zoning Map Amendment, Council Bill 2026-1011 to rezone 1070 Banksville Ave.
+              <a href="/files/notice.pdf">Notice</a></td></tr>
+    </table></main>"""
+    src = {"id": "pgh", "name": "Pittsburgh", "url": "https://www.pittsburghpa.gov/x", "split": "tr"}
+    items = PLATFORMS["page_watch"](src, html)
+    assert len(items) == 1
+    it = items[0]
+    assert it.meeting_date == "2026-11-30"
+    assert "Banksville" in it.extra["text"]
+    assert it.extra["links"][0]["url"] == "https://www.pittsburghpa.gov/files/notice.pdf"
+
+
+def test_page_watch_whole_page_changes_make_a_new_item():
+    src = {"id": "peters", "url": "https://peterstownship.com/525", "selector": "#moduleContent"}
+    a = PLATFORMS["page_watch"](src, '<div id="moduleContent"><h2>Porsche Dealership Land Development Plan</h2><p>Plan will be reviewed by Planning Commission on Thursday, December 10, 2026</p></div>')
+    b = PLATFORMS["page_watch"](src, '<div id="moduleContent"><h2>Porsche Dealership Land Development Plan</h2><p>Plan will be reviewed by Planning Commission on Thursday, January 14, 2027</p></div>')
+    assert a[0].id != b[0].id and a[0].meeting_date == "2026-12-10"

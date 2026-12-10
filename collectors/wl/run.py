@@ -64,7 +64,15 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
             record = it.to_dict() | {"found_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                      "county": src.get("county"), "state": src.get("state"),
                                      "source_name": src.get("name"), "source_kind": src.get("kind")}
-            if not list_only:
+            if it.extra.get("text"):
+                # Pages that describe projects in their own words: save the words, no download.
+                text = record["extra"].pop("text")
+                path = DATA / "text" / src["id"] / f"{it.id}.txt"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+                record["text_file"] = str(path.relative_to(ROOT))
+                record["doc"] = {"kind": "page", "pages": None, "needs_ocr": False}
+            elif not list_only:
                 try:
                     text, facts = download(fetcher, it.url)
                     record["doc"] = facts
@@ -86,6 +94,45 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
             seen.add(it.id)
     return {"found": len(items), "new": len(new), "downloaded": downloaded,
             "needs_ocr": scanned, "failed_downloads": failed}
+
+
+RETRY_PER_RUN = 40
+
+
+def retry_unread(fetcher: Fetcher, source_ids: list[str]) -> int:
+    """Try again on documents saved without text: scans waiting for OCR, Word files, failed downloads."""
+    fixed = 0
+    budget = RETRY_PER_RUN
+    for sid in source_ids:
+        path = DATA / "items" / f"{sid}.jsonl"
+        if not path.exists() or budget <= 0:
+            continue
+        records = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        changed = False
+        for rec in records:
+            doc = rec.get("doc") or {}
+            pending = not rec.get("text_file") and (doc.get("needs_ocr") or doc.get("needs_conversion")
+                                                   or str(doc.get("error", "")).startswith(("HTTPError", "ConnectionError", "ReadTimeout")))
+            if not pending or budget <= 0 or rec.get("retries", 0) >= 3:
+                continue
+            budget -= 1
+            rec["retries"] = rec.get("retries", 0) + 1
+            changed = True
+            try:
+                text, facts = download(fetcher, rec["url"])
+            except Exception as err:
+                rec["doc"] = doc | {"error": f"{type(err).__name__}: {err}"}
+                continue
+            rec["doc"] = facts
+            if text:
+                out = DATA / "text" / sid / f"{rec['id']}.txt"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(text)
+                rec["text_file"] = str(out.relative_to(ROOT))
+                fixed += 1
+        if changed:
+            path.write_text("".join(json.dumps(r) + "\n" for r in records))
+    return fixed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -129,9 +176,11 @@ def main(argv: list[str] | None = None) -> int:
         lines.append(f"| {src['name']} | {h.get('found', 0)} | {h.get('new', 0)} | {h.get('downloaded', 0)} "
                      f"| {h.get('needs_ocr', 0)} | {status} |")
 
+    fixed = 0 if args.list_only else retry_unread(fetcher, [s["id"] for s in sources])
     save_json(STATE / "seen.json", seen_all)
     save_json(STATE / "health.json", health)
-    report = [f"## Collector run, {date.today().isoformat()}", "", *lines]
+    report = [f"## Collector run, {date.today().isoformat()}", "", *lines, "",
+              f"Scanned or Word files read on retry this run: {fixed}"]
     if alerts:
         report += ["", "### Needs a look", *alerts]
     text = "\n".join(report) + "\n"

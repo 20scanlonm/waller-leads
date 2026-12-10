@@ -16,11 +16,18 @@ from ..item import Item
 
 MONTHS = "january february march april may june july august september october november december".split()
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\b[\s,-]*(\d{4})", re.I)
+FULL_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2}),?\s+(\d{4})", re.I)
 NUMERIC = re.compile(r"\b(\d{1,2})[-./](\d{1,2})[-./](\d{4})\b")
 
 
 def guess_date(text: str) -> str | None:
     """Pull a meeting date out of a link's words or file name, if there is one."""
+    m = FULL_DATE.search(text)
+    if m:
+        try:
+            return datetime(int(m.group(3)), MONTHS.index(m.group(1).lower()) + 1, int(m.group(2))).date().isoformat()
+        except ValueError:
+            pass
     m = NUMERIC.search(text)
     if m:
         try:

@@ -65,3 +65,43 @@ sources:
     url: https://greenecountypa.gov/Board-Planning-Commission-Board
     link_text: "(agenda|minutes)"
     link_href: "/resources/"
+
+  - id: south-fayette-twp
+    name: South Fayette Township
+    county: Allegheny
+    state: PA
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.southfayettepa.com/AgendaCenter
+    boards: [planning, commissioners, zoning]
+
+  - id: peters-twp-plans-under-review
+    name: Peters Township Plans Under Review
+    county: Washington
+    state: PA
+    kind: town_plan_list
+    platform: page_watch
+    url: https://peterstownship.com/525/Plans-Under-Review
+    selector: "#moduleContent"
+
+  - id: pittsburgh-planning-notices
+    name: Pittsburgh City Planning Public Notices
+    county: Allegheny
+    state: PA
+    kind: town_notices
+    platform: page_watch
+    url: https://www.pittsburghpa.gov/Business-Development/City-Planning/Public-Notices
+    selector: main
+    split: tr
+    skip_text: "^Meeting\\s+Description$"
+
+  - id: wheeling-planning
+    name: Wheeling Planning Commission
+    county: Ohio
+    state: WV
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.wheelingwv.gov/meetings/582/
+    link_text: "."
+    link_href: "(\\.pdf|/media/|/files/)"
+    skip_text: "calendar"
