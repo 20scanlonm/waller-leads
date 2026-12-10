@@ -1,0 +1,68 @@
+{
+  "beaver-county-planning": {
+    "downloaded": 1,
+    "error": null,
+    "failed_downloads": 1,
+    "failures_in_row": 0,
+    "found": 2,
+    "last_ok": "2026-12-10T00:30:40+00:00",
+    "last_run": "2026-12-10T00:30:40+00:00",
+    "needs_ocr": 1,
+    "new": 2
+  },
+  "butler-county-planning": {
+    "downloaded": 21,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 21,
+    "last_ok": "2026-12-10T00:23:55+00:00",
+    "last_run": "2026-12-10T00:23:55+00:00",
+    "needs_ocr": 0,
+    "new": 21
+  },
+  "cecil-twp": {
+    "downloaded": 60,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 71,
+    "last_ok": "2026-12-10T00:26:56+00:00",
+    "last_run": "2026-12-10T00:26:56+00:00",
+    "needs_ocr": 15,
+    "new": 71
+  },
+  "greene-county-planning": {
+    "downloaded": 6,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 53,
+    "last_ok": "2026-12-10T00:31:04+00:00",
+    "last_run": "2026-12-10T00:31:04+00:00",
+    "needs_ocr": 0,
+    "new": 6
+  },
+  "middlesex-twp-butler": {
+    "downloaded": 58,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 58,
+    "last_ok": "2026-12-10T00:24:28+00:00",
+    "last_run": "2026-12-10T00:24:28+00:00",
+    "needs_ocr": 17,
+    "new": 58
+  },
+  "morgantown-wv": {
+    "downloaded": 58,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 58,
+    "last_ok": "2026-12-10T00:28:36+00:00",
+    "last_run": "2026-12-10T00:28:36+00:00",
+    "needs_ocr": 13,
+    "new": 58
+  }
+}
