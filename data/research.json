@@ -1,0 +1,284 @@
+{
+ "19b0575cef59": {
+  "address": {
+   "source_url": "https://citizenportal.ai/articles/10900830/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-survey-and-size-contingencies",
+   "street": "748 Dinnerbell Road, Saxonburg, PA 16056 (Jefferson Township, Butler County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0516,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "19b0575cef59",
+   "e9eb837c2398"
+  ],
+  "last_seen_at_research": "2026-08-19",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-05-11",
+    "headline": "Thoma Meat Market setback modification approved with survey and size contingencies",
+    "url": "https://citizenportal.ai/articles/10900830/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-survey-and-size-contingencies",
+    "what_it_says": "Brad Thoma asked for a 10-foot side-yard setback instead of 40 feet for a proposed structure at 748 Dinnerbell Road; the board approved it contingent on a survey and a possible 15-foot minimum setback. This article does not name the plan number, so the link to #26204 is inferred from the address and the same setback-related project."
+   },
+   {
+    "date": "2026-05-11",
+    "headline": "Board backs setback modification for Thoma Meat Market with survey and setback conditions",
+    "url": "https://citizenportal.ai/articles/9723443/pennsylvania/butler-county/jefferson/board-backs-setback-modification-for-thoma-meat-market-with-survey-and-setback-conditions",
+    "what_it_says": "The Planning Commission and Board approved the Thoma setback request at 748 Dinnerbell Road contingent on surveying the western property line and reducing the building footprint for at least a 15-foot setback. Project match to #26204 is inferred, not stated on the page."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "748 Dinnerbell Rd, Saxonburg, PA 16056",
+   "name": "Thoma Meat Market Inc. (dba Thoma Meat Market)",
+   "phone": "(724) 352-2020",
+   "source_url": "https://www.yellowpages.com/butler-pa/meat-markets",
+   "website": "https://www.thomameat.com/"
+  },
+  "people": [
+   {
+    "name": "Brad Thoma",
+    "organization": "Thoma Meat Market",
+    "role": "owner",
+    "source_url": "https://citizenportal.ai/articles/10065365/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-contingencies",
+    "title": "Presented the setback modification request for his business at 748 Dinnerbell Road to the township"
+   },
+   {
+    "name": "Brian Thoma",
+    "organization": "Thoma Meat Market Inc.",
+    "role": "owner",
+    "source_url": "https://www.dnb.com/business-directory/company-profiles.thoma_meat_market_inc.8a3926033ee02c5925e32b6edf52820a.html",
+    "title": "Listed as key principal"
+   }
+  ],
+  "project_id": "19b0575cef59",
+  "project_name": "Thoma Meat Market",
+  "researched_at": "2026-12-10T19:34:23+00:00",
+  "summary": "The owner is Thoma Meat Market Inc. at 748 Dinnerbell Road, Saxonburg, run by the Thoma family (Brad Thoma presented the township setback request; Brian Thoma is listed as key principal), with the phone (724) 352-2020 and website thomameat.com. To reach them, call the market or Brad Thoma directly; no civil engineer, architect, or general contractor was named in the sources I could open, so ask the owner or the county planning department (724.284.5300) for the plan's engineer and whether a builder is selected."
+ },
+ "315263cadc63": {
+  "address": {
+   "parcel": "230-S7/1-0000",
+   "source_url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_03182026-467",
+   "street": "1304 East Cruikshank Road, Middlesex Township, Butler County, PA (per township agenda; Butler Eagle article places the school on Old Route 8)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.134,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "315263cadc63",
+   "3a194c513c62",
+   "3cc7d58ed5c8",
+   "5c4c70e10231",
+   "96ba6bfb5d76"
+  ],
+  "last_seen_at_research": "2026-03-18",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-02-26",
+    "headline": "Holy Sepulcher School planning building addition",
+    "url": "https://www.butlereagle.com/20260226/holy-sepulcher-school-planning-building-addition/",
+    "what_it_says": "Township planning commission gave the addition plans a green light on Feb. 25, 2026; the addition is roughly 7,000 sq ft, mainly classrooms, with parking and landscaping changes, and the school hopes to start after the school year. No general contractor named."
+   },
+   {
+    "headline": "Butler County Planning Commission minutes, March 18, 2026",
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "what_it_says": "County review of Holy Sepulcher #26060 Land Development (Building Addition to School) recorded 'No comments'; the county list did not name the applicant's engineer."
+   }
+  ],
+  "owner": {
+   "kind": "church",
+   "name": "Saint Mark the Evangelist Parish (Holy Sepulcher campus; school operated under the parish and Diocese of Pittsburgh) - owner not confirmed by a deed or permit page",
+   "phone": "724-625-1665",
+   "source_url": "https://container.parishesonline.com/bulletins/14/1775/20250914B.pdf",
+   "website": "www.saintmark.org"
+  },
+  "people": [
+   {
+    "email": "jtosto@saintmark.org",
+    "name": "Joan Tosto",
+    "organization": "Saint Mark the Evangelist Parish",
+    "phone": "724-625-1665",
+    "role": "other",
+    "source_url": "https://container.parishesonline.com/bulletins/14/1775/20250914B.pdf",
+    "title": "Business Manager"
+   },
+   {
+    "email": "cbober@diopitt.org",
+    "name": "Rev. Charles Bober",
+    "organization": "Saint Mark the Evangelist Parish",
+    "phone": "724-625-1665",
+    "role": "owner",
+    "source_url": "https://container.parishesonline.com/bulletins/14/1775/20250608B.pdf",
+    "title": "Pastor"
+   },
+   {
+    "email": "gcallaghan@saintmark.org",
+    "name": "Greg Callaghan",
+    "organization": "Saint Mark the Evangelist Parish",
+    "phone": "724-625-1665 x2105",
+    "role": "other",
+    "source_url": "https://container.parishesonline.com/bulletins/14/1775/20250914B.pdf",
+    "title": "Director of Operations / Pastoral Associate"
+   }
+  ],
+  "project_id": "315263cadc63",
+  "project_name": "Holy Sepulcher",
+  "researched_at": "2026-12-10T19:33:39+00:00",
+  "summary": "The school is run by Saint Mark the Evangelist Parish (Holy Sepulcher campus, Diocese of Pittsburgh), reachable at 724-625-1665 or www.saintmark.org, and the business manager Joan Tosto (jtosto@saintmark.org) is the most direct contact for a bid-stage conversation, with Pastor Rev. Charles Bober as the decision-maker. The civil engineer who prepared the land development plans and the architect were not found: Herbert, Rowland & Grubic is named only as the township's engineer (Jeff Mikelsic), not as the applicant's engineer, so ask Tosto who prepared the plans and whether a contractor has been "
+ },
+ "859bccbe3d01": {
+  "address": {
+   "source_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+   "street": "Not stated in the documents I could open (Peters Township, Washington County, PA)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0389,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "859bccbe3d01"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Plans Under Review: Porsche Dealership Land Development Plan",
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "what_it_says": "Township listing says the Porsche Dealership Land Development Plan, with civil and architectural PDFs, will be reviewed by the Planning Commission on Thursday, November 12, 2026. The PDFs were not readable in my session, so the engineer, architect and owner are not confirmed."
+   }
+  ],
+  "owner": null,
+  "people": [],
+  "project_id": "859bccbe3d01",
+  "project_name": "Porsche Dealership Land Development Plan",
+  "researched_at": "2026-12-10T19:34:50+00:00",
+  "summary": "I could not identify the owner, decision-maker, civil engineer or architect for the Porsche Dealership plan from pages I could open; the only confirmed source is the township's Plans Under Review listing, which links the civil and architectural PDFs but names no party. To reach the people behind it, call the Peters Township Planning Department at 724-942-5005 (the number printed on that page) or open the civil set PDF on the township site, whose title block should name the engineer and owner."
+ },
+ "8e8502651a10": {
+  "address": {
+   "parcel": "Documents list 11 parcels, including 140-008-01-00-0039-00 (shown on the Aug. 17, 2026 agenda for the 1034 Greenfield Dr. item) and 140-014-00-00-0021-00 and others as given in the project file.",
+   "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_12212026-576",
+   "street": "1034 Greenfield Dr., Canonsburg, PA 15317 (as printed on the Cecil Township agendas; the Aug. 3, 2026 minutes give no street address)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1261,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Homestead, PA",
+    "name": "GAI Consultants, Inc.",
+    "phone": "(412) 476-2000",
+    "role": "civil_engineer",
+    "source_url": "https://www.pabusinesscentral.com/articles/gai-consultants-inc-5/",
+    "website": "www.gaiconsultants.com"
+   },
+   {
+    "city": "Dublin, OH",
+    "name": "T&R Properties, Inc.",
+    "phone": "+1 614-923-4000",
+    "role": "developer",
+    "source_url": "https://www.trprop.com/management.aspx",
+    "website": "https://www.trprop.com"
+   }
+  ],
+  "keys": [
+   "03b45b3095c8",
+   "13c285a81e72",
+   "41ff12cdd979",
+   "42f2c09913ae",
+   "4d8d78552bfd",
+   "6f27e16a200e",
+   "7171dc1dc527",
+   "8e8502651a10",
+   "9356aa94451f",
+   "97d268c8321c",
+   "a086d27319f2",
+   "fb786cb6d173",
+   "fef8187abf75"
+  ],
+  "last_seen_at_research": "2026-12-21",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "developer",
+   "mailing_address": "3895 Stoneridge Ln, Dublin, OH 43017",
+   "name": "T&R Properties, Inc.",
+   "phone": "+1 614-923-4000",
+   "source_url": "https://www.trprop.com/management.aspx",
+   "website": "https://www.trprop.com"
+  },
+  "people": [
+   {
+    "name": "P. Ronald Sabatino",
+    "organization": "T&R Properties, Inc.",
+    "phone": "+1 614-923-4000",
+    "role": "developer",
+    "source_url": "https://www.trprop.com/management.aspx",
+    "title": "CEO and President of Development"
+   },
+   {
+    "name": "John Haynes",
+    "organization": "T&R Properties, Inc.",
+    "phone": "+1 614-923-4000",
+    "role": "developer",
+    "source_url": "https://www.trprop.com/management.aspx",
+    "title": "District Manager"
+   },
+   {
+    "name": "Keith Fasis",
+    "organization": "GAI Consultants",
+    "role": "civil_engineer",
+    "source_url": "https://citizenportal.ai/articles/9443466/Pennsylvania/Washington-County/Cecil-Bishop/Planning-Commission-recommends-Cool-Valley-illustrative-site-plan-to-supervisors-with-traffic-buffer-and-communication-conditions",
+    "title": "Civil engineer (presented plan)"
+   },
+   {
+    "name": "Keith Vasas",
+    "organization": "GAI Consultants",
+    "role": "civil_engineer",
+    "source_url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/",
+    "title": "Engineer (quoted in news; name differs from Fasis in other coverage)"
+   }
+  ],
+  "project_id": "8e8502651a10",
+  "project_name": "Cool Valley Illustrative Site Plan",
+  "researched_at": "2026-12-10T19:34:06+00:00",
+  "summary": ""
+ },
+ "c48fe0d84385": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0995,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "c48fe0d84385",
+   "cb933b1fe9d0"
+  ],
+  "last_seen_at_research": "2026-03-18",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-03-18",
+    "headline": "Butler County Planning Commission agenda, March 18, 2026 (Daycare # 26056, Zelienople)",
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "what_it_says": "Lists 'Daycare # 26056' under Zelienople in Major Plans as a Land Development with NPDES permit and HOP comments. It gives no owner, engineer, architect, address, or parcel."
+   },
+   {
+    "date": "2026-03-18",
+    "headline": "Butler County Planning Commission minutes, March 18, 2026 (Daycare # 26056, Zelienople)",
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "what_it_says": "Records the Daycare # 26056 Land Development in Zelienople with NPDES permit and HOP comments, and a motion to release comments on major plans. It names no owner, engineer, architect, or contractor for the project."
+   }
+  ],
+  "owner": null,
+  "people": [],
+  "project_id": "c48fe0d84385",
+  "project_name": "Daycare",
+  "researched_at": "2026-12-10T19:34:33+00:00",
+  "summary": "The only sources I found are the Butler County Planning Commission agenda and minutes from March 18, 2026, which list \"Daycare # 26056\" as a Zelienople land development with NPDES and HOP comments but do not name the owner, developer, engineer, architect, address, or parcel. To reach the right people, Waller should contact the Butler County Planning Department (724.284.5300, 124 W. Diamond Street, Butler, PA 16003) or the Zelienople Borough office and ask for the land development submittal for #26056 and its applicant and engineer of record."
+ }
+}
