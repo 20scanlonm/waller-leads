@@ -145,3 +145,14 @@ sources:
     url: https://www.monongaliacounty.gov/moncpc/index.php
     link_href: "document_center/MONCPC/.*(A_?SR|Ag_SR|Staff)"
     may_be_empty: true
+
+  # Statewide: each project's county comes from the document; only Waller's counties become leads (wl/match.py).
+  - id: wv-school-building-authority
+    name: WV School Building Authority (funding meetings)
+    county: Statewide
+    state: WV
+    kind: state_funding
+    platform: linked_docs
+    url: https://sba.wv.gov/agenda/current-agenda
+    link_href: "/media/\\d+/download"
+    may_be_empty: true

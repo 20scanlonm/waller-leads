@@ -97,12 +97,19 @@ class UnionFind:
             self.parent[max(ra, rb)] = min(ra, rb)
 
 
+# Waller's territory. Statewide sources name projects everywhere; only these counties become leads.
+TERRITORY = {"Washington", "Allegheny", "Butler", "Beaver", "Lawrence", "Greene",  # Pennsylvania
+             "Ohio", "Monongalia", "Brooke", "Hancock", "Marshall", "Wetzel"}       # West Virginia
+
+
 def load_mentions() -> list[dict]:
     out = []
     for path in sorted((DATA / "mentions").glob("*.jsonl")):
         for line in path.read_text().splitlines():
             if line.strip():
-                out.append(json.loads(line))
+                m = json.loads(line)
+                if (m.get("county") or "").replace(" County", "").strip() in TERRITORY:
+                    out.append(m)
     return out
 
 

@@ -61,6 +61,7 @@ TOOL = {
                         "name": {"type": "string", "description": "Project name as the document gives it"},
                         "address": {"type": ["string", "null"]},
                         "municipality": {"type": ["string", "null"], "description": "Township, borough or city"},
+                        "county": {"type": ["string", "null"], "description": "County, if the document says which (statewide documents cover many counties)"},
                         "parcel_ids": {"type": "array", "items": {"type": "string"},
                                        "description": "Tax parcel numbers exactly as written"},
                         "applicant": {"type": ["string", "null"]},
@@ -220,7 +221,8 @@ def main(argv: list[str] | None = None) -> int:
         if spent + estimate_cost(len(text)) > budget:
             skipped += 1
             continue
-        header = (f"Source: {doc.get('source_name')} ({doc.get('county')} County, {doc.get('state')})\n"
+        where = "statewide" if doc.get("county") == "Statewide" else f"{doc.get('county')} County"
+        header = (f"Source: {doc.get('source_name')} ({where}, {doc.get('state')})\n"
                   f"Document: {doc.get('title')} | type: {doc.get('doc_type')} | meeting date: {doc.get('meeting_date')}")
         mentions: list[dict] = []
         try:
@@ -235,9 +237,12 @@ def main(argv: list[str] | None = None) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("a") as fh:
             for m in mentions:
+                # A statewide document (the WV School Building Authority) names each project's county itself.
+                said = (m.pop("county", None) or "").replace(" County", "").strip() or None
+                county = said if doc.get("county") == "Statewide" else doc.get("county")
                 fh.write(json.dumps({
                     "doc_id": doc["id"], "source_id": doc["source_id"], "source_name": doc.get("source_name"),
-                    "county": doc.get("county"), "state": doc.get("state"), "doc_url": doc["url"],
+                    "county": county, "state": doc.get("state"), "doc_url": doc["url"],
                     "doc_title": doc.get("title"), "doc_type": doc.get("doc_type"),
                     # Pages with no meeting date (like Peters' Plans Under Review) use the day we found them.
                     "meeting_date": doc.get("meeting_date") or (doc.get("found_at") or "")[:10] or None,
