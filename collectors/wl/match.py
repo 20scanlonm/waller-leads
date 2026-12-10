@@ -55,7 +55,7 @@ def norm_muni(m: dict) -> str:
         raw = {"middlesex-twp-butler": "middlesex", "cecil-twp": "cecil", "south-fayette-twp": "south fayette",
                "peters-twp-plans-under-review": "peters", "morgantown-wv": "morgantown",
                "pittsburgh-planning-notices": "pittsburgh", "wheeling-planning": "wheeling",
-               "cranberry-twp": "cranberry"}.get(m["source_id"], "")
+               "cranberry-twp": "cranberry", "adams-twp-butler": "adams", "adams-twp-planning": "adams"}.get(m["source_id"], "")
     raw = raw.split("/")[0]
     raw = re.sub(r"\b(township|twp|borough|boro|city of|city|town of|village of)\b", " ", raw)
     return " ".join(re.sub(r"[^a-z ]", " ", raw).split())

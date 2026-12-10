@@ -156,3 +156,23 @@ sources:
     url: https://sba.wv.gov/agenda/current-agenda
     link_href: "/media/\\d+/download"
     may_be_empty: true
+
+  - id: adams-twp-butler
+    name: Adams Township (Butler County) supervisors
+    county: Butler
+    state: PA
+    kind: town_agenda
+    platform: linked_docs
+    url: https://adamstwp.org/township-meeting-minutes-and-agendas/
+    link_href: "wp-content/uploads/20\\d\\d/.*\\.pdf"
+    skip_text: "merger"
+
+  - id: adams-twp-planning
+    name: Adams Township (Butler County) planning commission
+    county: Butler
+    state: PA
+    kind: town_agenda
+    platform: linked_docs
+    url: https://adamstwp.org/planning-commissions/
+    link_href: "wp-content/uploads/20\\d\\d/.*\\.pdf"
+    may_be_empty: true
