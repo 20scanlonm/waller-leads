@@ -917,62 +917,6 @@
   ]
  },
  {
-  "id": "502b9ab326e8",
-  "keys": [
-   "502b9ab326e8"
-  ],
-  "name": "Brooke County Jefferson Intermediate School roof replacement",
-  "other_names": [
-   "Brooke County Jefferson Intermediate School roof replacement"
-  ],
-  "county": "Brooke",
-  "state": "WV",
-  "municipality": null,
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Brooke County Schools",
-  "owner": "Brooke County Schools",
-  "engineer": "ZMM Architects & Engineers",
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "school",
-  "size_text": "29,700 sq. ft.",
-  "building_sqft": 29700,
-  "acres": 1.5,
-  "est_value_usd": 509592,
-  "gc_relevant": true,
-  "first_seen": "2026-12-10",
-  "last_seen": "2026-12-10",
-  "next_date": "2026-12-15",
-  "sources": [
-   "WV School Building Authority (funding meetings)"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-12-10",
-    "source": "WV School Building Authority (funding meetings)",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
-    "next_date": "2026-12-15",
-    "url": "https://sba.wv.gov/media/298/download?inline",
-    "quote": "Brooke County requests up to $459,592 in SBA funding for roof replacement at Jefferson Intermediate."
-   }
-  ],
-  "score": 75,
-  "fit": "Strong",
-  "reasons": [
-   "+30 school building",
-   "+10 renovation",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "+15 29,700 sq ft",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "c7d27855e04d",
   "keys": [
    "5ec4f40579ea",
@@ -3033,61 +2977,6 @@
   ]
  },
  {
-  "id": "d0d53119d939",
-  "keys": [
-   "d0d53119d939"
-  ],
-  "name": "Weir High School and Weir Middle School HVAC chiller replacements",
-  "other_names": [
-   "Weir High School and Weir Middle School HVAC chiller replacements"
-  ],
-  "county": "Hancock",
-  "state": "WV",
-  "municipality": null,
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Hancock County Schools",
-  "owner": "Hancock County Schools",
-  "engineer": "McKinley Architecture & Engineering",
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "school",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 1139366,
-  "gc_relevant": true,
-  "first_seen": "2026-12-10",
-  "last_seen": "2026-12-10",
-  "next_date": "2026-12-15",
-  "sources": [
-   "WV School Building Authority (funding meetings)"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-12-10",
-    "source": "WV School Building Authority (funding meetings)",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
-    "next_date": "2026-12-15",
-    "url": "https://sba.wv.gov/media/298/download?inline",
-    "quote": "Hancock County requests up to $839,366 in SBA funding for HVAC chiller system replacements at Weir High School and Weir Middle School."
-   }
-  ],
-  "score": 60,
-  "fit": "Strong",
-  "reasons": [
-   "+30 school building",
-   "+10 renovation",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "80d0eb76aefd",
   "keys": [
    "286b93546662",
@@ -4405,6 +4294,63 @@
    "+20 government building",
    "+30 new building",
    "+5 stage: stalled or bond issue"
+  ]
+ },
+ {
+  "id": "502b9ab326e8",
+  "keys": [
+   "502b9ab326e8"
+  ],
+  "name": "Brooke County Jefferson Intermediate School roof replacement",
+  "other_names": [
+   "Brooke County Jefferson Intermediate School roof replacement"
+  ],
+  "county": "Brooke",
+  "state": "WV",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Brooke County Schools",
+  "owner": "Brooke County Schools",
+  "engineer": "ZMM Architects & Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": "29,700 sq. ft.",
+  "building_sqft": 29700,
+  "acres": 1.5,
+  "est_value_usd": 509592,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-15",
+  "sources": [
+   "WV School Building Authority (funding meetings)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "WV School Building Authority (funding meetings)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
+    "next_date": "2026-12-15",
+    "url": "https://sba.wv.gov/media/298/download?inline",
+    "quote": "Brooke County requests up to $459,592 in SBA funding for roof replacement at Jefferson Intermediate."
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+15 29,700 sq ft",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -9638,6 +9584,62 @@
   ]
  },
  {
+  "id": "d0d53119d939",
+  "keys": [
+   "d0d53119d939"
+  ],
+  "name": "Weir High School and Weir Middle School HVAC chiller replacements",
+  "other_names": [
+   "Weir High School and Weir Middle School HVAC chiller replacements"
+  ],
+  "county": "Hancock",
+  "state": "WV",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Hancock County Schools",
+  "owner": "Hancock County Schools",
+  "engineer": "McKinley Architecture & Engineering",
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 1139366,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-15",
+  "sources": [
+   "WV School Building Authority (funding meetings)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "WV School Building Authority (funding meetings)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
+    "next_date": "2026-12-15",
+    "url": "https://sba.wv.gov/media/298/download?inline",
+    "quote": "Hancock County requests up to $839,366 in SBA funding for HVAC chiller system replacements at Weir High School and Weir Middle School."
+   }
+  ],
+  "score": 40,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "c74cecbc10f2",
   "keys": [
    "7aef89311c6c",
@@ -12661,71 +12663,6 @@
   ]
  },
  {
-  "id": "fa0065da43ff",
-  "keys": [
-   "76101e72e623",
-   "fa0065da43ff"
-  ],
-  "name": "Selah Christian Arts Center Parking Lot Highway Occupancy Permit",
-  "other_names": [
-   "Selah Christian Arts Center Parking Lot Highway Occupancy Permit"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Cecil Township",
-  "owner": "Selah Christian Arts Center",
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "church",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-08-03",
-  "last_seen": "2026-08-03",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-08-03",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "permit",
-    "action": "Board to consider Township becoming applicant for highway occupancy permit for stormwater connection into PennDOT inlet",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08032026-547",
-    "quote": "Consider Cecil Township becoming the applicant for the Selah Christian Arts Center"
-   },
-   {
-    "date": "2026-08-03",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "permit",
-    "action": "approved Cecil Township becoming applicant for highway occupancy permit (Resolution #155-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
-    "quote": "APPROVE CECIL TOWNSHIP BECOMING THE APPLICANT FOR THE SELAH CHRISTIAN ARTS CENTER PARKING LOT HIGHWAY OCCUPANCY PERMIT FOR A STORMWATER CONNECTION INTO A PENNDOT INLET"
-   }
-  ],
-  "score": 30,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 church building",
-   "+5 site work",
-   "-5 stage: permit"
-  ]
- },
- {
   "id": "cce60124de4d",
   "keys": [
    "3e6af938ab09",
@@ -13166,71 +13103,6 @@
    "+10 multifamily building",
    "+12 change of use",
    "+8 stage: conditional use"
-  ]
- },
- {
-  "id": "57252d60a81b",
-  "keys": [
-   "57252d60a81b",
-   "b998a3ab5746"
-  ],
-  "name": "Municipal Building generator replacement",
-  "other_names": [
-   "Emergency power study for the Municipal Center",
-   "Municipal Building generator replacement"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": "100 Township Drive",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": "South Fayette Township",
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "government",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-02-11",
-  "last_seen": "2026-05-13",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-02-11",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "considering purchase of properly sized generator; engineer may be engaged to size it",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
-    "quote": "Also, Vitali would like to purchase a properly sized generator for the Municipal Building."
-   },
-   {
-    "date": "2026-05-13",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "study underway",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_05132026-925",
-    "quote": "Our electrical staff is working on an emergency power study for the Municipal Center."
-   }
-  ],
-  "score": 30,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 government building",
-   "+10 renovation"
   ]
  },
  {
@@ -17981,60 +17853,6 @@
    "+10 multifamily building",
    "+5 site work",
    "+5 stage: stalled or bond issue"
-  ]
- },
- {
-  "id": "ef185f1efc2d",
-  "keys": [
-   "ef185f1efc2d"
-  ],
-  "name": "HVAC leak-down test at township building",
-  "other_names": [
-   "HVAC leak-down test at township building"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "government",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-04-08",
-  "last_seen": "2026-04-08",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-04-08",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "working to perform leak-down test of the building",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_04082026-920",
-    "quote": "We have identified some issues with our HVAC systems, so we are working to perform a\nleak-down test of the building."
-   }
-  ],
-  "score": 20,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 government building",
-   "+10 renovation",
-   "-10 public owner (usually a public bid)"
   ]
  },
  {
@@ -24147,6 +23965,72 @@
   ]
  },
  {
+  "id": "fa0065da43ff",
+  "keys": [
+   "76101e72e623",
+   "fa0065da43ff"
+  ],
+  "name": "Selah Christian Arts Center Parking Lot Highway Occupancy Permit",
+  "other_names": [
+   "Selah Christian Arts Center Parking Lot Highway Occupancy Permit"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Cecil Township",
+  "owner": "Selah Christian Arts Center",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "church",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-03",
+  "last_seen": "2026-08-03",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-03",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "Board to consider Township becoming applicant for highway occupancy permit for stormwater connection into PennDOT inlet",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08032026-547",
+    "quote": "Consider Cecil Township becoming the applicant for the Selah Christian Arts Center"
+   },
+   {
+    "date": "2026-08-03",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "permit",
+    "action": "approved Cecil Township becoming applicant for highway occupancy permit (Resolution #155-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
+    "quote": "APPROVE CECIL TOWNSHIP BECOMING THE APPLICANT FOR THE SELAH CHRISTIAN ARTS CENTER PARKING LOT HIGHWAY OCCUPANCY PERMIT FOR A STORMWATER CONNECTION INTO A PENNDOT INLET"
+   }
+  ],
+  "score": 10,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 church building",
+   "+5 site work",
+   "-5 stage: permit",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor"
+  ]
+ },
+ {
   "id": "852a586e2b46",
   "keys": [
    "852a586e2b46",
@@ -24591,72 +24475,6 @@
   ]
  },
  {
-  "id": "2ca08b4922fc",
-  "keys": [
-   "2ca08b4922fc",
-   "95223677a44b"
-  ],
-  "name": "Panhandle Trail Paving Project - Phase 2 (DCED Multimodal grant resolution)",
-  "other_names": [
-   "Panhandle Trail Paving Project - Phase 2",
-   "Panhandle Trail Paving Project - Phase 2 (DCED Multimodal grant resolution)"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "recreation",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 150000,
-  "gc_relevant": false,
-  "first_seen": "2026-07-08",
-  "last_seen": "2026-07-08",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-07-08",
-    "source": "South Fayette Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "Board to adopt Resolution 2026-12 authorizing grant application of $150,000",
-    "next_date": "2026-07-08",
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_07082026-934",
-    "quote": "DISCUSS AND CONSIDER A MOTION TO ADOPT RESOLUTION 2026 - 12, AUTHORIZING THE TOWNSHIP MANAGER TO SUBMIT A GRANT APPLICATION TO THE DCED MULTIMODAL TRANSPORTATION FUND PROGRAM GRANT IN THE AMOUNT OF $150,000 FOR THE PANHANDLE TRAIL PAVING PROJECT - PHASE 2"
-   },
-   {
-    "date": "2026-07-08",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "resolution adopted authorizing DCED grant application of $150,000",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_07082026-934",
-    "quote": "authorizing the Township Manager to submit a grant application to the DCED Multimodal Transportation Fund Program grant in the amount of $150,000 for the Panhandle Trail Paving Project - Phase 2."
-   }
-  ],
-  "score": 10,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 recreation building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work"
-  ]
- },
- {
   "id": "5f867f8767d3",
   "keys": [
    "5f867f8767d3"
@@ -24765,6 +24583,72 @@
   ]
  },
  {
+  "id": "57252d60a81b",
+  "keys": [
+   "57252d60a81b",
+   "b998a3ab5746"
+  ],
+  "name": "Municipal Building generator replacement",
+  "other_names": [
+   "Emergency power study for the Municipal Center",
+   "Municipal Building generator replacement"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": "100 Township Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "South Fayette Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-02-11",
+  "last_seen": "2026-05-13",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-02-11",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "considering purchase of properly sized generator; engineer may be engaged to size it",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
+    "quote": "Also, Vitali would like to purchase a properly sized generator for the Municipal Building."
+   },
+   {
+    "date": "2026-05-13",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "study underway",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_05132026-925",
+    "quote": "Our electrical staff is working on an emergency power study for the Municipal Center."
+   }
+  ],
+  "score": 10,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "+10 renovation",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor"
+  ]
+ },
+ {
   "id": "8c5ab0080669",
   "keys": [
    "8c5ab0080669",
@@ -24844,60 +24728,6 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+12 commercial subdivision",
    "+5 stage: preliminary"
-  ]
- },
- {
-  "id": "d2cab6b9de69",
-  "keys": [
-   "d2cab6b9de69"
-  ],
-  "name": "Cemetery Hill stormwater work / paving project",
-  "other_names": [
-   "Cemetery Hill stormwater work / paving project"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "government",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-04-08",
-  "last_seen": "2026-04-08",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-04-08",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "stormwater work done in preparation for paving project this year",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_04082026-920",
-    "quote": "We did some stormwater work on Cemetery Hill in preparation for the paving project this\nyear."
-   }
-  ],
-  "score": 10,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 government building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work"
   ]
  },
  {
@@ -39889,144 +39719,6 @@
   ]
  },
  {
-  "id": "7c3852816cb1",
-  "keys": [
-   "2883b8f1ef68",
-   "5f6b1ead52ba",
-   "7c3852816cb1",
-   "8c508ee516ac",
-   "af5b4164cc0c",
-   "bd5240aa24cc",
-   "df2ae9401d6c",
-   "fcc9a937f70f"
-  ],
-  "name": "Township Building Roof Replacement Project",
-  "other_names": [
-   "Municipal Building Roof Replacement (shingle and metal roof and gutters) and emergency roof repairs",
-   "Municipal Building Roof Replacement Project",
-   "Municipal building roof replacement",
-   "Township Building Roof Replacement Project",
-   "Township Building roof emergency repairs"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "Township Municipal Building",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": "Cecil Township",
-  "engineer": "Dan Deiseroth",
-  "architect": null,
-  "contractor": "Prescott Roofing",
-  "work_type": "renovation",
-  "building_use": "government",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 158610,
-  "gc_relevant": true,
-  "first_seen": "2026-04-06",
-  "last_seen": "2026-11-02",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 8,
-  "timeline": [
-   {
-    "date": "2026-04-06",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "preparation of specifications for roof replacement (Resolution #85-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04062026-522",
-    "quote": "#85-2026 Consider the preparation of specifications for roof replacement of the township\nmunicipal building."
-   },
-   {
-    "date": "2026-04-06",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "add to agenda and authorize Prescott Roofing emergency repairs (Resolutions #91-2026 and #92-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04062026-522",
-    "quote": "#92-2026 Consider authorizing Prescott Roofing to perform emergency repairs to the Township \nBuilding roof."
-   },
-   {
-    "date": "2026-04-06",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "Engineer authorized to obtain base bids (Resolution #85-2026); emergency roof repair by Prescott Roofing authorized at $5,054.72 (Resolutions #91-2026 and #92-2026), 5-0",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_04062026-522",
-    "quote": "AUTHORIZE THE TOWNSHIP ENGINEER DAN DEISEROTH TO OBTAIN BASE BIDS FOR SHINGLE AND METAL ROOF AND GUTTER REPLACEMENT OF THE TOWNSIP MUNICIPAL BUILDING."
-   },
-   {
-    "date": "2026-06-01",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "consider awarding contract to Vertex Roofing Contractors, Inc. in the amount of $158,610",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06012026-534",
-    "quote": "Consider awarding the Township Building Roof Replacement Project to Vertex Roofing Contractors, Inc. in the amount of $158,610."
-   },
-   {
-    "date": "2026-06-01",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "permit",
-    "action": "awarded to Vertex Roofing Contractors, Inc. in the amount of $158,610 (Resolution #110-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_06012026-534",
-    "quote": "MOTION AND A SECOND TO AWARD THE TOWNSHIP BUILDING ROOF REPLACEMENT PROJECT TO VERTEX ROOFING CONTRACTORS, INC. IN THE AMOUNT OF $158,610."
-   },
-   {
-    "date": "2026-09-08",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "under_construction",
-    "action": "Consider approval of Change Order 1 resulting in a deduction of $5,510.00; Consider approval of Application for Payment 1 in the amount of $143,165.00 to Vertex Roofing",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09082026-555",
-    "quote": "Consider approval of change Order 1 for the Township Building Roof Replacement Project resulting in a deduction of the contract in the amount of $5,510.00."
-   },
-   {
-    "date": "2026-09-08",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "under_construction",
-    "action": "approved change order 1 (deduction of $5,510.00) and approved application for payment 1 ($143,165.00 to Vertex Roofing)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_09082026-555",
-    "quote": "#167-2026 MOTION AND A SECOND TO APPROVE CHANGE ORDER 1 FOR THE TOWNSHIP BUILDING ROOF REPLACEMENT PROJECT RESULTING IN A DEDUCTION OF THE CONTRACT IN THE AMOUNT OF $5,510.00."
-   },
-   {
-    "date": "2026-11-02",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "under_construction",
-    "action": "Board to consider approval of Application for Payment 2 and Final in the amount of $6,535.00 to Vertex Roofing Contractors, Inc",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11022026-564",
-    "quote": "Consider approval of Application for Payment 2 and Final in the amount of $6,535.00 to Vertex Roofing Contractors, Inc for the Municipal Building Roof Replacement Project."
-   }
-  ],
-  "score": 0,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 government building",
-   "+10 renovation",
-   "-15 stage: under construction",
-   "-10 public owner (usually a public bid)",
-   "-15 builder already named: Prescott Roofing",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "6d1e0100d731",
   "keys": [
    "5ff4b3615a80",
@@ -44771,6 +44463,61 @@
   ]
  },
  {
+  "id": "ef185f1efc2d",
+  "keys": [
+   "ef185f1efc2d"
+  ],
+  "name": "HVAC leak-down test at township building",
+  "other_names": [
+   "HVAC leak-down test at township building"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "working to perform leak-down test of the building",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_04082026-920",
+    "quote": "We have identified some issues with our HVAC systems, so we are working to perform a\nleak-down test of the building."
+   }
+  ],
+  "score": 0,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "+10 renovation",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-10 public owner (usually a public bid)"
+  ]
+ },
+ {
   "id": "6ce99765ad77",
   "keys": [
    "6ce99765ad77"
@@ -46313,74 +46060,6 @@
   ]
  },
  {
-  "id": "6adc9cf0149c",
-  "keys": [
-   "6adc9cf0149c",
-   "c15f750e4e39"
-  ],
-  "name": "Panhandle Trail Paving Project (2025)",
-  "other_names": [
-   "2025 Panhandle Trail Paving Project",
-   "Panhandle Trail Paving Project (2025)"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": "Mele & Mele & Sons, Inc",
-  "work_type": "site_work",
-  "building_use": "recreation",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 10635.63,
-  "gc_relevant": false,
-  "first_seen": "2026-05-13",
-  "last_seen": "2026-05-13",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-05-13",
-    "source": "South Fayette Township",
-    "doc_type": "agenda",
-    "stage": "under_construction",
-    "action": "Board to consider second and final pay application to Mele & Mele & Sons, Inc in the amount of $10,635.63",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_05132026-925",
-    "quote": "DISCUSS AND CONSIDER 2ND AND FINAL PAY APP TO MELE & MELE & SONS, \nINC FOR THE 2025 PANHANDLE TRAIL PAVING PROJECT IN THE AMOUNT OF \n$10,635.63, LEAVING A ZERO BALANCE"
-   },
-   {
-    "date": "2026-05-13",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "final",
-    "action": "approved 2nd and final pay app of $10,635.63",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_05132026-925",
-    "quote": "approve the 2nd and final pay app to Mele & Mele & Sons, Inc, for the 2025 Panhandle Trail Paving Project in the amount of $10,635.63, leaving a zero balance."
-   }
-  ],
-  "score": -3,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 recreation building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "+2 stage: final",
-   "-15 builder already named: Mele & Mele & Sons, Inc"
-  ]
- },
- {
   "id": "fed337781e2a",
   "keys": [
    "3ec42bba7f9d",
@@ -46668,75 +46347,6 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+8 other",
    "-5 no news in 10 months"
-  ]
- },
- {
-  "id": "869c34a5bbe3",
-  "keys": [
-   "0ab65dbcb0e0",
-   "869c34a5bbe3"
-  ],
-  "name": "2026 Paving Program - Superpave Street Resurfacing",
-  "other_names": [
-   "2026 Paving Program - Superpave Street Resurfacing",
-   "Contract Order #2026-354 - Final Payment - 2026 Paving Program - Superpave Street Resurfacing"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Cranberry Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": "Youngblood Paving, Inc.",
-  "work_type": "site_work",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 52639.32,
-  "gc_relevant": false,
-  "first_seen": "2026-11-05",
-  "last_seen": "2026-12-10",
-  "next_date": null,
-  "sources": [
-   "Cranberry Township (Butler County)"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-11-05",
-    "source": "Cranberry Township (Butler County)",
-    "doc_type": "agenda",
-    "stage": "under_construction",
-    "action": "Partial payment to Youngblood Paving, Inc. ($52,639.32) approved",
-    "next_date": null,
-    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
-    "quote": "Motion to approve a partial payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $52,639.32."
-   },
-   {
-    "date": "2026-12-10",
-    "source": "Cranberry Township (Butler County)",
-    "doc_type": "agenda",
-    "stage": "final",
-    "action": "final payment approved, $1,751.12 to Youngblood Paving, Inc.",
-    "next_date": null,
-    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
-    "quote": "Motion to approve a final payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $1,751.12."
-   }
-  ],
-  "score": -5,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "+2 stage: final",
-   "-15 builder already named: Youngblood Paving, Inc.",
-   "+10 active in the last 4 months"
   ]
  },
  {
@@ -47849,61 +47459,6 @@
   ]
  },
  {
-  "id": "6cd546b5fc32",
-  "keys": [
-   "6cd546b5fc32"
-  ],
-  "name": "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)",
-  "other_names": [
-   "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-01-14",
-  "last_seen": "2026-01-14",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-01-14",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "planned; partially in-house and partially contractor",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
-    "quote": "There is still a plan to do Cecil-Reising Road. We will be doing that partially in-house and partially with a contractor."
-   }
-  ],
-  "score": -7,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "-5 no news in 10 months"
-  ]
- },
- {
   "id": "8a6c3b70ffad",
   "keys": [
    "8a6c3b70ffad"
@@ -48339,73 +47894,6 @@
   ]
  },
  {
-  "id": "dbba47342823",
-  "keys": [
-   "25cf2ba16e3b",
-   "dbba47342823"
-  ],
-  "name": "2026 Middlesex Township paving program",
-  "other_names": [
-   "2026 Middlesex Township paving program"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Middlesex Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": "Middlesex Township",
-  "engineer": null,
-  "architect": null,
-  "contractor": "Shields Paving",
-  "work_type": "site_work",
-  "building_use": "government",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 185320.0,
-  "gc_relevant": false,
-  "first_seen": "2026-04-01",
-  "last_seen": "2026-04-20",
-  "next_date": null,
-  "sources": [
-   "Middlesex Township (Butler County)"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-04-01",
-    "source": "Middlesex Township (Butler County)",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "bid opening; motion to approve bid pending, conditioned on 100% performance bond within twenty days",
-    "next_date": "2026-04-01",
-    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_04012026-471",
-    "quote": "Motion to approve bid from ________________________ in the amount of  \n $ ___________________ for the 2026 Middlesex Township paving program"
-   },
-   {
-    "date": "2026-04-20",
-    "source": "Middlesex Township (Butler County)",
-    "doc_type": "agenda",
-    "stage": "permit",
-    "action": "bid from Shields Paving approved at $185,320.00 conditioned on performance bond",
-    "next_date": null,
-    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_04202026-475",
-    "quote": "Motion to approve bid from Shields Paving in the amount of $ 185,320.00 for the 2026 Middlesex Township paving program conditioned upon receipt of a performance bond"
-   }
-  ],
-  "score": -10,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 government building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "-5 stage: permit",
-   "-15 builder already named: Shields Paving"
-  ]
- },
- {
   "id": "f9c2edaf2501",
   "keys": [
    "268d1f8aca41",
@@ -48473,6 +47961,73 @@
   ]
  },
  {
+  "id": "2ca08b4922fc",
+  "keys": [
+   "2ca08b4922fc",
+   "95223677a44b"
+  ],
+  "name": "Panhandle Trail Paving Project - Phase 2 (DCED Multimodal grant resolution)",
+  "other_names": [
+   "Panhandle Trail Paving Project - Phase 2",
+   "Panhandle Trail Paving Project - Phase 2 (DCED Multimodal grant resolution)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 150000,
+  "gc_relevant": false,
+  "first_seen": "2026-07-08",
+  "last_seen": "2026-07-08",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-07-08",
+    "source": "South Fayette Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Board to adopt Resolution 2026-12 authorizing grant application of $150,000",
+    "next_date": "2026-07-08",
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_07082026-934",
+    "quote": "DISCUSS AND CONSIDER A MOTION TO ADOPT RESOLUTION 2026 - 12, AUTHORIZING THE TOWNSHIP MANAGER TO SUBMIT A GRANT APPLICATION TO THE DCED MULTIMODAL TRANSPORTATION FUND PROGRAM GRANT IN THE AMOUNT OF $150,000 FOR THE PANHANDLE TRAIL PAVING PROJECT - PHASE 2"
+   },
+   {
+    "date": "2026-07-08",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "resolution adopted authorizing DCED grant application of $150,000",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_07082026-934",
+    "quote": "authorizing the Township Manager to submit a grant application to the DCED Multimodal Transportation Fund Program grant in the amount of $150,000 for the Panhandle Trail Paving Project - Phase 2."
+   }
+  ],
+  "score": -10,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor"
+  ]
+ },
+ {
   "id": "8f4644102bdc",
   "keys": [
    "8f4644102bdc",
@@ -48537,6 +48092,61 @@
    "+30 new building",
    "-5 stage: permit",
    "-20 utility work"
+  ]
+ },
+ {
+  "id": "d2cab6b9de69",
+  "keys": [
+   "d2cab6b9de69"
+  ],
+  "name": "Cemetery Hill stormwater work / paving project",
+  "other_names": [
+   "Cemetery Hill stormwater work / paving project"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "stormwater work done in preparation for paving project this year",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_04082026-920",
+    "quote": "We did some stormwater work on Cemetery Hill in preparation for the paving project this\nyear."
+   }
+  ],
+  "score": -10,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor"
   ]
  },
  {
@@ -49142,73 +48752,6 @@
   ]
  },
  {
-  "id": "959ce33ec0ad",
-  "keys": [
-   "45998684de46",
-   "959ce33ec0ad"
-  ],
-  "name": "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
-  "other_names": [
-   "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
-   "Youngblood Paving Contract B 2026 Pavement Maintenance Project"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": "Youngblood Paving",
-  "work_type": "site_work",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 38418.86,
-  "gc_relevant": false,
-  "first_seen": "2026-08-03",
-  "last_seen": "2026-08-03",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-08-03",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "approved Payment 2 and Final of $38,418.86 (Resolution #151-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
-    "quote": "APPROVE THE APPLICATION FOR PAYMENT 2 AND FINAL IN THE AMOUNT OF $38,418.86 TO YOUNGBLOOD PAVING FOR THE CONTRACT A 2026 PAVEMENT MAINTENANCE PROJECT"
-   },
-   {
-    "date": "2026-08-03",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "approved Payment 2 and Final of $17,892.48 (Resolution #152-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
-    "quote": "APPROVE THE APPLICATION FOR PAYMENT 2 AND FINAL IN THE AMOUNT OF $17,892.48 TO YOUNGBLOOD PAVING FOR THE CONTRACT B 2026 PAVEMENT MAINTENANCE PROJECT"
-   }
-  ],
-  "score": -17,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "-15 builder already named: Youngblood Paving"
-  ]
- },
- {
   "id": "9b03053b3330",
   "keys": [
    "9b03053b3330"
@@ -49628,6 +49171,145 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+5 site work",
    "-20 utility work",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "7c3852816cb1",
+  "keys": [
+   "2883b8f1ef68",
+   "5f6b1ead52ba",
+   "7c3852816cb1",
+   "8c508ee516ac",
+   "af5b4164cc0c",
+   "bd5240aa24cc",
+   "df2ae9401d6c",
+   "fcc9a937f70f"
+  ],
+  "name": "Township Building Roof Replacement Project",
+  "other_names": [
+   "Municipal Building Roof Replacement (shingle and metal roof and gutters) and emergency roof repairs",
+   "Municipal Building Roof Replacement Project",
+   "Municipal building roof replacement",
+   "Township Building Roof Replacement Project",
+   "Township Building roof emergency repairs"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": "Township Municipal Building",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Cecil Township",
+  "engineer": "Dan Deiseroth",
+  "architect": null,
+  "contractor": "Prescott Roofing",
+  "work_type": "renovation",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 158610,
+  "gc_relevant": true,
+  "first_seen": "2026-04-06",
+  "last_seen": "2026-11-02",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 8,
+  "timeline": [
+   {
+    "date": "2026-04-06",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "preparation of specifications for roof replacement (Resolution #85-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04062026-522",
+    "quote": "#85-2026 Consider the preparation of specifications for roof replacement of the township\nmunicipal building."
+   },
+   {
+    "date": "2026-04-06",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "add to agenda and authorize Prescott Roofing emergency repairs (Resolutions #91-2026 and #92-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04062026-522",
+    "quote": "#92-2026 Consider authorizing Prescott Roofing to perform emergency repairs to the Township \nBuilding roof."
+   },
+   {
+    "date": "2026-04-06",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Engineer authorized to obtain base bids (Resolution #85-2026); emergency roof repair by Prescott Roofing authorized at $5,054.72 (Resolutions #91-2026 and #92-2026), 5-0",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_04062026-522",
+    "quote": "AUTHORIZE THE TOWNSHIP ENGINEER DAN DEISEROTH TO OBTAIN BASE BIDS FOR SHINGLE AND METAL ROOF AND GUTTER REPLACEMENT OF THE TOWNSIP MUNICIPAL BUILDING."
+   },
+   {
+    "date": "2026-06-01",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "consider awarding contract to Vertex Roofing Contractors, Inc. in the amount of $158,610",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06012026-534",
+    "quote": "Consider awarding the Township Building Roof Replacement Project to Vertex Roofing Contractors, Inc. in the amount of $158,610."
+   },
+   {
+    "date": "2026-06-01",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "permit",
+    "action": "awarded to Vertex Roofing Contractors, Inc. in the amount of $158,610 (Resolution #110-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_06012026-534",
+    "quote": "MOTION AND A SECOND TO AWARD THE TOWNSHIP BUILDING ROOF REPLACEMENT PROJECT TO VERTEX ROOFING CONTRACTORS, INC. IN THE AMOUNT OF $158,610."
+   },
+   {
+    "date": "2026-09-08",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Consider approval of Change Order 1 resulting in a deduction of $5,510.00; Consider approval of Application for Payment 1 in the amount of $143,165.00 to Vertex Roofing",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09082026-555",
+    "quote": "Consider approval of change Order 1 for the Township Building Roof Replacement Project resulting in a deduction of the contract in the amount of $5,510.00."
+   },
+   {
+    "date": "2026-09-08",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "approved change order 1 (deduction of $5,510.00) and approved application for payment 1 ($143,165.00 to Vertex Roofing)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_09082026-555",
+    "quote": "#167-2026 MOTION AND A SECOND TO APPROVE CHANGE ORDER 1 FOR THE TOWNSHIP BUILDING ROOF REPLACEMENT PROJECT RESULTING IN A DEDUCTION OF THE CONTRACT IN THE AMOUNT OF $5,510.00."
+   },
+   {
+    "date": "2026-11-02",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Board to consider approval of Application for Payment 2 and Final in the amount of $6,535.00 to Vertex Roofing Contractors, Inc",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11022026-564",
+    "quote": "Consider approval of Application for Payment 2 and Final in the amount of $6,535.00 to Vertex Roofing Contractors, Inc for the Municipal Building Roof Replacement Project."
+   }
+  ],
+  "score": -20,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "+10 renovation",
+   "-15 stage: under construction",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-10 public owner (usually a public bid)",
+   "-15 builder already named: Prescott Roofing",
    "+10 active in the last 4 months"
   ]
  },
@@ -50324,6 +50006,75 @@
   ]
  },
  {
+  "id": "6adc9cf0149c",
+  "keys": [
+   "6adc9cf0149c",
+   "c15f750e4e39"
+  ],
+  "name": "Panhandle Trail Paving Project (2025)",
+  "other_names": [
+   "2025 Panhandle Trail Paving Project",
+   "Panhandle Trail Paving Project (2025)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Mele & Mele & Sons, Inc",
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 10635.63,
+  "gc_relevant": false,
+  "first_seen": "2026-05-13",
+  "last_seen": "2026-05-13",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-05-13",
+    "source": "South Fayette Township",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Board to consider second and final pay application to Mele & Mele & Sons, Inc in the amount of $10,635.63",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_05132026-925",
+    "quote": "DISCUSS AND CONSIDER 2ND AND FINAL PAY APP TO MELE & MELE & SONS, \nINC FOR THE 2025 PANHANDLE TRAIL PAVING PROJECT IN THE AMOUNT OF \n$10,635.63, LEAVING A ZERO BALANCE"
+   },
+   {
+    "date": "2026-05-13",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "final",
+    "action": "approved 2nd and final pay app of $10,635.63",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_05132026-925",
+    "quote": "approve the 2nd and final pay app to Mele & Mele & Sons, Inc, for the 2025 Panhandle Trail Paving Project in the amount of $10,635.63, leaving a zero balance."
+   }
+  ],
+  "score": -23,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-15 builder already named: Mele & Mele & Sons, Inc"
+  ]
+ },
+ {
   "id": "304efc86545c",
   "keys": [
    "201d6c31b7e6",
@@ -50391,6 +50142,76 @@
    "+5 stage: preliminary",
    "-20 utility work",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "869c34a5bbe3",
+  "keys": [
+   "0ab65dbcb0e0",
+   "869c34a5bbe3"
+  ],
+  "name": "2026 Paving Program - Superpave Street Resurfacing",
+  "other_names": [
+   "2026 Paving Program - Superpave Street Resurfacing",
+   "Contract Order #2026-354 - Final Payment - 2026 Paving Program - Superpave Street Resurfacing"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Youngblood Paving, Inc.",
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 52639.32,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Partial payment to Youngblood Paving, Inc. ($52,639.32) approved",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a partial payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $52,639.32."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "final payment approved, $1,751.12 to Youngblood Paving, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $1,751.12."
+   }
+  ],
+  "score": -25,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-15 builder already named: Youngblood Paving, Inc.",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -50516,6 +50337,130 @@
    "-20 utility work",
    "-15 builder already named: John Kosky Contracting",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "6cd546b5fc32",
+  "keys": [
+   "6cd546b5fc32"
+  ],
+  "name": "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)",
+  "other_names": [
+   "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "planned; partially in-house and partially contractor",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
+    "quote": "There is still a plan to do Cecil-Reising Road. We will be doing that partially in-house and partially with a contractor."
+   }
+  ],
+  "score": -27,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "dbba47342823",
+  "keys": [
+   "25cf2ba16e3b",
+   "dbba47342823"
+  ],
+  "name": "2026 Middlesex Township paving program",
+  "other_names": [
+   "2026 Middlesex Township paving program"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Middlesex Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Middlesex Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": "Shields Paving",
+  "work_type": "site_work",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 185320.0,
+  "gc_relevant": false,
+  "first_seen": "2026-04-01",
+  "last_seen": "2026-04-20",
+  "next_date": null,
+  "sources": [
+   "Middlesex Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-04-01",
+    "source": "Middlesex Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "bid opening; motion to approve bid pending, conditioned on 100% performance bond within twenty days",
+    "next_date": "2026-04-01",
+    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_04012026-471",
+    "quote": "Motion to approve bid from ________________________ in the amount of  \n $ ___________________ for the 2026 Middlesex Township paving program"
+   },
+   {
+    "date": "2026-04-20",
+    "source": "Middlesex Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "bid from Shields Paving approved at $185,320.00 conditioned on performance bond",
+    "next_date": null,
+    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_04202026-475",
+    "quote": "Motion to approve bid from Shields Paving in the amount of $ 185,320.00 for the 2026 Middlesex Township paving program conditioned upon receipt of a performance bond"
+   }
+  ],
+  "score": -30,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-5 stage: permit",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-15 builder already named: Shields Paving"
   ]
  },
  {
@@ -50697,98 +50642,6 @@
    "+8 other",
    "-20 utility work",
    "-5 no news in 10 months"
-  ]
- },
- {
-  "id": "e8eef4c5b252",
-  "keys": [
-   "3f0c6094eb47",
-   "7350cbdcf434",
-   "a3681f56139b",
-   "e8eef4c5b252"
-  ],
-  "name": "2026 Paving Program",
-  "other_names": [
-   "2026 Paving Program",
-   "2026 Paving Program / Morgan Excavating mill-and-pave contract",
-   "Mill and Fill Pavement Road Program",
-   "Paving Program 2026 (Mill and Fill Pavement Road Program)"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": "Morgan Excavating LP",
-  "work_type": "site_work",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": 1125147.5,
-  "gc_relevant": false,
-  "first_seen": "2026-01-14",
-  "last_seen": "2026-07-08",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 4,
-  "timeline": [
-   {
-    "date": "2026-01-14",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "advertised for bid",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
-    "quote": "We'd like to start this program early. Vitali is taking the lead on designing the project this year."
-   },
-   {
-    "date": "2026-02-11",
-    "source": "South Fayette Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "motion to approve award to Morgan Excavating LP, not to exceed $1,125,147.50",
-    "next_date": "2026-02-11",
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_02112026-911",
-    "quote": "DISCUSS AND CONSIDER A MOTION TO APPROVE AWARDING MORGAN EXCAVATING LP THE CONTRACT FOR THE MILL AND FILL PAVEMENT ROAD PROGRAM IN THE AMOUNT NOT TO EXCEED $1,125,147.50"
-   },
-   {
-    "date": "2026-02-11",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "permit",
-    "action": "approved award to Morgan Excavating LP, not to exceed $1,125,147.50",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
-    "quote": "approve awarding Morgan Excavating LP the contract for the Mill and Fill Pavement Road Program in the amount not to exceed $1,125,147.50."
-   },
-   {
-    "date": "2026-07-08",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "under_construction",
-    "action": "underway, about halfway through contract",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_07082026-934",
-    "quote": "Morgan Excavating is the mill-and-pave contractor this year, and they are about halfway through the contract."
-   }
-  ],
-  "score": -32,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+5 site work",
-   "-15 stage: under construction",
-   "-15 builder already named: Morgan Excavating LP"
   ]
  },
  {
@@ -51162,6 +51015,74 @@
   ]
  },
  {
+  "id": "959ce33ec0ad",
+  "keys": [
+   "45998684de46",
+   "959ce33ec0ad"
+  ],
+  "name": "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
+  "other_names": [
+   "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
+   "Youngblood Paving Contract B 2026 Pavement Maintenance Project"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Youngblood Paving",
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 38418.86,
+  "gc_relevant": false,
+  "first_seen": "2026-08-03",
+  "last_seen": "2026-08-03",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-03",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "approved Payment 2 and Final of $38,418.86 (Resolution #151-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
+    "quote": "APPROVE THE APPLICATION FOR PAYMENT 2 AND FINAL IN THE AMOUNT OF $38,418.86 TO YOUNGBLOOD PAVING FOR THE CONTRACT A 2026 PAVEMENT MAINTENANCE PROJECT"
+   },
+   {
+    "date": "2026-08-03",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "approved Payment 2 and Final of $17,892.48 (Resolution #152-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_08032026-547",
+    "quote": "APPROVE THE APPLICATION FOR PAYMENT 2 AND FINAL IN THE AMOUNT OF $17,892.48 TO YOUNGBLOOD PAVING FOR THE CONTRACT B 2026 PAVEMENT MAINTENANCE PROJECT"
+   }
+  ],
+  "score": -37,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-15 builder already named: Youngblood Paving"
+  ]
+ },
+ {
   "id": "3c982a97b445",
   "keys": [
    "3c982a97b445"
@@ -51273,6 +51194,99 @@
    "-20 utility work",
    "-15 builder already named: Bruce-Merrilee Electric Company",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "e8eef4c5b252",
+  "keys": [
+   "3f0c6094eb47",
+   "7350cbdcf434",
+   "a3681f56139b",
+   "e8eef4c5b252"
+  ],
+  "name": "2026 Paving Program",
+  "other_names": [
+   "2026 Paving Program",
+   "2026 Paving Program / Morgan Excavating mill-and-pave contract",
+   "Mill and Fill Pavement Road Program",
+   "Paving Program 2026 (Mill and Fill Pavement Road Program)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Morgan Excavating LP",
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 1125147.5,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-07-08",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "advertised for bid",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
+    "quote": "We'd like to start this program early. Vitali is taking the lead on designing the project this year."
+   },
+   {
+    "date": "2026-02-11",
+    "source": "South Fayette Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "motion to approve award to Morgan Excavating LP, not to exceed $1,125,147.50",
+    "next_date": "2026-02-11",
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_02112026-911",
+    "quote": "DISCUSS AND CONSIDER A MOTION TO APPROVE AWARDING MORGAN EXCAVATING LP THE CONTRACT FOR THE MILL AND FILL PAVEMENT ROAD PROGRAM IN THE AMOUNT NOT TO EXCEED $1,125,147.50"
+   },
+   {
+    "date": "2026-02-11",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "permit",
+    "action": "approved award to Morgan Excavating LP, not to exceed $1,125,147.50",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
+    "quote": "approve awarding Morgan Excavating LP the contract for the Mill and Fill Pavement Road Program in the amount not to exceed $1,125,147.50."
+   },
+   {
+    "date": "2026-07-08",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "underway, about halfway through contract",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_07082026-934",
+    "quote": "Morgan Excavating is the mill-and-pave contractor this year, and they are about halfway through the contract."
+   }
+  ],
+  "score": -52,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-20 one trade's work (roof, HVAC, paving): usually goes to a specialty contractor",
+   "-15 builder already named: Morgan Excavating LP"
   ]
  }
 ]

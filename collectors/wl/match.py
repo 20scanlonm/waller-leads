@@ -260,6 +260,11 @@ CHAINS = re.compile(r"\b(sheetz|wawa|getgo|costco|wegmans|meijer|walmart|target|
                     r"dunkin|seven brew|7 brew|scooter'?s|dutch bros|mcdonald'?s|chick-fil-a|taco bell|wendy'?s|"
                     r"burger king|chipotle|valvoline|caliber collision|dollar general|family dollar|tractor supply|"
                     r"cvs|walgreens|take 5|tidal wave|autozone|o'reilly|harbor freight|home depot|lowe'?s)\b", re.I)
+# One trade's work (a roof, a chiller, paving) usually goes straight to a specialty contractor, not a GC.
+SINGLE_TRADE = re.compile(r"\b(roof(ing)? (replacement|repairs?)|re-?roof|hvac|chillers?|boilers?|paving|parking lot|"
+                          r"sprinklers?|elevators?|window replacement|lighting upgrades?|fire alarm|generator)\b", re.I)
+GENERAL_WORK = re.compile(r"\b(addition|new (building|school|wing|facility)|entrance|classrooms?|wing|expansion|"
+                          r"renovations? (and|to the)|building renovation|reconfigur|land development|site plan|\bLDP\b)", re.I)
 PUBLIC_UTILITY = re.compile(r"\b(sewage|sewer|water authority|pump station|treatment plant|american water)\b", re.I)
 
 
@@ -305,6 +310,8 @@ def score(p: dict, today: date | None = None) -> dict:
     last_stage = next((t["stage"] for t in reversed(p["timeline"]) if t.get("stage") and t["stage"] != "other"), None)
     if last_stage in STAGE_POINTS:
         add(STAGE_POINTS[last_stage], f"stage: {last_stage.replace('_', ' ')}")
+    if SINGLE_TRADE.search(p["name"]) and not GENERAL_WORK.search(p["name"]):
+        add(-20, "one trade's work (roof, HVAC, paving): usually goes to a specialty contractor")
     if CHAINS.search(text):
         add(-20, "national chain (often brings its own builder)")
     if PUBLIC_UTILITY.search(text) or p["building_use"] == "utility":
