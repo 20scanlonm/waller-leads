@@ -1,0 +1,147 @@
+"""Run the collectors.
+
+    python -m wl.run                 # every active source
+    python -m wl.run --only cecil-twp
+    python -m wl.run --list-only     # find documents but don't download them
+
+For each source: load its page, list the documents on it, download the ones we haven't seen,
+save their text, and record how the source did (the health check). Writes:
+
+    data/items/<source>.jsonl    one line per document found, with its text file if downloaded
+    data/text/<source>/<id>.txt  the document's text
+    state/seen.json              which documents each source has already given us
+    state/health.json            how each source did on its last runs
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import traceback
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from .docs import download
+from .fetch import Blocked, Fetcher
+from .platforms import PLATFORMS
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = ROOT / "collectors" / "sources.yaml"
+DATA = ROOT / "data"
+STATE = ROOT / "state"
+EARLIEST = "2026-01-01"       # on a source's first run, download documents from this date on
+MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
+ALERT_AFTER_FAILURES = 2
+
+
+def load_json(path: Path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def save_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
+    page = fetcher.get(src["url"])
+    items = PLATFORMS[src["platform"]](src, page.text)
+    new = [it for it in items if it.id not in seen]
+    first_run = not seen
+    if first_run:
+        new = [it for it in new if not it.meeting_date or it.meeting_date >= EARLIEST[: len(it.meeting_date)]]
+    new.sort(key=lambda it: it.meeting_date or "", reverse=True)
+
+    out_file = DATA / "items" / f"{src['id']}.jsonl"
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    downloaded, scanned, failed = 0, 0, 0
+    with out_file.open("a") as out:
+        for it in new[:MAX_DOWNLOADS_PER_RUN]:
+            record = it.to_dict() | {"found_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                     "county": src.get("county"), "state": src.get("state"),
+                                     "source_name": src.get("name"), "source_kind": src.get("kind")}
+            if not list_only:
+                try:
+                    text, facts = download(fetcher, it.url)
+                    record["doc"] = facts
+                    if text:
+                        path = DATA / "text" / src["id"] / f"{it.id}.txt"
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_text(text)
+                        record["text_file"] = str(path.relative_to(ROOT))
+                    scanned += bool(facts.get("needs_ocr"))
+                    downloaded += 1
+                except Exception as err:  # one bad file shouldn't stop the source
+                    record["doc"] = {"error": f"{type(err).__name__}: {err}"}
+                    failed += 1
+            out.write(json.dumps(record) + "\n")
+            seen.add(it.id)
+    # Everything older than what we downloaded counts as seen, so it isn't fetched again.
+    for it in items:
+        if first_run and it.meeting_date and it.meeting_date < EARLIEST[: len(it.meeting_date)]:
+            seen.add(it.id)
+    return {"found": len(items), "new": len(new), "downloaded": downloaded,
+            "needs_ocr": scanned, "failed_downloads": failed}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", help="run one source by id")
+    ap.add_argument("--list-only", action="store_true")
+    args = ap.parse_args(argv)
+
+    sources = yaml.safe_load(SOURCES.read_text())["sources"]
+    sources = [s for s in sources if s.get("active", True) and (not args.only or s["id"] == args.only)]
+    seen_all: dict = load_json(STATE / "seen.json", {})
+    health: dict = load_json(STATE / "health.json", {})
+    fetcher = Fetcher()
+    lines = ["| Source | Found | New | Saved | Scanned (needs OCR) | Status |", "|---|---|---|---|---|---|"]
+    alerts = []
+
+    for src in sources:
+        sid = src["id"]
+        seen = set(seen_all.get(sid, []))
+        h = health.get(sid, {})
+        h["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        try:
+            result = run_source(src, fetcher, seen, args.list_only)
+            ok = result["found"] > 0
+            h.update(result, error=None)
+            status = "ok" if ok else "found nothing"
+        except Blocked:
+            ok, status = False, "robots.txt asks bots not to fetch this page"
+            h["error"] = status
+        except Exception as err:
+            ok, status = False, f"{type(err).__name__}: {err}"
+            h["error"] = status
+            traceback.print_exc()
+        h["failures_in_row"] = 0 if ok else h.get("failures_in_row", 0) + 1
+        if ok:
+            h["last_ok"] = h["last_run"]
+        if h["failures_in_row"] >= ALERT_AFTER_FAILURES:
+            alerts.append(f"- **{src['name']}** has failed {h['failures_in_row']} runs in a row: {status}")
+        health[sid] = h
+        seen_all[sid] = sorted(seen)
+        lines.append(f"| {src['name']} | {h.get('found', 0)} | {h.get('new', 0)} | {h.get('downloaded', 0)} "
+                     f"| {h.get('needs_ocr', 0)} | {status} |")
+
+    save_json(STATE / "seen.json", seen_all)
+    save_json(STATE / "health.json", health)
+    report = [f"## Collector run, {date.today().isoformat()}", "", *lines]
+    if alerts:
+        report += ["", "### Needs a look", *alerts]
+    text = "\n".join(report) + "\n"
+    print(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+            fh.write(text)
+    (STATE / "alerts.md").write_text("\n".join(alerts) + "\n" if alerts else "No alerts.\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,67 @@
+# Every public source the collectors check.
+#
+# To add a town, copy a block, change the id, name, county and url, and pick its platform:
+#   agenda_center  - towns and counties whose agenda page ends in /AgendaCenter (CivicPlus).
+#                    "boards" picks which boards to keep, by words in the board's name.
+#   linked_docs    - any page that links to agenda files. "link_text" and "link_href" pick
+#                    which links count; "skip_text" drops links such as meeting-date lists.
+#
+# Set "active: false" to pause a source without deleting it.
+
+sources:
+  - id: butler-county-planning
+    name: Butler County Planning Commission
+    county: Butler
+    state: PA
+    kind: county_plan_list
+    platform: agenda_center
+    url: https://butlercountypa.gov/AgendaCenter
+    boards: [planning]
+
+  - id: middlesex-twp-butler
+    name: Middlesex Township (Butler County)
+    county: Butler
+    state: PA
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.middlesextownship.org/AgendaCenter
+    boards: [planning, supervisors]
+
+  - id: cecil-twp
+    name: Cecil Township
+    county: Washington
+    state: PA
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.ceciltownship-pa.gov/AgendaCenter
+    boards: [planning, supervisors, zoning]
+
+  - id: morgantown-wv
+    name: City of Morgantown Planning Commission
+    county: Monongalia
+    state: WV
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.morgantownwv.gov/AgendaCenter
+    boards: [planning, zoning]
+
+  - id: beaver-county-planning
+    name: Beaver County Planning Commission
+    county: Beaver
+    state: PA
+    kind: county_plan_list
+    platform: linked_docs
+    url: https://beavercountypa.gov/departments/planning-commission/planning-redevelopment-board
+    link_text: "(meeting|agenda)"
+    link_href: "\\.pdf"
+    skip_text: "(dates|notice|template|application|map|plan$|presentation|dictionary|distribution|ordinance)"
+
+  - id: greene-county-planning
+    name: Greene County Planning Commission
+    county: Greene
+    state: PA
+    kind: county_plan_list
+    platform: linked_docs
+    url: https://greenecountypa.gov/Board-Planning-Commission-Board
+    link_text: "(agenda|minutes)"
+    link_href: "/resources/"
