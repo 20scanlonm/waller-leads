@@ -239,7 +239,9 @@ def main(argv: list[str] | None = None) -> int:
                     "doc_id": doc["id"], "source_id": doc["source_id"], "source_name": doc.get("source_name"),
                     "county": doc.get("county"), "state": doc.get("state"), "doc_url": doc["url"],
                     "doc_title": doc.get("title"), "doc_type": doc.get("doc_type"),
-                    "meeting_date": doc.get("meeting_date"), "model": MODEL, **m}) + "\n")
+                    # Pages with no meeting date (like Peters' Plans Under Review) use the day we found them.
+                    "meeting_date": doc.get("meeting_date") or (doc.get("found_at") or "")[:10] or None,
+                    "model": MODEL, **m}) + "\n")
         read[doc["id"]] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "mentions": len(mentions)}
         n_docs += 1
         n_mentions += len(mentions)

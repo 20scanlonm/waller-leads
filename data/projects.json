@@ -389,6 +389,110 @@
   ]
  },
  {
+  "id": "859bccbe3d01",
+  "name": "Porsche Dealership Land Development Plan",
+  "other_names": [
+   "Porsche Dealership Land Development Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "auto_dealer",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "will be reviewed by Planning Commission on 2026-11-12",
+    "next_date": "2026-11-12",
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Porsche Dealership Land Development Plan\nPorsche Land Development Plan (PDF)\nPorsche Architectural Drawings (PDF)\nPlan will be reviewed by Planning Commission on Thursday, November 12, 2026"
+   }
+  ],
+  "score": 75,
+  "fit": "Strong",
+  "reasons": [
+   "+30 auto dealer building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "51702cb94f76",
+  "name": "Smith Packett - East McMurray Assisted Living & Memory Care",
+  "other_names": [
+   "Smith Packett - East McMurray Assisted Living & Memory Care"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "East McMurray Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Smith Packett",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "senior_living",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "approved by Planning Commission on 2026-10-08",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Smith Packett - East McMurray Assisted Living & Memory Care\nProject Plans\nPlan was approved by Planning Commission on Thursday, October 8, 2026."
+   }
+  ],
+  "score": 75,
+  "fit": "Strong",
+  "reasons": [
+   "+30 senior living building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "257ed3f392a9",
   "name": "Additions and Alterations to Freeport Area High School",
   "other_names": [
@@ -1098,108 +1202,6 @@
   "fit": "Strong",
   "reasons": [
    "+30 college building",
-   "+30 new building",
-   "+5 stage: preliminary"
-  ]
- },
- {
-  "id": "859bccbe3d01",
-  "name": "Porsche Dealership Land Development Plan",
-  "other_names": [
-   "Porsche Dealership Land Development Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "auto_dealer",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "will be reviewed by Planning Commission on 2026-11-12",
-    "next_date": "2026-11-12",
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Porsche Dealership Land Development Plan\nPorsche Land Development Plan (PDF)\nPorsche Architectural Drawings (PDF)\nPlan will be reviewed by Planning Commission on Thursday, November 12, 2026"
-   }
-  ],
-  "score": 65,
-  "fit": "Strong",
-  "reasons": [
-   "+30 auto dealer building",
-   "+30 new building",
-   "+5 stage: preliminary"
-  ]
- },
- {
-  "id": "51702cb94f76",
-  "name": "Smith Packett - East McMurray Assisted Living & Memory Care",
-  "other_names": [
-   "Smith Packett - East McMurray Assisted Living & Memory Care"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "East McMurray Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Smith Packett",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "senior_living",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "approved by Planning Commission on 2026-10-08",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Smith Packett - East McMurray Assisted Living & Memory Care\nProject Plans\nPlan was approved by Planning Commission on Thursday, October 8, 2026."
-   }
-  ],
-  "score": 65,
-  "fit": "Strong",
-  "reasons": [
-   "+30 senior living building",
    "+30 new building",
    "+5 stage: preliminary"
   ]
@@ -2231,6 +2233,121 @@
   ]
  },
  {
+  "id": "b1a899848550",
+  "name": "Ridgefield Residential Land Development Plan (Preliminary)",
+  "other_names": [
+   "Ridgefield Residential Land Development Plan (Preliminary)"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "denied by Council on 2026-11-23",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Ridgefield Residential Land Development Plan (Preliminary)\nRidgefield Residential Land Development Plan (PDF)\nProject Narrative (PDF)\nPlan was denied by Council on November 23, 2026."
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+10 multifamily building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "dc5bc01b05df",
+  "name": "640 E. McMurray Multifamily Residence",
+  "other_names": [
+   "640 E. McMurray Multifamily Residence",
+   "640 E. McMurray Rd. Site Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "640 E. McMurray Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "denied by Planning Commission on 2025-10-09",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "640 E. McMurray Multifamily Residence\n640 E. McMurray Multifamily Residence - Land Development Plan (PDF)\nPlan was denied by Planning Commission on Thursday, October 9, 2025"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "denied by Planning Commission on 2025-07-10",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "640 E. McMurray Rd. Site Plan\n640 E. McMurray Rd. Site Plan dated June 9, 2025\n(PDF)\n640 E. McMurray Rd. Floor Plans dated August 24, 2023\n(PDF)\nPlan was denied by Planning Commission on July 10, 2025"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+10 multifamily building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "1cb0e20143ec",
   "name": "Bass Pro / TF South Fayette Developer's Agreement First Addendum",
   "other_names": [
@@ -2535,6 +2652,58 @@
    "+30 office building",
    "+15 rezoning",
    "+8 stage: rezoning"
+  ]
+ },
+ {
+  "id": "c36759410264",
+  "name": "Delallo LDP - 619 E. McMurray Road",
+  "other_names": [
+   "Delallo LDP - 619 E. McMurray Road"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "619 E. McMurray Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Delallo",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "approved by Planning Commission on 2026-10-08",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Delallo LDP - 619 E. McMurray Road\nProject Narrative\nProject Plans\nPlan was approved by Planning Commission on Thursday, October 8, 2026."
+   }
+  ],
+  "score": 53,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 unknown building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -3125,6 +3294,160 @@
   ]
  },
  {
+  "id": "116738cfba18",
+  "name": "4093 Washington Road Mixed Use Development - Land Development Plan",
+  "other_names": [
+   "4093 Washington Road Mixed Use Development - Land Development Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "4093 Washington Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "mixed_use",
+  "building_use": "mixed_use",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "final",
+    "action": "approved by Planning Commission on 2026-02-12",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "4093 Washington Road Mixed Use Development - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, February 12, 2026"
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 mixed use building",
+   "+8 mixed use",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "f76fcbf7331b",
+  "name": "Camden Village",
+  "other_names": [
+   "Camden Village"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "listed; no action stated",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Camden Village\nCamden Village Townhouse Land Development Plans\n(PDF)"
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+10 multifamily building",
+   "+30 new building",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "2af5e472db0f",
+  "name": "The Preserve at Peters Township Multifamily Apartments",
+  "other_names": [
+   "The Preserve at Peters Township Multifamily Apartments"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "listed as approved under name Waterdam Galley Multifamily Apartments; no action stated",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "The Preserve at Peters Township Multifamily Apartments\nApproved as Waterdam Galley Multifamily Apartments\nWaterdam Galley Multifamily - 2023.5.23 Land Development Plan"
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+10 multifamily building",
+   "+30 new building",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "e22137952401",
   "name": "South Fayette Township School District new bus garage",
   "other_names": [
@@ -3296,6 +3619,57 @@
    "+20 restaurant building",
    "+12 change of use",
    "+6 stage: variance",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "ae14f12cae9d",
+  "name": "Spitzer Acura LDP",
+  "other_names": [
+   "Spitzer Acura LDP"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "auto_dealer",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "time extension approved to allow applicant to revise plans; to be considered at a later date",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Time Extension requested by applicant on November 12, 2026 was approved to provide time to for applicant to revise plans; will be considered at a later date."
+   }
+  ],
+  "score": 48,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 auto dealer building",
+   "+8 other",
    "+10 active in the last 4 months"
   ]
  },
@@ -3792,119 +4166,6 @@
    "+12 commercial subdivision",
    "+10 church, school or nonprofit owner (Waller's niche)",
    "+8 stage: sketch"
-  ]
- },
- {
-  "id": "b1a899848550",
-  "name": "Ridgefield Residential Land Development Plan (Preliminary)",
-  "other_names": [
-   "Ridgefield Residential Land Development Plan (Preliminary)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "multifamily",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "denied by Council on 2026-11-23",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Ridgefield Residential Land Development Plan (Preliminary)\nRidgefield Residential Land Development Plan (PDF)\nProject Narrative (PDF)\nPlan was denied by Council on November 23, 2026."
-   }
-  ],
-  "score": 45,
-  "fit": "Maybe",
-  "reasons": [
-   "+10 multifamily building",
-   "+30 new building",
-   "+5 stage: preliminary"
-  ]
- },
- {
-  "id": "dc5bc01b05df",
-  "name": "640 E. McMurray Multifamily Residence",
-  "other_names": [
-   "640 E. McMurray Multifamily Residence",
-   "640 E. McMurray Rd. Site Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "640 E. McMurray Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "multifamily",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "denied by Planning Commission on 2025-10-09",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "640 E. McMurray Multifamily Residence\n640 E. McMurray Multifamily Residence - Land Development Plan (PDF)\nPlan was denied by Planning Commission on Thursday, October 9, 2025"
-   },
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "denied by Planning Commission on 2025-07-10",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "640 E. McMurray Rd. Site Plan\n640 E. McMurray Rd. Site Plan dated June 9, 2025\n(PDF)\n640 E. McMurray Rd. Floor Plans dated August 24, 2023\n(PDF)\nPlan was denied by Planning Commission on July 10, 2025"
-   }
-  ],
-  "score": 45,
-  "fit": "Maybe",
-  "reasons": [
-   "+10 multifamily building",
-   "+30 new building",
-   "+5 stage: preliminary"
   ]
  },
  {
@@ -4422,57 +4683,6 @@
   ]
  },
  {
-  "id": "c36759410264",
-  "name": "Delallo LDP - 619 E. McMurray Road",
-  "other_names": [
-   "Delallo LDP - 619 E. McMurray Road"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "619 E. McMurray Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Delallo",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "approved by Planning Commission on 2026-10-08",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Delallo LDP - 619 E. McMurray Road\nProject Narrative\nProject Plans\nPlan was approved by Planning Commission on Thursday, October 8, 2026."
-   }
-  ],
-  "score": 43,
-  "fit": "Maybe",
-  "reasons": [
-   "+8 unknown building",
-   "+30 new building",
-   "+5 stage: preliminary"
-  ]
- },
- {
   "id": "3a00e7fbe6a8",
   "name": "Hastings Masterplan Revisions (PP-01-2026)",
   "other_names": [
@@ -4703,6 +4913,58 @@
    "+5 site work",
    "+5 13.29 acres",
    "+2 stage: final"
+  ]
+ },
+ {
+  "id": "3626cb83a982",
+  "name": "Home Goods at McDowell Shops - Land Development Plan",
+  "other_names": [
+   "Home Goods at McDowell Shops - Land Development Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "retail",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "final",
+    "action": "approved by Planning Commission on 2026-02-12",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Home Goods at McDowell Shops - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, February 12, 2026"
+   }
+  ],
+  "score": 42,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 retail building",
+   "+10 renovation",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -5703,61 +5965,10 @@
   ]
  },
  {
-  "id": "116738cfba18",
-  "name": "4093 Washington Road Mixed Use Development - Land Development Plan",
+  "id": "bb4365bf8281",
+  "name": "Waterdam Plaza - Rite Aid Conversion",
   "other_names": [
-   "4093 Washington Road Mixed Use Development - Land Development Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "4093 Washington Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "mixed_use",
-  "building_use": "mixed_use",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "final",
-    "action": "approved by Planning Commission on 2026-02-12",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "4093 Washington Road Mixed Use Development - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, February 12, 2026"
-   }
-  ],
-  "score": 40,
-  "fit": "Maybe",
-  "reasons": [
-   "+30 mixed use building",
-   "+8 mixed use",
-   "+2 stage: final"
-  ]
- },
- {
-  "id": "f76fcbf7331b",
-  "name": "Camden Village",
-  "other_names": [
-   "Camden Village"
+   "Waterdam Plaza - Rite Aid Conversion"
   ],
   "county": "Washington",
   "state": "PA",
@@ -5770,15 +5981,15 @@
   "engineer": null,
   "architect": null,
   "contractor": null,
-  "work_type": "new_building",
-  "building_use": "multifamily",
+  "work_type": "renovation",
+  "building_use": "retail",
   "size_text": null,
   "building_sqft": null,
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -5786,28 +5997,29 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "other",
-    "action": "listed; no action stated",
+    "action": "approved by Planning Commission on 2025-09-11",
     "next_date": null,
     "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Camden Village\nCamden Village Townhouse Land Development Plans\n(PDF)"
+    "quote": "Waterdam Plaza - Rite Conversion (new submission)\nWaterdam Plaza - Rite Aid Conversion (PDF)\nPlan was approved by Planning Commission on September 11, 2025."
    }
   ],
   "score": 40,
   "fit": "Maybe",
   "reasons": [
-   "+10 multifamily building",
-   "+30 new building"
+   "+20 retail building",
+   "+10 renovation",
+   "+10 active in the last 4 months"
   ]
  },
  {
-  "id": "2af5e472db0f",
-  "name": "The Preserve at Peters Township Multifamily Apartments",
+  "id": "cc53f52606a1",
+  "name": "Coen Markets Revised Site Plan",
   "other_names": [
-   "The Preserve at Peters Township Multifamily Apartments"
+   "Coen Markets Revised Site Plan"
   ],
   "county": "Washington",
   "state": "PA",
@@ -5820,15 +6032,15 @@
   "engineer": null,
   "architect": null,
   "contractor": null,
-  "work_type": "new_building",
-  "building_use": "multifamily",
+  "work_type": "site_work",
+  "building_use": "retail",
   "size_text": null,
   "building_sqft": null,
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -5836,21 +6048,23 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
-    "stage": "other",
-    "action": "listed as approved under name Waterdam Galley Multifamily Apartments; no action stated",
+    "stage": "preliminary",
+    "action": "approved by Planning Commission on 2025-02-13",
     "next_date": null,
     "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "The Preserve at Peters Township Multifamily Apartments\nApproved as Waterdam Galley Multifamily Apartments\nWaterdam Galley Multifamily - 2023.5.23 Land Development Plan"
+    "quote": "Coen Markets Revised Site Plan\nPreliminary/Final Land Development Plan - Coen Markets dated June 20, 2024\n(PDF)\nPlan approved by Planning Commission on February 13, 2025."
    }
   ],
   "score": 40,
   "fit": "Maybe",
   "reasons": [
-   "+10 multifamily building",
-   "+30 new building"
+   "+20 retail building",
+   "+5 site work",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -6386,56 +6600,6 @@
   "fit": "Long shot",
   "reasons": [
    "+30 mixed use building",
-   "+8 other"
-  ]
- },
- {
-  "id": "ae14f12cae9d",
-  "name": "Spitzer Acura LDP",
-  "other_names": [
-   "Spitzer Acura LDP"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "auto_dealer",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "other",
-    "action": "time extension approved to allow applicant to revise plans; to be considered at a later date",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Time Extension requested by applicant on November 12, 2026 was approved to provide time to for applicant to revise plans; will be considered at a later date."
-   }
-  ],
-  "score": 38,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 auto dealer building",
    "+8 other"
   ]
  },
@@ -7975,57 +8139,6 @@
   ]
  },
  {
-  "id": "3626cb83a982",
-  "name": "Home Goods at McDowell Shops - Land Development Plan",
-  "other_names": [
-   "Home Goods at McDowell Shops - Land Development Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "retail",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "final",
-    "action": "approved by Planning Commission on 2026-02-12",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Home Goods at McDowell Shops - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, February 12, 2026"
-   }
-  ],
-  "score": 32,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 retail building",
-   "+10 renovation",
-   "+2 stage: final"
-  ]
- },
- {
   "id": "9ba98d9a7442",
   "name": "Application Z-08-2026 - 126 Sygan Road nail salon variance",
   "other_names": [
@@ -8945,107 +9058,6 @@
   ]
  },
  {
-  "id": "bb4365bf8281",
-  "name": "Waterdam Plaza - Rite Aid Conversion",
-  "other_names": [
-   "Waterdam Plaza - Rite Aid Conversion"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "renovation",
-  "building_use": "retail",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "other",
-    "action": "approved by Planning Commission on 2025-09-11",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Waterdam Plaza - Rite Conversion (new submission)\nWaterdam Plaza - Rite Aid Conversion (PDF)\nPlan was approved by Planning Commission on September 11, 2025."
-   }
-  ],
-  "score": 30,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 retail building",
-   "+10 renovation"
-  ]
- },
- {
-  "id": "cc53f52606a1",
-  "name": "Coen Markets Revised Site Plan",
-  "other_names": [
-   "Coen Markets Revised Site Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "retail",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "approved by Planning Commission on 2025-02-13",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Coen Markets Revised Site Plan\nPreliminary/Final Land Development Plan - Coen Markets dated June 20, 2024\n(PDF)\nPlan approved by Planning Commission on February 13, 2025."
-   }
-  ],
-  "score": 30,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 retail building",
-   "+5 site work",
-   "+5 stage: preliminary"
-  ]
- },
- {
   "id": "57252d60a81b",
   "name": "Municipal Building generator replacement",
   "other_names": [
@@ -9701,6 +9713,225 @@
    "+15 rezoning",
    "+8 stage: rezoning",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "03c2c5b70928",
+  "name": "3836 Washington Road, LLC Land Development Plan",
+  "other_names": [
+   "3836 Washington Road, LLC",
+   "3836 Washington Road, LLC Land Development Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "3836 Washington Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "3836 Washington Road, LLC",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-10",
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "preliminary",
+    "action": "will be reviewed by Planning Commission on 2026-12-10",
+    "next_date": "2026-12-10",
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "3836 Washington Road, LLC Land Development Plan\n3836 Washington Road, LLC Land Development Plan (PDF)\nProject Narrative (PDF)\nPlan will be reviewed by Planning Commission on Thursday, December 10, 2026"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "approved by Planning Commission on 2026-03-12",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "3836 Washington Road, LLC\nNarrative\n(PDF)\nProject Plans\n(PDF)\nPlan was approved by Planning Commission on Thursday, March 12, 2026."
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+5 site work",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "39fe37d07c74",
+  "name": "Newcastle Final Plan",
+  "other_names": [
+   "Newcastle Final Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "final",
+    "action": "approved by Council on 2026-09-28",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Newcastle Final Plan\nNewcastle Final Plan\n(PDF)\nThis plan was approved by Council on Monday, September 28, 2026."
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "c2b4a0a7d017",
+  "name": "4100 Washington Road - Land Development Plan",
+  "other_names": [
+   "4100 Washington Road - Land Development Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "4100 Washington Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "final",
+    "action": "approved by Planning Commission on 2026-03-12",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "4100 Washington Road - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, March 12, 2026"
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "132f614dfe42",
+  "name": "Coughlin's Law South Hills",
+  "other_names": [
+   "Coughlin's Law South Hills"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "final",
+    "action": "approved by Planning Commission on 2025-11-13",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Coughlin's Law South Hills\nCoughlin's Law South Hills - Land Development Plan (PDF)\nPlan was approved by Planning Commission on Thursday, November 13, 2025"
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -10458,6 +10689,57 @@
    "+25 addition",
    "+6 stage: variance",
    "-15 builder already named: Grant Dovey",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "8d70e20398f2",
+  "name": "Turkeyfoot Road Development",
+  "other_names": [
+   "Turkeyfoot Road Development"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "Turkeyfoot Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "approved by Planning Commission on 2026-05-14",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "Turkeyfoot Road Development\nProject Plans\nPlan was approved by Planning Commission on Thursday, May 14, 2026"
+   }
+  ],
+  "score": 26,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
    "+10 active in the last 4 months"
   ]
  },
@@ -13048,221 +13330,6 @@
   ]
  },
  {
-  "id": "03c2c5b70928",
-  "name": "3836 Washington Road, LLC Land Development Plan",
-  "other_names": [
-   "3836 Washington Road, LLC",
-   "3836 Washington Road, LLC Land Development Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "3836 Washington Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "3836 Washington Road, LLC",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": "2026-12-10",
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "preliminary",
-    "action": "will be reviewed by Planning Commission on 2026-12-10",
-    "next_date": "2026-12-10",
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "3836 Washington Road, LLC Land Development Plan\n3836 Washington Road, LLC Land Development Plan (PDF)\nProject Narrative (PDF)\nPlan will be reviewed by Planning Commission on Thursday, December 10, 2026"
-   },
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "other",
-    "action": "approved by Planning Commission on 2026-03-12",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "3836 Washington Road, LLC\nNarrative\n(PDF)\nProject Plans\n(PDF)\nPlan was approved by Planning Commission on Thursday, March 12, 2026."
-   }
-  ],
-  "score": 18,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+5 site work",
-   "+5 stage: preliminary"
-  ]
- },
- {
-  "id": "39fe37d07c74",
-  "name": "Newcastle Final Plan",
-  "other_names": [
-   "Newcastle Final Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "final",
-    "action": "approved by Council on 2026-09-28",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Newcastle Final Plan\nNewcastle Final Plan\n(PDF)\nThis plan was approved by Council on Monday, September 28, 2026."
-   }
-  ],
-  "score": 18,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other",
-   "+2 stage: final"
-  ]
- },
- {
-  "id": "c2b4a0a7d017",
-  "name": "4100 Washington Road - Land Development Plan",
-  "other_names": [
-   "4100 Washington Road - Land Development Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "4100 Washington Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "final",
-    "action": "approved by Planning Commission on 2026-03-12",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "4100 Washington Road - Land Development Plan\nProject Plans (PDF)\nPlan was approved by Planning Commission on Thursday, March 12, 2026"
-   }
-  ],
-  "score": 18,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other",
-   "+2 stage: final"
-  ]
- },
- {
-  "id": "132f614dfe42",
-  "name": "Coughlin's Law South Hills",
-  "other_names": [
-   "Coughlin's Law South Hills"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "final",
-    "action": "approved by Planning Commission on 2025-11-13",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Coughlin's Law South Hills\nCoughlin's Law South Hills - Land Development Plan (PDF)\nPlan was approved by Planning Commission on Thursday, November 13, 2025"
-   }
-  ],
-  "score": 18,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other",
-   "+2 stage: final"
-  ]
- },
- {
   "id": "32ae06cbf692",
   "name": "SP-06-2025 Alpine Pointe Lot 4, Preliminary and Final Land Development Application, Parcel 482-G-3, Zoned B-1",
   "other_names": [
@@ -14228,56 +14295,6 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+25 addition",
    "+6 stage: variance"
-  ]
- },
- {
-  "id": "8d70e20398f2",
-  "name": "Turkeyfoot Road Development",
-  "other_names": [
-   "Turkeyfoot Road Development"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "Turkeyfoot Road",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "other",
-    "action": "approved by Planning Commission on 2026-05-14",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "Turkeyfoot Road Development\nProject Plans\nPlan was approved by Planning Commission on Thursday, May 14, 2026"
-   }
-  ],
-  "score": 16,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other"
   ]
  },
  {
@@ -34123,8 +34140,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": "2026-12-10",
   "sources": [
    "Peters Township Plans Under Review"
@@ -34132,7 +34149,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "other",
@@ -34173,8 +34190,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34182,7 +34199,7 @@
   "mention_count": 2,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34192,7 +34209,7 @@
     "quote": "Courtyards at Valley Brook Subdivision\nCourtyards at Valley Brook Subdivision Plan (PDF)\nPlan was approved by Council on November 23, 2026"
    },
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34232,8 +34249,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34241,7 +34258,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "other",
@@ -34281,8 +34298,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34290,7 +34307,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "other",
@@ -34330,8 +34347,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34339,7 +34356,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34379,8 +34396,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34388,7 +34405,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34428,8 +34445,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34437,7 +34454,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "other",
@@ -34477,8 +34494,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34486,7 +34503,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34526,8 +34543,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34535,7 +34552,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -34575,8 +34592,8 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": false,
-  "first_seen": null,
-  "last_seen": null,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
   "next_date": null,
   "sources": [
    "Peters Township Plans Under Review"
@@ -34584,7 +34601,7 @@
   "mention_count": 1,
   "timeline": [
    {
-    "date": null,
+    "date": "2026-12-10",
     "source": "Peters Township Plans Under Review",
     "doc_type": "notice",
     "stage": "final",
@@ -36754,6 +36771,57 @@
    "+8 unknown building",
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+5 site work"
+  ]
+ },
+ {
+  "id": "0ce536504dc7",
+  "name": "120 Druid Drive Co-located Wireless Communications Facility",
+  "other_names": [
+   "120 Druid Drive Co-located Wireless Communications Facility"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Peters Township",
+  "address": "120 Druid Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Peters Township Plans Under Review"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Peters Township Plans Under Review",
+    "doc_type": "notice",
+    "stage": "other",
+    "action": "listed; no action stated",
+    "next_date": null,
+    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+    "quote": "120 Druid Drive Co-located Wireless Communications Facility\nNarrative and Scope of Work\n(PDF)\nProject Plans"
+   }
+  ],
+  "score": -2,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other",
+   "-20 utility work",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -39018,56 +39086,6 @@
   "reasons": [
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+3 lot line revision"
-  ]
- },
- {
-  "id": "0ce536504dc7",
-  "name": "120 Druid Drive Co-located Wireless Communications Facility",
-  "other_names": [
-   "120 Druid Drive Co-located Wireless Communications Facility"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Peters Township",
-  "address": "120 Druid Drive",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "utility",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": null,
-  "last_seen": null,
-  "next_date": null,
-  "sources": [
-   "Peters Township Plans Under Review"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": null,
-    "source": "Peters Township Plans Under Review",
-    "doc_type": "notice",
-    "stage": "other",
-    "action": "listed; no action stated",
-    "next_date": null,
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "quote": "120 Druid Drive Co-located Wireless Communications Facility\nNarrative and Scope of Work\n(PDF)\nProject Plans"
-   }
-  ],
-  "score": -12,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other",
-   "-20 utility work"
   ]
  },
  {
