@@ -44,8 +44,8 @@ def main(argv: list[str] | None = None) -> int:
         if "html" in ctype:
             soup = BeautifulSoup(resp.text, "html.parser")
             links = [(" ".join(a.get_text(" ").split())[:70], a["href"]) for a in soup.find_all("a", href=True)]
-            print(f"{len(links)} links; first 60:")
-            for t, h in links[:60]:
+            print(f"{len(links)} links; first 400:")
+            for t, h in links[:400]:
                 print(f"  [{t}] {h}")
             for t in soup(["script", "style"]):
                 t.decompose()
