@@ -1,5 +1,63 @@
 [
  {
+  "id": "45714383c6be",
+  "keys": [
+   "45714383c6be"
+  ],
+  "name": "Mountainview Elementary School safe school entrance, roof, windows and foundation work",
+  "other_names": [
+   "Mountainview Elementary School safe school entrance, roof, windows and foundation work"
+  ],
+  "county": "Monongalia",
+  "state": "WV",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Monongalia County Schools",
+  "owner": "Monongalia County Schools",
+  "engineer": null,
+  "architect": "William Shriver Architects",
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": "93,786 sq. ft.",
+  "building_sqft": 93786,
+  "acres": 11.6,
+  "est_value_usd": 7168375,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-15",
+  "sources": [
+   "WV School Building Authority (funding meetings)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "WV School Building Authority (funding meetings)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
+    "next_date": "2026-12-15",
+    "url": "https://sba.wv.gov/media/298/download?inline",
+    "quote": "Monongalia County requests up to $4,301,025 in SBA funding for roof replacement, safe school addition/ renovations, foundation stabilization and window/door replacement at Mountainview Elementary School."
+   }
+  ],
+  "score": 90,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+15 93,786 sq ft",
+   "+5 11.6 acres",
+   "+10 $7.2M stated",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "315263cadc63",
   "keys": [
    "315263cadc63",
@@ -557,6 +615,62 @@
    "+30 senior living building",
    "+30 new building",
    "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "502b9ab326e8",
+  "keys": [
+   "502b9ab326e8"
+  ],
+  "name": "Brooke County Jefferson Intermediate School roof replacement",
+  "other_names": [
+   "Brooke County Jefferson Intermediate School roof replacement"
+  ],
+  "county": "Brooke",
+  "state": "WV",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Brooke County Schools",
+  "owner": "Brooke County Schools",
+  "engineer": "ZMM Architects & Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": "29,700 sq. ft.",
+  "building_sqft": 29700,
+  "acres": 1.5,
+  "est_value_usd": 509592,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-15",
+  "sources": [
+   "WV School Building Authority (funding meetings)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "WV School Building Authority (funding meetings)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
+    "next_date": "2026-12-15",
+    "url": "https://sba.wv.gov/media/298/download?inline",
+    "quote": "Brooke County requests up to $459,592 in SBA funding for roof replacement at Jefferson Intermediate."
+   }
+  ],
+  "score": 75,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+15 29,700 sq ft",
    "+10 active in the last 4 months"
   ]
  },
@@ -1973,6 +2087,61 @@
    "+20 recreation building",
    "+25 addition",
    "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "d0d53119d939",
+  "keys": [
+   "d0d53119d939"
+  ],
+  "name": "Weir High School and Weir Middle School HVAC chiller replacements",
+  "other_names": [
+   "Weir High School and Weir Middle School HVAC chiller replacements"
+  ],
+  "county": "Hancock",
+  "state": "WV",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Hancock County Schools",
+  "owner": "Hancock County Schools",
+  "engineer": "McKinley Architecture & Engineering",
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 1139366,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-15",
+  "sources": [
+   "WV School Building Authority (funding meetings)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "WV School Building Authority (funding meetings)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "NEEDs request under superintendent interview and evaluation; funding recommendation due December 15, 2026",
+    "next_date": "2026-12-15",
+    "url": "https://sba.wv.gov/media/298/download?inline",
+    "quote": "Hancock County requests up to $839,366 in SBA funding for HVAC chiller system replacements at Weir High School and Weir Middle School."
+   }
+  ],
+  "score": 60,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
    "+10 active in the last 4 months"
   ]
  },

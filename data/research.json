@@ -1915,6 +1915,73 @@
   "researched_at": "2026-12-10T19:49:21+00:00",
   "summary": "The owner is WVU Medicine (West Virginia University Health System), and the applicant on its behalf is Dee Angstadt, whose company and title the city agenda does not state. No civil engineer, architect, general contractor, or owner phone was found on any page I opened, so the next step is to call WVU Medicine's main line through wvumedicine.org and ask facilities or real estate who manages the sign project, and to ask the City of Morgantown Development Services office (304-284-7431) for the applicant's contact and the approved sign plans."
  },
+ "45714383c6be": {
+  "address": {
+   "source_url": "https://wvlegals.com/public-notice-25551/",
+   "street": "661 Greenbag Road, Morgantown, WV 26508"
+  },
+  "builder_already_chosen": false,
+  "cost_usd": 0.058,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Charleston, WV",
+    "name": "Williamson Shriver Architects, Inc.",
+    "phone": "(304) 345-1060",
+    "role": "architect",
+    "source_url": "https://wsarch.com/",
+    "website": "https://wsarch.com/"
+   }
+  ],
+  "keys": [
+   "45714383c6be"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-09-09",
+    "headline": "Mon County Schools presents proposals to relocate maintenance and transportation department facilities",
+    "url": "https://wajr.com/2026/09/09/mon-county-schools-presents-proposals-to-relocate-maintenance-and-transportation-department-facilities/",
+    "what_it_says": "The Board did not vote on a facilities priority list that included a new roof and safe school improvements for Mountainview Elementary; a vote was expected within months."
+   },
+   {
+    "date": "2025-08-15",
+    "headline": "Advertisement for bids: Safe School Entrance and Addition at Mountainview Elementary School (Williamson Shriver Architects Project 2023-008)",
+    "url": "https://wvlegals.com/public-notice-25551/",
+    "what_it_says": "Bids were due September 16, 2025 at the Board office, with a mandatory general construction pre-bid at the school on August 26, 2025; no award is stated in this notice."
+   }
+  ],
+  "owner": {
+   "kind": "school",
+   "mailing_address": "1751 Earl L. Core Road, Morgantown, WV 26505",
+   "name": "Monongalia County Board of Education (Monongalia County Schools)",
+   "phone": "304-291-9210",
+   "source_url": "https://www.boe.mono.k12.wv.us/page/contact-human-resources/",
+   "website": "https://www.boe.mono.k12.wv.us/"
+  },
+  "people": [
+   {
+    "name": "Dr. Eddie R. Campbell, Jr.",
+    "organization": "Monongalia County Schools",
+    "role": "owner",
+    "source_url": "https://www.boe.mono.k12.wv.us/page/superintendent/",
+    "title": "Superintendent of Monongalia County Schools"
+   },
+   {
+    "name": "Donna Talerico",
+    "organization": "Monongalia County Schools",
+    "role": "owner",
+    "source_url": "https://www.boe.mono.k12.wv.us/article/2826694",
+    "title": "Deputy Superintendent (a Sept. 2026 WAJR article calls her superintendent; the district's April and August 2026 pages still list Campbell as superintendent)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "45714383c6be",
+  "project_name": "Mountainview Elementary School safe school entrance, roof, windows and foundation work",
+  "researched_at": "2026-12-10T21:07:02+00:00",
+  "summary": "The owner is the Monongalia County Board of Education (Monongalia County Schools), 1751 Earl L. Core Road, Morgantown, WV 26505, phone 304-291-9210, with Superintendent Dr. Eddie R. Campbell, Jr. as the lead decision-maker (verify, since a Sept. 2026 article names Deputy Superintendent Donna Talerico as superintendent). The architect is Williamson Shriver Architects, Inc. (Charleston, (304) 345-1060, wsarch.com); to reach the district, call 304-291-9210 and ask for the superintendent's office or the facilities/maintenance staff, and call the architect about the project team and bid status."
+ },
  "475985cf7a93": {
   "address": null,
   "builder_already_chosen": null,
@@ -2027,6 +2094,59 @@
   "project_name": "VAR26-067 / Dennis / 1043 Ridgeway Ave",
   "researched_at": "2026-12-10T19:51:10+00:00",
   "summary": "The applicant is Dennis Vac of 1043 Ridgeway Ave, who appeared before the Morgantown Board of Zoning Appeals on August 19, 2026, and the board granted his rear-setback variance 3-0-0 to enclose the space under an existing deck as a garage; the pages name no owner website, phone, engineer, architect, or contractor. To reach him, start with the city Development Services Planning Division at 304.284.7431 (listed on the agenda) and ask for the VAR26-067 file, which should show the plans' preparer and any builder."
+ },
+ "502b9ab326e8": {
+  "address": {
+   "source_url": "https://www.bruinpride.net/o/bin/staff",
+   "street": "1098 Jefferson St, Follansbee, WV 26037"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.2087,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "name": "ZMM Architects & Engineers",
+    "role": "architect",
+    "source_url": "https://sba.wv.gov/media/298/download?inline",
+    "website": "https://zmm.com/"
+   }
+  ],
+  "keys": [
+   "502b9ab326e8"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "school",
+   "mailing_address": "1201 Pleasant Avenue, Wellsburg, WV 26070",
+   "name": "Brooke County Schools (Brooke County Board of Education)",
+   "phone": "(304) 737-3481",
+   "source_url": "https://www.brooke.k12.wv.us/",
+   "website": "https://www.brooke.k12.wv.us/"
+  },
+  "people": [
+   {
+    "name": "Dr. Jeffrey R. Crook",
+    "organization": "Brooke County Schools",
+    "phone": "(304) 737-3481",
+    "role": "other",
+    "source_url": "https://www.brooke.k12.wv.us/",
+    "title": "Superintendent"
+   },
+   {
+    "name": "Steve Mitchell",
+    "organization": "Brooke County Schools",
+    "role": "other",
+    "source_url": "https://sba.wv.gov/media/298/download?inline",
+    "title": "Director of buildings, grounds and maintenance (per 2023 Herald-Star article)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "502b9ab326e8",
+  "project_name": "Brooke County Jefferson Intermediate School roof replacement",
+  "researched_at": "2026-12-10T21:07:28+00:00",
+  "summary": ""
  },
  "51702cb94f76": {
   "address": {
@@ -4632,6 +4752,78 @@
   "project_name": "Application Z-05-2026",
   "researched_at": "2026-12-10T19:46:07+00:00",
   "summary": "The owner of record is Bursca Frontgate, LP, and the applicant is Brightside Commercial Real Estate, which is seeking a variance for a collision center at 3117 Washington Pike (parcel 322-P-13). I found no named decision-maker, civil engineer, architect, or general contractor for this application; to reach the owner, call the Bursca Frontgate number listed on MapQuest (unverified), ask for the principal, and request the application's narrative and site plan from South Fayette Township, and contact Brightside to identify its design team."
+ },
+ "d0d53119d939": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0346,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Wheeling, WV",
+    "name": "McKinley Architecture and Engineering",
+    "phone": "(304) 233-0140",
+    "role": "architect",
+    "source_url": "https://mckinleydelivers.com/news/mckinley-expands-footprint-with-new-home-office/",
+    "website": "http://www.McKinleyDelivers.com"
+   }
+  ],
+  "keys": [
+   "d0d53119d939"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-10",
+    "headline": "Hancock Schools seeking SBA support for Weir HVAC project",
+    "url": "https://www.weirtondailytimes.com/news/local-news/2026/10/hancock-schools-seeking-sba-support-for-weir-hvac-project/",
+    "what_it_says": "Superintendent Walter Saunders and Maintenance Director George McIntosh met with SBA representatives to request funding for the Weir Middle and Weir High chiller replacement project, which Saunders described as a chiller replacement project."
+   },
+   {
+    "date": "2026-07",
+    "headline": "Hancock County Schools gets SBA approval for HVAC improvements",
+    "url": "https://www.weirtondailytimes.com/news/community/2026/07/hancock-county-schools-gets-sba-approval-for-hvac-improvements/",
+    "what_it_says": "The district submitted a $999,996 proposal hoping to fund Weir High and Weir Middle along with Oak Glen; the SBA approved about $500,000 for Oak Glen only, and the Weir chillers remain unfunded in this report."
+   },
+   {
+    "date": "2026-06",
+    "headline": "State approves facilities plan update for Hancock County Schools",
+    "url": "https://www.heraldstaronline.com/news/local-news/2026/06/state-approves-facilities-plan-update-for-hancock-county-schools/",
+    "what_it_says": "The West Virginia Board of Education approved an amendment to the district's facilities plan to include HVAC replacements at Oak Glen High School and Weir Middle School, with Kasey Arnott named as Director of Facilities and Maintenance."
+   }
+  ],
+  "owner": {
+   "kind": "school",
+   "mailing_address": "P.O. Box 1300, New Cumberland, WV 26047",
+   "name": "Hancock County Schools (Hancock County Board of Education)",
+   "phone": "304-564-3411",
+   "source_url": "https://boe.hancock.k12.wv.us/staff/",
+   "website": "https://boe.hancock.k12.wv.us/"
+  },
+  "people": [
+   {
+    "email": "wsaunder@k12.wv.us",
+    "name": "Walter Saunders",
+    "organization": "Hancock County Schools",
+    "phone": "304-564-3411",
+    "role": "owner",
+    "source_url": "https://boe.hancock.k12.wv.us/staff/",
+    "title": "Superintendent"
+   },
+   {
+    "name": "Kasey Arnott",
+    "organization": "Hancock County Schools",
+    "role": "owner",
+    "source_url": "https://www.heraldstaronline.com/news/local-news/2026/06/state-approves-facilities-plan-update-for-hancock-county-schools/",
+    "title": "Director of Facilities and Maintenance"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "d0d53119d939",
+  "project_name": "Weir High School and Weir Middle School HVAC chiller replacements",
+  "researched_at": "2026-12-10T21:07:28+00:00",
+  "summary": "Hancock County Schools (Board of Education, New Cumberland, WV; 304-564-3411) owns the Weir campus and is paying with SBA funds plus bond money; Superintendent Walter Saunders is the decision-maker, with Facilities/Maintenance Director Kasey Arnott on the project. McKinley Architecture and Engineering (Wheeling, (304) 233-0140) prepared the budget and conceptual plan, but I found no civil engineer, no named McKinley project manager, no general contractor selection, and no Weir street address or parcel in the pages I reviewed. Next step: call the district office and ask Saunders or Arnott for t"
  },
  "d2c761193a81": {
   "address": {
