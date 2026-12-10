@@ -1,4 +1,5 @@
-// Waller Leads front end: Today, All leads, and the lead card. Plain JavaScript, no build step.
+// Waller Leads front end. Plain JavaScript, no build step.
+// Today is one short list of things to do, each with one big button; finishing one goes straight to the next.
 
 const state = {
   me: null,
@@ -15,6 +16,8 @@ const state = {
   keyIndex: new Map(), // any mention key -> project id, so marks survive a project's id changing
   filters: loadFilters(),
   shown: 50,
+  extraLeads: 0, // "Show 3 more new leads" taps today
+  triage: null, // { id, step } while a new lead is being sorted
 };
 
 // ---------- Labels ----------
@@ -199,6 +202,7 @@ const marksFor = (id) => state.marks.get(id) || { notes: [] };
 function markTags(id) {
   const m = marksFor(id);
   const t = [];
+  if (m.pursue) t.push(`<span class="tag watch">Going after it</span>`);
   if (m.watching) t.push(`<span class="tag watch">Watching</span>`);
   if (m.knew) t.push(m.knew.value === "New to us" ? `<span class="tag knew">New to Waller</span>` : `<span class="tag knew">Knew via ${esc(m.knew.value || "other")}</span>`);
   if (m.not_for_us) t.push(`<span class="tag no">Not for us${m.not_for_us.value ? ": " + esc(m.not_for_us.value) : ""}</span>`);
@@ -214,76 +218,808 @@ function markTags(id) {
 
 function row(p, side) {
   const m = marksFor(p.id);
-  const kind = [workLabel(p.work_type), useLabel(p.building_use)].filter((x) => x !== "Not sure yet").join(" · ");
   return `<a class="row${m.not_for_us ? " dim" : ""}" href="#/p/${esc(p.id)}">
-    <div class="score ${fitClass(p.fit)}"><b>${p.score}</b><span>${esc(p.fit)}</span></div>
+    <div class="fitword ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>
     <div>
       <div class="name">${esc(p.name)}</div>
-      <div class="meta">${esc(place(p))}${kind ? " · " + esc(kind) : ""}</div>
+      <div class="meta">${esc(place(p))}</div>
+      <div class="meta">${esc(whyLine(p))}</div>
       <div>${markTags(p.id)}</div>
     </div>
-    <div class="side">${side ?? (p.last_seen ? "Last seen " + fmtDate(p.last_seen) : "")}</div>
+    <div class="side">${side ?? ""}</div>
   </a>`;
 }
 
-// ---------- Today ----------
+// ---------- Plain words ----------
+
+const FIT_WORD = { Strong: "Great fit", Maybe: "Worth a look", "Long shot": "Long shot", Skip: "Skip" };
+const fitWord = (f) => FIT_WORD[f] || f || "";
+const NEW_LEADS_PER_DAY = 3;
+
+/** One line on why a lead matters: what it is, how big, and when it's next on an agenda. */
+function whyLine(p) {
+  const use = useLabel(p.building_use);
+  const what = [workLabel(p.work_type), use !== "Not sure yet" ? use.toLowerCase() : null].filter(Boolean).join(", ");
+  const size = p.est_value_usd ? `about ${money(p.est_value_usd)}` : p.building_sqft ? `${Number(p.building_sqft).toLocaleString()} sq ft` : null;
+  const today = todayStr();
+  const when = p.next_date && p.next_date >= today ? `on an agenda ${fmtDate(p.next_date)}` : p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : null;
+  return [what, size, when].filter(Boolean).join(" · ");
+}
+
+/** The newest thing a meeting record actually said about the project. */
+function latestQuote(p) {
+  const t = [...(p.timeline || [])].filter((x) => x.quote || x.action).sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+  if (!t) return null;
+  // A short quote (often just the agenda line) says less than the meeting's own summary; use whichever says more.
+  const quote = String(t.quote || "").trim();
+  const action = String(t.action || "").trim();
+  let q = (quote.length >= 80 || quote.length >= action.length ? quote : action).replace(/\s+/g, " ").trim();
+  if (q.length > 320) q = q.slice(0, 317).replace(/\s+\S*$/, "") + "…";
+  return { quote: q, source: t.source, date: t.date, url: t.url, doc: DOC_LABEL[t.doc_type] || "Document" };
+}
+
+const ROLE_RANK = { owner: 0, developer: 1, applicant: 1, architect: 2, civil_engineer: 3, builder: 9 };
+/** Who to write to first: someone on the owner's side with an email, then the architect or engineer, then anyone we can call or mail. */
+function bestContact(p) {
+  // Only someone we can actually reach: an email, a phone or a mailing address.
+  const cs = contactsFor(p).filter((c) => c.role !== "builder" && (c.email || c.phone || c.address));
+  const reach = (c) => (c.email ? 0 : c.phone ? 1 : c.address ? 2 : 3);
+  return [...cs].sort((a, b) => reach(a) - reach(b) || (ROLE_RANK[a.role] ?? 5) - (ROLE_RANK[b.role] ?? 5))[0] || null;
+}
+const firstName = (n) => String(n || "").split(/\s+/)[0];
+const projOf = (id) => state.byId.get(state.keyIndex.get(id) || id);
+const leadName = (id) => projOf(id)?.name || "a lead";
+const planById = (id) => state.out.plans.find((x) => x.id === Number(id));
+const isOutlook = () => !!state.out.mailbox_connected;
+
+// ---------- Toast (with Undo) ----------
+
+let toastTimer = null;
+function toast(text, undo) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    document.body.appendChild(el);
+  }
+  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button class="btn" id="toastUndo">Undo</button>` : ""}<button class="x" id="toastX" aria-label="Close">×</button>`;
+  el.className = "show";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.className = ""), undo ? 20000 : 6000);
+  document.getElementById("toastX").onclick = () => (el.className = "");
+  if (undo) document.getElementById("toastUndo").onclick = async () => {
+    el.className = "";
+    try {
+      await undo();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+}
+
+// ---------- The Today list ----------
+
+function triagedToday() {
+  const since = new Date(Date.now() - 86400000).toISOString();
+  return state.marksRaw.filter((r) => (r.kind === "pursue" || r.kind === "not_for_us") && r.at >= since).length;
+}
+function untriaged() {
+  const today = todayStr();
+  const soon = addDays(today, 21);
+  return state.projects
+    .filter((p) => (p.fit === "Strong" || p.fit === "Maybe") && !marksFor(p.id).pursue && !marksFor(p.id).not_for_us)
+    .sort((a, b) => {
+      const sa = a.next_date && a.next_date >= today && a.next_date <= soon ? 0 : 1;
+      const sb = b.next_date && b.next_date >= today && b.next_date <= soon ? 0 : 1;
+      return sa - sb || b.score - a.score;
+    });
+}
+const openSteps = () => (state.out.steps || []).filter((s) => s.status === "open");
+/** A plan that's live but has nothing planned: no open step, no email on its way, no reply waiting. */
+function stuckPlans() {
+  const busy = new Set([
+    ...openSteps().map((s) => s.plan_id),
+    ...state.out.messages.filter((m) => ["scheduled", "waiting", "queued"].includes(m.status)).map((m) => m.plan_id),
+    ...(state.out.replies || []).filter((r) => r.status === "new").map((r) => r.plan_id),
+  ]);
+  return state.out.plans.filter((x) => x.status === "active" && !busy.has(x.id));
+}
+
+/** Everything to do, in one list: replies, this week's meetings, emails, due steps, stuck leads, then a few new leads. */
+function buildQueue() {
+  const today = state.out.today || todayStr();
+  const items = [];
+  const contactName = (planId, fallback) => planById(planId)?.contact.name || fallback || "them";
+  for (const r of (state.out.replies || []).filter((x) => x.status === "new"))
+    items.push({ key: "reply:" + r.id, type: "Reply", href: "#/reply/" + r.id, title: `${contactName(r.plan_id, r.from_addr)} wrote back`, sub: leadName(r.project_id), why: r.summary, btn: "Read it", order: 0 });
+  for (const st of openSteps().filter((s) => s.kind === "meeting" && s.due >= today && s.due <= addDays(today, 7)))
+    items.push({ key: "step:" + st.id, type: "Public meeting", href: "#/step/" + st.id, title: leadName(st.project_id), why: `On the agenda ${fmtDate(st.due)}${st.due === today ? " (today)" : ""}. Go and introduce Waller.`, btn: "Open", order: 1 });
+  for (const pl of state.out.plans.filter((x) => x.status === "draft"))
+    items.push({ key: "plan:" + pl.id, type: pl.contact.email ? "Email to look over" : "Plan to look over", href: "#/review/" + pl.id, title: `${pl.contact.email ? "Email to" : pl.contact.phone ? "Call" : "Letter to"} ${pl.contact.name}`, sub: leadName(pl.project_id), why: pl.draft.angle, btn: "Look it over", order: 2 });
+  for (const m of state.out.messages.filter((x) => x.status === "waiting"))
+    items.push({ key: "msg:" + m.id, type: m.kind === "first" ? "Email to send" : "Follow-up", href: "#/msg/" + m.id, title: `${m.kind === "first" ? "Email" : "Follow-up"} to ${contactName(m.plan_id, m.to_email)}`, sub: leadName(m.project_id), why: m.kind === "first" ? "Approved but not sent yet." : "No answer in a week. A short nudge is ready.", btn: "Look it over", order: 2 });
+  for (const st of openSteps().filter((s) => s.kind !== "meeting" && s.due <= today).sort((a, b) => a.due.localeCompare(b.due))) {
+    const c = planById(st.plan_id)?.contact || {};
+    const late = st.due < today ? ` (was due ${fmtDate(st.due)})` : "";
+    const t = { call: ["Call", `Call ${c.name}`, "Call"], letter: ["Letter", `Mail a letter to ${c.name}`, "Open"], check_in: ["Check in", `Check in on ${leadName(st.project_id)}`, "Update"] }[st.kind] || ["To do", leadName(st.project_id), "Open"];
+    items.push({ key: "step:" + st.id, type: t[0], href: "#/step/" + st.id, title: t[1], sub: st.kind === "check_in" ? c.name : leadName(st.project_id), why: st.why + late, btn: t[2], order: 3 });
+  }
+  for (const pl of stuckPlans())
+    items.push({ key: "stuck:" + pl.id, type: "Needs a next step", href: "#/stuck/" + pl.id, title: leadName(pl.project_id), sub: pl.contact.name, why: `Nothing is planned with ${firstName(pl.contact.name)} right now.`, btn: "Decide", order: 4 });
+  const room = Math.max(0, NEW_LEADS_PER_DAY + (state.extraLeads || 0) - triagedToday());
+  for (const p of untriaged().slice(0, room))
+    items.push({ key: "lead:" + p.id, type: "New lead", href: "#/p/" + p.id, title: p.name, sub: place(p), why: whyLine(p), btn: "Look at it", order: 5, fit: p.fit });
+  return items.sort((a, b) => a.order - b.order);
+}
+
+/** After finishing something, go straight to the next thing on the list (or the "done" screen). */
+async function next(doneKey) {
+  await loadOutreach();
+  const items = buildQueue().filter((x) => x.key !== doneKey);
+  const href = items[0]?.href || "#/";
+  if (location.hash === href) route();
+  else location.hash = href;
+}
+
+function queuedBanner() {
+  const q = state.out.messages.filter((m) => m.status === "queued");
+  if (!q.length) return "";
+  return q.map((m) => {
+    const mins = Math.max(0, Math.ceil((Date.parse(m.due_at) - Date.now()) / 60000));
+    return `<div class="banner">Email to ${esc(planById(m.plan_id)?.contact.name || m.to_email)} goes out ${mins ? `in ${mins} minute${mins === 1 ? "" : "s"}` : "now"}.${m.error ? ` <span class="err">Outlook said: ${esc(m.error)}</span>` : ""} ${state.me.can_edit ? `<button class="btn" data-undo="${m.id}">Undo</button>` : ""}</div>`;
+  }).join("");
+}
+function wireUndo(after) {
+  document.querySelectorAll("[data-undo]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      setOut(await api("/api/outreach/undo", { message_id: Number(b.dataset.undo) }));
+      toast("Stopped. It didn't go out.");
+      after();
+    } catch (e) {
+      toast(e.message);
+    }
+  }));
+}
 
 function renderToday() {
-  const today = todayStr();
-  const live = state.projects.filter((p) => p.fit !== "Skip" && !marksFor(p.id).not_for_us);
-  const upcoming = live
-    .filter((p) => p.next_date && p.next_date >= today && p.next_date <= addDays(today, 21) && p.fit !== "Long shot")
-    .sort((a, b) => a.next_date.localeCompare(b.next_date) || b.score - a.score);
-  const newOnes = live
-    .filter((p) => (p.fit === "Strong" || p.fit === "Maybe") && p.first_seen && p.first_seen >= addDays(today, -30))
-    .sort((a, b) => b.score - a.score);
-  const watching = state.projects.filter((p) => marksFor(p.id).watching).sort((a, b) => (b.last_seen || "").localeCompare(a.last_seen || ""));
-  const unanswered = live.filter((p) => p.fit === "Strong" && !marksFor(p.id).knew).sort((a, b) => b.score - a.score);
-  const strong = live.filter((p) => p.fit === "Strong").length;
-  const maybe = live.filter((p) => p.fit === "Maybe").length;
-
-  const list = (arr, side, emptyText, cap = 12) =>
-    arr.length
-      ? `<div class="rows">${arr.slice(0, cap).map((p) => row(p, side?.(p))).join("")}</div>${arr.length > cap ? `<p class="small muted">${arr.length - cap} more on <a href="#/board">All leads</a>.</p>` : ""}`
-      : `<div class="empty">${emptyText}</div>`;
-
+  const items = buildQueue();
+  const more = untriaged().length - items.filter((x) => x.type === "New lead").length;
+  const d = new Date();
   const updated = state.meta?.data_updated ? new Date(state.meta.data_updated) : null;
   main(`
-    <h1>Today</h1>
-    <p class="muted small">${updated ? `Leads last updated ${updated.toLocaleDateString(undefined, { month: "short", day: "numeric" })} at ${updated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. ` : ""}New meetings are collected every morning.</p>
-    <div class="cards3">
-      <a class="panel stat" href="#/board" data-preset="strong" style="text-decoration:none;color:inherit"><b>${strong}</b><span>Strong leads</span></a>
-      <a class="panel stat" href="#/board" data-preset="maybe" style="text-decoration:none;color:inherit"><b>${maybe}</b><span>Maybe leads</span></a>
-      <div class="panel stat"><b>${upcoming.length}</b><span>Meetings in the next 3 weeks</span></div>
-      <div class="panel stat"><b>${newOnes.length}</b><span>New in the last 30 days</span></div>
+    <div class="today-head">
+      <div><h1>Today</h1><div class="muted">${d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div></div>
+      ${items.length && state.me.can_edit ? `<a class="btn big primary start" href="${esc(items[0].href)}">Start</a>` : ""}
     </div>
-
-    ${(() => {
-      const w = state.out.messages.filter((m) => m.status === "waiting").length;
-      const d = state.out.plans.filter((x) => x.status === "draft").length;
-      return w || d ? `<div class="panel box" style="margin-top:14px"><b>Outreach waiting on you:</b> ${w} email${w === 1 ? "" : "s"} to send, ${d} draft${d === 1 ? "" : "s"} to approve. <a href="#/outreach">Open Outreach</a></div>` : "";
-    })()}
-    <h2>Coming up: meetings where these projects are on the agenda</h2>
-    <p class="small muted">A good time to call the owner or architect, or to show up and introduce Waller.</p>
-    ${list(upcoming, (p) => `<b>${fmtDate(p.next_date)}</b>${p.next_date === today ? " (today)" : ` · in ${daysBetween(today, p.next_date)} days`}`, "No Strong or Maybe projects have a meeting in the next three weeks.")}
-
-    <h2>New in the last 30 days</h2>
-    ${list(newOnes, (p) => "First seen " + fmtDate(p.first_seen), "No new Strong or Maybe projects in the last 30 days.")}
-
-    <h2>Strong leads nobody has checked yet</h2>
-    <p class="small muted">Open each one and answer "Did Waller already know about this?" That answer is how we prove this finds jobs earlier.</p>
-    ${list(unanswered, null, "Every Strong lead has been checked. Nice.", 8)}
-
-    <h2>Watching</h2>
-    ${list(watching, null, 'Nothing yet. Press "Watch this" on a lead to keep it here.')}
+    ${queuedBanner()}
+    ${items.length
+      ? `<p class="muted">${items.length} thing${items.length === 1 ? "" : "s"} to do. Start at the top; each one takes you to the next.</p>
+        <div class="queue">${items.map((x) => `
+          <a class="qcard" href="${esc(x.href)}">
+            <div class="qtype">${esc(x.type)}${x.fit ? ` · <span class="fitword ${fitClass(x.fit)}">${esc(fitWord(x.fit))}</span>` : ""}</div>
+            <div class="qtitle">${esc(x.title)}</div>
+            ${x.sub ? `<div class="qsub">${esc(x.sub)}</div>` : ""}
+            ${x.why ? `<div class="qwhy">${esc(x.why)}</div>` : ""}
+            <span class="btn big">${esc(x.btn)}</span>
+          </a>`).join("")}</div>`
+      : `<div class="done"><div class="check">✓</div><h2>You're done for today.</h2><p>New leads come in every morning.</p></div>`}
+    ${more > 0 && state.me.can_edit ? `<p class="center"><button class="btn" id="moreLeads">Show ${Math.min(3, more)} more new lead${Math.min(3, more) === 1 ? "" : "s"}</button> <span class="small muted">(${more} not looked at yet)</span></p>` : ""}
+    <p class="small muted center">${updated ? `Leads last updated ${updated.toLocaleDateString(undefined, { month: "short", day: "numeric" })} at ${updated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. ` : ""}<a href="#/board">See all leads</a></p>
   `);
-  document.querySelectorAll("[data-preset]").forEach((a) =>
-    a.addEventListener("click", () => {
-      state.filters.fits = a.dataset.preset === "strong" ? ["Strong"] : ["Maybe"];
-      state.filters.onlyWatch = false;
-      saveFilters();
-    }),
-  );
+  document.getElementById("moreLeads")?.addEventListener("click", () => {
+    state.extraLeads = (state.extraLeads || 0) + 3;
+    renderToday();
+  });
+  wireUndo(renderToday);
+}
+
+// ---------- Marks, from any page ----------
+
+async function mark(p, kind, value = "", detail = "") {
+  const also_ids = (p.keys || []).filter((k) => k !== p.id);
+  const { marks } = await api("/api/marks", { project_id: p.id, also_ids, kind, value, detail });
+  const mine = new Set([p.id, ...(p.keys || [])]);
+  const changed = new Set(marks.map((r) => r.project_id));
+  setMarks([...state.marksRaw.filter((r) => !mine.has(r.project_id) && !changed.has(r.project_id)), ...marks]);
+}
+async function unmark(p, row) {
+  const { marks } = await api("/api/marks/remove", { id: row.id });
+  const changed = new Set([p.id, ...(p.keys || []), ...marks.map((r) => r.project_id)]);
+  setMarks([...state.marksRaw.filter((r) => !changed.has(r.project_id)), ...marks]);
+}
+
+// ---------- Lead page ----------
+
+const STAGES = [["meeting_set", "Meeting set"], ["bid_invite", "Invited to bid"], ["bid_submitted", "Bid is in"], ["won", "Won it"], ["lost", "Lost it"]];
+function stageOf(planIds) {
+  const order = STAGES.map((x) => x[0]);
+  let best = -1;
+  for (const e of state.out.events) if (planIds.includes(e.plan_id)) best = Math.max(best, order.indexOf(e.kind));
+  return best >= 0 ? order[best] : null;
+}
+
+/** The one thing to do next on a lead someone is chasing. */
+function nextForLead(p) {
+  const plans = plansFor(p);
+  const ids = plans.map((x) => x.id);
+  const draft = plans.find((x) => x.status === "draft");
+  if (draft) return { label: `Look over the ${draft.contact.email ? "email" : "plan"} for ${firstName(draft.contact.name)}`, href: "#/review/" + draft.id };
+  const reply = (state.out.replies || []).find((r) => r.status === "new" && ids.includes(r.plan_id));
+  if (reply) return { label: "Read their reply", href: "#/reply/" + reply.id };
+  const queued = state.out.messages.find((m) => m.status === "queued" && ids.includes(m.plan_id));
+  if (queued) return { text: `The email to ${planById(queued.plan_id)?.contact.name} is about to go out.` };
+  const waiting = state.out.messages.find((m) => m.status === "waiting" && ids.includes(m.plan_id));
+  if (waiting) return { label: waiting.kind === "first" ? "Send the email" : "Send the follow-up", href: "#/msg/" + waiting.id };
+  const st = openSteps().filter((s) => ids.includes(s.plan_id)).sort((a, b) => a.due.localeCompare(b.due))[0];
+  if (st) {
+    const c = planById(st.plan_id)?.contact || {};
+    const what = { call: `Call ${c.name}`, letter: `Mail the letter to ${c.name}`, meeting: "Go to the public meeting", check_in: "Check in" }[st.kind] || "Next step";
+    return st.due <= todayStr() ? { label: what, href: "#/step/" + st.id } : { text: `Next: ${what}, ${fmtDate(st.due)}. It shows up on Today that day.`, href: "#/step/" + st.id, label2: "Do it now" };
+  }
+  const stuck = stuckPlans().find((x) => ids.includes(x.id));
+  if (stuck) return { label: "Decide the next step", href: "#/stuck/" + stuck.id };
+  if (plans.some((x) => x.status === "active" || x.status === "draft")) return null;
+  return { none: true };
+}
+
+function renderLead(id) {
+  const p = state.byId.get(id);
+  if (!p) return main(`<a class="back" href="#/">← Today</a><div class="empty">This project isn't in today's list. It may have been joined to another one.</div>`);
+  const m = marksFor(p.id);
+  const canEdit = state.me?.can_edit;
+  const q = latestQuote(p);
+  const c = bestContact(p);
+  const r = researchFor(p);
+  const flow = state.triage?.id === p.id ? state.triage.step : null;
+  const plans = plansFor(p);
+  const stage = stageOf(plans.map((x) => x.id));
+
+  let action = "";
+  if (!canEdit) action = "";
+  else if (flow === "knew") {
+    action = `<div class="ask"><div class="q">Had Waller already heard about this job?</div>
+      <div class="bigbtns">${state.me.knew_how.map((v) => `<button class="btn big ${v === "New to us" ? "primary" : ""}" data-knew="${esc(v)}">${esc(v === "New to us" ? "No, it's new to us" : v)}</button>`).join("")}</div>
+      <p class="small muted">This is how Mr. Waller will judge whether the app finds work earlier.</p></div>`;
+  } else if (flow === "why_no") {
+    action = `<div class="ask"><div class="q">Why isn't it for Waller?</div>
+      <div class="bigbtns">${state.me.not_for_us_why.map((v) => `<button class="btn big" data-no="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+      <p><button class="btn" id="cancelNo">Never mind</button></p></div>`;
+  } else if (flow === "writing") {
+    action = `<div class="ask"><div class="q">Writing an email to ${esc(c?.name || "them")}…</div><p class="muted">About 20 seconds.</p></div>`;
+  } else if (!m.pursue && !m.not_for_us) {
+    action = `<div class="ask"><div class="q">Worth going after?</div>
+      <div class="bigbtns two"><button class="btn big primary" id="go">Go after it</button><button class="btn big" id="nope">Not for us</button></div>
+      ${c ? `<p class="small muted">"Go after it" writes an email to ${esc(c.name)}${c.organization ? ` at ${esc(c.organization)}` : ""} for you to look over.</p>` : `<p class="small muted">No email, phone or address found for anyone on this one yet. "Go after it" keeps it on your list until research finds one.</p>`}
+      ${r?.builder_already_chosen ? `<p class="warn">A web page says a builder may already be picked. Worth a look before going after it.</p>` : ""}</div>`;
+  } else if (m.not_for_us) {
+    action = `<div class="ask quiet">Marked not for us${m.not_for_us.value ? ` (${esc(m.not_for_us.value.toLowerCase())})` : ""} by ${esc(m.not_for_us.by_name)}. <button class="btn" id="undoNo">Undo</button></div>`;
+  } else {
+    const n = nextForLead(p);
+    if (n?.none) {
+      action = `<div class="ask">${c ? `<div class="q">Write to ${esc(c.name)}?</div><button class="btn big primary" id="write">Write the email</button>` : `<div class="q">No one's named yet</div><p class="muted">Research runs every morning. When it finds the owner or architect, this lead comes back to Today.</p>`}</div>`;
+    } else if (n) {
+      action = `<div class="ask">${n.text ? `<p style="margin:0 0 8px">${esc(n.text)}</p>` : ""}${n.label ? `<a class="btn big primary" href="${esc(n.href)}">${esc(n.label)}</a>` : n.label2 ? `<a class="btn" href="${esc(n.href)}">${esc(n.label2)}</a>` : ""}</div>`;
+    }
+  }
+
+  const facts = [
+    ["Size", sizeText(p) || p.size_text || "Not known yet"],
+    ["Next on an agenda", p.next_date && p.next_date >= todayStr() ? fmtDate(p.next_date) : "Nothing scheduled"],
+    ["Best person to reach", c ? `${c.name}${c.title ? ", " + c.title : ""}${c.organization ? ", " + c.organization : ""}` : "Not found yet"],
+  ];
+
+  main(`
+    <a class="back" href="#/">← Today</a>
+    <div class="lead-top">
+      <div class="fitword big ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>
+      <h1>${esc(p.name)}</h1>
+      <div class="where">${esc(place(p))}</div>
+      <div class="why">${esc(whyLine(p))}</div>
+    </div>
+    ${q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")} · <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">see the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>` : ""}
+    <dl class="facts big">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    ${action}
+    <div class="err" id="err"></div>
+    ${canEdit && plans.length && m.pursue ? `<div class="stage"><div class="small muted">Where it stands</div><div class="btns">${STAGES.map(([k, v]) => `<button class="btn ${stage === k ? "on" : ""}" data-stage="${k}">${esc(v)}</button>`).join("")}</div></div>` : ""}
+
+    <details class="more" ${state.openMore ? "open" : ""}>
+      <summary>More details</summary>
+      <div class="panel box"><h3>What we know</h3>
+        <dl class="facts">${[["Work", workLabel(p.work_type)], ["Building", useLabel(p.building_use)], ["Size", sizeText(p) || p.size_text], ["Address", p.address], ["County plan #", (p.county_plan_numbers || []).join(", ")], ["Parcel", (p.parcel_ids || []).join(", ")], ["First seen", fmtDate(p.first_seen)], ["Last seen", fmtDate(p.last_seen)], ["Found in", (p.sources || []).join("; ")]].filter((x) => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        ${(p.other_names || []).length ? `<p class="small muted">Also called: ${esc(p.other_names.slice(0, 6).join("; "))}</p>` : ""}</div>
+      <div class="panel box"><h3>Who's behind it</h3>${whoPanel(p)}</div>
+      ${outreachHistory(p)}
+      <div class="panel box"><h3>Every time it came up</h3>
+        <ul class="timeline">${[...(p.timeline || [])].sort((a, b) => (b.date || "").localeCompare(a.date || "")).map((t) => `
+          <li><div class="when">${esc(fmtDate(t.date) || "Date unknown")} · ${esc(STAGE_LABEL[t.stage] || "Mentioned")}</div>
+            <div class="src">${esc(t.source)} · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(DOC_LABEL[t.doc_type] || "Document")}</a></div>
+            ${t.action ? `<div>${esc(t.action)}</div>` : ""}${t.quote ? `<blockquote>${esc(t.quote)}</blockquote>` : ""}</li>`).join("")}</ul></div>
+      <div class="panel box"><h3>Why it's "${esc(fitWord(p.fit))}" (score ${p.score})</h3>
+        <ul class="reasons">${(p.reasons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="small muted">Great fit is 60 or more. Worth a look is 40 to 59. Houses are always Skip.</p></div>
+      ${canEdit ? `<div class="panel box"><h3>Had Waller already heard about it?</h3>
+        <div class="btns">${state.me.knew_how.map((v) => `<button class="btn ${m.knew?.value === v ? "on" : ""}" data-knew2="${esc(v)}">${esc(v === "New to us" ? "No, new to us" : v)}</button>`).join("")}</div>
+        ${m.knew ? `<p class="small muted">Answered by ${esc(m.knew.by_name)} on ${esc(fmtDate(m.knew.at))}.</p>` : ""}</div>` : ""}
+      <div class="panel box"><h3>Notes</h3>
+        ${canEdit ? `<textarea id="note" placeholder="Who you talked to, what they said"></textarea><div class="btns" style="margin-top:6px"><button class="btn" id="addNote">Add note</button></div>` : ""}
+        <ul class="notes">${m.notes.slice().reverse().map((n) => `<li><b>${esc(n.by_name)}</b> · ${esc(fmtDate(n.at))}<br>${esc(n.detail)}${canEdit ? ` <a href="#" data-del="${n.id}" class="small">remove</a>` : ""}</li>`).join("")}</ul></div>
+      ${canEdit ? `<div class="panel box"><h3>Same job as another lead?</h3>
+        ${(p.merged || []).length ? `<p class="small">Joined here: ${p.merged.map((x) => `${esc(x.name)} <a href="#" data-unmerge="${esc(x.id)}" class="small">undo</a>`).join("; ")}</p>` : ""}
+        <input id="sameq" class="inp" placeholder="Type part of the other lead's name"><div id="samehits" class="btns col"></div></div>` : ""}
+      ${canEdit && m.pursue ? `<p><button class="btn" id="stopChasing">Stop going after this lead</button></p>` : ""}
+    </details>
+  `);
+
+  const err = document.getElementById("err");
+  const guard = (f) => async (...a) => {
+    err.textContent = "";
+    try {
+      await f(...a);
+    } catch (e) {
+      err.textContent = e.message;
+      state.triage = null;
+    }
+  };
+  document.querySelector("details.more")?.addEventListener("toggle", (e) => (state.openMore = e.target.open));
+
+  // Go after it -> had we heard of it? -> write the email -> look it over.
+  const startWriting = async () => {
+    const contact = bestContact(p);
+    if (!contact) {
+      state.triage = null;
+      toast("On your list. It comes back to Today when research names someone.");
+      return next("lead:" + p.id);
+    }
+    state.triage = { id: p.id, step: "writing" };
+    renderLead(p.id);
+    try {
+      setOut(await api("/api/outreach/draft", { project_id: p.id, contact }));
+    } finally {
+      state.triage = null;
+    }
+    const pl = plansFor(p).filter((x) => x.status === "draft").sort((a, b) => b.id - a.id)[0];
+    location.hash = pl ? "#/review/" + pl.id : "#/p/" + p.id;
+  };
+  document.getElementById("go")?.addEventListener("click", guard(async () => {
+    await mark(p, "pursue");
+    if (m.knew) return startWriting();
+    state.triage = { id: p.id, step: "knew" };
+    renderLead(p.id);
+  }));
+  document.querySelectorAll("[data-knew]").forEach((b) => b.addEventListener("click", guard(async () => {
+    await mark(p, "knew", b.dataset.knew);
+    await startWriting().catch((e) => {
+      renderLead(p.id);
+      document.getElementById("err").textContent = e.message;
+    });
+  })));
+  document.getElementById("write")?.addEventListener("click", guard(startWriting));
+  document.getElementById("nope")?.addEventListener("click", () => {
+    state.triage = { id: p.id, step: "why_no" };
+    renderLead(p.id);
+  });
+  document.getElementById("cancelNo")?.addEventListener("click", () => {
+    state.triage = null;
+    renderLead(p.id);
+  });
+  document.querySelectorAll("[data-no]").forEach((b) => b.addEventListener("click", guard(async () => {
+    await mark(p, "not_for_us", b.dataset.no);
+    state.triage = null;
+    toast(`Marked not for us: ${b.dataset.no.toLowerCase()}.`, async () => {
+      const row = marksFor(p.id).not_for_us;
+      if (row) await unmark(p, row);
+      location.hash = "#/p/" + p.id;
+      route();
+    });
+    next("lead:" + p.id);
+  })));
+  document.getElementById("undoNo")?.addEventListener("click", guard(async () => {
+    await unmark(p, m.not_for_us);
+    renderLead(p.id);
+  }));
+  document.querySelectorAll("[data-knew2]").forEach((b) => b.addEventListener("click", guard(async () => {
+    if (m.knew?.value === b.dataset.knew2) await unmark(p, m.knew);
+    else await mark(p, "knew", b.dataset.knew2);
+    renderLead(p.id);
+  })));
+  document.querySelectorAll("[data-stage]").forEach((b) => b.addEventListener("click", guard(async () => {
+    const pl = plans.find((x) => x.status === "active") || plans[0];
+    setOut(await api("/api/outreach/outcome", { plan_id: pl.id, kind: b.dataset.stage, note: "" }));
+    toast(`Logged: ${b.textContent}.`);
+    renderLead(p.id);
+  })));
+  document.getElementById("stopChasing")?.addEventListener("click", guard(async () => {
+    for (const pl of plans.filter((x) => x.status === "active" || x.status === "draft")) setOut(await api("/api/outreach/stop", { plan_id: pl.id }));
+    if (m.pursue) await unmark(p, m.pursue);
+    toast("Stopped. It's off your list.");
+    renderLead(p.id);
+  }));
+  document.getElementById("addNote")?.addEventListener("click", guard(async () => {
+    const text = document.getElementById("note").value.trim();
+    if (!text) return;
+    await mark(p, "note", "", text);
+    renderLead(p.id);
+  }));
+  document.querySelectorAll("[data-del]").forEach((a) => a.addEventListener("click", guard(async (e) => {
+    e.preventDefault();
+    await unmark(p, m.notes.find((n) => n.id === Number(a.dataset.del)));
+    renderLead(p.id);
+  })));
+  document.querySelectorAll("[data-find]").forEach((b) => b.addEventListener("click", guard(async () => {
+    const x = r.people[Number(b.dataset.find)];
+    b.disabled = true;
+    b.textContent = "Looking…";
+    try {
+      const { lookup } = await api("/api/lookup", { project_id: p.id, name: x.name, organization: x.organization || r.owner?.name || "", domain: personDomain(r, x) || "" });
+      state.lookups = [...state.lookups.filter((l) => l.key !== lookup.key), lookup];
+    } finally {
+      renderLead(p.id);
+    }
+  })));
+  document.querySelectorAll("[data-write]").forEach((b) => b.addEventListener("click", guard(async () => {
+    const contact = contactsFor(p)[Number(b.dataset.write)];
+    b.disabled = true;
+    b.textContent = "Writing…";
+    setOut(await api("/api/outreach/draft", { project_id: p.id, contact }));
+    const pl = plansFor(p).filter((x) => x.status === "draft").sort((a, b2) => b2.id - a.id)[0];
+    if (!m.pursue) await mark(p, "pursue");
+    location.hash = "#/review/" + pl.id;
+  })));
+  const sameq = document.getElementById("sameq");
+  sameq?.addEventListener("input", () => {
+    const qq = sameq.value.trim().toLowerCase();
+    const hits = qq.length < 3 ? [] : state.projects
+      .filter((x) => x.id !== p.id && [x.name, ...(x.other_names || [])].join(" ").toLowerCase().includes(qq))
+      .sort((a, b) => (b.county === p.county) - (a.county === p.county) || b.score - a.score)
+      .slice(0, 6);
+    const box = document.getElementById("samehits");
+    box.innerHTML = hits.map((x) => `<button class="btn" data-same="${esc(x.id)}" style="text-align:left">${esc(x.name)} <span class="small muted">· ${esc(place(x))}</span></button>`).join("");
+    box.querySelectorAll("[data-same]").forEach((b) => b.addEventListener("click", guard(async () => {
+      await mark(p, "same_as", b.dataset.same);
+      toast("Joined into one lead.");
+      renderLead(state.keyIndex.get(p.id) || p.id);
+    })));
+  });
+  document.querySelectorAll("[data-unmerge]").forEach((a) => a.addEventListener("click", guard(async (e) => {
+    e.preventDefault();
+    const other = state.rawProjects.find((x) => x.id === a.dataset.unmerge);
+    const otherKeys = new Set([other.id, ...(other.keys || [])]);
+    const links = state.marksRaw.filter((x) => x.kind === "same_as" && (otherKeys.has(x.project_id) || otherKeys.has(x.value)));
+    for (const x of links) await api("/api/marks/remove", { id: x.id }).catch(() => null);
+    setMarks(state.marksRaw.filter((x) => !links.includes(x)));
+    renderLead(p.id);
+  })));
+}
+
+/** Inside "More details": who's been written to, what happened, and a way to write to someone else. */
+function outreachHistory(p) {
+  const plans = plansFor(p);
+  const taken = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
+  const all = contactsFor(p);
+  const others = all.map((c, i) => ({ c, i })).filter(({ c }) => !taken.has(c.name.toLowerCase())).slice(0, 8);
+  const STATUS = { draft: "Email written, not sent", active: "Going after it", done: "Finished", stopped: "Stopped" };
+  if (!plans.length && !others.length) return "";
+  return `<div class="panel box"><h3>Outreach</h3>
+    ${plans.map((pl) => {
+      const ev = state.out.events.filter((e) => e.plan_id === pl.id);
+      return `<div class="hist"><b>${esc(pl.contact.name)}</b> · ${esc(STATUS[pl.status] || pl.status)}${pl.status !== "draft" && pl.plays.includes("letter") ? ` · <a href="#/letter/${pl.id}" target="_blank">letter</a>` : ""}
+        ${ev.length ? `<ul class="notes">${ev.slice(0, 8).map((e) => `<li>${esc(EVENT_LABEL[e.kind] || e.kind)} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : ""}</div>`;
+    }).join("")}
+    ${state.me.can_edit && others.length ? `<div class="small muted" style="margin-top:8px">Write to someone else:</div><div class="btns">${others.map(({ c, i }) => `<button class="btn" data-write="${i}">${esc(c.name)}${c.email ? " ✉" : ""}${c.phone ? " ☎" : ""}</button>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+// ---------- Look over an email, then send ----------
+
+/** After an email is opened in the person's own mail app: did it go? */
+function askDidItSend(messageId, key) {
+  const box = document.getElementById("after");
+  box.innerHTML = `<div class="ask"><div class="q">Did it send?</div><div class="bigbtns two"><button class="btn big primary" id="yesSent">Yes, it's sent</button><button class="btn big" id="notYet">Not yet</button></div>
+    <p class="small muted">If your email app didn't open, copy the text above into a new email.</p></div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("yesSent").onclick = async () => {
+    setOut(await api("/api/outreach/sent", { message_id: messageId }));
+    toast("Logged as sent. A follow-up is set for a week from now.");
+    next(key);
+  };
+  document.getElementById("notYet").onclick = () => next(key);
+}
+
+function renderReview(id) {
+  const pl = planById(id);
+  if (!pl) return main(`<a class="back" href="#/">← Today</a><div class="empty">That email isn't here anymore.</div>`);
+  const p = projOf(pl.project_id);
+  if (pl.status !== "draft") return (location.hash = p ? "#/p/" + p.id : "#/");
+  const c = pl.contact;
+  const d = pl.draft;
+  const look = lookupFor(c.name);
+  const unverified = c.email && look?.found?.email === c.email && look.found.email_status && !/verified|valid/i.test(look.found.email_status);
+  const s = state.out.settings || {};
+  const from = state.out.mailbox?.email || s.sender_email || "your own email";
+  const after = [
+    c.email ? `A follow-up goes a week later if ${firstName(c.name)} doesn't answer. You'll look at it first.` : null,
+    c.phone ? `A reminder to call ${c.phone} ${c.email ? "in 3 days" : "today"}.` : null,
+    c.address && !c.email ? "A letter to print and mail." : null,
+    p?.next_date && p.next_date >= todayStr() && p.next_date <= addDays(todayStr(), 45) ? `A reminder about the public meeting on ${fmtDate(p.next_date)}.` : null,
+  ].filter(Boolean);
+  const canEdit = state.me.can_edit;
+  const send = c.email ? (isOutlook() ? "Send" : "Open in my email") : c.phone ? "OK, I'll call instead" : "OK, I'll mail a letter";
+  main(`
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
+    <h1>${c.email ? "Email to" : c.phone ? "Call" : "Letter to"} ${esc(c.name)}</h1>
+    <div class="muted">${esc([c.title, c.organization].filter(Boolean).join(", "))}</div>
+    <div class="checkbox-panel">
+      <div class="q">Check these before it goes</div>
+      <ul>
+        <li><b>To:</b> ${c.email ? `${esc(c.name)} &lt;${esc(c.email)}&gt;` : `${esc(c.name)} (no email address, so this one is a ${c.phone ? "phone call" : "letter"})`}${unverified ? ` <span class="warn">This address isn't verified.</span>` : ""}</li>
+        ${c.email ? `<li><b>From:</b> ${esc(from)}</li>` : ""}
+        ${c.email ? (d.checks || []).map((x) => `<li>${esc(x)}</li>`).join("") : ""}
+      </ul>
+      ${d.angle ? `<p class="small muted" style="margin:6px 0 0">Why ${esc(firstName(c.name))}: ${esc(d.angle)}</p>` : ""}
+    </div>
+    ${c.email ? `
+      <label class="lbl">Subject</label><input id="subj" class="inp big" value="${esc(d.email.subject)}" ${canEdit ? "" : "disabled"}>
+      <label class="lbl">Email <span class="small muted">(tap to change anything; your signature is added at the end)</span></label>
+      <textarea id="body" rows="11" ${canEdit ? "" : "disabled"}>${esc(d.email.body)}</textarea>
+      ${canEdit ? `<div class="btns rewrite"><span class="small muted">Make it:</span>${Object.entries({ shorter: "Shorter", friendlier: "Friendlier", direct: "More direct" }).map(([k, v]) => `<button class="btn" data-rw="${k}">${v}</button>`).join("")}</div>` : ""}`
+      : c.phone ? `<div class="panel box"><b>Open with:</b> ${esc(d.call.opener)}<p class="small" style="margin:6px 0 0"><b>Voicemail:</b> ${esc(d.call.voicemail)}</p></div>`
+      : `<div class="panel box"><pre class="msg">${esc(d.letter.body)}</pre></div>`}
+    ${canEdit ? `
+      <div class="bigbtns sendrow"><button class="btn big primary" id="send">${esc(send)}</button></div>
+      ${after.length ? `<p class="small muted">After this: ${after.map(esc).join(" ")}</p>` : ""}
+      ${c.email && isOutlook() ? `<p class="small muted">It waits ${state.out.hold_minutes || 10} minutes before it goes, so you can undo.</p>` : ""}
+      <div class="btns"><button class="btn" id="later">Not now</button><button class="btn" id="toss">Throw it away</button></div>` : ""}
+    <div id="after"></div>
+    <div class="err" id="err"></div>
+  `);
+  const err = document.getElementById("err");
+  const key = "plan:" + pl.id;
+  const vals = () => ({ subject: document.getElementById("subj")?.value ?? d.email.subject, body: document.getElementById("body")?.value ?? d.email.body });
+  const busy = (b, label) => { b.disabled = true; b.dataset.label = b.textContent; b.textContent = label; };
+  const free = (b) => { b.disabled = false; b.textContent = b.dataset.label; };
+  document.querySelectorAll("[data-rw]").forEach((b) => b.addEventListener("click", async () => {
+    err.textContent = "";
+    busy(b, "Rewriting…");
+    try {
+      setOut(await api("/api/outreach/rewrite", { plan_id: pl.id, how: b.dataset.rw, email: vals() }));
+      renderReview(pl.id);
+    } catch (e) {
+      err.textContent = e.message;
+      free(b);
+    }
+  }));
+  document.getElementById("send")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    err.textContent = "";
+    if (c.email && !vals().body.trim()) return (err.textContent = "The email is empty.");
+    busy(b, "Working…");
+    try {
+      const v = vals();
+      await api("/api/outreach/edit", { plan_id: pl.id, plays: pl.plays, draft: { email: v, follow_up: d.follow_up, letter: d.letter } });
+      setOut(await api("/api/outreach/approve", { plan_id: pl.id, send: true, next_date: p?.next_date || null }));
+      const msg = state.out.messages.find((m) => m.plan_id === pl.id && m.kind === "first");
+      if (!c.email) {
+        toast(c.phone ? `Added: call ${firstName(c.name)} today.` : "Added: print and mail the letter.");
+        return next(key);
+      }
+      if (msg?.status === "queued") {
+        toast(`Sending to ${firstName(c.name)} in ${state.out.hold_minutes || 10} minutes.`, async () => {
+          setOut(await api("/api/outreach/undo", { message_id: msg.id }));
+          location.hash = "#/review/" + pl.id;
+          route();
+        });
+        return next(key);
+      }
+      location.href = mailto(msg);
+      b.textContent = "Opened in your email";
+      askDidItSend(msg.id, key);
+    } catch (e) {
+      err.textContent = e.message;
+      free(b);
+    }
+  });
+  document.getElementById("later")?.addEventListener("click", () => {
+    toast("Saved. It stays on Today.");
+    next(key);
+  });
+  document.getElementById("toss")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    if (!b.dataset.sure) {
+      b.dataset.sure = "1";
+      b.textContent = "Throw it away? Tap again";
+      return;
+    }
+    setOut(await api("/api/outreach/stop", { plan_id: pl.id }));
+    toast("Thrown away.");
+    next(key);
+  });
+}
+
+/** A waiting email: a follow-up whose week is up, or a first email approved before Outlook was connected. */
+function renderMsg(id) {
+  const m = state.out.messages.find((x) => x.id === Number(id));
+  if (!m || m.status !== "waiting") return main(`<a class="back" href="#/">← Today</a><div class="empty">${m?.status === "queued" ? "That email is on its way." : m?.status === "sent" ? "That email already went out." : "That email isn't waiting anymore."}</div>`);
+  const pl = planById(m.plan_id);
+  const p = projOf(m.project_id);
+  const key = "msg:" + m.id;
+  main(`
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
+    <h1>${m.kind === "first" ? "Email" : "Follow-up"} to ${esc(pl?.contact.name || m.to_email)}</h1>
+    <p class="muted">${m.kind === "first" ? "This was approved but hasn't gone out yet." : `No answer to the first email in a week. Here's a short nudge on the same project.`}</p>
+    <div class="checkbox-panel"><ul><li><b>To:</b> ${esc(m.to_email)}</li><li><b>Subject:</b> ${esc(m.subject)}</li></ul></div>
+    <pre class="msg big">${esc(m.body)}</pre>
+    ${m.error ? `<p class="err">Outlook didn't send it last time: ${esc(m.error)}</p>` : ""}
+    ${state.me.can_edit ? `<div class="bigbtns sendrow"><button class="btn big primary" id="send">${isOutlook() ? "Send" : "Open in my email"}</button></div>
+      <div class="btns"><button class="btn" id="skip">Don't send this one</button></div>` : ""}
+    <div id="after"></div><div class="err" id="err"></div>`);
+  document.getElementById("send")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    b.disabled = true;
+    try {
+      if (isOutlook()) {
+        setOut(await api("/api/outreach/queue", { message_id: m.id }));
+        toast(`Sending in ${state.out.hold_minutes || 10} minutes.`, async () => {
+          setOut(await api("/api/outreach/undo", { message_id: m.id }));
+          location.hash = "#/msg/" + m.id;
+          route();
+        });
+        return next(key);
+      }
+      location.href = mailto(m);
+      askDidItSend(m.id, key);
+    } catch (e) {
+      document.getElementById("err").textContent = e.message;
+      b.disabled = false;
+    }
+  });
+  document.getElementById("skip")?.addEventListener("click", async () => {
+    setOut(await api("/api/outreach/skip", { message_id: m.id }));
+    toast("Skipped.");
+    next(key);
+  });
+}
+
+// ---------- Calls, letters, meetings, check-ins ----------
+
+const CALL_RESULTS = [["interested", "Talked: they're interested", "primary"], ["meeting", "Meeting set"], ["not_now", "Talked: not right now"], ["voicemail", "Left a voicemail"], ["no_answer", "No answer"], ["no", "Not interested / wrong person"]];
+function checkInChoices(planId) {
+  const st = stageOf([planId]);
+  if (st === "bid_submitted") return [["won", "We won it", "primary"], ["lost", "We lost it"], ["still", "Still waiting to hear"]];
+  if (st === "bid_invite") return [["bid_submitted", "The bid is in", "primary"], ["still", "Still working on it"], ["dead", "Not bidding it after all"]];
+  if (st === "meeting_set") return [["bid_invite", "Invited to bid", "primary"], ["still", "Still talking"], ["dead", "It's dead"]];
+  return [["meeting", "Meeting set", "primary"], ["still", "Still talking"], ["dead", "It's dead"]];
+}
+
+function renderStep(id) {
+  const st = (state.out.steps || []).find((x) => x.id === Number(id));
+  if (!st) return main(`<a class="back" href="#/">← Today</a><div class="empty">That step isn't here anymore.</div>`);
+  const pl = planById(st.plan_id);
+  const c = pl?.contact || {};
+  const d = pl?.draft || {};
+  const p = projOf(st.project_id);
+  const key = "step:" + st.id;
+  const done = st.status !== "open";
+  const can = state.me.can_edit && !done;
+  const tel = (ph) => `<a class="btn big primary" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">Call ${esc(ph)}</a>`;
+  const choices = (list) => `<div class="bigbtns">${list.map(([k, v, cls]) => `<button class="btn big ${cls || ""}" data-res="${k}">${esc(v)}</button>`).join("")}</div>`;
+  let body = "";
+  if (st.kind === "call") {
+    body = `<h1>Call ${esc(c.name)}</h1><div class="muted">${esc([c.title, c.organization].filter(Boolean).join(", "))}</div>
+      <p class="why">${esc(st.why)}</p>
+      ${c.phone ? `<div class="bigbtns">${tel(c.phone)}</div>` : `<p class="warn">There's no phone number for ${esc(firstName(c.name))}.</p>`}
+      ${d.call ? `<div class="panel box script"><div class="q">What to say</div><p>${esc(d.call.opener)}</p>
+        <details><summary>If they have a minute</summary><ul class="who-list">${d.call.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="small"><b>Ask:</b></div><ul class="who-list">${d.call.questions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
+        <details><summary>If you get voicemail</summary><p>${esc(d.call.voicemail)}</p></details>
+        <details><summary>If someone else answers</summary><p>${esc(d.call.gatekeeper)}</p></details></div>` : ""}
+      ${can ? `<div class="q" style="margin-top:18px">How did it go?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(CALL_RESULTS)}` : ""}`;
+  } else if (st.kind === "letter") {
+    body = `<h1>Mail a letter to ${esc(c.name)}</h1><p class="why">${esc(st.why)}</p>
+      <div class="panel box"><pre class="msg">${esc([c.name, c.title, c.organization, c.address].filter(Boolean).join("\n"))}</pre></div>
+      <div class="bigbtns"><a class="btn big" href="#/letter/${pl?.id}" target="_blank">Print the letter</a></div>
+      ${can ? `<div class="bigbtns"><button class="btn big primary" data-res="mailed">I mailed it</button></div>` : ""}`;
+  } else if (st.kind === "meeting") {
+    body = `<h1>Public meeting: ${esc(p?.name || "")}</h1><p class="why">${esc(fmtDate(st.due))}${st.due === todayStr() ? " (today)" : ""}. ${esc(st.why)}</p>
+      <p>${esc(p ? place(p) : "")}. The project is on the agenda. Introduce Waller to ${esc(c.name || "the owner")}${c.organization ? ` (${esc(c.organization)})` : ""} if they're there.</p>
+      ${p && latestQuote(p) ? `<p class="small"><a href="${esc(safeUrl(latestQuote(p).url))}" target="_blank" rel="noopener">See the agenda</a></p>` : ""}
+      ${can ? choices([["went", "I went", "primary"], ["skip", "Not going"]]) : ""}`;
+  } else {
+    body = `<h1>Check in: ${esc(p?.name || "")}</h1><p class="why">${esc(st.why)}</p>
+      <p>${esc(c.name)}${c.organization ? `, ${esc(c.organization)}` : ""}${c.phone ? ` · <a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : ""}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}</p>
+      ${can ? `<div class="q">Where does it stand?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(checkInChoices(st.plan_id))}` : ""}`;
+  }
+  main(`
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    ${done ? `<p class="banner">This one's done.</p>` : ""}
+    ${body}
+    ${can ? `<div class="snooze"><span class="small muted">Not today?</span> <button class="btn" data-snooze="1">Tomorrow</button><button class="btn" data-snooze="7">Next week</button><button class="btn" data-snooze="30">Next month</button></div>` : ""}
+    <div class="err" id="err"></div>`);
+  const err = document.getElementById("err");
+  document.querySelectorAll("[data-res]").forEach((b) => b.addEventListener("click", async () => {
+    err.textContent = "";
+    b.disabled = true;
+    try {
+      setOut(await api("/api/outreach/step", { step_id: st.id, result: b.dataset.res, note: document.getElementById("note")?.value || "" }));
+      const nxt = openSteps().filter((x) => x.plan_id === st.plan_id).sort((a, b2) => a.due.localeCompare(b2.due))[0];
+      toast(nxt ? `Logged. Next: ${{ call: "call", letter: "letter", meeting: "meeting", check_in: "check in" }[nxt.kind]} on ${fmtDate(nxt.due)}.` : "Logged.");
+      next(key);
+    } catch (e) {
+      err.textContent = e.message;
+      b.disabled = false;
+    }
+  }));
+  document.querySelectorAll("[data-snooze]").forEach((b) => b.addEventListener("click", async () => {
+    setOut(await api("/api/outreach/step/snooze", { step_id: st.id, days: Number(b.dataset.snooze) }));
+    toast(`Moved to ${fmtDate(addDays(todayStr(), Number(b.dataset.snooze)))}.`);
+    next(key);
+  }));
+}
+
+function renderStuck(planId) {
+  const pl = planById(planId);
+  if (!pl) return main(`<a class="back" href="#/">← Today</a><div class="empty">That isn't here anymore.</div>`);
+  const p = projOf(pl.project_id);
+  const c = pl.contact;
+  const key = "stuck:" + pl.id;
+  const ev = state.out.events.filter((e) => e.plan_id === pl.id)[0];
+  main(`
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    <h1>What's next with ${esc(c.name)}?</h1>
+    <p class="why">${esc(p?.name || "")}. Nothing is planned right now.${ev ? ` Last thing that happened: ${esc((EVENT_LABEL[ev.kind] || ev.kind).toLowerCase())}, ${esc(fmtDate(ev.at))}.` : ""}</p>
+    ${state.me.can_edit ? `<div class="bigbtns">
+      ${c.phone ? `<button class="btn big primary" data-act="call">Call ${esc(firstName(c.name))} now</button>` : ""}
+      <button class="btn big ${c.phone ? "" : "primary"}" data-act="check_in">Check in again in 2 weeks</button>
+      <button class="btn big" data-act="close">Close it out</button></div>` : ""}
+    <div class="err" id="err"></div>`);
+  document.querySelectorAll("[data-act]").forEach((b) => b.addEventListener("click", async () => {
+    try {
+      setOut(await api("/api/outreach/plan/next", { plan_id: pl.id, action: b.dataset.act }));
+      if (b.dataset.act === "call") {
+        const st = openSteps().filter((x) => x.plan_id === pl.id && x.kind === "call").sort((a, b2) => b2.id - a.id)[0];
+        location.hash = "#/step/" + st.id;
+        return;
+      }
+      toast(b.dataset.act === "close" ? "Closed out." : "Set for two weeks from now.");
+      next(key);
+    } catch (e) {
+      document.getElementById("err").textContent = e.message;
+    }
+  }));
+}
+
+const REPLY_KIND = { interested: "Interested", not_now: "Not now", wrong_person: "Pointed to someone else", not_interested: "Not interested", out_of_office: "Out of office", bounce: "Bounced", other: "Other" };
+function renderReply(id) {
+  const r = (state.out.replies || []).find((x) => x.id === Number(id));
+  if (!r) return main(`<a class="back" href="#/">← Today</a><div class="empty">That reply isn't here anymore.</div>`);
+  const p = projOf(r.project_id);
+  const key = "reply:" + r.id;
+  const can = state.me.can_edit && r.status === "new";
+  main(`
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    <h1>${esc(planById(r.plan_id)?.contact.name || r.from_addr)} wrote back</h1>
+    <div class="muted">${esc(REPLY_KIND[r.kind] || r.kind)} · ${esc(fmtDate(r.date))}</div>
+    <p class="why">${esc(r.summary)}${r.refer_to ? `<br>Talk to: ${esc(r.refer_to)}` : ""}${r.when_text ? `<br>When: ${esc(r.when_text)}` : ""}</p>
+    <pre class="msg big">${esc(r.text)}</pre>
+    ${can ? (r.answer
+      ? `<label class="lbl">Your answer</label><textarea id="ans" rows="7">${esc(r.answer)}</textarea><div class="bigbtns two"><button class="btn big primary" id="sendAns">Send this answer</button><button class="btn big" id="handled">I answered another way</button></div>`
+      : `<div class="bigbtns two"><button class="btn big primary" id="draftAns">Write an answer for me</button><button class="btn big" id="handled">I answered another way</button></div>`) : ""}
+    <div class="err" id="err"></div>`);
+  const err = document.getElementById("err");
+  const run = (path, body, after) => async (ev) => {
+    const b = ev.currentTarget;
+    b.disabled = true;
+    b.textContent = "Working…";
+    try {
+      setOut(await api(path, body()));
+      after();
+    } catch (e) {
+      err.textContent = e.message;
+      b.disabled = false;
+    }
+  };
+  document.getElementById("draftAns")?.addEventListener("click", run("/api/outreach/answer", () => ({ reply_id: r.id }), () => renderReply(r.id)));
+  document.getElementById("sendAns")?.addEventListener("click", run("/api/outreach/answer/send", () => ({ reply_id: r.id, body: document.getElementById("ans").value }), () => { toast("Answer sent."); next(key); }));
+  document.getElementById("handled")?.addEventListener("click", run("/api/outreach/reply/done", () => ({ reply_id: r.id }), () => next(key)));
 }
 
 // ---------- All leads ----------
@@ -297,7 +1033,7 @@ function filtered() {
     if (f.use && useLabel(p.building_use) !== f.use) return false;
     const m = marksFor(p.id);
     if (f.hideNo && m.not_for_us) return false;
-    if (f.onlyWatch && !m.watching) return false;
+    if (f.onlyWatch && !m.pursue && !m.watching) return false;
     if (q) {
       const hay = [p.name, ...(p.other_names || []), p.municipality, p.county, p.address, p.owner, p.applicant, p.architect, p.engineer, ...(p.county_plan_numbers || []), ...(p.parcel_ids || [])]
         .filter(Boolean).join(" ").toLowerCase();
@@ -320,9 +1056,12 @@ function renderBoard() {
   const uses = [...USE_GROUPS.map((g) => g[0]), "Not sure yet"];
   const counts = Object.fromEntries(FITS.map((x) => [x, state.projects.filter((p) => p.fit === x).length]));
   main(`
-    <h1>All leads</h1>
+    <h1>Leads</h1>
     <div class="filters">
-      <input type="search" id="q" placeholder="Search a name, town, owner, plan or parcel number" value="${esc(f.q)}">
+      <input type="search" id="q" placeholder="Search a name, town or owner" value="${esc(f.q)}">
+      <button class="btn" id="showFilters">${state.showFilters ? "Hide filters" : "Filters"}</button>
+    </div>
+    <div class="filters" ${state.showFilters ? "" : "hidden"}>
       <select id="county"><option value="">All counties</option>${counties.map((c) => `<option ${c === f.county ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
       <select id="use"><option value="">All kinds of buildings</option>${uses.map((u) => `<option ${u === f.use ? "selected" : ""}>${esc(u)}</option>`).join("")}</select>
       <select id="sort">
@@ -332,10 +1071,10 @@ function renderBoard() {
         <option value="next" ${f.sort === "next" ? "selected" : ""}>Next meeting date</option>
       </select>
     </div>
-    <div class="filters">
-      <div class="chips">${FITS.map((x) => `<button class="chip ${f.fits.includes(x) ? "on" : ""}" data-fit="${esc(x)}">${esc(x)} (${counts[x]})</button>`).join("")}</div>
+    <div class="filters" ${state.showFilters ? "" : "hidden"}>
+      <div class="chips">${FITS.map((x) => `<button class="chip ${f.fits.includes(x) ? "on" : ""}" data-fit="${esc(x)}">${esc(fitWord(x))} (${counts[x]})</button>`).join("")}</div>
       <label class="small"><input type="checkbox" id="hideNo" ${f.hideNo ? "checked" : ""}> Hide "Not for us"</label>
-      <label class="small"><input type="checkbox" id="onlyWatch" ${f.onlyWatch ? "checked" : ""}> Only what I'm watching</label>
+      <label class="small"><input type="checkbox" id="onlyWatch" ${f.onlyWatch ? "checked" : ""}> Only ones we're going after</label>
     </div>
     <div id="list"></div>
   `);
@@ -344,7 +1083,7 @@ function renderBoard() {
     const shown = arr.slice(0, state.shown);
     document.getElementById("list").innerHTML = `
       <div class="count">${arr.length} project${arr.length === 1 ? "" : "s"}</div>
-      ${arr.length ? `<div class="rows">${shown.map((p) => row(p, f.sort === "next" && p.next_date ? "Next meeting " + fmtDate(p.next_date) : null)).join("")}</div>` : `<div class="empty">Nothing matches. Try turning on more of Strong, Maybe, Long shot or Skip.</div>`}
+      ${arr.length ? `<div class="rows">${shown.map((p) => row(p, f.sort === "next" && p.next_date ? "Next meeting " + fmtDate(p.next_date) : null)).join("")}</div>` : `<div class="empty">Nothing matches. Open Filters and turn on more kinds of leads.</div>`}
       ${arr.length > shown.length ? `<button class="more" id="more">Show more (${arr.length - shown.length} left)</button>` : ""}`;
     document.getElementById("more")?.addEventListener("click", () => {
       state.shown += 50;
@@ -367,6 +1106,10 @@ function renderBoard() {
       change();
     }),
   );
+  document.getElementById("showFilters").addEventListener("click", () => {
+    state.showFilters = !state.showFilters;
+    renderBoard();
+  });
   draw();
 }
 
@@ -419,7 +1162,7 @@ function lookupHtml(x, i) {
     return ` · <span class="small muted">Apollo didn't have an email</span>`;
   }
   if (x.email || !state.me?.can_edit || !state.apolloReady) return "";
-  return ` · <button class="btn small-btn" data-find="${i}">Find email</button>`;
+  return ` · <button class="btn small-btn" data-find="${i}">Find email (1 Apollo credit)</button>`;
 }
 
 function whoPanel(p) {
@@ -454,203 +1197,7 @@ function whoPanel(p) {
   return parts.join("");
 }
 
-// ---------- Lead card ----------
-
-function renderLead(id) {
-  const p = state.byId.get(id);
-  if (!p) return main(`<a class="back" href="#/board">← All leads</a><div class="empty">This project isn't in today's list. It may have been merged into another one.</div>`);
-  const m = marksFor(p.id);
-  const canEdit = state.me?.can_edit;
-  const facts = [
-    ["Work", workLabel(p.work_type)],
-    ["Building", useLabel(p.building_use)],
-    ["Size", sizeText(p) || p.size_text],
-    ["Address", p.address],
-    ["County plan #", (p.county_plan_numbers || []).join(", ")],
-    ["Parcel", (p.parcel_ids || []).join(", ")],
-    ["First seen", fmtDate(p.first_seen)],
-    ["Last seen", fmtDate(p.last_seen)],
-    ["Next meeting", fmtDate(p.next_date)],
-    ["Found in", (p.sources || []).join("; ")],
-  ].filter((x) => x[1]);
-  const timeline = [...(p.timeline || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  const sel = (on) => (on ? "btn on" : "btn");
-  const dis = canEdit ? "" : "disabled";
-
-  main(`
-    <a class="back" href="javascript:history.back()">← Back</a>
-    <div class="lead-head">
-      <div>
-        <h1>${esc(p.name)}</h1>
-        <div class="where">${esc(place(p))}</div>
-        <div style="margin-top:6px">${markTags(p.id)}</div>
-      </div>
-      <div class="score ${fitClass(p.fit)}"><b>${p.score}</b><span>${esc(p.fit)}</span></div>
-    </div>
-
-    <div class="grid2">
-      <div>
-        <div class="panel box">
-          <h3>What we know</h3>
-          <dl class="facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-          ${(p.other_names || []).length ? `<p class="small muted" style="margin:10px 0 0">Also called: ${esc(p.other_names.slice(0, 6).join("; "))}</p>` : ""}
-        </div>
-
-        <div class="panel box" style="margin-top:16px">
-          <h3>Who's behind it</h3>
-          ${whoPanel(p)}
-        </div>
-
-        <div class="panel box" style="margin-top:16px">
-          <h3>Every time it came up (newest first)</h3>
-          <ul class="timeline">${timeline.map((t) => `
-            <li>
-              <div class="when">${esc(fmtDate(t.date) || "Date unknown")} · ${esc(STAGE_LABEL[t.stage] || "Mentioned")}</div>
-              <div class="src">${esc(t.source)} · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(DOC_LABEL[t.doc_type] || "Document")}</a></div>
-              ${t.action ? `<div>${esc(t.action)}</div>` : ""}
-              ${t.next_date && t.next_date !== t.date ? `<div class="small">Next date mentioned: <b>${esc(fmtDate(t.next_date))}</b></div>` : ""}
-              ${t.quote ? `<blockquote>${esc(t.quote)}</blockquote>` : ""}
-            </li>`).join("")}</ul>
-        </div>
-      </div>
-
-      <div>
-        <div class="panel box">
-          <h3>Why it scored ${p.score}</h3>
-          <ul class="reasons">${(p.reasons || []).map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-          <p class="small muted" style="margin:10px 0 0">Strong is 60 or more. Maybe is 40 to 59. Houses are always Skip.</p>
-        </div>
-
-        <div style="margin-top:16px">${outreachPanel(p)}</div>
-        <div class="actions" style="margin-top:16px">
-          <div class="panel act">
-            <div class="q">Did Waller already know about this?</div>
-            <div class="btns">${state.me.knew_how.map((v) => `<button class="${sel(m.knew?.value === v)}" data-knew="${esc(v)}" ${dis}>${esc(v === "New to us" ? "No, new to us" : v)}</button>`).join("")}</div>
-            ${m.knew ? `<p class="small muted" style="margin:6px 0 0">Answered by ${esc(m.knew.by_name)} on ${esc(fmtDate(m.knew.at))}.</p>` : ""}
-          </div>
-
-          <div class="panel act">
-            <div class="q">Worth chasing?</div>
-            <div class="btns">
-              <button class="${m.watching ? "btn on" : "btn primary"}" id="watch" ${dis}>${m.watching ? "Watching ✓" : "Watch this"}</button>
-            </div>
-            <div class="small muted" style="margin:8px 0 4px">Not for us because:</div>
-            <div class="btns">${state.me.not_for_us_why.map((v) => `<button class="${sel(m.not_for_us?.value === v)}" data-no="${esc(v)}" ${dis}>${esc(v)}</button>`).join("")}</div>
-            ${m.not_for_us ? `<p class="small muted" style="margin:6px 0 0">Marked by ${esc(m.not_for_us.by_name)}. <a href="#" id="undoNo">Undo</a></p>` : ""}
-          </div>
-
-          <div class="panel act">
-            <div class="q">Notes</div>
-            ${canEdit ? `<textarea id="note" placeholder="Who you talked to, what they said, what's next"></textarea>
-            <div class="btns" style="margin-top:6px"><button class="btn primary" id="addNote">Add note</button></div>` : ""}
-            <ul class="notes">${m.notes.slice().reverse().map((n) => `<li><b>${esc(n.by_name)}</b> · ${esc(fmtDate(n.at))}<br>${esc(n.detail)}${canEdit ? ` <a href="#" data-del="${n.id}" class="small">remove</a>` : ""}</li>`).join("")}</ul>
-          </div>
-          <div class="panel act">
-            <div class="q">Same job as another lead?</div>
-            ${(p.merged || []).length ? `<p class="small" style="margin:0 0 6px">Joined here: ${p.merged.map((x) => `${esc(x.name)}${canEdit ? ` <a href="#" data-unmerge="${esc(x.id)}" class="small">undo</a>` : ""}`).join("; ")}</p>` : ""}
-            ${canEdit ? `<input id="sameq" class="inp" placeholder="Type part of the other lead's name">
-              <div id="samehits" class="btns" style="flex-direction:column;align-items:stretch"></div>` : ""}
-          </div>
-          <div class="err" id="err"></div>
-        </div>
-      </div>
-    </div>
-  `);
-
-  const err = document.getElementById("err");
-  wireOutreach(p, () => renderLead(p.id));
-  const send = async (path, body) => {
-    err.textContent = "";
-    try {
-      const { marks } = await api(path, body);
-      const mine = new Set(p.keys || [p.id]);
-      mine.add(p.id);
-      const changed = new Set(marks.map((r) => r.project_id));
-      setMarks([...state.marksRaw.filter((r) => !mine.has(r.project_id) && !changed.has(r.project_id)), ...marks]);
-      renderLead(p.id);
-    } catch (e) {
-      err.textContent = e.message;
-    }
-  };
-  const remove = (mark) => mark && send("/api/marks/remove", { id: mark.id });
-  const also_ids = (p.keys || []).filter((k) => k !== p.id);
-
-  document.querySelectorAll("[data-find]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      if (!b.dataset.sure) {
-        b.dataset.sure = "1";
-        b.textContent = "Spend 1 Apollo credit?";
-        b.classList.add("primary");
-        return;
-      }
-      const r = researchFor(p);
-      const x = r.people[Number(b.dataset.find)];
-      b.disabled = true;
-      b.textContent = "Looking…";
-      err.textContent = "";
-      try {
-        const { lookup } = await api("/api/lookup", { project_id: p.id, name: x.name, organization: x.organization || r.owner?.name || "", domain: personDomain(r, x) || "" });
-        state.lookups = [...state.lookups.filter((l) => l.key !== lookup.key), lookup];
-        renderLead(p.id);
-      } catch (e) {
-        err.textContent = e.message;
-        b.disabled = false;
-        b.textContent = "Find email";
-        delete b.dataset.sure;
-      }
-    }),
-  );
-  const sameq = document.getElementById("sameq");
-  if (sameq) {
-    sameq.addEventListener("input", () => {
-      const q = sameq.value.trim().toLowerCase();
-      const hits = q.length < 3 ? [] : state.projects
-        .filter((x) => x.id !== p.id && [x.name, ...(x.other_names || [])].join(" ").toLowerCase().includes(q))
-        .sort((a, b) => (b.county === p.county) - (a.county === p.county) || b.score - a.score)
-        .slice(0, 6);
-      const box = document.getElementById("samehits");
-      box.innerHTML = hits.map((x) => `<button class="btn" data-same="${esc(x.id)}" style="text-align:left">${esc(x.name)} <span class="small muted">· ${esc(place(x))} · ${esc(x.fit)}</span></button>`).join("");
-      box.querySelectorAll("[data-same]").forEach((b) =>
-        b.addEventListener("click", () => {
-          if (!b.dataset.sure) { b.dataset.sure = "1"; b.classList.add("primary"); b.insertAdjacentText("afterbegin", "Join? "); return; }
-          send("/api/marks", { project_id: p.id, also_ids, kind: "same_as", value: b.dataset.same });
-        }),
-      );
-    });
-  }
-  document.querySelectorAll("[data-unmerge]").forEach((a) =>
-    a.addEventListener("click", async (e) => {
-      e.preventDefault();
-      const other = state.rawProjects.find((x) => x.id === a.dataset.unmerge);
-      const otherKeys = new Set([other.id, ...(other.keys || [])]);
-      const links = state.marksRaw.filter((r) => r.kind === "same_as" && (otherKeys.has(r.project_id) || otherKeys.has(r.value)));
-      for (const r of links) await api("/api/marks/remove", { id: r.id }).catch(() => null);
-      setMarks(state.marksRaw.filter((r) => !links.includes(r)));
-      renderLead(p.id);
-    }),
-  );
-  document.querySelectorAll("[data-knew]").forEach((b) =>
-    b.addEventListener("click", () => (m.knew?.value === b.dataset.knew ? remove(m.knew) : send("/api/marks", { project_id: p.id, also_ids, kind: "knew", value: b.dataset.knew }))),
-  );
-  document.querySelectorAll("[data-no]").forEach((b) =>
-    b.addEventListener("click", () => (m.not_for_us?.value === b.dataset.no ? remove(m.not_for_us) : send("/api/marks", { project_id: p.id, also_ids, kind: "not_for_us", value: b.dataset.no }))),
-  );
-  document.getElementById("undoNo")?.addEventListener("click", (e) => { e.preventDefault(); remove(m.not_for_us); });
-  document.getElementById("watch")?.addEventListener("click", () => (m.watching ? remove(m.watching) : send("/api/marks", { project_id: p.id, also_ids, kind: "watching" })));
-  document.getElementById("addNote")?.addEventListener("click", () => {
-    const text = document.getElementById("note").value.trim();
-    if (text) send("/api/marks", { project_id: p.id, kind: "note", detail: text });
-  });
-  document.querySelectorAll("[data-del]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      remove(m.notes.find((n) => n.id === Number(a.dataset.del)));
-    }),
-  );
-}
-
-
-// ---------- Outreach ----------
+// ---------- Outreach data ----------
 
 const OUTCOME_LABEL = {
   talked: "Talked to them", left_voicemail: "Left a voicemail", no_answer: "No answer", replied_interested: "Replied: interested",
@@ -658,7 +1205,7 @@ const OUTCOME_LABEL = {
   letter_mailed: "Letter mailed", went_to_meeting: "Went to the public meeting", bid_invite: "Invited to bid", bid_submitted: "Bid submitted",
   won: "Won the job", lost: "Lost the job",
 };
-const EVENT_LABEL = { ...OUTCOME_LABEL, approved: "Plan approved", email_sent: "First email sent", follow_up_sent: "Follow-up sent", skipped: "Skipped", stopped: "Plan stopped" };
+const EVENT_LABEL = { ...OUTCOME_LABEL, approved: "Approved", email_sent: "First email sent", follow_up_sent: "Follow-up sent", skipped: "Skipped", stopped: "Stopped going after it", undone: "Stopped an email before it went", snoozed: "Moved a step", checked_in: "Checked in", reply: "Reply", bounced: "Email bounced", answered: "Answered a reply", reply_handled: "Reply handled" };
 
 async function loadOutreach() {
   try {
@@ -698,193 +1245,11 @@ function contactsFor(p) {
   return out;
 }
 
-function planHtml(pl, p) {
-  const c = pl.contact;
-  const d = pl.draft;
-  const editable = pl.status === "draft" && state.me.can_edit;
-  const ta = (id, v, rows = 7) => (editable ? `<textarea id="${id}" rows="${rows}">${esc(v)}</textarea>` : `<pre class="msg">${esc(v)}</pre>`);
-  const inp = (id, v) => (editable ? `<input id="${id}" class="inp" value="${esc(v)}">` : `<b>${esc(v)}</b>`);
-  const plays = ["email", "call", "letter", "meeting"];
-  const can = { email: !!c.email, call: !!c.phone, letter: !!c.address, meeting: !!p.next_date };
-  const playLabel = { email: "Email", call: "Call", letter: "Mailed letter", meeting: `Go to the ${p.next_date ? fmtDate(p.next_date) : "next"} meeting` };
-  const events = state.out.events.filter((e) => e.plan_id === pl.id);
-  const msgs = state.out.messages.filter((m) => m.plan_id === pl.id);
-  return `<div class="panel box plan" data-plan="${pl.id}">
-    <div class="plan-head"><div><b>${esc(c.name)}</b>${c.title ? ", " + esc(c.title) : ""}${c.organization ? ", " + esc(c.organization) : ""}
-      <div class="small muted">${[c.email, c.phone, c.address].filter(Boolean).map(esc).join(" · ") || "No email, phone or address yet"}</div></div>
-      <span class="tag ${pl.status === "active" ? "watch" : pl.status === "draft" ? "" : "no"}">${esc({ draft: "Draft: needs approval", active: "Approved", done: "Done", stopped: "Stopped" }[pl.status] || pl.status)}</span></div>
-    <p class="small" style="margin:8px 0"><b>Why:</b> ${esc(d.angle)}</p>
-    <div class="small muted">Plays</div>
-    <div class="btns" style="margin:4px 0 10px">${plays.map((k) => `<label class="small play"><input type="checkbox" data-play="${k}" ${pl.plays.includes(k) ? "checked" : ""} ${!editable || !can[k] ? "disabled" : ""}> ${esc(playLabel[k])}${can[k] ? "" : " (missing)"}</label>`).join("")}</div>
-    <details ${pl.status === "draft" ? "open" : ""}><summary>First email</summary>${inp("subj-" + pl.id, d.email.subject)}${ta("body-" + pl.id, d.email.body)}</details>
-    <details><summary>Follow-up, a week later if no answer</summary>${inp("fsubj-" + pl.id, d.follow_up.subject)}${ta("fbody-" + pl.id, d.follow_up.body, 5)}</details>
-    <details><summary>Call card</summary>
-      <p><b>Open with:</b> ${esc(d.call.opener)}</p>
-      <p class="small"><b>If they have a minute:</b></p><ul class="who-list">${d.call.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="small"><b>Ask:</b></p><ul class="who-list">${d.call.questions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="small"><b>Voicemail:</b> ${esc(d.call.voicemail)}</p>
-      <p class="small"><b>If someone else answers:</b> ${esc(d.call.gatekeeper)}</p></details>
-    <details><summary>Letter</summary>${ta("letter-" + pl.id, d.letter.body, 9)}${pl.status !== "draft" ? `<p><a href="#/letter/${pl.id}" target="_blank">Open the letter to print</a></p>` : ""}</details>
-    ${editable ? `<div class="btns" style="margin-top:10px"><button class="btn" data-save="${pl.id}">Save edits</button><button class="btn primary" data-approve="${pl.id}">Approve this plan</button><button class="btn" data-stop="${pl.id}">Discard</button></div>
-      <p class="small muted" style="margin:6px 0 0">Approving puts the first email in the Outreach list for one tap, adds the call and letter to the to-do list, and sends the follow-up a week later only if nobody answers.</p>` : ""}
-    ${pl.status === "active" && state.me.can_edit ? `<div class="btns" style="margin-top:10px;align-items:center">
-        <select id="oc-${pl.id}" class="inp" style="width:auto">${Object.entries(OUTCOME_LABEL).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
-        <input id="ocn-${pl.id}" class="inp" style="flex:1;min-width:160px" placeholder="Note (optional)">
-        <button class="btn primary" data-outcome="${pl.id}">Log result</button><button class="btn" data-stop="${pl.id}">Stop plan</button></div>` : ""}
-    ${msgs.length || events.length ? `<ul class="notes">${[...msgs.filter((m) => m.status === "scheduled").map((m) => `<li>Follow-up scheduled for ${esc(fmtDate(m.due_at))}</li>`), ...events.map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`)].join("")}</ul>` : ""}
-  </div>`;
-}
-
-function outreachPanel(p) {
-  const plans = plansFor(p);
-  const contacts = contactsFor(p);
-  const r = researchFor(p);
-  const taken = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
-  const pick = contacts.filter((c) => !taken.has(c.name.toLowerCase()));
-  const warn = r?.builder_already_chosen ? `<p class="err">A page says a builder is already picked. Check before reaching out.</p>` : "";
-  const est = `about ${Math.max(1, Math.round((state.out.draft_estimate_usd || 0.03) * 100))}¢`;
-  return `<div class="panel box">
-    <h3>Reach out</h3>${warn}
-    ${plans.map((pl) => planHtml(pl, p)).join("")}
-    ${state.me.can_edit && pick.length ? `<div class="small muted" style="margin:8px 0 4px">Write outreach to:</div>
-      <div class="btns">${pick.slice(0, 8).map((c, i) => `<button class="btn" data-write="${i}">${esc(c.name)}${c.email ? " ✉" : ""}${c.phone ? " ☎" : ""}</button>`).join("")}</div>
-      <p class="small muted" style="margin:6px 0 0">Claude writes the email, follow-up, call card and letter (${est} each). Nothing is sent until someone approves it.</p>` : ""}
-    ${!pick.length && !plans.length ? `<p class="small muted" style="margin:0">No contacts yet. They'll show up here once research or the plan drawings name someone.</p>` : ""}
-  </div>`;
-}
-
-function wireOutreach(p, rerender) {
-  const err = document.getElementById("err");
-  const run = async (path, body, btn) => {
-    err.textContent = "";
-    if (btn) { btn.disabled = true; btn.textContent = "Working…"; }
-    try {
-      setOut(await api(path, body));
-      rerender();
-    } catch (e) {
-      err.textContent = e.message;
-      if (btn) btn.disabled = false;
-    }
-  };
-  const contacts = contactsFor(p).filter((c) => !new Set(plansFor(p).filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase())).has(c.name.toLowerCase()));
-  document.querySelectorAll("[data-write]").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (!b.dataset.sure) {
-        b.dataset.sure = "1";
-        b.classList.add("primary");
-        b.textContent = `Write to ${contacts[Number(b.dataset.write)].name}? (${Math.max(1, Math.round((state.out.draft_estimate_usd || 0.03) * 100))}¢)`;
-        return;
-      }
-      run("/api/outreach/draft", { project_id: p.id, contact: contacts[Number(b.dataset.write)] }, b);
-    }),
-  );
-  const edits = (id) => {
-    const v = (k) => document.getElementById(k + id)?.value;
-    const plays = [...document.querySelectorAll(`[data-plan="${id}"] [data-play]`)].filter((x) => x.checked).map((x) => x.dataset.play);
-    return { plan_id: Number(id), plays, draft: { email: { subject: v("subj-"), body: v("body-") }, follow_up: { subject: v("fsubj-"), body: v("fbody-") }, letter: { body: v("letter-") } } };
-  };
-  document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/edit", edits(b.dataset.save), b)));
-  document.querySelectorAll("[data-approve]").forEach((b) =>
-    b.addEventListener("click", async () => {
-      err.textContent = "";
-      b.disabled = true;
-      try {
-        await api("/api/outreach/edit", edits(b.dataset.approve));
-        setOut(await api("/api/outreach/approve", { plan_id: Number(b.dataset.approve) }));
-        rerender();
-      } catch (e) {
-        err.textContent = e.message;
-        b.disabled = false;
-      }
-    }),
-  );
-  document.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/stop", { plan_id: Number(b.dataset.stop) }, b)));
-  document.querySelectorAll("[data-outcome]").forEach((b) =>
-    b.addEventListener("click", () => run("/api/outreach/outcome", { plan_id: Number(b.dataset.outcome), kind: document.getElementById("oc-" + b.dataset.outcome).value, note: document.getElementById("ocn-" + b.dataset.outcome).value }, b)),
-  );
-}
-
 function mailto(m) {
   return `mailto:${encodeURIComponent(m.to_email)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
 }
 
-function renderOutreach() {
-  const proj = (id) => state.byId.get(state.keyIndex.get(id) || id);
-  const waiting = state.out.messages.filter((m) => m.status === "waiting");
-  const active = state.out.plans.filter((x) => x.status === "active");
-  const calls = active.filter((x) => x.plays.includes("call") && !state.out.events.some((e) => e.plan_id === x.id && ["talked", "not_interested", "wrong_person", "meeting_set", "replied_interested"].includes(e.kind)));
-  const letters = active.filter((x) => x.plays.includes("letter") && !state.out.events.some((e) => e.plan_id === x.id && e.kind === "letter_mailed"));
-  const meetings = active.filter((x) => x.plays.includes("meeting") && proj(x.project_id)?.next_date >= todayStr() && !state.out.events.some((e) => e.plan_id === x.id && e.kind === "went_to_meeting"));
-  const drafts = state.out.plans.filter((x) => x.status === "draft");
-  const lead = (x) => { const p = proj(x.project_id); return p ? `<a href="#/p/${esc(p.id)}">${esc(p.name)}</a>` : "a lead"; };
-  const empty = (t) => `<div class="empty">${t}</div>`;
-  main(`
-    <h1>Outreach</h1>
-    <p class="small muted">${state.out.mailbox_connected ? `Emails go out from ${esc(state.out.mailbox.email)}. Replies are read every hour${state.out.settings.auto_first_emails === "on" ? ", and approved emails send on their own on weekdays, 8 to 5 Eastern" : ""}.` : "Waller's mailbox isn't connected yet, so <b>Send</b> opens the email in your own mail app, ready to go. Press <b>I sent it</b> after, so the follow-up gets scheduled."}</p>
-
-    ${(() => {
-      const open = (state.out.replies || []).filter((r) => r.status === "new");
-      if (!state.out.mailbox_connected && !open.length) return "";
-      const KIND = { interested: "Interested", not_now: "Not now", wrong_person: "Pointed to someone else", not_interested: "Not interested", out_of_office: "Out of office", bounce: "Bounced", other: "Other" };
-      return `<h2>Replies to answer (${open.length})</h2>
-        ${state.out.mailbox_connected && state.me.can_edit ? `<p><button class="btn" id="syncNow">Check for replies now</button></p>` : ""}
-        ${open.length ? open.map((r) => `<div class="panel box" style="margin-bottom:8px">
-          <div class="small muted">${esc(KIND[r.kind] || r.kind)} · ${esc(r.from_addr)} · ${esc(fmtDate(r.date))} · ${lead(r)}</div>
-          <p style="margin:6px 0"><b>${esc(r.summary)}</b>${r.refer_to ? `<br>Talk to: ${esc(r.refer_to)}` : ""}${r.when_text ? `<br>When: ${esc(r.when_text)}` : ""}</p>
-          <pre class="msg">${esc(r.text)}</pre>
-          ${state.me.can_edit ? (r.answer
-            ? `<textarea id="ans-${r.id}" rows="6">${esc(r.answer)}</textarea><div class="btns"><button class="btn primary" data-sendans="${r.id}">Send this answer</button><button class="btn" data-handled="${r.id}">Handled another way</button></div>`
-            : `<div class="btns"><button class="btn primary" data-draftans="${r.id}">Draft an answer (about ${Math.max(1, Math.round((state.out.answer_estimate_usd || 0.02) * 100))}¢)</button><button class="btn" data-handled="${r.id}">Handled another way</button></div>`) : ""}
-        </div>`).join("") : empty("No replies waiting.")}`;
-    })()}
-
-    <h2>Emails waiting for your tap (${waiting.length})</h2>
-    ${waiting.length ? waiting.map((m) => `<div class="panel box" style="margin-bottom:8px">
-        <div class="small muted">${m.kind === "first" ? "First email" : "Follow-up"} for ${lead(m)} · to ${esc(m.to_email)}</div>
-        <b>${esc(m.subject)}</b><pre class="msg">${esc(m.body)}</pre>
-        ${m.error ? `<p class="err">Outlook didn't send it: ${esc(m.error)}</p>` : ""}
-        ${state.me.can_edit ? (state.out.mailbox_connected
-          ? `<div class="btns"><button class="btn primary" data-sendnow="${m.id}">Send from ${esc(state.out.mailbox.email)}</button><button class="btn" data-skipm="${m.id}">Skip</button></div>`
-          : `<div class="btns"><a class="btn primary" href="${esc(mailto(m))}" data-open="${m.id}">Send</a><button class="btn" data-sent="${m.id}">I sent it</button><button class="btn" data-skipm="${m.id}">Skip</button></div>`) : ""}
-      </div>`).join("") : empty("Nothing waiting. Approve a plan on a lead to add one.")}
-
-    <h2>Calls to make (${calls.length})</h2>
-    ${calls.length ? calls.map((x) => `<div class="panel box" style="margin-bottom:8px"><b>${esc(x.contact.name)}</b> · <a href="tel:${esc(String(x.contact.phone).replace(/[^\d+]/g, ""))}">${esc(x.contact.phone)}</a> · ${lead(x)}
-        <p style="margin:6px 0"><b>Open with:</b> ${esc(x.draft.call.opener)}</p><p class="small" style="margin:0"><b>Voicemail:</b> ${esc(x.draft.call.voicemail)}</p>
-        <p class="small muted" style="margin:6px 0 0">Log what happened on the lead's page.</p></div>`).join("") : empty("No calls waiting.")}
-
-    <h2>Letters to mail (${letters.length})</h2>
-    ${letters.length ? letters.map((x) => `<div class="panel box" style="margin-bottom:8px"><b>${esc(x.contact.name)}</b> · ${esc(x.contact.address)} · ${lead(x)} · <a href="#/letter/${x.id}" target="_blank">Print the letter</a></div>`).join("") : empty("No letters waiting.")}
-
-    <h2>Public meetings to attend (${meetings.length})</h2>
-    ${meetings.length ? meetings.map((x) => `<div class="panel box" style="margin-bottom:8px">${lead(x)} · <b>${esc(fmtDate(proj(x.project_id)?.next_date))}</b> · introduce Waller to ${esc(x.contact.name)}</div>`).join("") : empty("No meetings on the list.")}
-
-    <h2>Drafts waiting for approval (${drafts.length})</h2>
-    ${drafts.length ? drafts.map((x) => `<div class="panel box" style="margin-bottom:8px">${lead(x)} · ${esc(x.contact.name)} · by ${esc(x.created_by)}</div>`).join("") : empty("No drafts.")}
-
-    <h2>Recent activity</h2>
-    ${state.out.events.length ? `<ul class="notes">${state.out.events.slice(0, 30).map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${lead(e)} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : empty("Nothing yet.")}
-    <div class="err" id="err"></div>
-  `);
-  const err = document.getElementById("err");
-  const run = async (path, body) => {
-    try {
-      setOut(await api(path, body));
-      renderOutreach();
-    } catch (e) {
-      err.textContent = e.message;
-    }
-  };
-  document.querySelectorAll("[data-sent]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/sent", { message_id: Number(b.dataset.sent) })));
-  const busy = (b, f) => async () => { b.disabled = true; b.textContent = "Working…"; await f(); };
-  document.querySelectorAll("[data-sendnow]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/send", { message_id: Number(b.dataset.sendnow) }))));
-  document.querySelectorAll("[data-draftans]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/answer", { reply_id: Number(b.dataset.draftans) }))));
-  document.querySelectorAll("[data-sendans]").forEach((b) => b.addEventListener("click", busy(b, () => run("/api/outreach/answer/send", { reply_id: Number(b.dataset.sendans), body: document.getElementById("ans-" + b.dataset.sendans).value }))));
-  document.querySelectorAll("[data-handled]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/reply/done", { reply_id: Number(b.dataset.handled) })));
-  const sync = document.getElementById("syncNow");
-  if (sync) sync.addEventListener("click", busy(sync, () => run("/api/outreach/sync", {})));
-  document.querySelectorAll("[data-skipm]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/skip", { message_id: Number(b.dataset.skipm) })));
-}
+// ---------- Printable letter ----------
 
 function renderLetter(id) {
   const x = state.out.plans.find((pl) => pl.id === Number(id));
@@ -911,10 +1276,22 @@ function settingsHtml() {
       ${f("sender_name", "Name", "Jane Smith")}${f("sender_title", "Title", "Business Development")}${f("sender_phone", "Phone", "724-555-0100")}${f("sender_email", "Email", "jane@wallercorporation.com")}
       <label class="small">Signature (optional; replaces the lines above)<textarea data-set="signature" rows="4">${esc(s.signature || "")}</textarea></label>
       <label class="small">Return address for letters<textarea data-set="letter_return_address" rows="3" placeholder="Waller Corporation&#10;2051 W. Chestnut St.&#10;Washington, PA 15301">${esc(s.letter_return_address || "")}</textarea></label>
-      ${f("weekly_to", "Weekly summary goes to (Monday 7 a.m., once Outlook is connected)", "name@wallercorporation.com")}
+      ${f("weekly_to", "Monday summary goes to (7 a.m., once Outlook is connected; separate several with commas)", "louis@wallercorporation.com, ...")}
       <div class="btns"><button class="btn primary" id="saveSettings">Save</button><button class="btn" id="previewWeekly">Preview the weekly email</button><span class="small muted" id="savedNote"></span></div>
       <pre class="msg" id="weeklyPreview" style="display:none"></pre>
     </div>
+    <h2>Morning text</h2>
+    <div class="panel box settings">
+      <p class="small" style="margin-top:0">Weekdays around 6:45 a.m., a short text with what's on Today, only when there's something to do.</p>
+      ${f("text_to", "Text these phone numbers (separate with commas)", "724-555-0100, 412-555-0199")}
+      ${state.out.texts_ready ? `<div class="btns"><button class="btn" id="testText">Send a test text now</button><span class="small muted" id="textNote"></span></div>` : `<p class="small muted">Texting isn't switched on yet. It needs a Twilio account and Waller's number registered with the phone carriers (steps in docs/TEXTS.md).</p>`}
+    </div>
+    <h2>Writing budget</h2>
+    <div class="panel box settings">
+      <p class="small" style="margin-top:0">Claude writes emails, rewrites and answers. This month: <b>$${Number(state.out.month_spend_usd || 0).toFixed(2)}</b> of $${esc(String(state.out.monthly_cap_usd || 40))}. When it's used up, writing pauses until the 1st.</p>
+      ${f("monthly_cap_usd", "Monthly cap, in dollars", "40")}
+    </div>
+    <div class="btns"><button class="btn primary" id="saveSettings2">Save</button><span class="small muted" id="savedNote2"></span></div>
     <h2>Waller's mailbox (Outlook)</h2>
     <div class="panel box">
       ${state.out.mailbox
@@ -961,17 +1338,17 @@ async function renderScorecard() {
   const row = (label, all, recent, hint = "") => `<tr><td>${esc(label)}${hint ? `<div class="small muted">${esc(hint)}</div>` : ""}</td><td class="num">${all}</td><td class="num">${recent ?? ""}</td></tr>`;
   const table = (rows) => `<table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 7 days</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
   main(`
-    <h1>Scorecard</h1>
+    <h1>Results</h1>
     <p class="muted">${week ? `Week ${week} of Mr. Waller's 13-week test (${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}).` : `Mr. Waller's 13-week test runs ${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}. Until then these numbers are a warm-up.`} At the end he decides, with these numbers, whether it works better alongside ConstructConnect and the Builders Exchange.</p>
 
     <h2>1. Does it find jobs Waller wouldn't have heard about?</h2>
     <div class="cards3">
-      <div class="panel stat"><b>${live.length}</b><span>Strong and Maybe leads right now</span></div>
+      <div class="panel stat"><b>${live.length}</b><span>Great-fit and worth-a-look leads right now</span></div>
       <div class="panel stat"><b>${knew.length}</b><span>Checked: "Did Waller already know?"</span></div>
       <div class="panel stat"><b>${newToUs}</b><span>New to Waller${knew.length ? ` (${Math.round((100 * newToUs) / knew.length)}%)` : ""}</span></div>
       <div class="panel stat"><b>${withContacts}</b><span>Leads with someone to contact</span></div>
     </div>
-    ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : `<p class="small muted">Answer "Did Waller already know?" on each Strong lead to fill this in.</p>`}
+    ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : `<p class="small muted">Fills in as leads are sorted: each "Go after it" asks whether Waller had heard of the job.</p>`}
 
     ${(() => {
       const bySource = new Map();
@@ -998,7 +1375,7 @@ async function renderScorecard() {
 
     <h2>2. Does the team reach the people behind them?</h2>
     ${table([
-      row("Outreach plans approved", count("approved"), count("approved", 7)),
+      row("Leads gone after", count("approved"), count("approved", 7)),
       row("First emails sent", count("email_sent"), count("email_sent", 7)),
       row("Follow-ups sent", count("follow_up_sent"), count("follow_up_sent", 7)),
       row("Calls: talked to someone", count("talked"), count("talked", 7)),
@@ -1025,6 +1402,9 @@ async function renderScorecard() {
       ${row("Apollo lookups", `${credits} credit${credits === 1 ? "" : "s"}`, `${sum(appSpend.filter((x) => x.kind === "apollo" && since(x.at, 30)), (x) => x.credits)}`)}
     </tbody></table>
     <p class="small muted">Not counted here: the Cloudflare and GitHub plans, and the Apollo plan itself (lookups use its monthly credits).</p>
+
+    <h2>Recent activity</h2>
+    ${state.out.events.length ? `<ul class="notes">${state.out.events.slice(0, 40).map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${projOf(e.project_id) ? `<a href="#/p/${esc(projOf(e.project_id).id)}">${esc(projOf(e.project_id).name)}</a>` : ""} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : `<div class="empty">Nothing yet.</div>`}
   `);
 }
 
@@ -1035,23 +1415,22 @@ function renderHelp() {
     <h1>How it works</h1>
     <p>Every morning, this app reads the public agendas, minutes and notices from planning commissions, township boards and county offices in Washington, Allegheny, Butler, Beaver, Lawrence and Greene counties in Pennsylvania, and Ohio and Monongalia counties in West Virginia. Projects show up there months before they're put out to bid.</p>
     <p>An AI reads each document and pulls out the projects. When the same project shows up in more than one place, like a township agenda and then a county review, they're joined into one lead with a timeline.</p>
-    <h2>The score</h2>
+    <h2>Using it day to day</h2>
+    <ol>
+      <li><b>Open Today</b> (or tap the link in the morning text). Press <b>Start</b>.</li>
+      <li><b>New lead:</b> read the one line and the quote from the meeting, then tap <b>Go after it</b> or <b>Not for us</b>. Going after it asks whether Waller had already heard of the job, then writes an email for you.</li>
+      <li><b>Email to look over:</b> check the few facts at the top, change anything you like, and tap <b>Send</b>. You get a few minutes to undo.</li>
+      <li><b>Calls, letters and meetings</b> show up on the day they're due. After a call, tap what happened; the app sets up the next step.</li>
+      <li>When the list is empty, you're done for the day.</li>
+    </ol>
+    <h2>The labels</h2>
     <ul>
-      <li><b>Strong (60 or more):</b> the kind of job Waller does well. Churches, schools, nonprofits and offices score highest, and new buildings and additions score more than paperwork.</li>
-      <li><b>Maybe (40 to 59):</b> worth a look.</li>
-      <li><b>Long shot:</b> kept on the list in case, but ranked low. Chains, utility work, public bids and jobs that already have a builder land here.</li>
+      <li><b>Great fit:</b> the kind of job Waller does well. Churches, schools, nonprofits and offices rank highest, and new buildings and additions rank above paperwork.</li>
+      <li><b>Worth a look:</b> could be Waller's kind of job.</li>
+      <li><b>Long shot:</b> kept just in case. Chains, utility work, public bids and jobs that already have a builder land here.</li>
       <li><b>Skip:</b> single-family houses only.</li>
     </ul>
-    <p>Every lead shows exactly why it got its score.</p>
-    <h2>The buttons on each lead</h2>
-    <ul>
-      <li><b>Did Waller already know about this?</b> This is the most important button. If we keep finding jobs Waller hadn't heard of yet, the app is earning its keep.</li>
-      <li><b>Watch this</b> puts it on the Today page.</li>
-      <li><b>Not for us</b> hides it and says why, so the scoring can learn what to rank lower.</li>
-      <li><b>Notes</b> are shared with everyone who has a login.</li>
-    </ul>
-    <h2>Coming next</h2>
-    <p>Finding the owner and architect for each lead, suggested calls, emails and letters, and a weekly summary email.</p>
+    <p>Each lead shows why it got its label under <b>More details</b>. Only a few new leads come to Today each day, best first; the rest are under <b>Leads</b>.</p>
     ${settingsHtml()}
     <p class="small muted">Signed in as ${esc(state.me.email)} (${esc(state.me.role)}).</p>
   </div>`);
@@ -1074,6 +1453,18 @@ function renderHelp() {
     setOut(await api("/api/microsoft/disconnect", {}));
     renderHelp();
   });
+  document.getElementById("testText")?.addEventListener("click", async (e) => {
+    const note = document.getElementById("textNote");
+    e.target.disabled = true;
+    try {
+      const r = await api("/api/outreach/test-text", {});
+      note.textContent = r.note + (r.text ? ` It said: "${r.text}"` : "");
+    } catch (err) {
+      note.textContent = err.message;
+    }
+    e.target.disabled = false;
+  });
+  document.getElementById("saveSettings2")?.addEventListener("click", () => document.getElementById("saveSettings").click());
   document.getElementById("saveSettings")?.addEventListener("click", async () => {
     const body = {};
     document.querySelectorAll("[data-set]").forEach((x) => (body[x.dataset.set] = x.value));
@@ -1081,8 +1472,11 @@ function renderHelp() {
       const { settings } = await api("/api/settings", body);
       state.out.settings = settings;
       document.getElementById("savedNote").textContent = "Saved.";
+      if (document.getElementById("savedNote2")) document.getElementById("savedNote2").textContent = "Saved.";
+      await loadOutreach();
     } catch (e) {
       document.getElementById("savedNote").textContent = e.message;
+      if (document.getElementById("savedNote2")) document.getElementById("savedNote2").textContent = e.message;
     }
   });
 }
@@ -1096,11 +1490,17 @@ function main(html) {
 function route() {
   const h = location.hash || "#/";
   document.body.classList.remove("print-letter");
-  const tab = h.startsWith("#/board") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/p/") ? "board" : h.startsWith("#/outreach") || h.startsWith("#/letter/") ? "outreach" : h.startsWith("#/scorecard") ? "scorecard" : "today";
+  if (h.startsWith("#/outreach")) return (location.hash = "#/");
+  const tab = h.startsWith("#/board") || h.startsWith("#/p/") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
+  if (!h.startsWith("#/p/")) state.openMore = false;
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
+  else if (h.startsWith("#/review/")) renderReview(h.slice(9));
+  else if (h.startsWith("#/msg/")) renderMsg(h.slice(6));
+  else if (h.startsWith("#/step/")) renderStep(h.slice(7));
+  else if (h.startsWith("#/stuck/")) renderStuck(h.slice(8));
+  else if (h.startsWith("#/reply/")) renderReply(h.slice(8));
   else if (h.startsWith("#/letter/")) renderLetter(h.slice(9));
-  else if (tab === "outreach") renderOutreach();
   else if (tab === "scorecard") renderScorecard();
   else if (tab === "board") renderBoard();
   else if (tab === "help") renderHelp();
@@ -1130,9 +1530,16 @@ async function start() {
     state.meta = meta;
     for (const p of state.projects) for (const k of [p.id, ...(p.keys || [])]) state.keyIndex.set(k, p.id);
     setMarks(marks.marks);
-    document.getElementById("who").textContent = `${me.name} · ${me.role === "owner" ? "Owner" : me.role === "member" ? "Member" : "Viewer"}`;
+    document.getElementById("who").innerHTML = `<a href="#/help">${esc(me.name)} · Settings and help</a>`;
     await loadOutreach();
     window.addEventListener("hashchange", route);
+    // Coming back to the tab (after a call, or from the mail app): pick up anything that changed.
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible" && (location.hash || "#/") === "#/") {
+        await loadOutreach();
+        renderToday();
+      }
+    });
     route();
   } catch (e) {
     main(`<div class="empty">Couldn't load the leads: ${esc(e.message)}. Try reloading the page.</div>`);

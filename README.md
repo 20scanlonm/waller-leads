@@ -13,12 +13,22 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
    plans from county and town websites; read them with Claude; merge mentions of the same job into one project; score
    it; read owner, engineer and architect names off posted plan drawings; and research who's behind each Strong and
    Maybe lead on the web (every name with its source). Results are committed to `data/`.
-2. **The app** (`app/`, a Cloudflare Worker behind Cloudflare Access) rebuilds on every commit and shows:
-   Today, All leads, each lead's card (score and why, every meeting, who's behind it, Apollo email lookups),
-   Outreach (Claude drafts an email, follow-up, call card and letter; a person approves once; first emails wait for a
-   tap; follow-ups go a week later unless someone answers; replies are read and sorted every hour once Outlook is
-   connected), and the Scorecard for Mr. Waller's 13-week test.
-3. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/HANDOVER.md` (move it to Waller's own accounts).
+2. **The app** (`app/`, a Cloudflare Worker behind Cloudflare Access) rebuilds on every commit. It's built for two
+   busy people on their phones, so it opens to **Today**: one short list of things to do, each with one big button,
+   in this order: replies, public meetings this week, emails to look over or send, calls, letters and check-ins that
+   are due, leads with nothing planned, then at most 3 new leads a day. Finishing one goes straight to the next.
+   - **New lead:** "Go after it" or "Not for us", then "Had Waller heard of this?" (for the Scorecard). Going after it
+     has Claude write an email, follow-up, call card and letter to the best contact it found.
+   - **Email to look over:** the facts to check sit at the top; Shorter / Friendlier / More direct rewrite it; Send
+     holds it 10 minutes (Undo) and then sends from Outlook, or opens it in the person's own mail app until Outlook is
+     connected. The app then sets the follow-up (a week later), a call (3 days later) and the public meeting.
+   - **Call:** tap-to-call, what to say, then one tap for how it went; the app sets the next step.
+   - **Leads** (search everything), **Results** (the Scorecard for Mr. Waller's 13-week test, plus recent activity),
+     and **Settings and help** (top right).
+   - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings).
+3. **Prompts:** a morning text on weekdays (Twilio, `docs/TEXTS.md`) and the Monday summary email (Outlook).
+4. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/TEXTS.md` (the morning text), `docs/HANDOVER.md`
+   (move it to Waller's own accounts).
 
 ## The app on Cloudflare
 
@@ -26,7 +36,8 @@ Workers & Pages → Create → Import a repository → this repo. Project name `
 `npm run build`, deploy command `npx wrangler deploy`, root directory `app`, preview builds off, Protect with
 Cloudflare Access on. Then: the Access policy (who may sign in), `ACCESS_AUD` (the Access application's AUD tag),
 `MEMBERS` (`email:member:Name, ...`), and only after the sign-in works, the secrets `ANTHROPIC_API_KEY` and
-`APOLLO_API_KEY`. Outlook adds `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_TENANT` (docs/MAILBOX.md).
+`APOLLO_API_KEY`. Outlook adds `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_TENANT` (docs/MAILBOX.md); the morning text
+adds `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (docs/TEXTS.md).
 
 ## The collectors in detail
 

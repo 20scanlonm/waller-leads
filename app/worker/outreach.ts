@@ -21,6 +21,8 @@ export type Draft = {
   call: { opener: string; points: string[]; questions: string[]; voicemail: string; gatekeeper: string };
   letter: { body: string };
   angle: string;
+  /** Two or three short facts the email states that a person should confirm before it goes out. */
+  checks?: string[];
 };
 
 export type Sender = { name: string; title: string; phone: string; email: string; signature: string };
@@ -92,6 +94,11 @@ export const TOOL = {
     type: "object",
     properties: {
       angle: { type: "string", description: "One sentence: why this person, why now, what we ask for." },
+      checks: {
+        type: "array",
+        items: { type: "string" },
+        description: "2 or 3 short facts the first email states that the sender should confirm before sending, each under 12 words: the project detail it names, any date, and the Waller job it mentions. Example: 'Says the board reviewed the site plan on Nov 12'.",
+      },
       email: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
       follow_up: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
       call: {
@@ -107,7 +114,7 @@ export const TOOL = {
       },
       letter: { type: "object", properties: { body: { type: "string" } }, required: ["body"] },
     },
-    required: ["angle", "email", "follow_up", "call", "letter"],
+    required: ["angle", "checks", "email", "follow_up", "call", "letter"],
   },
 };
 
@@ -161,6 +168,7 @@ export function cleanDraft(raw: Record<string, unknown>): Draft {
     follow_up: { subject: tidy(f.subject, 120), body: tidy(f.body) },
     call: { opener: tidy(c.opener, 600), points: list(c.points), questions: list(c.questions), voicemail: tidy(c.voicemail, 600), gatekeeper: tidy(c.gatekeeper, 400) },
     letter: { body: tidy(l.body) },
+    checks: list(raw.checks).slice(0, 3),
   };
 }
 
@@ -170,16 +178,9 @@ const PRICE_IN = 2;
 const PRICE_OUT = 10;
 export const DRAFT_ESTIMATE_USD = 0.03;
 
-export async function writeOutreach(key: string | undefined, p: Project, c: Contact, sender: Sender, today: string, base?: string, ownerKind: string | null = null): Promise<{ draft: Draft; usd: number }> {
+/** One Claude call that must answer with the named tool. Retries when Claude is busy. */
+async function callTool(key: string | undefined, base: string | undefined, body: Record<string, unknown>, toolName: string): Promise<{ input: Record<string, unknown>; usd: number }> {
   if (!key) throw new Error("The Claude key isn't in Cloudflare yet (ANTHROPIC_API_KEY).");
-  const body = {
-    model: WRITER_MODEL,
-    max_tokens: 3000,
-    system: SYSTEM,
-    tools: [TOOL],
-    tool_choice: { type: "tool", name: "save_outreach" },
-    messages: [{ role: "user", content: brief(p, c, sender, today, ownerKind) }],
-  };
   let wait = 3000;
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(`${(base ?? "https://api.anthropic.com").replace(/\/$/, "")}/v1/messages`, {
@@ -196,11 +197,58 @@ export async function writeOutreach(key: string | undefined, p: Project, c: Cont
     if (!res.ok) throw new Error(`Claude ${res.status}: ${(await res.text()).slice(0, 200)}`);
     const data = (await res.json()) as { content?: { type: string; name?: string; input?: Record<string, unknown> }[]; usage?: { input_tokens?: number; output_tokens?: number } };
     const usd = ((data.usage?.input_tokens ?? 0) * PRICE_IN + (data.usage?.output_tokens ?? 0) * PRICE_OUT) / 1_000_000;
-    const tool = data.content?.find((b) => b.type === "tool_use" && b.name === "save_outreach");
+    const tool = data.content?.find((b) => b.type === "tool_use" && b.name === toolName);
     if (!tool?.input) throw new Error("Claude didn't return a draft. Try again.");
-    return { draft: cleanDraft(tool.input), usd };
+    return { input: tool.input, usd };
   }
   throw new Error("Claude is busy. Try again in a minute.");
+}
+
+export async function writeOutreach(key: string | undefined, p: Project, c: Contact, sender: Sender, today: string, base?: string, ownerKind: string | null = null): Promise<{ draft: Draft; usd: number }> {
+  const { input, usd } = await callTool(key, base, {
+    model: WRITER_MODEL,
+    max_tokens: 3000,
+    system: SYSTEM,
+    tools: [TOOL],
+    tool_choice: { type: "tool", name: "save_outreach" },
+    messages: [{ role: "user", content: brief(p, c, sender, today, ownerKind) }],
+  }, "save_outreach");
+  return { draft: cleanDraft(input), usd };
+}
+
+export const REWRITES = {
+  shorter: "Make it shorter: about 60 words before the signature. Keep the one project fact and the one ask.",
+  friendlier: "Make it warmer and more neighborly, like a local builder writing to someone in town. Same facts, same ask, same length or shorter.",
+  direct: "Make it more direct: lead with the ask in the first two sentences. Same facts, no pressure, keep the easy out.",
+} as const;
+export type RewriteHow = keyof typeof REWRITES;
+
+const REWRITE_TOOL = {
+  name: "save_email",
+  description: "Save the rewritten first email.",
+  input_schema: {
+    type: "object",
+    properties: {
+      subject: { type: "string" },
+      body: { type: "string" },
+      checks: { type: "array", items: { type: "string" }, description: "2 or 3 short facts this email states that the sender should confirm, each under 12 words." },
+    },
+    required: ["subject", "body", "checks"],
+  },
+};
+
+/** Rewrite the first email one way (shorter, friendlier, more direct), under the same rules as the first draft. */
+export async function rewriteEmail(key: string | undefined, how: RewriteHow, email: { subject: string; body: string }, base?: string): Promise<{ subject: string; body: string; checks: string[]; usd: number }> {
+  const { input, usd } = await callTool(key, base, {
+    model: WRITER_MODEL,
+    max_tokens: 1200,
+    system: SYSTEM.replace("Call save_outreach once.", "Call save_email once."),
+    tools: [REWRITE_TOOL],
+    tool_choice: { type: "tool", name: "save_email" },
+    messages: [{ role: "user", content: `Here is a first email Waller is about to send.\n\nSubject: ${email.subject}\n\n${email.body}\n\n${REWRITES[how]} Don't add any fact that isn't already in it. Don't write a signature.` }],
+  }, "save_email");
+  const list = Array.isArray(input.checks) ? input.checks.map((y) => tidy(y, 200)).filter(Boolean).slice(0, 3) : [];
+  return { subject: tidy(input.subject, 120) || email.subject, body: tidy(input.body) || email.body, checks: list, usd };
 }
 
 export function signed(body: string, s: Sender): string {

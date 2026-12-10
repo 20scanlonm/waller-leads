@@ -44,8 +44,9 @@ app on Cloudflare. They don't move by themselves, so moving while the app is sti
 7. **Keys, only after a private-window test shows the sign-in works:** `ANTHROPIC_API_KEY` and `APOLLO_API_KEY` as
    Secrets on the Worker.
 8. **Outlook:** follow docs/MAILBOX.md, with the redirect address of the new app.
-9. **Settings in the app:** How it works → who emails and letters come from, the signature, the return address, and
-   who gets the Monday summary.
+8b. **Morning text:** follow docs/TEXTS.md (Twilio account, carrier registration, three secrets).
+9. **Settings in the app:** Settings and help (top right) → who emails and letters come from, the signature, the return
+   address, who gets the Monday summary, who gets the morning text, and the monthly writing budget ($40 to start).
 10. **Shut off the old copy:** Marty deletes the old Worker in his Cloudflare account and revokes his Claude and Apollo
     keys. Nothing of Waller's depends on them after step 9.
 
