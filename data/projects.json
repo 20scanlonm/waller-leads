@@ -1,5 +1,76 @@
 [
  {
+  "id": "ced96b3d3bff",
+  "keys": [
+   "028afe1c0444",
+   "ced96b3d3bff"
+  ],
+  "name": "Measel-Bruce / AMG Titanium expansion, Neshannock Township",
+  "other_names": [
+   "AMG Titanium",
+   "Measel-Bruce / AMG Titanium expansion, Neshannock Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Measel-Bruce Inc. (with Lawrence County Economic Development Corp.)",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "industrial",
+  "size_text": "60,000 sq ft production addition plus 17,000 sq ft office",
+  "building_sqft": 77000,
+  "acres": null,
+  "est_value_usd": 15700000,
+  "gc_relevant": true,
+  "first_seen": "2026-07-17",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission",
+   "Local news and websites"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-07-17",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "rezoning",
+    "action": "State RACP grant of $750,000 awarded to acquire parcels for a 60,000 sq ft production facility plus a 17,000 sq ft headquarters office; total cost $15.7 million",
+    "next_date": null,
+    "url": "https://businessjournaldaily.com/projects-in-mercer-lawrence-counties-awarded-7-6m/",
+    "quote": "Additionally, a 17,000-square-foot corporate office headquarters will be constructed."
+   },
+   {
+    "date": "2026-11-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": "2026-12-09",
+    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
+    "quote": "AMG Titanium \u2013 Neshannock Township"
+   }
+  ],
+  "score": 108,
+  "fit": "Strong",
+  "reasons": [
+   "+30 industrial building",
+   "+30 new building",
+   "+15 77,000 sq ft",
+   "+10 $15.7M stated",
+   "+8 stage: rezoning",
+   "+10 active in the last 4 months",
+   "+5 seen in 2 sources"
+  ]
+ },
+ {
   "id": "45714383c6be",
   "keys": [
    "45714383c6be"
@@ -54,6 +125,118 @@
    "+15 93,786 sq ft",
    "+5 11.6 acres",
    "+10 $7.2M stated",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "86a61ac4fb91",
+  "keys": [
+   "86a61ac4fb91"
+  ],
+  "name": "Indiana Township church replacement building (congregation destroyed by fire)",
+  "other_names": [
+   "Indiana Township church replacement building (congregation destroyed by fire)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "Indiana Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Congregation (name not in excerpt)",
+  "engineer": null,
+  "architect": "980 Designs (Canonsburg)",
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "church",
+  "size_text": "Accommodates about 140 people",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "Construction expected to begin in 2027",
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Congregation hired a Canonsburg architect to draft plans for a new ~140-seat building on the same property; final designs not yet approved, construction expected 2027",
+    "next_date": "Construction expected to begin in 2027",
+    "url": "https://triblive.com/local/valley-news-dispatch/congregation-returns-home-for-first-time-since-fire-destroyed-indiana-township-church/",
+    "quote": "Committee members have hired Canonsburg-based architect 980 Designs to begin drafting plans for a new building on the same property."
+   }
+  ],
+  "score": 85,
+  "fit": "Strong",
+  "reasons": [
+   "+30 church building",
+   "+30 new building",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "f26222b98378",
+  "keys": [
+   "f26222b98378"
+  ],
+  "name": "Wright Building redevelopment (former R.E. Whittaker Roto Wash site), New Castle",
+  "other_names": [
+   "Wright Building redevelopment (former R.E. Whittaker Roto Wash site), New Castle"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Castle",
+  "address": "Former R.E. Whittaker Roto Wash facility, New Castle",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Lawrence County Economic Development Corporation",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "industrial",
+  "size_text": "10,500 sq ft new building",
+  "building_sqft": 10500,
+  "acres": null,
+  "est_value_usd": 200000,
+  "gc_relevant": true,
+  "first_seen": "2026-09-15",
+  "last_seen": "2026-09-15",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-15",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "stalled_or_bond_issue",
+    "action": "State grant of $200,000 approved to demolish about 19,000 sq ft of structures and build a new 10,500 sq ft leasable industrial building",
+    "next_date": null,
+    "url": "https://www.senatorbrooks.com/2026/09/15/brooks-announces-more-than-1-6-million-for-lawrence-county-projects/",
+    "quote": "The project will demolish approximately 19,000 square feet of deteriorated structures and construct a new 10,500-square-foot leasable industrial building"
+   }
+  ],
+  "score": 83,
+  "fit": "Strong",
+  "reasons": [
+   "+30 industrial building",
+   "+30 new building",
+   "+8 10,500 sq ft",
+   "+5 stage: stalled or bond issue",
    "+10 active in the last 4 months"
   ]
  },
@@ -164,6 +347,121 @@
    "+5 9 acres",
    "+5 stage: preliminary",
    "+5 seen in 2 sources"
+  ]
+ },
+ {
+  "id": "cc8300d032b5",
+  "keys": [
+   "cc8300d032b5"
+  ],
+  "name": "Riverview Junior/Senior High School auditorium and athletic addition",
+  "other_names": [
+   "Riverview Junior/Senior High School auditorium and athletic addition"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "Oakmont area (Riverview School District)",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Riverview School District",
+  "engineer": "Gateway Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "addition",
+  "building_use": "school",
+  "size_text": "just under 14,000 sq ft",
+  "building_sqft": 14000,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-18",
+  "last_seen": "2026-11-18",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-18",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Preliminary concept for a ~14,000 sq ft addition presented to the Planning Commission for feedback ahead of a formal application; no approval requested",
+    "next_date": null,
+    "url": "https://citizenportal.ai/articles/12388423/pennsylvania/allegheny-county/oakmont/riverview-school-addition-would-add-auditorium-and-athletic-space",
+    "quote": "A preliminary plan calls for an addition of just under 14,000 square feet at Riverview Junior Senior High School"
+   }
+  ],
+  "score": 78,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+25 addition",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+8 14,000 sq ft",
+   "+5 stage: preliminary",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "c598f4a8c00a",
+  "keys": [
+   "c598f4a8c00a"
+  ],
+  "name": "Mars Area Centennial school proposed project",
+  "other_names": [
+   "Mars Area Centennial school proposed project"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Adams Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Mars Area School District",
+  "engineer": null,
+  "architect": "Roth Marz",
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-12",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-12",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "concept",
+    "action": "District's new architect Roth Marz met with project overseers on a proposed Centennial school project",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20261112/mars-considers-playground-proposal-continues-project-push/",
+    "quote": "project overseers had a meeting with its new architect, Roth Marz"
+   }
+  ],
+  "score": 78,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+30 new building",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+8 stage: concept",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -866,6 +1164,60 @@
   ]
  },
  {
+  "id": "6a362395ccb9",
+  "keys": [
+   "6a362395ccb9"
+  ],
+  "name": "Hazel's House of Hope day center",
+  "other_names": [
+   "Hazel's House of Hope day center"
+  ],
+  "county": "Monongalia",
+  "state": "WV",
+  "municipality": "Morgantown",
+  "address": "Scott Avenue, Morgantown",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Morgantown Community Resources",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "nonprofit",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-23",
+  "last_seen": "2026-09-23",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-23",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "County commissioner announced a new day center will be built adjacent to Hazel's House of Hope, with funding approved",
+    "next_date": null,
+    "url": "https://wajr.com/2026/09/23/commissioners-in-mon-county-approve-funding-for-major-redevelopment-project/",
+    "quote": "a new day center will be built on the campus of Hazel's House of Hope"
+   }
+  ],
+  "score": 70,
+  "fit": "Strong",
+  "reasons": [
+   "+30 nonprofit building",
+   "+30 new building",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "13ef5c31052a",
   "keys": [
    "13ef5c31052a",
@@ -1044,6 +1396,267 @@
    "+30 new building",
    "+8 stage: concept",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "44f36d04ffc0",
+  "keys": [
+   "44f36d04ffc0"
+  ],
+  "name": "North Allegheny Intermediate School (new building)",
+  "other_names": [
+   "North Allegheny Intermediate School (new building)"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "North Allegheny School District",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "North Allegheny School District",
+  "engineer": null,
+  "architect": "District design team (firm not named in excerpt)",
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-06-03",
+  "last_seen": "2026-06-03",
+  "next_date": "Design-development cost estimates presented Aug. 5 (per June report)",
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-03",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "sketch",
+    "action": "District architects reported the new intermediate school schematic design was near completion; design-development cost estimates were scheduled for Aug. 5",
+    "next_date": "Design-development cost estimates presented Aug. 5 (per June report)",
+    "url": "https://citizenportal.ai/articles/8120247/Pennsylvania/School-Districts/North-Allegheny-SD/North-Allegheny-board-hears-progress-update-on-multi-school-construction-Nash-pool-and-intermediate-school-plans",
+    "quote": "the new intermediate school schematic is near completion"
+   }
+  ],
+  "score": 68,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+30 new building",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+8 stage: sketch",
+   "-10 public owner (usually a public bid)"
+  ]
+ },
+ {
+  "id": "5a66c67c5339",
+  "keys": [
+   "5a66c67c5339"
+  ],
+  "name": "Downtown Wheeling hotel, restaurant, retail and event center (Vol For Life / JC Lando)",
+  "other_names": [
+   "Downtown Wheeling hotel, restaurant, retail and event center (Vol For Life / JC Lando)"
+  ],
+  "county": "Ohio",
+  "state": "WV",
+  "municipality": "Wheeling",
+  "address": "14th Street between Main and Water streets, downtown Wheeling, WV",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Vol For Life (Barry Allen)",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "hotel",
+  "size_text": "Includes hotel, conference center, retail space, restaurants (per 2024 coverage, ~100,000 sq ft proposed)",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 58700000,
+  "gc_relevant": true,
+  "first_seen": "2026-08",
+  "last_seen": "2026-08",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-08",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "concept",
+    "action": "Announced publicly with governor present; described as a $58.7 million hotel project still to be built",
+    "next_date": null,
+    "url": "https://www.theintelligencer.net/opinion/editorials/2026/08/new-wheeling-hotel-to-be-a-game-changer/",
+    "quote": "This $58.7-million project is an ambitious undertaking."
+   }
+  ],
+  "score": 68,
+  "fit": "Strong",
+  "reasons": [
+   "+30 hotel building",
+   "+30 new building",
+   "+8 stage: concept"
+  ]
+ },
+ {
+  "id": "ff2547bb1bf1",
+  "keys": [
+   "ff2547bb1bf1"
+  ],
+  "name": "East End Village mixed-use development",
+  "other_names": [
+   "East End Village mixed-use development"
+  ],
+  "county": "Monongalia",
+  "state": "WV",
+  "municipality": "Morgantown",
+  "address": "Richwood Avenue, Morgantown",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Monongalia County Development Authority",
+  "engineer": null,
+  "architect": "Omni Architects",
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "mixed_use",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-23",
+  "last_seen": "2026-09-23",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-23",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "concept",
+    "action": "Site cleared of 58 properties; TIF approved; developers still working on concepts for mixed-use buildings with retail and housing",
+    "next_date": null,
+    "url": "https://wajr.com/2026/09/23/commissioners-in-mon-county-approve-funding-for-major-redevelopment-project/",
+    "quote": "The county commission and Morgantown elected leaders have approved a new TIF to support the development."
+   }
+  ],
+  "score": 68,
+  "fit": "Strong",
+  "reasons": [
+   "+30 mixed use building",
+   "+30 new building",
+   "+8 stage: concept",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "31aceb708a77",
+  "keys": [
+   "25bf294b218f",
+   "280c00558fd3",
+   "31aceb708a77",
+   "b6ea85f859fa",
+   "ce1eb36169db"
+  ],
+  "name": "North Pointe LLR",
+  "other_names": [
+   "North Pointe LLR #26074",
+   "North Pointe Land Development #26073",
+   "North Pointe mixed-use development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Route 19 and Dutilh Road, near Home Depot",
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26073",
+   "26074"
+  ],
+  "applicant": null,
+  "owner": "ECHO Realty",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "mixed_use",
+  "size_text": "four parcels",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-18",
+  "last_seen": "2026-07-30",
+  "next_date": null,
+  "sources": [
+   "Butler County Planning Commission",
+   "Local news and websites"
+  ],
+  "mention_count": 5,
+  "timeline": [
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Reviewed; comment to add typical subdivision plan info, metes and bounds for outparcels",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "quote": "North Pointe LLR # 26074 Subdivision into four parcels"
+   },
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Reviewed; comments issued (NPDES, stormwater/E&S, HOP permit, sanitary approval)",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "quote": "North Pointe Land Development # 26073 Land Development \u2013 4 buildings and parking"
+   },
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "major plan comments released",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "quote": "North Pointe LLR # 26074\nSubdivision into four parcels"
+   },
+   {
+    "date": "2026-07-30",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "final",
+    "action": "Planning commission approved final land development; still needs board of supervisors approval",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20260730/north-pointe-development-planned-for-cranberry-township/",
+    "quote": "The township's Planning Advisory Commission approved the request for final land development and a preliminary/final subdivision"
+   }
+  ],
+  "score": 67,
+  "fit": "Strong",
+  "reasons": [
+   "+30 mixed use building",
+   "+30 new building",
+   "+2 stage: final",
+   "+5 seen in 2 sources"
   ]
  },
  {
@@ -1556,6 +2169,228 @@
    "+30 college building",
    "+30 new building",
    "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "98d849fae14d",
+  "keys": [
+   "98d849fae14d"
+  ],
+  "name": "Catalyst Academy Charter School facilities purchase and capital improvements, 7601 Lemington Avenue",
+  "other_names": [
+   "Catalyst Academy Charter School facilities purchase and capital improvements, 7601 Lemington Avenue"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "Pittsburgh",
+  "address": "7601 Lemington Avenue, Pittsburgh",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Catalyst Academy Charter School",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 17000000,
+  "gc_relevant": true,
+  "first_seen": "2026-05-28",
+  "last_seen": "2026-05-28",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-05-28",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "stalled_or_bond_issue",
+    "action": "County authority approved up to $17M in bonds to buy out the school's lease on its building and fund capital improvements; school hopes to add structures later",
+    "next_date": null,
+    "url": "https://www.alleghenycounty.us/files/assets/county/v/4/government/economic-development/documents/fdc-meetings/2026/fdc-minutes-may-28-2026.pdf",
+    "quote": "in the principal amount not to exceed $17,000,000 to finance the costs of (a) buying out the Borrower's current lease"
+   }
+  ],
+  "score": 65,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+10 $17.0M stated",
+   "+5 stage: stalled or bond issue"
+  ]
+ },
+ {
+  "id": "426ee6d2b36c",
+  "keys": [
+   "426ee6d2b36c"
+  ],
+  "name": "Cranberry Township Community Engagement Center",
+  "other_names": [
+   "Cranberry Township Community Engagement Center"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "10-acre site at Rochester Road and Thompson Park Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Cranberry Township",
+  "engineer": null,
+  "architect": "Designstream LLC",
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": "Four indoor courts plus community program space",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-19",
+  "last_seen": "2026-11-19",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-19",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Township hired Designstream for $1.3M design work; site near St. Ferdinand Church chosen; design not yet started on site",
+    "next_date": null,
+    "url": "https://www.228times.com/cranberry-approves-1-3-million-for-community-engagement-center-design",
+    "quote": "Township supervisors voted unanimously Nov. 5 to hire Pittsburgh-area Designstream LLC"
+   }
+  ],
+  "score": 65,
+  "fit": "Strong",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "28588cf6826b",
+  "keys": [
+   "28588cf6826b"
+  ],
+  "name": "Beaver County Hazmat Building, Patterson Township",
+  "other_names": [
+   "Beaver County Hazmat Building, Patterson Township"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Patterson Township",
+  "address": "State Route 51, Patterson Township (next to Emergency Services building)",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Beaver County",
+  "engineer": "Widmer Engineering",
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "County raised its engineering contract with Widmer Engineering as the building moves into advanced design; the county funds it 100%",
+    "next_date": null,
+    "url": "https://civiciq.com/public-agency/Beaver%20County/Pennsylvania",
+    "quote": "Beaver County amended its engineering contract with Widmer Engineering for the proposed HazMat building"
+   }
+  ],
+  "score": 65,
+  "fit": "Strong",
+  "reasons": [
+   "+20 government building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "04b444afd976",
+  "keys": [
+   "04b444afd976"
+  ],
+  "name": "Morgantown High School Auditorium Renovation",
+  "other_names": [
+   "Morgantown High School Auditorium Renovation"
+  ],
+  "county": "Monongalia",
+  "state": "WV",
+  "municipality": "Morgantown",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Monongalia County Board of Education",
+  "engineer": "Thrasher Group",
+  "architect": "The Mills Group",
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-09",
+  "last_seen": "2026-12-09",
+  "next_date": "2027",
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-09",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Board approved a $100,000 design contract with The Mills Group; design to be ready after roof repairs finish in 2027",
+    "next_date": "2027",
+    "url": "https://wisevoter.com/world/us/wv/morgantown/2026/12/09/morgantown-high-school-auditorium-renovation-design-contract",
+    "quote": "approved a $100,000 architectural services contract with The Mills Group to design a full renovation of Morgantown High School's auditorium"
+   }
+  ],
+  "score": 65,
+  "fit": "Strong",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+5 stage: preliminary",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -2091,6 +2926,113 @@
   ]
  },
  {
+  "id": "781a0661bd88",
+  "keys": [
+   "781a0661bd88"
+  ],
+  "name": "Bet-Tech Warehouse and roadway, Woodlawn Road",
+  "other_names": [
+   "Bet-Tech Warehouse and roadway, Woodlawn Road"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Aliquippa",
+  "address": "Woodlawn Road, Aliquippa",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Bet-Tech (per RACP application)",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "warehouse",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-07-15",
+  "last_seen": "2026-07-15",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-07-15",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Seeking a $3.5M RACP state grant; application submitted September 2025 and still pending as of the July 2026 agenda",
+    "next_date": null,
+    "url": "https://www.beavercountypa.gov/getmedia/2d63759f-c7f1-454a-a06d-fba7a7544937/260715_Agenda_Items.pdf",
+    "quote": "Construction of roadway and warehouse building, including all utilities and other amenities on Woodlawn Road in Aliquippa"
+   }
+  ],
+  "score": 60,
+  "fit": "Strong",
+  "reasons": [
+   "+30 warehouse building",
+   "+30 new building"
+  ]
+ },
+ {
+  "id": "1ad39692c26a",
+  "keys": [
+   "1ad39692c26a"
+  ],
+  "name": "Ambridge wellness and recreation center",
+  "other_names": [
+   "Ambridge wellness and recreation center"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Ambridge",
+  "address": "Former steel mill brownfield along New Economy Drive, Ambridge",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Borough of Ambridge",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "State grant of $42,000 awarded for a feasibility study; borough plans the center on a former steel mill brownfield along New Economy Drive",
+    "next_date": null,
+    "url": "https://beavercountyradio.com/news/total-of-237500-awarded-to-three-beaver-county-community-projects-to-encourage-outdoor-recreation/",
+    "quote": "The borough of Ambridge is planning to build a wellness and recreation center"
+   }
+  ],
+  "score": 60,
+  "fit": "Strong",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "d0d53119d939",
   "keys": [
    "d0d53119d939"
@@ -2462,6 +3404,207 @@
   ]
  },
  {
+  "id": "bbe2091d8660",
+  "keys": [
+   "bbe2091d8660"
+  ],
+  "name": "Cranberry Township Recreation Engagement Facility (site and plans)",
+  "other_names": [
+   "Cranberry Township Recreation Engagement Facility (site and plans)"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Rochester Road and Thompson Park Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Cranberry Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-03",
+  "last_seen": "2026-08-03",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-08-03",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "concept",
+    "action": "Township bought/secured 10-acre site from St. Ferdinand parish; ad hoc committee sent plans to supervisors",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20260802/cranberry-township-recreation-center-plans-headed-to-supervisors/",
+    "quote": "the township considered several potential sites before locking down a 10-acre property"
+   }
+  ],
+  "score": 58,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+8 stage: concept"
+  ]
+ },
+ {
+  "id": "30419fa979e8",
+  "keys": [
+   "2ce4d9196ad3",
+   "30419fa979e8",
+   "4e707196aaba",
+   "69d673b41f70"
+  ],
+  "name": "Pullman Recreation Complex",
+  "other_names": [
+   "Pullman Recreation Complex #26068",
+   "Pullman Recreation Complex parking and new building"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Butler City",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26068"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-18",
+  "last_seen": "2026-04-15",
+  "next_date": null,
+  "sources": [
+   "Butler County Planning Commission",
+   "Local news and websites"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Reviewed; comments issued (NPDES, stormwater, E&S, sanitary approvals required)",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "quote": "Pullman Recreation Complex #26068 \u2022 Land Development \u2013 Artificial Turf and Parking"
+   },
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved pending submission of review comments by City of Butler or deferral letter",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "quote": "Pullman Recreation Complex #26068\n\u2022 Land Development \u2013 Artificial Turf and Parking"
+   },
+   {
+    "date": "2026-04-15",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved pending submission of review comments by City of Butler or deferral letter",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_04152026-684",
+    "quote": "Pullman Recreation Complex #26068 \n\u2022 Land Development \u2013Parking and New Building \n\u2022 Plan is approved pending submission of Review Comments by City of Butler"
+   },
+   {
+    "date": "2026-04-15",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "final",
+    "action": "County planning approved land development for parking and a new building, pending City of Butler review",
+    "next_date": null,
+    "url": "https://www.butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_04152026-684",
+    "quote": "Pullman Recreation Complex #26068 \u00b7 Land Development \u2013Parking and New Building"
+   }
+  ],
+  "score": 57,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+2 stage: final",
+   "+5 seen in 2 sources"
+  ]
+ },
+ {
+  "id": "578203b9c66a",
+  "keys": [
+   "578203b9c66a"
+  ],
+  "name": "Beaver County Food Hub, Ambridge",
+  "other_names": [
+   "Beaver County Food Hub, Ambridge"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Ambridge",
+  "address": "Downtown Ambridge",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "concept",
+    "action": "Project summary (Spring 2026) seeking investment for a new food hub building in downtown Ambridge",
+    "next_date": null,
+    "url": "https://beavercountyfoodhub.com/",
+    "quote": "The Food Hub is the first new construction project to emerge from"
+   }
+  ],
+  "score": 56,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 other building",
+   "+30 new building",
+   "+8 stage: concept",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "57edf11b4b47",
   "keys": [
    "57edf11b4b47"
@@ -2515,84 +3658,6 @@
    "+20 public safety building",
    "+25 addition",
    "+10 active in the last 4 months"
-  ]
- },
- {
-  "id": "30419fa979e8",
-  "keys": [
-   "30419fa979e8",
-   "4e707196aaba",
-   "69d673b41f70"
-  ],
-  "name": "Pullman Recreation Complex",
-  "other_names": [
-   "Pullman Recreation Complex #26068"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Butler City",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26068"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "recreation",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-03-18",
-  "last_seen": "2026-04-15",
-  "next_date": null,
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 3,
-  "timeline": [
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Reviewed; comments issued (NPDES, stormwater, E&S, sanitary approvals required)",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "quote": "Pullman Recreation Complex #26068 \u2022 Land Development \u2013 Artificial Turf and Parking"
-   },
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved pending submission of review comments by City of Butler or deferral letter",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "quote": "Pullman Recreation Complex #26068\n\u2022 Land Development \u2013 Artificial Turf and Parking"
-   },
-   {
-    "date": "2026-04-15",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved pending submission of review comments by City of Butler or deferral letter",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_04152026-684",
-    "quote": "Pullman Recreation Complex #26068 \n\u2022 Land Development \u2013Parking and New Building \n\u2022 Plan is approved pending submission of Review Comments by City of Butler"
-   }
-  ],
-  "score": 55,
-  "fit": "Maybe",
-  "reasons": [
-   "+20 recreation building",
-   "+30 new building",
-   "+5 stage: preliminary"
   ]
  },
  {
@@ -3124,6 +4189,222 @@
    "+20 retail building",
    "+30 new building",
    "+5 27 acres"
+  ]
+ },
+ {
+  "id": "7952125e600c",
+  "keys": [
+   "7952125e600c"
+  ],
+  "name": "North Strabane Township multi-use public recreation facility (Lindley Road)",
+  "other_names": [
+   "North Strabane Township multi-use public recreation facility (Lindley Road)"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "North Strabane Township",
+  "address": "Lindley Road, North Strabane Township, Washington County, PA",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "North Strabane Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-06-25",
+  "last_seen": "2026-06-25",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-25",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Township is commissioning environmental, geotechnical and traffic studies on Lindley Road land before design; facility size and amenities not yet set",
+    "next_date": null,
+    "url": "https://www.observer-reporter.com/news/local-news/2026/jun/25/north-strabane-to-assess-land-for-recreation-complex/",
+    "quote": "North Strabane Township took a step toward constructing a multi-use public recreation facility on Lindley Road"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "3e708809d5ae",
+  "keys": [
+   "3e708809d5ae"
+  ],
+  "name": "Baglier indoor storage building, Comfort Lane",
+  "other_names": [
+   "Baglier indoor storage building, Comfort Lane"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Butler Township",
+  "address": "Comfort Lane",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Baglier Buick GMC / Baglier Mazda",
+  "engineer": "Gateway Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "auto_dealer",
+  "size_text": "6,000 sq ft, one story",
+  "building_sqft": 6000,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-09",
+  "last_seen": "2026-04-09",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-09",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "permit",
+    "action": "Township planning approved and commissioners gave final approval for a 6,000 sq ft storage building; current construction status unknown",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20260409/butler-township-planning-moves-baglier-storage-building-forward/",
+    "quote": "presented a plan for a one-story, 6,000-square-foot indoor storage facility to be used by Baglier Buick GMC and Baglier Mazda"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 auto dealer building",
+   "+30 new building",
+   "-5 stage: permit"
+  ]
+ },
+ {
+  "id": "4aa316b44a65",
+  "keys": [
+   "4aa316b44a65"
+  ],
+  "name": "Switch Big Beaver data center campus",
+  "other_names": [
+   "Switch Big Beaver data center campus"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Big Beaver Borough",
+  "address": "Former Pitt Race site, Big Beaver Borough",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Switch",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "data_center",
+  "size_text": "Three buildings of about 201,690 sq ft each (per baxtel)",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-30",
+  "last_seen": "2026-04-30",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-30",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Announced a 382-acre campus; a later report says the application was filed with the county planning commission in August 2026 (buysHouses page)",
+    "next_date": null,
+    "url": "https://www.switch.com/switch-announces-new-data-center-campus-in-beaver-county-pennsylvania/",
+    "quote": "plans to develop a new 382-acre data center campus in Big Beaver Borough"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 data center building",
+   "+30 new building",
+   "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "b797246e7a70",
+  "keys": [
+   "b797246e7a70"
+  ],
+  "name": "Lawrence County government building at 111 South Cascade Street (former St. Joseph's complex), New Castle",
+  "other_names": [
+   "Lawrence County government building at 111 South Cascade Street (former St. Joseph's complex), New Castle"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Castle",
+  "address": "111 South Cascade Street, New Castle, PA",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Lawrence County",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-11",
+  "last_seen": "2026-08-11",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-08-11",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "stalled_or_bond_issue",
+    "action": "County advertised for contractor bids; bids were due September 8, 2026, so it may already be let",
+    "next_date": "2026-09-08",
+    "url": "https://www.lawrencecountypa.gov/getmedia/0a33cf87-77f8-42a4-9099-ba7a7fdb52b3/Commissioners-Meeting-Minutes-August-11,-2026_.pdf",
+    "quote": "the County of Lawrence is requesting bids from contractors to complete the abovementioned project"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 government building",
+   "+30 new building",
+   "+5 stage: stalled or bond issue"
   ]
  },
  {
@@ -4499,6 +5780,115 @@
   ]
  },
  {
+  "id": "e961ac413b9b",
+  "keys": [
+   "e961ac413b9b"
+  ],
+  "name": "Ashes to Life Building rehabilitation, Beaver Falls Youth Center",
+  "other_names": [
+   "Ashes to Life Building rehabilitation, Beaver Falls Youth Center"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Beaver Falls",
+  "address": "831 4th Avenue, Beaver Falls, PA 15010",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Beaver Falls Youth Center",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "nonprofit",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Federal CDBG funding of $200,000 programmed in the FY2026 action plan for rehabilitation of the building",
+    "next_date": null,
+    "url": "https://www.beavercountypa.gov/getmedia/1df3b7a5-5253-4c66-b3b8-3b43d1642193/FY-2026-Annual-Action-Plan.pdf",
+    "quote": "Rehabilitation of the Ashes to Life Building to provide safe"
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 nonprofit building",
+   "+10 renovation",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "c7d5afec8e0d",
+  "keys": [
+   "c7d5afec8e0d"
+  ],
+  "name": "Center Municipal Park pavilion",
+  "other_names": [
+   "Center Municipal Park pavilion"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Center Township",
+  "address": "Center Municipal Park, Center Township",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Center Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": "2,400 sq ft",
+  "building_sqft": 2400,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Received $120,500 state grant to build the pavilion; township says the pavilion is a new gathering space",
+    "next_date": null,
+    "url": "https://beavercountyradio.com/news/total-of-237500-awarded-to-three-beaver-county-community-projects-to-encourage-outdoor-recreation/",
+    "quote": "a 2,400-square-foot pavilion at Center Municipal Park"
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "-10 small: 2,400 sq ft",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "7dd26905ac42",
   "keys": [
    "443677779b79",
@@ -4813,6 +6203,60 @@
   "reasons": [
    "+30 auto dealer building",
    "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "0e6d86c00c7b",
+  "keys": [
+   "0e6d86c00c7b"
+  ],
+  "name": "Jefferson Township Multipurpose Community Facility Building Project Phase II",
+  "other_names": [
+   "Jefferson Township Multipurpose Community Facility Building Project Phase II"
+  ],
+  "county": "Greene",
+  "state": "PA",
+  "municipality": "Jefferson Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Jefferson Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-15",
+  "last_seen": "2026-09-15",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-15",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "State CFA grant of $529,888 approved for Phase II of a multipurpose community facility building; project not yet shown as under construction",
+    "next_date": null,
+    "url": "https://dced.pa.gov/download/approved-projects-cfa-board-meeting/?wpdmdl=119301",
+    "quote": "Multipurpose Community Facility Building Project Phase II | Greene | $529,888 | 9/15/2026"
+   }
+  ],
+  "score": 48,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 other building",
+   "+30 new building",
    "+10 active in the last 4 months"
   ]
  },
@@ -5334,6 +6778,117 @@
    "+30 new building",
    "-15 stage: under construction",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "335ad2fd4681",
+  "keys": [
+   "335ad2fd4681"
+  ],
+  "name": "Nash High School relocated pool and auditorium work",
+  "other_names": [
+   "Nash High School relocated pool and auditorium work"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "North Allegheny School District",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "North Allegheny School District",
+  "engineer": null,
+  "architect": "District design team (firm not named in excerpt)",
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-06-03",
+  "last_seen": "2026-06-03",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-03",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Relocated pool and auditorium layouts advancing in design as part of North Allegheny capital program",
+    "next_date": null,
+    "url": "https://citizenportal.ai/articles/8120247/Pennsylvania/School-Districts/North-Allegheny-SD/North-Allegheny-board-hears-progress-update-on-multi-school-construction-Nash-pool-and-intermediate-school-plans",
+    "quote": "Nash High's pool and auditorium layouts are advancing"
+   }
+  ],
+  "score": 45,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 school building",
+   "+10 renovation",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+5 stage: preliminary",
+   "-10 public owner (usually a public bid)"
+  ]
+ },
+ {
+  "id": "a2061086fc07",
+  "keys": [
+   "a2061086fc07"
+  ],
+  "name": "Butler County 911 building and parking expansion",
+  "other_names": [
+   "Butler County 911 building and parking expansion"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Butler County",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Butler County",
+  "engineer": "Gateway Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "public_safety",
+  "size_text": "One 80x150 ft building and one 80x60 ft building",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-10",
+  "last_seen": "2026-04-10",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-10",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Commissioners approved $240,000 design proposal from Gateway Engineers for two new metal buildings and parking",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20260410/butler-county-commissioners-award-81000-in-local-park-renovation-grants/",
+    "quote": "commissioners approved a $240,000 proposal from Gateway Engineers to design the 911 building and parking lot expansion"
+   }
+  ],
+  "score": 45,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 public safety building",
+   "+30 new building",
+   "+5 stage: preliminary",
+   "-10 public owner (usually a public bid)"
   ]
  },
  {
@@ -8030,6 +9585,59 @@
   ]
  },
  {
+  "id": "a21ca6520708",
+  "keys": [
+   "a21ca6520708"
+  ],
+  "name": "Pittsburgh Public Schools Future-Ready Facilities Plan",
+  "other_names": [
+   "Pittsburgh Public Schools Future-Ready Facilities Plan"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "Pittsburgh",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Pittsburgh Public Schools",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 103000000,
+  "gc_relevant": true,
+  "first_seen": "2026-05-28",
+  "last_seen": "2026-05-28",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-05-28",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Board approved consolidation plan in May 2026 that projects more than $103M in modernized learning-space investment over seven years",
+    "next_date": null,
+    "url": "https://www.alleghenyinstitute.org/pps-board-approves-school-closure-plan/",
+    "quote": "allowing for more than $103 million in investments in modernized learning spaces over the next seven years."
+   }
+  ],
+  "score": 40,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 school building",
+   "+10 church, school or nonprofit owner (Waller's niche)"
+  ]
+ },
+ {
   "id": "c74cecbc10f2",
   "keys": [
    "7aef89311c6c",
@@ -8711,6 +10319,61 @@
   ]
  },
  {
+  "id": "5cdc432b7435",
+  "keys": [
+   "5cdc432b7435"
+  ],
+  "name": "Pittsburgh Musical Theater 'Elevating the PMT Experience for All' capital campaign",
+  "other_names": [
+   "Pittsburgh Musical Theater 'Elevating the PMT Experience for All' capital campaign"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "Pittsburgh (West End)",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Pittsburgh Musical Theater",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 20000000,
+  "gc_relevant": true,
+  "first_seen": "2026-08-12",
+  "last_seen": "2026-08-12",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-08-12",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Received $1.25M toward a $20M campaign for accessibility upgrades and expanded common areas at its West End facility",
+    "next_date": null,
+    "url": "https://www.wpxi.com/news/local/pittsburgh-musical-theater-secures-125m-part-20m-capital-campaign/53FUM3USRBB27FIULGGWLUKZZQ/",
+    "quote": "has received $1.25 million in new funding as part of its $20 million capital campaign"
+   }
+  ],
+  "score": 38,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "+10 renovation",
+   "+10 $20.0M stated",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "7df35284bb81",
   "keys": [
    "7df35284bb81"
@@ -8754,61 +10417,6 @@
     "next_date": null,
     "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
     "quote": "Bet Tech Industrial Park-Plan of Lots #5 Hopewell Township"
-   }
-  ],
-  "score": 37,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 industrial building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+10 active in the last 4 months"
-  ]
- },
- {
-  "id": "028afe1c0444",
-  "keys": [
-   "028afe1c0444"
-  ],
-  "name": "AMG Titanium",
-  "other_names": [
-   "AMG Titanium"
-  ],
-  "county": "Lawrence",
-  "state": "PA",
-  "municipality": "Neshannock Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "industrial",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-11-12",
-  "last_seen": "2026-11-12",
-  "next_date": null,
-  "sources": [
-   "Lawrence County Planning Commission"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-11-12",
-    "source": "Lawrence County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "listed on agenda under Subdivision and Land Developments",
-    "next_date": "2026-12-09",
-    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
-    "quote": "AMG Titanium \u2013 Neshannock Township"
    }
   ],
   "score": 37,
@@ -9438,39 +11046,42 @@
  {
   "id": "359d8ab0a374",
   "keys": [
-   "359d8ab0a374"
+   "359d8ab0a374",
+   "59d137b606ee"
   ],
   "name": "Cleveland Cliffs",
   "other_names": [
-   "Cleveland Cliffs #26094"
+   "Cleveland Cliffs #26094",
+   "Cleveland Cliffs Butler Works furnace expansion"
   ],
   "county": "Butler",
   "state": "PA",
   "municipality": "Butler Township",
-  "address": null,
+  "address": "Bessemer Avenue",
   "parcel_ids": [],
   "county_plan_numbers": [
    "26094"
   ],
   "applicant": null,
-  "owner": null,
+  "owner": "Cleveland-Cliffs",
   "engineer": null,
   "architect": null,
   "contractor": null,
   "work_type": "site_work",
   "building_use": "industrial",
-  "size_text": null,
+  "size_text": "About 65 ft extension",
   "building_sqft": null,
   "acres": null,
-  "est_value_usd": null,
+  "est_value_usd": 195000000,
   "gc_relevant": true,
   "first_seen": "2026-04-15",
-  "last_seen": "2026-04-15",
+  "last_seen": "2026-04-21",
   "next_date": null,
   "sources": [
-   "Butler County Planning Commission"
+   "Butler County Planning Commission",
+   "Local news and websites"
   ],
-  "mention_count": 1,
+  "mention_count": 2,
   "timeline": [
    {
     "date": "2026-04-15",
@@ -9481,13 +11092,25 @@
     "next_date": null,
     "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_04152026-684",
     "quote": "Butler Township \n\u2022 Cleveland Cliffs #26094\nLand Development \n\u2022 No Comments"
+   },
+   {
+    "date": "2026-04-21",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "permit",
+    "action": "Township gave final approval to land development for building extension of about 65 feet for four induction furnaces",
+    "next_date": null,
+    "url": "https://www.977rocks.com/township-approves-cleveland-cliffs-expansion-plan/",
+    "quote": "the extension of an existing building about 65 feet next to Bessemer Avenue"
    }
   ],
   "score": 35,
   "fit": "Long shot",
   "reasons": [
    "+30 industrial building",
-   "+5 site work"
+   "+5 site work",
+   "-5 stage: permit",
+   "+5 seen in 2 sources"
   ]
  },
  {
@@ -10298,88 +11921,6 @@
    "+8 stage: sketch",
    "-20 national chain (often brings its own builder)",
    "-5 no news in 10 months"
-  ]
- },
- {
-  "id": "31aceb708a77",
-  "keys": [
-   "25bf294b218f",
-   "280c00558fd3",
-   "31aceb708a77",
-   "b6ea85f859fa"
-  ],
-  "name": "North Pointe LLR",
-  "other_names": [
-   "North Pointe LLR #26074",
-   "North Pointe Land Development #26073"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Cranberry Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26073",
-   "26074"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "mixed_use",
-  "size_text": "four parcels",
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-03-18",
-  "last_seen": "2026-03-18",
-  "next_date": null,
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 4,
-  "timeline": [
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "Reviewed; comment to add typical subdivision plan info, metes and bounds for outparcels",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "quote": "North Pointe LLR # 26074 Subdivision into four parcels"
-   },
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Reviewed; comments issued (NPDES, stormwater/E&S, HOP permit, sanitary approval)",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "quote": "North Pointe Land Development # 26073 Land Development \u2013 4 buildings and parking"
-   },
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "major plan comments released",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "quote": "North Pointe LLR # 26074\nSubdivision into four parcels"
-   }
-  ],
-  "score": 32,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 mixed use building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+5 stage: preliminary"
   ]
  },
  {
@@ -11693,6 +13234,59 @@
   ]
  },
  {
+  "id": "7a2e17fdf782",
+  "keys": [
+   "7a2e17fdf782"
+  ],
+  "name": "Evans City Ritzert Hall renovation for district magistrate office",
+  "other_names": [
+   "Evans City Ritzert Hall renovation for district magistrate office"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Evans City",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Butler County",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 87000,
+  "gc_relevant": true,
+  "first_seen": "2026-06-09",
+  "last_seen": "2026-06-09",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-09",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Commissioners approved $87,000 agreement to renovate former St. Mathias church hall for district magistrate office",
+    "next_date": null,
+    "url": "https://butlerradio.com/commissioners-approve-renovations-to-new-evans-city-mdj-office/",
+    "quote": "Butler County Commissioners approved an $87,000 agreement for renovation work of Ritzert Hall"
+   }
+  ],
+  "score": 30,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "+10 renovation"
+  ]
+ },
+ {
   "id": "27e828616fab",
   "keys": [
    "27e828616fab"
@@ -12791,6 +14385,59 @@
   "fit": "Long shot",
   "reasons": [
    "+20 recreation building",
+   "+8 other"
+  ]
+ },
+ {
+  "id": "d608b1993635",
+  "keys": [
+   "d608b1993635"
+  ],
+  "name": "Center Township police department (RACP application)",
+  "other_names": [
+   "Center Township police department (RACP application)"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Center Township",
+  "address": "200 Fairview Drive, Center Township",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Center Township",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "public_safety",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-07-15",
+  "last_seen": "2026-07-15",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-07-15",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "other",
+    "action": "Grant application for a new police department at 200 Fairview Drive; application submitted September 2025, status pending in July 2026 agenda",
+    "next_date": null,
+    "url": "https://www.beavercountypa.gov/getmedia/2d63759f-c7f1-454a-a06d-fba7a7544937/260715_Agenda_Items.pdf",
+    "quote": "RACP Application proposes a state-of-the-art police department for Center Township."
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 public safety building",
    "+8 other"
   ]
  },
@@ -14103,6 +15750,61 @@
    "+20 recreation building",
    "+10 renovation",
    "-5 stage: permit"
+  ]
+ },
+ {
+  "id": "440fd75022ee",
+  "keys": [
+   "440fd75022ee"
+  ],
+  "name": "Pennsylvania American Water Butler Township treatment plant building",
+  "other_names": [
+   "Pennsylvania American Water Butler Township treatment plant building"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Butler Township",
+  "address": "Litman Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Pennsylvania American Water",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "utility",
+  "size_text": "Two-story building",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 5000000,
+  "gc_relevant": true,
+  "first_seen": "2026-06-03",
+  "last_seen": "2026-06-03",
+  "next_date": null,
+  "sources": [
+   "Local news and websites"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-03",
+    "source": "Local news and websites",
+    "doc_type": "news",
+    "stage": "preliminary",
+    "action": "Planning commission recommended approval of a new two-story UV disinfection building and tank; company hopes to start this year",
+    "next_date": null,
+    "url": "https://www.butlereagle.com/20260603/pa-american-water-proposes-upgrades-to-butler-township-treatment-plant/",
+    "quote": "Pennsylvania American is looking to construct a new two-story building that would use electric ultraviolet technology"
+   }
+  ],
+  "score": 25,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 new building",
+   "+10 $5.0M stated",
+   "+5 stage: preliminary",
+   "-20 utility work"
   ]
  },
  {
