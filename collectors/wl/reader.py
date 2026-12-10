@@ -249,6 +249,8 @@ def main(argv: list[str] | None = None) -> int:
             save_json(STATE / "read.json", read)  # keep progress if the run stops partway
 
     save_json(STATE / "read.json", read)
+    from .spend import log
+    log("reader", spent, f"{n_docs} documents read")
     report = (f"\n## AI reader\n\nRead {n_docs} documents and found {n_mentions} project mentions. "
               f"Spent ${spent:.2f} (cap ${budget:.2f} a run)."
               + (f" {skipped} documents wait for the next run because of the cap." if skipped else "") + "\n")

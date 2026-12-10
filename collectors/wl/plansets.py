@@ -209,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
         OUT.write_text(json.dumps(done, indent=1, sort_keys=True))
     OUT.write_text(json.dumps(done, indent=1, sort_keys=True))
     print(f"Read {n} plan sets and narratives for ${spent:.2f}.")
+    from .spend import log
+    log("plan drawings", spent, f"{n} plan sets read")
     return 0
 
 

@@ -127,3 +127,7 @@ label.play { margin-right: 10px; }
 .letter .to { margin: 24px 0; }
 .letter .body { margin: 16px 0 28px; }
 @media print { .top, .noprint { display: none !important; } body { background: #fff; } main { padding: 0; } .letter { padding: 0; } }
+.score-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.score-table th, .score-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.score-table .num { text-align: right; width: 120px; font-variant-numeric: tabular-nums; }
+.score-table th { font-size: 13px; color: var(--ink-2); font-weight: 600; }

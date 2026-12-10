@@ -16,6 +16,11 @@ if (existsSync("../data/plansets.json")) {
   }
 }
 writeFileSync("public/data/parties.json", JSON.stringify(parties));
+// What the daily run spent (reader, plan drawings, research), one row per step per run.
+const spend = existsSync("../data/spend.jsonl")
+  ? readFileSync("../data/spend.jsonl", "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l))
+  : [];
+writeFileSync("public/data/spend.json", JSON.stringify(spend));
 let updated = null;
 try {
   updated = execSync("git log -1 --format=%cI -- ../data/projects.json", { encoding: "utf8" }).trim() || null;

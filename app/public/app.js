@@ -796,6 +796,82 @@ function settingsHtml() {
     </div>`;
 }
 
+
+// ---------- Scorecard ----------
+
+const TEST_START = "2027-01-04";
+const TEST_END = "2027-04-05";
+
+async function renderScorecard() {
+  main(`<p class="muted pad">Adding it up…</p>`);
+  const [runSpend, appSpend] = await Promise.all([
+    fetch("/data/spend.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    api("/api/spend").then((d) => d.spend).catch(() => []),
+  ]);
+  const today = todayStr();
+  const since = (d, days) => d && d.slice(0, 10) >= addDays(today, -days);
+  const live = state.projects.filter((p) => p.fit === "Strong" || p.fit === "Maybe");
+  const knew = [...state.marks.entries()].filter(([, m]) => m.knew).map(([id, m]) => ({ p: state.byId.get(id), v: m.knew.value })).filter((x) => x.p);
+  const newToUs = knew.filter((x) => x.v === "New to us").length;
+  const how = {};
+  for (const x of knew) if (x.v !== "New to us") how[x.v] = (how[x.v] || 0) + 1;
+  const ev = state.out.events;
+  const count = (k, days) => ev.filter((e) => e.kind === k && (!days || since(e.at, days))).length;
+  const withContacts = live.filter((p) => contactsFor(p).length).length;
+  const sum = (arr, f) => arr.reduce((a, x) => a + (Number(f(x)) || 0), 0);
+  const money = (n) => `$${n.toFixed(2)}`;
+  const runAll = sum(runSpend, (x) => x.usd);
+  const run30 = sum(runSpend.filter((x) => since(x.at, 30)), (x) => x.usd);
+  const drafts = sum(appSpend.filter((x) => x.kind === "claude"), (x) => x.usd);
+  const credits = sum(appSpend.filter((x) => x.kind === "apollo"), (x) => x.credits);
+  const week = today < TEST_START ? null : Math.min(13, Math.floor(daysBetween(TEST_START, today) / 7) + 1);
+  const row = (label, all, recent, hint = "") => `<tr><td>${esc(label)}${hint ? `<div class="small muted">${esc(hint)}</div>` : ""}</td><td class="num">${all}</td><td class="num">${recent ?? ""}</td></tr>`;
+  const table = (rows) => `<table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 7 days</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  main(`
+    <h1>Scorecard</h1>
+    <p class="muted">${week ? `Week ${week} of Mr. Waller's 13-week test (${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}).` : `Mr. Waller's 13-week test runs ${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}. Until then these numbers are a warm-up.`} At the end he decides, with these numbers, whether it works better alongside ConstructConnect and the Builders Exchange.</p>
+
+    <h2>1. Does it find jobs Waller wouldn't have heard about?</h2>
+    <div class="cards3">
+      <div class="panel stat"><b>${live.length}</b><span>Strong and Maybe leads right now</span></div>
+      <div class="panel stat"><b>${knew.length}</b><span>Checked: "Did Waller already know?"</span></div>
+      <div class="panel stat"><b>${newToUs}</b><span>New to Waller${knew.length ? ` (${Math.round((100 * newToUs) / knew.length)}%)` : ""}</span></div>
+      <div class="panel stat"><b>${withContacts}</b><span>Leads with someone to contact</span></div>
+    </div>
+    ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : `<p class="small muted">Answer "Did Waller already know?" on each Strong lead to fill this in.</p>`}
+
+    <h2>2. Does the team reach the people behind them?</h2>
+    ${table([
+      row("Outreach plans approved", count("approved"), count("approved", 7)),
+      row("First emails sent", count("email_sent"), count("email_sent", 7)),
+      row("Follow-ups sent", count("follow_up_sent"), count("follow_up_sent", 7)),
+      row("Calls: talked to someone", count("talked"), count("talked", 7)),
+      row("Calls: voicemail or no answer", count("left_voicemail") + count("no_answer"), count("left_voicemail", 7) + count("no_answer", 7)),
+      row("Letters mailed", count("letter_mailed"), count("letter_mailed", 7)),
+      row("Public meetings attended", count("went_to_meeting"), count("went_to_meeting", 7)),
+    ])}
+
+    <h2>3. Does it turn into work?</h2>
+    ${table([
+      row("Replies: interested", count("replied_interested"), count("replied_interested", 7)),
+      row("Replies: not now", count("replied_not_now"), count("replied_not_now", 7)),
+      row("Meetings set", count("meeting_set"), count("meeting_set", 7)),
+      row("Invited to bid", count("bid_invite"), count("bid_invite", 7)),
+      row("Bids submitted", count("bid_submitted"), count("bid_submitted", 7)),
+      row("Jobs won", count("won"), count("won", 7)),
+      row("Jobs lost", count("lost"), count("lost", 7)),
+    ])}
+
+    <h2>4. What it costs</h2>
+    <table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 30 days</th></tr></thead><tbody>
+      ${row("Daily run: reading documents, plan drawings, research (Claude)", money(runAll), money(run30))}
+      ${row("Outreach drafts (Claude)", money(drafts), money(sum(appSpend.filter((x) => x.kind === "claude" && since(x.at, 30)), (x) => x.usd)))}
+      ${row("Apollo lookups", `${credits} credit${credits === 1 ? "" : "s"}`, `${sum(appSpend.filter((x) => x.kind === "apollo" && since(x.at, 30)), (x) => x.credits)}`)}
+    </tbody></table>
+    <p class="small muted">Not counted here: the Cloudflare and GitHub plans, and the Apollo plan itself (lookups use its monthly credits).</p>
+  `);
+}
+
 // ---------- How it works ----------
 
 function renderHelp() {
@@ -845,11 +921,12 @@ function main(html) {
 function route() {
   const h = location.hash || "#/";
   document.body.classList.remove("print-letter");
-  const tab = h.startsWith("#/board") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/p/") ? "board" : h.startsWith("#/outreach") || h.startsWith("#/letter/") ? "outreach" : "today";
+  const tab = h.startsWith("#/board") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/p/") ? "board" : h.startsWith("#/outreach") || h.startsWith("#/letter/") ? "outreach" : h.startsWith("#/scorecard") ? "scorecard" : "today";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
   else if (h.startsWith("#/letter/")) renderLetter(h.slice(9));
   else if (tab === "outreach") renderOutreach();
+  else if (tab === "scorecard") renderScorecard();
   else if (tab === "board") renderBoard();
   else if (tab === "help") renderHelp();
   else renderToday();

@@ -414,6 +414,8 @@ def main(argv: list[str] | None = None) -> int:
             OUT.write_text(json.dumps(research, indent=1, sort_keys=True))
     OUT.write_text(json.dumps(research, indent=1, sort_keys=True))
     print(f"Researched {n_done} leads, found {n_names} owners, people and firms, spent ${spent:.2f}.")
+    from .spend import log
+    log("research", spent, f"{n_done} leads researched")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as f:
