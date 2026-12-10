@@ -1,0 +1,1243 @@
+{
+ "https://peterstownship.com/DocumentCenter/View/2596": {
+  "address": "8 Grandview Circle, Canonsburg, Pa 15317",
+  "at": "2026-12-10T20:07:56+00:00",
+  "building": "Residential subdivision (Lots 1-7 and Parcel A), site grading and road improvements",
+  "cost_usd": 0.0006,
+  "link_text": "Fife Farm Lane No. 5 Plan",
+  "municipality": "Peters Township, Washington County, Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "8 Grandview Circle, Canonsburg, Pa 15317",
+    "company": "AEON Properties",
+    "email": "Ted@AeonProperties.com",
+    "person": "Ted Kartofilis",
+    "role": "developer"
+   },
+   {
+    "address": "1712 Mount Nebo Road, Sewickley, PA 15143",
+    "company": "Sheffler & Company, Inc.",
+    "email": "Info@ShefflerCo.com",
+    "phone": "412-219-4509",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Fife Farms Residential Subdivision Plan No. 5"
+ },
+ "https://peterstownship.com/DocumentCenter/View/4456": {
+  "address": "Waterdam and Galley Road",
+  "at": "2026-12-10T20:08:08+00:00",
+  "building": "Five (5) multifamily dwellings, maximum 36 units per structure, 180 units total, 3 stories, 37 ft; zoned MA.1 Mixed Use Activity Center",
+  "cost_usd": 0.0015,
+  "link_text": "Waterdam Galley Multifamily - 2023.5.23 Land Development Plan",
+  "municipality": "Peters Township, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-010-00-00-0061-00",
+   "540-010-00-00-002-03",
+   "540-010-00-00-0002-02"
+  ],
+  "parties": [
+   {
+    "address": "11 Stanwix Street, Suite 1050, Pittsburgh, PA 15222",
+    "company": "Al Neyer, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "11 Stanwix Street, Suite 1050, Pittsburgh, PA 15222",
+    "company": "Al Neyer, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "Pittsburgh, PA 15222",
+    "company": "The Gateway Engineers, Inc.",
+    "email": null,
+    "person": "Nicholas Kweder, E.I.T.",
+    "phone": "855-634-9284",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Waterdam Galley Multifamily - Preliminary/Final Land Development"
+ },
+ "https://peterstownship.com/DocumentCenter/View/4545": {
+  "address": "339 Justabout Rd, Venetia, PA 15367",
+  "at": "2026-12-10T20:08:18+00:00",
+  "building": "Re-subdivision of Parcel A of Tuscany Plan of Lots - Lot 13 Subdivision (Tuscany 2 Plan of Lots), residential lots",
+  "cost_usd": 0.0015,
+  "link_text": "Tuscany II Final Plan",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "593 Rugh Street, Greensburg, PA 15601",
+    "company": "339 Justabout Land Co., LLC",
+    "email": null,
+    "person": null,
+    "phone": "878-295-8914",
+    "role": "owner"
+   },
+   {
+    "address": "333 Technology Dr, Suite 108, Canonsburg, PA 15317",
+    "company": "339 Justabout Land Company",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "534 Valley Brook Road, Venetia, PA 15367",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, PA LIC No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   },
+   {
+    "address": "593 Rugh Street, Greensburg, PA 15601",
+    "company": "KDH Consulting Engineers",
+    "email": null,
+    "person": null,
+    "phone": "878-295-8914",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Tuscany II"
+ },
+ "https://peterstownship.com/DocumentCenter/View/5212": {
+  "address": "801 E. McMurray Road, Venetia, PA 15367",
+  "at": "2026-12-10T20:07:50+00:00",
+  "building": "Convenience store (approx. 4,234 SF) with five fuel pumps, parking and loading area; expansion of existing non-conforming use",
+  "cost_usd": 0.0011,
+  "link_text": "Preliminary/Final Land Development Plan - Coen Markets dated June 20, 2024",
+  "municipality": "Peters Township, Washington County, Commonwealth of Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "1000 PHILADELPHIA STREET, CANONSBURG, PA 15317",
+    "company": "COEN MARKETS, INC.",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "developer"
+   },
+   {
+    "address": "1000 PHILADELPHIA STREET, CANONSBURG, PA 15317",
+    "company": "COEN MARKETS, INC.",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "158 ORCHARD DRIVE, McMURRAY, PA 15317",
+    "company": null,
+    "email": null,
+    "person": "JOHN A. & JOHN M. SNYDER",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "375 NORTHGATE DRIVE, WARRENDALE, PA 15086",
+    "company": "MDM SURVEYORS & ENGINEERS, LLC",
+    "email": "mdmcadd@mdmllc.com",
+    "person": "CHRISTOPHER M. PETERS, P.E., PA LICENSE No. P060187",
+    "phone": "(724) 934-2810",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "375 NORTHGATE DRIVE, WARRENDALE, PA 15086",
+    "company": "MDM SURVEYORS & ENGINEERS, LLC",
+    "email": "mdmcadd@mdmllc.com",
+    "person": "HOWARD G. MCILVRIED, REGISTERED LAND SURVEYOR NO. 049396-R",
+    "phone": "(724) 934-2810",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Preliminary/Final Land Development Plan - Coen Markets (Coen Markets - Store #1242)"
+ },
+ "https://peterstownship.com/DocumentCenter/View/5265": {
+  "address": "339 Justabout Rd, Venetia, PA 15367",
+  "at": "2026-12-10T20:08:22+00:00",
+  "building": "Re-subdivision of Open Space D into Lot 219 (0.827 acres) and Open Space D-R (4.976 acres); residential lot plan",
+  "cost_usd": 0.002,
+  "link_text": "Tuscany II Plan of Lots Subdivision No. 2",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-006-26-00-0020-00",
+   "540-006-26-00-0041-00"
+  ],
+  "parties": [
+   {
+    "address": "333 Technology Dr, Suite 108, Canonsburg, PA 15317",
+    "company": "339 Justabout Land Company",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "534 Valley Brook Road, Venetia, PA 15367",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, PA LIC No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   },
+   {
+    "address": null,
+    "company": "KDH Consulting Engineers",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "civil_engineer"
+   },
+   {
+    "address": null,
+    "company": "Shepherd's Finance, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "other"
+   },
+   {
+    "address": null,
+    "company": "Hanna Holdings, Inc.",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "other"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Tuscany II Plan of Lots Subdivision No. 2"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6149": {
+  "at": "2026-12-10T20:07:50.457209+00:00",
+  "skipped": "too big"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6150": {
+  "address": "290 Northgate Drive, Warrendale, PA 15086",
+  "at": "2026-12-10T20:08:46+00:00",
+  "building": "Residential subdivision, Phase 1",
+  "cost_usd": 0.0007,
+  "link_text": "Woodbriar Estates Residential Subdivision - Final Land Development Plan dated February 3, 2025",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "290 Northgate Drive, Warrendale, PA 15086",
+    "company": "Venetia Road, LLC",
+    "person": "Steven Koehler",
+    "phone": "(724) 513-3485",
+    "role": "owner"
+   },
+   {
+    "address": "290 Northgate Drive, Warrendale, PA 15086",
+    "company": "Venetia Road, LLC",
+    "person": "Steven Koehler",
+    "phone": "(724) 513-3485",
+    "role": "developer"
+   },
+   {
+    "address": "735 Technology Drive, Suite 507, Canonsburg, PA 15317",
+    "company": "JMS Engineering",
+    "person": "John J. Schleicher, P.E., P.L.S.",
+    "phone": "(412) 304-7223",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "1712 Mt. Nebo Road, 2nd Floor, Sewickley, PA 15143",
+    "company": "Sheffler & Company, Inc.",
+    "person": "Gary A. Sheffler, Jr., P.E.",
+    "phone": "(412) 219-4509",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "554 Valley Brook Road, Venetia, PA 15367",
+    "company": "Keystone Surveying & Mapping, Inc.",
+    "phone": "(724) 514-7047",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Woodbriar Estates Residential Subdivision - Final Land Development Plan (Phase 1)"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6372": {
+  "address": "120 Druid Ave., Canonsburg, PA 15317",
+  "at": "2026-12-10T20:07:06+00:00",
+  "building": "Modification of existing wireless telecommunications installation on a 79' AGL transmission tower: remove and replace antennas, TMAs, coax, platform mount; new 512 power plant, batteries, diplexers, rectifiers, cabinet; new 8' white PVC fence, cable doghouse, Sabre Powermount and foundation.",
+  "cost_usd": 0.001,
+  "link_text": "Project Plans",
+  "municipality": "Peters Township",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "635 Grant Street, 7th Floor, 7A08, Pittsburgh, PA 15219",
+    "company": "New Cingular Wireless PCS, LLC DBA AT&T Mobility",
+    "role": "applicant"
+   },
+   {
+    "address": "2 Ash Street, Suite #3000, Conshohocken, PA 19428",
+    "company": "Jacobs Telecommunications, Inc.",
+    "email": "PAUL.CHAN@JACOBS.COM",
+    "person": "Paul Chan",
+    "phone": "610.238.1000",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "2 Ash Street, Suite #3000, Conshohocken, PA 19428",
+    "company": "Jacobs Telecommunications, Inc.",
+    "email": "Kimberly.Collazo@jacobs.com",
+    "person": "Kimberly Collazo",
+    "phone": null,
+    "role": "other"
+   }
+  ],
+  "project_id": "0ce536504dc7",
+  "project_name": "McMurray / WPAP333 (Site #WPAP333, FA# 10105192, PA078 McMURRAY / ETT 429-155) - AT&T wireless facility modification"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6374": {
+  "address": "120 Druid Ave",
+  "at": "2026-12-10T20:06:59+00:00",
+  "building": "AT&T wireless facility service upgrades at existing tower: remove 6 SBNHH-1D65A antennas, coax, pole mount and platform; install 6 NNHH-65 R4 antennas, 12 TMAs, 24 coax, new platform mount; ground equipment upgrades, new 512 power plant, batteries, diplexers, rectifiers, and white 8' PVC fence; new foundation and spine.",
+  "cost_usd": 0.0004,
+  "link_text": "Narrative and Scope of Work",
+  "municipality": "Peters Township",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "2 Ash Street Suite 3000, Conshohocken, PA 19428",
+    "company": "AT&T",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "2 Ash Street Suite 3000, Conshohocken, PA 19428",
+    "company": "Amentum",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "other"
+   }
+  ],
+  "project_id": null,
+  "project_name": "MPAP333-MCMURRY"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6412": {
+  "address": "418, 442 & 464 McCombs Road, Venetia, PA 15367",
+  "at": "2026-12-10T20:07:59+00:00",
+  "building": "Re-subdivision of lots into residential lots (Lots 1-4 and Parcel A); one existing 1-story metal building and other structures noted for removal",
+  "cost_usd": 0.0018,
+  "link_text": "Mank Subdivision - Final Plan",
+  "municipality": "Peters Township, Washington County, Commonwealth of Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-005-00-00-0051-00",
+   "540-005-00-00-0053-00",
+   "540-05-14-00-0023-00"
+  ],
+  "parties": [
+   {
+    "address": "418 McCombs Road, Venetia, PA 15367",
+    "person": "Everett W. Lutes, Jr. & Arlene L. Lutes",
+    "role": "owner"
+   },
+   {
+    "address": "446 McCombs Road, Venetia, PA 15367",
+    "company": "Client",
+    "person": "Dan Lutes",
+    "role": "applicant"
+   },
+   {
+    "address": "333 Technology Drive, Suite 110, Canonsburg, PA 15317",
+    "company": "Keystone Surveying and Mapping Inc.",
+    "person": "Martin E. Smith, Professional Land Surveyor, PA Lic No. SU075511",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Mank Subdivision - Final Plan (Mank Subdivision Plan No. 1)"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6519": {
+  "address": "102 BRIDAL TRAIL, VENETIA, PA 15367",
+  "at": "2026-12-10T20:07:09+00:00",
+  "building": "Two-lot residential subdivision (Lot 1 at 0.967 acres, Lot 2 at 0.929 acres) on Bower Hill Road, zoned LD (Low Density Residential)",
+  "cost_usd": 0.0013,
+  "link_text": "501 Bower Hill Road Subdivision Plan dated May 7, 2025",
+  "municipality": "Peters Township, Washington County, Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-006-00-00-0044-00"
+  ],
+  "parties": [
+   {
+    "address": "102 BRIDAL TRAIL, VENETIA, PA 15367",
+    "company": "MTK DEVELOPMENT, LLC",
+    "role": "owner"
+   },
+   {
+    "address": "102 BRIDAL TRAIL, VENETIA, PA 15367",
+    "company": "MTK DEVELOPMENT, LLC",
+    "role": "developer"
+   },
+   {
+    "address": "333 TECHNOLOGY DRIVE, SUITE 110, CANONSBURG, PA 15317",
+    "company": "KEYSTONE SURVEYING AND MAPPING INC.",
+    "person": "KEITH H. HIGGINS, PA LIC No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "501 Bower Hill Road Subdivision Plan"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6628": {
+  "address": "3100 Banksville Road, Pittsburgh, PA",
+  "at": "2026-12-10T20:07:16+00:00",
+  "building": "Site plan showing proposed parking spaces (2), (3) and (1) garage parking space at 640 E. McMurray Rd.; Mixed Residential Overlay District, Low Density Residential zoning",
+  "cost_usd": 0.0004,
+  "link_text": "640 E. McMurray Rd. Site Plan dated June 9, 2025",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540\u2014007\u201405-02-0026-00"
+  ],
+  "parties": [
+   {
+    "address": null,
+    "company": "McMurray Properties, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "3100 Banksville Road, Pittsburgh, PA",
+    "company": "Liadis Engineering & Surveying, Inc",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "640 E. McMurray Rd. Site Plan"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6629": {
+  "address": "640 E. McMurray Rd., McMurray, PA 15317",
+  "at": "2026-12-10T20:07:23+00:00",
+  "building": "Floor plans (First Floor, Revised Plan) dated August 24, 2023; sheet 1 of 6",
+  "cost_usd": 0.0003,
+  "link_text": "640 E. McMurray Rd. Floor Plans dated August 24, 2023",
+  "municipality": "McMurray",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": "Theodore Kartofius",
+    "phone": null,
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "640 E. McMurray Rd. Floor Plans"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6751/Juniper-Woods-Lot-200-PDF": {
+  "address": "290 Perry Highway, Pittsburgh, PA 15229",
+  "at": "2026-12-10T20:06:42+00:00",
+  "building": "Subdivision of Open Space B-R into Lot 200 (39,714 sq. ft.) and Open Space B-R-2 (84,797 sq. ft.)",
+  "cost_usd": 0.0014,
+  "link_text": "Juniper Woods Lot 200 - Plan of Lots (PDF)",
+  "municipality": "Peters Township, Washington County, Commonwealth of Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-003-12-00-0062-00"
+  ],
+  "parties": [
+   {
+    "address": "290 Perry Highway, Pittsburgh, PA 15229",
+    "company": "271 Art Land, LLC",
+    "phone": "(724) 941-3468",
+    "role": "owner"
+   },
+   {
+    "address": "333 Technology Drive, Suite 110, Canonsburg, PA 15317",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "person": "Keith H. Higgins, PA PLS No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Juniper Woods Lot 200 - Subdivision Plan No. 1"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6843/640-E-McMurray-Road-PDF": {
+  "address": "640 East McMurray Road",
+  "at": "2026-12-10T20:06:57+00:00",
+  "building": "Duplex (proposed redevelopment; 1 existing brick dwelling, building square footage remains unchanged)",
+  "cost_usd": 0.0007,
+  "link_text": "640 E. McMurray Multifamily Residence - Land Development Plan (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-007-05-02-0026-00"
+  ],
+  "parties": [
+   {
+    "address": null,
+    "company": "Creehan McMurray Properties, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "3100 Banksville Road, Pittsburgh, PA 15216",
+    "company": "Liadis Engineering & Surveying Inc",
+    "email": null,
+    "person": "Steve A. Liadis, Registered Professional Land Surveyor",
+    "phone": null,
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "640 E. McMurray Multifamily Residence - Land Development Plan (PROPOSED REDEVELOPMENT PLAN, 640 East McMurray Road)"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6844/Coughlins-Law-PDF": {
+  "at": "2026-12-10T20:06:37.135046+00:00",
+  "skipped": "too big"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6958/3836-Washington-Road-LLC---Land-Development-Plans-PDF": {
+  "address": "2455 Park Avenue, Washington, PA 15301-3250",
+  "at": "2026-12-10T20:06:09+00:00",
+  "building": "Land development (commercial, General Commercial zoning); building size and use not specified in text",
+  "cost_usd": 0.001,
+  "link_text": "Project Plans",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-011-02-01-0025-00"
+  ],
+  "parties": [
+   {
+    "address": "100 Lindley Road, Canonsburg, PA 15317",
+    "company": "3836 Washington Road, LLC.",
+    "role": "owner"
+   },
+   {
+    "address": "2455 Park Avenue, Washington, PA 15301-8149",
+    "company": "Harshman CE Group, LLC",
+    "email": null,
+    "person": "Sean Patrick O'Dell",
+    "phone": "724.503.4125",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "3836 Washington Road, LLC Land Development Plans"
+ },
+ "https://peterstownship.com/DocumentCenter/View/6959/3836-Washington-Road-LLC---Project-Narrative-PDF": {
+  "address": "Southwest corner of Washington Road (U.S. 0019) and Old Oak Road",
+  "at": "2026-12-10T20:06:01+00:00",
+  "building": "Commercial retail center (8,133 SF) with 2,358 SF pastry/coffee shop, 3,379 SF wine/cigar bar, 2,396 SF restaurant; internal basement and external parking",
+  "cost_usd": 0.0005,
+  "link_text": "Narrative",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540 -011-02-01-0025-00"
+  ],
+  "parties": [
+   {
+    "address": null,
+    "company": "3836 Washington Road, LLC",
+    "email": null,
+    "person": "Angelo Quarture",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "2455 Park Avenue, Washington, PA 15301",
+    "company": "Harshman LLC",
+    "email": "Office@HarshmanLLC.com",
+    "phone": "T: 724-503-4125 (Engineering)",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "2455 Park Avenue, Washington, PA 15301",
+    "company": "Harshman LLC",
+    "email": "Permits@HarshmanLLC.com",
+    "phone": "T: 724-993-4505 (Codes, Zoning, & Survey)",
+    "role": "other"
+   }
+  ],
+  "project_id": null,
+  "project_name": "3836 Washington Road, LLC Land Development Project"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7171/4100-Washington-Road---Land-Development-Plan-PDF": {
+  "address": "342 Thomas Road, McMurray PA 15317",
+  "at": "2026-12-10T20:06:36+00:00",
+  "building": "Financial institution with drive-through aisles",
+  "cost_usd": 0.0007,
+  "link_text": "Project Plans (PDF)",
+  "municipality": "Peters Township, Washington County, Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-010-00-00-0022-00"
+  ],
+  "parties": [
+   {
+    "address": "342 Thomas Road, McMurray PA 15317",
+    "company": "East Star Realty Holdings, LLC",
+    "person": "Mr. Kim Clackson",
+    "role": "owner"
+   },
+   {
+    "address": "342 Thomas Road, McMurray PA 15317",
+    "company": "East Star Realty Holdings, LLC",
+    "person": "Mr. Kim Clackson",
+    "role": "applicant"
+   },
+   {
+    "address": "5173 Campbells Run Road, Pittsburgh, PA 15205",
+    "company": "KLH Engineers, Inc",
+    "email": "info@klhengineers.com",
+    "phone": "412.494.0510",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "4100 Washington Road Land Development"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7456/02_4093-Washington-Road-Site-Plan-SEALED": {
+  "address": "4093 Washington Road, Peters Township, PA 15231",
+  "at": "2026-12-10T20:06:26+00:00",
+  "building": "Restaurant/bank mixed use development, two lots (Lot 1 existing restaurant, Lot 2 proposed restaurant/bank), one story each",
+  "cost_usd": 0.0011,
+  "link_text": "Project Plans (PDF)",
+  "municipality": "Peters Township",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-010-00-00-0020-01"
+  ],
+  "parties": [
+   {
+    "address": "218 Salem Drive, Pittsburgh, PA 15241",
+    "company": "SOBE Real Estate Group",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "218 Salem Drive, Pittsburgh, PA 15241",
+    "company": "SOBE Real Estate Group",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "developer"
+   },
+   {
+    "address": "Pittsburgh, PA",
+    "company": "The Gateway Engineers, Inc.",
+    "email": "gatewayengineers.com",
+    "person": null,
+    "phone": "855-634-9284",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": "116738cfba18",
+  "project_name": "4093 Washington Road Mixed Use Development"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized": {
+  "at": "2026-12-10T20:06:31+00:00",
+  "building": "Preliminary/Final Land Development Plan",
+  "cost_usd": 0.0002,
+  "link_text": "Project Plans (PDF)",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "company": "RSH Architects",
+    "role": "architect"
+   },
+   {
+    "company": null,
+    "person": "Daniel Robert Irvin",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": "3626cb83a982",
+  "project_name": "HomeGoods at McDowell Shops"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7827/Greer-Subdivision": {
+  "address": "None stated for project site",
+  "at": "2026-12-10T20:05:58+00:00",
+  "building": "Two-lot subdivision (Lot 1 at 13.608 acres, Lot 2 at 4.335 acres) zoned LD - Low Density Residential, Peters Township; subdivision of TP# 540-001-00-00-0047-01",
+  "cost_usd": 0.0011,
+  "link_text": "Project Plans (PDF)",
+  "municipality": "Peters Township, Washington County, Commonwealth of Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-001-00-00-0047-01"
+  ],
+  "parties": [
+   {
+    "address": "933 Osage Drive, Pittsburgh, PA 15243",
+    "company": "Rost Family Farm, LLC",
+    "email": null,
+    "person": "Michael Rost",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": null,
+    "company": "Burning Tree, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "developer"
+   },
+   {
+    "address": "333 Technology Drive, Suite 110, Canonsburg, PA 15317",
+    "company": "Keystone Surveying and Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, PA LIC No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Greer Subdivision"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7828/Turkeyfoot-Road-Development-Subdivision-Plan-No1": {
+  "address": null,
+  "at": "2026-12-10T20:05:54+00:00",
+  "building": "Preliminary subdivision of Lot 3 (30.169 acres) in the Trax Farm Subdivision Plan No. 5 into lots 1-15 plus Parcel A, with Turkeyfoot Road and an unnamed street; Peters Township, Washington County",
+  "cost_usd": 0.0015,
+  "link_text": "Project Plans",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-001-00-00-0081-06"
+  ],
+  "parties": [
+   {
+    "address": "933 Osage Drive, Pittsburgh PA 15243",
+    "company": "Rost Family Farm LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": null,
+    "company": "Burning Tree, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "developer"
+   },
+   {
+    "address": "333 Technology Drive, Suite 110, Canonsburg, PA 15317",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, PA LIC No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Map of Turkeyfoot Road Development Subdivision Plan No. 1"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610": {
+  "address": "3617 WASHINGTON RD., CANONSBURG, PA 15317",
+  "at": "2026-12-10T20:04:59+00:00",
+  "building": "Addition to existing Acura dealership (commercial), proposed work area at rear of existing commercial buildings",
+  "cost_usd": 0.0008,
+  "link_text": "Project Plans",
+  "municipality": "PETERS TWP., WASH. CO., PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540011000000393"
+  ],
+  "parties": [
+   {
+    "address": "Elyria, OH 44035",
+    "company": "SPITZER A TEAM LP",
+    "role": "owner"
+   },
+   {
+    "address": "FOSTER PLAZA 5 STE. 400; 651 HOLIDAY DR, PITTSBURGH, PA 15220",
+    "company": "GERHART ENGINEERING CO.",
+    "phone": "724.953.2859",
+    "role": "civil_engineer"
+   },
+   {
+    "address": "651 HOLIDAY DR.",
+    "company": "ARCHITECTURE",
+    "role": "architect"
+   }
+  ],
+  "project_id": null,
+  "project_name": "SPITZER ACURA ADDITION"
+ },
+ "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative": {
+  "address": "619 East McMurray Road, Peters Township, PA",
+  "at": "2026-12-10T20:05:38+00:00",
+  "building": "10,000 SF, 5 unit commercial development (restaurant with limited counter service proposed for Unit #1)",
+  "cost_usd": 0.0004,
+  "link_text": "Project Narrative",
+  "municipality": "Peters Township",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": "Mr. David Delallo",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "5313 Campbells Run Road, Suite 100, Pittsburgh, PA 15205",
+    "company": "KLH Engineers",
+    "email": "Info@klhengineers.com",
+    "person": "Michael A. Rizzo, P.E.",
+    "phone": "412.494.0510",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": "c36759410264",
+  "project_name": "619 East McMurray Road Site Development Project"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8073/2026-09-25---Updated-Smith-Packett-Development-Plans_Optimized-PDF": {
+  "address": "",
+  "at": "2026-12-10T20:05:36+00:00",
+  "building": "Preliminary / Final Land Development Plan",
+  "cost_usd": 0.0003,
+  "link_text": "Project Plans",
+  "municipality": "",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": null,
+    "company": "Canonsburg AL Investors, LLC",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": "William Paul Utzman",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": "Andrew J. and Amy Zahalsky",
+    "phone": null,
+    "role": "owner"
+   }
+  ],
+  "project_id": "51702cb94f76",
+  "project_name": "Smith Packett Development"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF": {
+  "address": "231 Justabout Road, Peters Township, Washington County, Pennsylvania",
+  "at": "2026-12-10T20:05:22+00:00",
+  "building": "58 single family lot residential subdivision with three public roads, developed in two phases, with stormwater basins, on approximately 56.1 acres",
+  "cost_usd": 0.0006,
+  "link_text": "Project Narrative (PDF)",
+  "municipality": "Peters Township",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "608 E. McMurray Road, Suite 101, McMurray, PA 15317",
+    "company": "Ted Taylor Builders",
+    "phone": "(412) 213-8348",
+    "role": "applicant"
+   },
+   {
+    "address": "2950 Woodland Court, Allison Park, PA 15101",
+    "company": "C Tabon Engineering, LLC",
+    "email": "ctabon@tabonengineering.com",
+    "person": "Caleb Tabon, P.E.",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Ridgefield"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8275/02-Newcastle--LD-Plans-260915-PDF": {
+  "address": "333 Technology Drive, Suite 108, Canonsburg, PA 15317",
+  "at": "2026-12-10T20:05:51+00:00",
+  "building": "Residential subdivision (land development) with infiltration basins, stream crossings and lot SCMs",
+  "cost_usd": 0.0025,
+  "link_text": "Newcastle Final Plan",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "333 Technology Drive, Suite 108, Canonsburg, PA 15317",
+    "company": "339 Justabout Land Company, LLC.",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "593 Rugh Street, Greensburg, PA 15601",
+    "company": "KDH Engineers",
+    "email": null,
+    "person": null,
+    "phone": "P: 878-295-8914  F:724-514-7047",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Newcastle"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8276/Delallo-Revision-3-Plans-PDF": {
+  "address": "5313 Campbells Run Road | Suite 100, Pittsburgh, PA 15205",
+  "at": "2026-12-10T20:05:42+00:00",
+  "building": "Multi unit commercial development: 1 unit restaurant with limited counter service, 4 units general retail",
+  "cost_usd": 0.0006,
+  "link_text": "Project Plans",
+  "municipality": "Township of Peters, Washington County, Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "101 Red Oak Drive, McMurray, PA 15317",
+    "company": null,
+    "email": null,
+    "person": "Mr. David Delallo",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "5313 Campbells Run Road | Suite 100, Pittsburgh, PA 15205",
+    "company": "KLH Engineers, Inc",
+    "email": "info@klhengineers.com",
+    "person": null,
+    "phone": "412.494.0510",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "DELALLO SITE DEVELOPMENT"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8459/Ridgefield-Plan-Set-PDF": {
+  "address": "231 Justabout Road",
+  "at": "2026-12-10T20:05:20+00:00",
+  "building": "Residential land development",
+  "cost_usd": 0.0005,
+  "link_text": "Ridgefield Residential Land Development Plan (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-008-00-00-0041-00"
+  ],
+  "parties": [
+   {
+    "address": "608 East McMurray Road, Suite 101, McMurray, PA 15317",
+    "company": "Ted Taylor Builders",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "2950 Woodland Court, Allison Park, PA 15101",
+    "company": "C. Tabon Engineering, LLC",
+    "email": null,
+    "person": null,
+    "phone": "(412) 213-8348",
+    "role": "civil_engineer"
+   },
+   {
+    "address": null,
+    "company": null,
+    "email": null,
+    "person": "Theodore J. Taylor III",
+    "phone": null,
+    "role": "owner"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Ridgefield Residential Land Development Plan"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8460/Courtyards-at-Valley-Brook-Subdivision-20261027-PDF": {
+  "address": "350 Valley Brook Rd., McMurray, PA 15317",
+  "at": "2026-12-10T20:05:03+00:00",
+  "building": "Re-subdivision of Lot 2 of Valley Brook Cafe Subdivision Plan into residential lots 1-4 on Sanctuary Place (private right-of-way); site address 350 Valley Brook Rd.",
+  "cost_usd": 0.002,
+  "link_text": "Courtyards at Valley Brook Subdivision Plan (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-007-00-00-0030-00"
+  ],
+  "parties": [
+   {
+    "address": "1299 McLaughlin Run Rd, Bridgeville, PA 15017",
+    "company": "Valley Brook Property, LLC",
+    "email": null,
+    "person": "Thomas A. Robinson, Member",
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "593 Rugh St, Greensburg, PA 15601",
+    "company": "KDH Consulting Engineers, Inc.",
+    "email": null,
+    "person": null,
+    "phone": null,
+    "role": "applicant"
+   },
+   {
+    "address": "333 Technology Drive, Suite 110, Canonsburg, PA 15317",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, Professional Land Surveyor, PA Lic. No. SU075168",
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Courtyards at Valley Brook Subdivision Plan (also titled Courtyard at Valley Brook Subdivision Plan)"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8461/20261023-Porsche-Peters-Architectural-Dwgs-PDF": {
+  "address": "2897 Washington Road, Canonsburg, PA 15317",
+  "at": "2026-12-10T20:04:21+00:00",
+  "building": "Automotive dealership with showroom, service drive, service/shop bays, parts, and offices; main building approx. 47,596 sq. ft. total (first floor 34,353 sq. ft., second floor 13,243 sq. ft.)",
+  "cost_usd": 0.0004,
+  "link_text": "Porsche Architectural Drawings (PDF)",
+  "municipality": "Canonsburg, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "8120 Woodmont Avenue, Suite 750, Bethesda, Maryland 20814",
+    "company": "Penney Design Group",
+    "email": null,
+    "phone": "p.301.979.7600",
+    "role": "architect"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Porsche Pittsburgh South"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8462/20261026-Porsche-Peters-Township-Civil-Set-PDF": {
+  "address": "2897 Washington Road, Peters Township, PA 15317",
+  "at": "2026-12-10T20:04:17+00:00",
+  "building": "Proposed Porsche car dealership, 35,255 SF",
+  "cost_usd": 0.0024,
+  "link_text": "Porsche Land Development Plan (PDF)",
+  "municipality": "Peters Township, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "address": "1200 Riverplace Boulevard, Jacksonville, FL 32207",
+    "company": "Hanania Automotive Corp.",
+    "email": "jack@hananiaautos.com",
+    "person": null,
+    "phone": "904.594.1202",
+    "role": "owner"
+   },
+   {
+    "address": "1601 Mary's Avenue, Suite 2G10, Sharpsburg, PA 15215",
+    "company": "Hanania",
+    "email": null,
+    "person": null,
+    "phone": "800.414.1045",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Hanania Automotive Corp. Porsche Dealership - Preliminary/Final Site Improvement Plans"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8500/Project-Narrative-20261106": {
+  "address": "3836 Washington Road, Peters Township, PA",
+  "at": "2026-12-10T20:04:09+00:00",
+  "building": "Proposed commercial building, maximum 8,559.50 sq ft, use not yet determined; site access road, external parking lot, four retaining walls, two stormwater detention facilities",
+  "cost_usd": 0.0003,
+  "link_text": "Project Narrative (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-011-02-01-0025-00"
+  ],
+  "parties": [],
+  "project_id": null,
+  "project_name": "3836 Washington Road, LLC"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8501/23103-Land-Dev-Plans20260915red": {
+  "address": "100 Lindley Road, Canonsburg, PA 15317",
+  "at": "2026-12-10T20:04:07+00:00",
+  "building": "Land development (commercial site; General Commercial zoning district)",
+  "cost_usd": 0.0011,
+  "link_text": "3836 Washington Road, LLC Land Development Plan (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-011-02-01-0025-00"
+  ],
+  "parties": [
+   {
+    "address": "100 Lindley Road, Canonsburg, PA 15317",
+    "company": "3836 Washington Road, LLC.",
+    "role": "owner"
+   },
+   {
+    "address": "100 Lindley Road, Canonsburg, PA 15317",
+    "company": "3836 Washington Road, LLC.",
+    "role": "applicant"
+   },
+   {
+    "address": "2455 Park Avenue, Washington, PA 15301-8149",
+    "company": "Harshman CE Group, LLC",
+    "person": "Shawn P. Mooney",
+    "phone": "724.503.4125",
+    "role": "civil_engineer"
+   }
+  ],
+  "project_id": null,
+  "project_name": "3836 Washington Road, LLC Land Development Plans"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8502/Project-Narrative---Taylor-Creehan": {
+  "at": "2026-12-10T20:03:58+00:00",
+  "building": "Shared property line revision and additional public road right-of-way between Lutz Farms and the Taylor-Creehan property (57.6 acres); former farm, bisected by a Columbia Gas Line",
+  "cost_usd": 0.0003,
+  "link_text": "Project Narrative (PDF)",
+  "municipality": "Peters Township, Washington County, Pennsylvania",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [],
+  "parties": [
+   {
+    "company": "Ted Taylor Builders",
+    "role": "applicant"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Taylor-Creehan Subdivision"
+ },
+ "https://peterstownship.com/DocumentCenter/View/8503/Taylor-Creehan-Subdivision": {
+  "address": "231 Justabout Road, McMurray, PA; 314 Hunters Crossing, McMurray, PA",
+  "at": "2026-12-10T20:03:57+00:00",
+  "building": "Subdivision plan of recording: Lot 213R (1.49 ac) and Parcels 1 (56.08 ac) and 2 (0.06 ac); right-of-way dedications, easements",
+  "cost_usd": 0.001,
+  "link_text": "Taylor-Creehan Subdivision Plan (PDF)",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-008-00-00-0041-00",
+   "540-008-00-00-0013-00"
+  ],
+  "parties": "[{\"role\": \"owner\", \"person\": \"Theodore Taylor III\", \"company\": null, \"address\": null, \"email\": null, \"phone\": null}, {\"role\": \"owner\", \"person\": null, \"company\": \"Creehan Land Holdings LLC\", \"address\": null, \"email\": null, \"phone\": null}, {\"role\": \"developer\", \"person\": \"Theodore Taylor III\", \"company\": null, \"address\": \"608 East McMurray Road, Suite 101, Canonsburg, PA 15317\", \"email\": null, \"phone\": null}, {\"role\": \"civil_engineer\", \"person\": null, \"company\": \"PVE-LLC\", \"address\": \"Waterfront Corporate Park III, Suite 101, 2000 Georgetown Drive, Sewickley, PA 15143\", \"email\": null, \"phone\": \"P: 724-444-1100; F: 724-444-1104\", \"}]",
+  "project_id": null,
+  "project_name": "Taylor-Creehan Subdivision"
+ },
+ "https://www.peterstownship.com/DocumentCenter/View/2594": {
+  "address": "Sugar Camp Road, Venetia, PA 15367 (site address shown as Quail Run Road, Venetia, PA 15367)",
+  "at": "2026-12-10T20:07:32+00:00",
+  "building": "Camden Village condominium plan no. 1: 13 residential units (townhouses) with common area, on Sugar Camp Road / Quail Run Road",
+  "cost_usd": 0.0018,
+  "link_text": "Camden Village Townhouse Land Development Plans",
+  "municipality": "Peters Township, Washington County, PA",
+  "page_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+  "parcel_ids": [
+   "540-002-00-00-0067-00"
+  ],
+  "parties": [
+   {
+    "address": "593 Rugh Street, Greensburg, PA 15601",
+    "company": "Benjamin Marcus Homes, LLC",
+    "email": null,
+    "phone": "878-295-8914",
+    "role": "owner"
+   },
+   {
+    "address": "333 Technology Drive, Suite 108, McMurray, PA 15317",
+    "company": "Benjamin Marcus Homes, LLC",
+    "email": null,
+    "phone": null,
+    "role": "owner"
+   },
+   {
+    "address": "593 Rugh Street, Greensburg, PA 15601",
+    "company": "Benjamin Marcus Homes, LLC",
+    "email": null,
+    "phone": "878-295-8914",
+    "role": "developer"
+   },
+   {
+    "address": "409 Broad Street, Suite 270, Sewickley, PA 15143",
+    "company": "Victor Wetzel Associates",
+    "email": null,
+    "phone": null,
+    "role": "civil_engineer"
+   },
+   {
+    "address": "534 Valley Brook Road, Venetia, PA 15367",
+    "company": "Keystone Surveying & Mapping Inc.",
+    "email": null,
+    "phone": "(724) 514-7949",
+    "role": "surveyor"
+   },
+   {
+    "address": "534 Valley Brook Road, Venetia, PA 15367",
+    "company": "Keystone Surveying and Mapping Inc.",
+    "email": null,
+    "person": "Keith H. Higgins, Professional Land Surveyor, PA Lic. No. SU075168",
+    "phone": null,
+    "role": "surveyor"
+   }
+  ],
+  "project_id": null,
+  "project_name": "Camden Village Townhouse Land Development Plans"
+ }
+}

@@ -561,6 +561,60 @@
   ]
  },
  {
+  "id": "8f10707b7ea9",
+  "keys": [
+   "8f10707b7ea9"
+  ],
+  "name": "USG Company-New Gypsum Storage",
+  "other_names": [
+   "USG Company-New Gypsum Storage"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "City of Aliquippa",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "consistency/general comment letter; motion to approve/ratify",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "USG Company-New Gypsum Storage-City of Aliquippa(R)"
+   }
+  ],
+  "score": 70,
+  "fit": "Strong",
+  "reasons": [
+   "+30 industrial building",
+   "+30 new building",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "257ed3f392a9",
   "keys": [
    "00f6648c81b3",
@@ -2654,6 +2708,61 @@
    "+30 auto dealer building",
    "+8 other",
    "+6 stage: variance",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "9b49d5e3f334",
+  "keys": [
+   "9b49d5e3f334"
+  ],
+  "name": "Meadow at Dutch Ridge",
+  "other_names": [
+   "Meadow at Dutch Ridge"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Brighton Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "submitted for review; forward to municipal governing body",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Meadow at Dutch Ridge Brighton Township"
+   }
+  ],
+  "score": 53,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 unknown building",
+   "+30 new building",
+   "+5 stage: preliminary",
    "+10 active in the last 4 months"
   ]
  },
@@ -7281,6 +7390,61 @@
   ]
  },
  {
+  "id": "7df35284bb81",
+  "keys": [
+   "7df35284bb81"
+  ],
+  "name": "Bet Tech Industrial Park-Plan of Lots #5",
+  "other_names": [
+   "Bet Tech Industrial Park-Plan of Lots #5"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Hopewell Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "submitted for review; forward to municipal governing body",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Bet Tech Industrial Park-Plan of Lots #5 Hopewell Township"
+   }
+  ],
+  "score": 37,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "f1d455077993",
   "keys": [
    "38b17007322c",
@@ -9753,6 +9917,118 @@
     "next_date": null,
     "url": "https://beavercountypa.gov/getmedia/728bde0a-cab6-436d-af36-5579479a61d3/November-Agenda_2.pdf",
     "quote": "Cronimet Corporation-Barge Designs Solutions-City of Aliquippa"
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-5 stage: permit",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "cae4be843313",
+  "keys": [
+   "cae4be843313"
+  ],
+  "name": "NPDES Permit - WATCO Transloading LLC",
+  "other_names": [
+   "NPDES Permit - WATCO Transloading LLC"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Midland Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "WATCO Transloading LLC-Midland Borough"
+   }
+  ],
+  "score": 28,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-5 stage: permit",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "fe173ef0dfc9",
+  "keys": [
+   "fe173ef0dfc9"
+  ],
+  "name": "Keystone Profiles LTD. Residual Waste Permit",
+  "other_names": [
+   "Keystone Profiles LTD. Residual Waste Permit"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Beaver Falls",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Keystone Profiles LTD.-Residual Waste Permit-Beaver Falls"
    }
   ],
   "score": 28,
@@ -13823,6 +14099,116 @@
   ]
  },
  {
+  "id": "a1e5b19f6513",
+  "keys": [
+   "a1e5b19f6513"
+  ],
+  "name": "Pin Oak Energy Partners, LLC - Paul Bussard Pad A",
+  "other_names": [
+   "Pin Oak Energy Partners, LLC - Paul Bussard Pad A"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Ohioville Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Pin Oak Energy Partners, LLC.-Paul Bussard Pad A-Ohioville Borough"
+   }
+  ],
+  "score": 18,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "+5 site work",
+   "-5 stage: permit",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "0b2fd6686d1b",
+  "keys": [
+   "0b2fd6686d1b"
+  ],
+  "name": "PennEnergy Resources, LLC - Economy Borough",
+  "other_names": [
+   "PennEnergy Resources, LLC - Economy Borough"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Economy Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "PennEnergy Resources, LLC-Economy Borough"
+   }
+  ],
+  "score": 18,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "+5 site work",
+   "-5 stage: permit",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "55b0a0ecd4d8",
   "keys": [
    "55b0a0ecd4d8"
@@ -15357,6 +15743,171 @@
     "next_date": null,
     "url": "https://beavercountypa.gov/getmedia/728bde0a-cab6-436d-af36-5579479a61d3/November-Agenda_2.pdf",
     "quote": "Tikkun Properties Plan Borough of Ambridge"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "aa7dbae22bcf",
+  "keys": [
+   "aa7dbae22bcf"
+  ],
+  "name": "Hostetler Consolidation Plan",
+  "other_names": [
+   "Hostetler Consolidation Plan"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Greene Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "submitted for review; forward to municipal governing body",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Hostetler Consolidation Plan Greene Township"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "95b2898ae95e",
+  "keys": [
+   "95b2898ae95e"
+  ],
+  "name": "DiMarzo Consolidation Plan",
+  "other_names": [
+   "DiMarzo Consolidation Plan"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Monaca",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "DiMarzo Consolidation Plan Monaca"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "9d2efdafb057",
+  "keys": [
+   "9d2efdafb057"
+  ],
+  "name": "Sandra S Greer Lot Line Revision",
+  "other_names": [
+   "Sandra S Greer Lot Line Revision"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "North Sewickley",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Sandra S Greer Lot Line Revision North Sewickley"
    }
   ],
   "score": 15,
@@ -25252,6 +25803,372 @@
   "fit": "Skip",
   "reasons": [
    "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "8a608c57b0af",
+  "keys": [
+   "8a608c57b0af"
+  ],
+  "name": "Hodgeco Inc. Plan of lots",
+  "other_names": [
+   "Hodgeco Inc. Plan of lots"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Big Beaver Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "submitted for review; forward to municipal governing body",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Hodgeco Inc. Plan of lots Big Beaver Borough"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "1b68cdeaa151",
+  "keys": [
+   "1b68cdeaa151"
+  ],
+  "name": "Meadows at Dutch Ridge",
+  "other_names": [
+   "Meadows at Dutch Ridge"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Brighton Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "submitted for review; forward to municipal governing body",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Meadows at Dutch Ridge Brighton Township"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "f1ebb83c4ad8",
+  "keys": [
+   "f1ebb83c4ad8"
+  ],
+  "name": "George Chehovitz Plan Of Lots",
+  "other_names": [
+   "George Chehovitz Plan Of Lots"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Borough of Economy",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "George Chehovitz Plan Of Lots Borough of Economy"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "1d30ae76aff4",
+  "keys": [
+   "1d30ae76aff4"
+  ],
+  "name": "Emerick Plan No. #4",
+  "other_names": [
+   "Emerick Plan No. #4"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Marion Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Emerick Plan No. #4 Marion Township"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "f7a388b505fc",
+  "keys": [
+   "f7a388b505fc"
+  ],
+  "name": "Heintz-Hoge Plan of Lots-Rev #1",
+  "other_names": [
+   "Heintz-Hoge Plan of Lots-Rev #1"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "New Sewickley Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Heintz-Hoge Plan of Lots-Rev #1 New Sewickley Township"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "0995e7c36f64",
+  "keys": [
+   "0995e7c36f64"
+  ],
+  "name": "Hitt Subdivision",
+  "other_names": [
+   "Hitt Subdivision"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "South Heights Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed for information only; no action necessary",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Hitt Subdivision South Heights Borough"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "fbdfb22fcee2",
+  "keys": [
+   "fbdfb22fcee2"
+  ],
+  "name": "Craig Vorse-Earth moving-Single Family Dwelling",
+  "other_names": [
+   "Craig Vorse-Earth moving-Single Family Dwelling"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Raccoon Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "single_family",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "consistency/general comment letter; motion to approve/ratify",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Craig Vorse-Earth moving-Single Family Dwelling-Raccoon Township( R)"
+   }
+  ],
+  "score": 0,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -42775,6 +43692,62 @@
   ]
  },
  {
+  "id": "b6a6e69615af",
+  "keys": [
+   "b6a6e69615af"
+  ],
+  "name": "Bridgewater Borough Municipal Authority Act 537 Plan Sewage Conveyance & Treatment Alternatives",
+  "other_names": [
+   "Bridgewater Borough Municipal Authority Act 537 Plan Sewage Conveyance & Treatment Alternatives"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Bridgewater Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Bridgewater Borough Municipal Authority Act 537 Plan Sewage Conveyance & Treatment Alternatives"
+   }
+  ],
+  "score": -27,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-20 utility work",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "993f10164149",
   "keys": [
    "6aaa713b4bda",
@@ -42887,6 +43860,75 @@
     "next_date": null,
     "url": "https://beavercountypa.gov/getmedia/728bde0a-cab6-436d-af36-5579479a61d3/November-Agenda_2.pdf",
     "quote": "MS Consultants, Inc.-West View Water Authority- NPDES-Borough of Baden"
+   }
+  ],
+  "score": -32,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-5 stage: permit",
+   "-20 utility work",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "89e2284e43fa",
+  "keys": [
+   "333c3780a127",
+   "89e2284e43fa"
+  ],
+  "name": "Center Township Water Authority Permit Renewal",
+  "other_names": [
+   "Center Township Water Authority Permit Renewal",
+   "Center Township Water Authority Permit Renewal (consistency letter)"
+  ],
+  "county": "Beaver",
+  "state": "PA",
+  "municipality": "Center Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12",
+  "last_seen": "2026-12",
+  "next_date": null,
+  "sources": [
+   "Beaver County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "notification; for information only",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Center Township Water Authority-Permit Renewal"
+   },
+   {
+    "date": "2026-12",
+    "source": "Beaver County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "consistency/general comment letter; motion to approve/ratify",
+    "next_date": null,
+    "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
+    "quote": "Center Township Water Authority-Permit Renewal-Center Township( R)"
    }
   ],
   "score": -32,

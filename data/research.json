@@ -207,25 +207,40 @@
  },
  "116738cfba18": {
   "address": {
-   "source_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
+   "source_url": "https://www.peterstownship.com/525/Plans-Under-Review",
    "street": "4093 Washington Road, Peters Township, Washington County, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0257,
+  "cost_usd": 0.1012,
   "dropped_unsourced": 0,
-  "firms": [],
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "The Gateway Engineers, Inc.",
+    "phone": "412.921.4030",
+    "role": "civil_engineer",
+    "source_url": "https://www.paacc.com/list/member/the-gateway-engineers-inc-24032",
+    "website": "gatewayengineers.com"
+   }
+  ],
   "keys": [
    "116738cfba18"
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
   "news": [],
-  "owner": null,
+  "owner": {
+   "kind": "business",
+   "mailing_address": "218 Salem Drive, Pittsburgh, PA 15241",
+   "name": "SOBE Real Estate Group LLC",
+   "source_url": "https://opencorporates.com/companies/us_pa/4256172"
+  },
   "people": [],
+  "plan_parties_seen": 3,
   "project_id": "116738cfba18",
   "project_name": "4093 Washington Road Mixed Use Development - Land Development Plan",
-  "researched_at": "2026-12-10T19:47:23+00:00",
-  "summary": "The Peters Township Plans Under Review page confirms the 4093 Washington Road Mixed Use Development land development plan was approved by the Planning Commission on February 12, 2026, but it does not name the owner, developer, engineer, architect, or builder. To reach the people behind it, call the Township Planning Department at 724-942-5005 (listed on the same page) and ask for the applicant and the plan's surveyor/engineer of record, or request the sealed plan set (PDF linked on the township page) to read the engineer's title block."
+  "researched_at": "2026-12-10T20:09:26+00:00",
+  "summary": "The owner and developer named on the plan sheet is SOBE Real Estate Group LLC at 218 Salem Drive, Pittsburgh, PA 15241, but I found no official website, main phone, or named principal for it, so call the Peters Township Planning Department at 724-942-5005 to ask who signed the land development application. The civil engineer is The Gateway Engineers, Inc. (100 McMorris Road, Pittsburgh; listed phone 412.921.4030, website gatewayengineers.com); the plan sheet's 855-634-9284 number could not be verified because the PDF would not open, and no architect or general contractor was found."
  },
  "13ef5c31052a": {
   "address": {
@@ -1044,34 +1059,34 @@
  },
  "3626cb83a982": {
   "address": {
-   "source_url": "https://www.crexi.com/lease/properties/430425/pennsylvania-mcdowell-shops",
-   "street": "4041 Washington Rd, McMurray, PA 15317 (McDowell Shops; plan title sheet gives Washington Road, Peters Township, Washington County)"
+   "source_url": "https://www.loopnet.com/Listing/4041-4073-Washington-Rd-McMurray-PA/14655613/",
+   "street": "4041-4073 Washington Rd, McMurray, PA 15317 (McDowell Shops; plan sheets say Washington Road, Peters Township)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0904,
+  "cost_usd": 0.126,
   "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Pittsburgh, PA",
     "name": "RSH Architects",
-    "phone": "412-429-1555 ext. 28",
+    "phone": "+1 (412) 429-1555",
     "role": "architect",
-    "source_url": "https://www.peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized"
+    "source_url": "https://www.rsharc.com/contact",
+    "website": "https://www.rsharc.com"
    },
    {
-    "city": "Pittsburgh (1740 Golden Mile Hwy, Suite 101, PA 15146)",
+    "city": "Pittsburgh area (Monroeville address on plan)",
     "name": "Morris Knowles & Associates, Inc.",
     "phone": "(724) 468-4622",
     "role": "civil_engineer",
-    "source_url": "https://www.peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized"
+    "source_url": "https://peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized",
+    "website": "https://www.morrisknowles.com"
    },
    {
-    "city": "Pittsburgh, PA",
     "name": "Mosites Development Company",
-    "phone": "412-923-2255",
     "role": "developer",
-    "source_url": "https://mosites.com/sitemap/",
-    "website": "https://mosites.com/property-portfolio/mcdowell-shops/"
+    "source_url": "https://www.loopnet.com/Listing/4041-4073-Washington-Rd-McMurray-PA/14655613/",
+    "website": "https://mosites.com"
    }
   ],
   "keys": [
@@ -1079,14 +1094,18 @@
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "headline": "HomeGoods signs long-term Pittsburgh-area lease",
+    "url": "https://www.costar.com/article/237762790/homegoods-signs-long-term-pittsburgh-area-lease",
+    "what_it_says": "HomeGoods signed a 10-year lease for more than 26,000 sq ft at McDowell Shops, so HomeGoods is the tenant rather than the owner."
+   }
+  ],
   "owner": {
    "kind": "developer",
-   "mailing_address": "400 Mosites Way, Suite 100, Pittsburgh, PA 15205 (Mosites headquarters)",
-   "name": "McDowell Building Partnership LP (per CoStar; managed by Mosites Development Company, not confirmed on the township plan)",
-   "phone": "412-923-2255",
-   "source_url": "https://mosites.com/sitemap/",
-   "website": "https://mosites.com/property-portfolio/mcdowell-shops/"
+   "name": "Mosites Development Company (owner-side developer of McDowell Shops; the record owner of the parcel was not confirmed)",
+   "source_url": "https://www.loopnet.com/Listing/4041-4073-Washington-Rd-McMurray-PA/14655613/",
+   "website": "https://mosites.com"
   },
   "people": [
    {
@@ -1094,35 +1113,29 @@
     "organization": "Mosites Development Company",
     "role": "developer",
     "source_url": "https://www.costar.com/article/1175157956/michaels-opening-in-mcdowell-shops-retail-center",
-    "title": "Director of Real Estate (per CoStar article; a separate CoStar listing gives her title as Vice President, JLL)"
+    "title": "Director of Real Estate"
    },
    {
-    "name": "Donald A. Mosites",
-    "organization": "McDowell Partnership / Mosites Development Company",
-    "role": "developer",
-    "source_url": "https://elementix.com/companies/mosites-construction-and-development-company",
-    "title": "Listed as General Partner (third-party aggregator; unverified)"
-   },
-   {
-    "name": "Mr. David Noss, AIA",
+    "name": "David Noss, AIA",
     "organization": "RSH Architects",
     "phone": "412-429-1555 ext. 28",
     "role": "architect",
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized",
-    "title": "Contact on plan title sheet (listed as 'Attn: Mr. David Noss, AIA')"
+    "title": "Attn: project contact"
    },
    {
-    "name": "Daniel Robert Irvin",
+    "name": "Daniel Robert Irvin, PE",
     "organization": "Morris Knowles & Associates, Inc.",
     "role": "civil_engineer",
-    "source_url": "https://www.peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized",
-    "title": "Professional Engineer (name appears on plan seal)"
+    "source_url": "https://peterstownship.com/DocumentCenter/View/7457/03---Land-Development-Plan-Set_Optimized",
+    "title": "Professional Engineer"
    }
   ],
+  "plan_parties_seen": 2,
   "project_id": "3626cb83a982",
   "project_name": "Home Goods at McDowell Shops - Land Development Plan",
-  "researched_at": "2026-12-10T19:50:54+00:00",
-  "summary": "The plan set's title sheet names RSH Architects (contact Mr. David Noss, AIA, 412-429-1555 ext. 28) as the party the plan was prepared for, and Morris Knowles & Associates (724-468-4622) as the civil engineer; the McDowell Shops property is tied to McDowell Building Partnership LP and Mosites Development Company (412-923-2255), which is the likely owner but is not stated on the plan. To reach the decision-maker, call Mosites Development about the McDowell Shops HomeGoods renovation, and confirm the owner and whether a general contractor has been picked with the Peters Township Planning Departm"
+  "researched_at": "2026-12-10T20:09:43+00:00",
+  "summary": "The project is a HomeGoods renovation at McDowell Shops; the plan sheets were prepared for RSH Architects (contact David Noss, AIA, 412-429-1555 ext. 28) and by Morris Knowles & Associates (civil engineer Daniel Robert Irvin, PE, 724-468-4622), with Mosites Development Company (Erin Bell, Director of Real Estate) behind the shopping center. Waller should call RSH and Mosites first to confirm who owns the land and whether a general contractor is picked, since no source confirmed either."
  },
  "3a00e7fbe6a8": {
   "address": {
@@ -1621,19 +1634,19 @@
  },
  "51702cb94f76": {
   "address": {
-   "source_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-   "street": "East McMurray Road, Peters Township, Washington County, PA (no street number found in sources)"
+   "source_url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections",
+   "street": "East McMurray Road, Peters Township, Washington County, PA (8-acre site)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.138,
+  "cost_usd": 0.1285,
   "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Roanoke, VA",
-    "name": "Smith/Packett Med-Com, LLC",
-    "phone": "(540) 774-7762",
+    "name": "Smith/Packett",
+    "phone": "540-774-7762",
     "role": "developer",
-    "source_url": "https://www.zoominfo.com/c/smithpackett/127058781",
+    "source_url": "https://smithpackett.com/",
     "website": "https://smithpackett.com/"
    }
   ],
@@ -1647,34 +1660,41 @@
     "date": "2026-10-10",
     "headline": "Planning commission approves 136-bed Smith Packet assisted-living project with conditions after neighborhood objections",
     "url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections",
-    "what_it_says": "Planning Commission approved the land development on Oct. 8, 2026 with seven staff conditions; the three-story, 101,000 sq ft building is designed for 136 residents with 72 parking spaces on an eight-acre East McMurray Road site."
+    "what_it_says": "Planning Commission approved the land development on Oct. 8 for an eight-acre East McMurray Road site, subject to seven staff conditions; three-story, 101,000 sq ft, 136 residents, 72 parking spaces. No engineer, architect, or contractor named."
    },
    {
     "date": "2026-09-16",
     "headline": "Peters council takes action that could pave the way for assisted living facility",
     "url": "https://www.observer-reporter.com/news/local-news/2026/sep/16/peters-council-takes-action-that-could-pave-the-way-for-assisted-living-facility/",
-    "what_it_says": "Peters Township Council approved a subdivision plan for an East McMurray Road parcel that could hold the assisted living facility, with the planning commission deciding the facility on Oct. 8."
-   },
-   {
-    "date": "2026-06-11",
-    "headline": "Peters Township planning commission tables Smith Packet assisted-living plan amid questions over road, traffic and geotech",
-    "url": "https://citizenportal.ai/articles/8176211/Pennsylvania/Washington-County/Peters/Peters-Township-planning-commission-tables-Smith-Packet-assisted-living-plan-amid-questions-over-road-traffic-and-geotech",
-    "what_it_says": "Planning commission unanimously tabled the preliminary land-development plan on June 11, 2026 over engineering issues, whether the new road would be public or private, and drainage and soils concerns."
+    "what_it_says": "Township Council approved the subdivision for the East McMurray Road parcel; planning commission was to decide the land development at its Oct. 8 meeting."
    }
   ],
   "owner": {
-   "kind": "developer",
-   "mailing_address": "Roanoke, VA (headquarters listed as 4423 Pheasant Ridge Rd SW STE 301, Roanoke, VA 24014 on a third-party directory)",
-   "name": "Smith/Packett Med-Com, LLC (applicant as listed by Peters Township; no separate owner entity found)",
-   "phone": "(540) 774-7762",
-   "source_url": "https://www.zoominfo.com/c/smithpackett/127058781",
-   "website": "https://smithpackett.com/"
+   "kind": "business",
+   "name": "Canonsburg AL Investors, LLC",
+   "source_url": "https://b2bhint.com/en/company/us-va/rock-hill-il-al-investors-llc--11424148"
   },
-  "people": [],
+  "people": [
+   {
+    "name": "Hunter D. Smith",
+    "organization": "Smith/Packett",
+    "role": "developer",
+    "source_url": "https://smithpackett.com/executive-team/",
+    "title": "President and Principal"
+   },
+   {
+    "name": "Winn Bishop",
+    "organization": "Smith/Packett",
+    "role": "developer",
+    "source_url": "https://smithpackett.com/executive-team/",
+    "title": "Senior Vice President of Development and Construction"
+   }
+  ],
+  "plan_parties_seen": 3,
   "project_id": "51702cb94f76",
   "project_name": "Smith Packett - East McMurray Assisted Living & Memory Care",
-  "researched_at": "2026-12-10T19:43:34+00:00",
-  "summary": "Smith/Packett Med-Com, LLC (a Roanoke, VA senior-housing developer, phone (540) 774-7762 per a third-party directory, website smithpackett.com) is the applicant and likely the party paying for the project, but no named principal, civil engineer, architect, or general contractor was found in the sources I opened. To reach the decision-maker, call Smith/Packett's main line or ask via smithpackett.com, and request the civil engineer and architect names from the Peters Township Planning Department at 724-942-5005 or from the project plan PDF linked on the township's Plans Under Review page."
+  "researched_at": "2026-12-10T20:09:05+00:00",
+  "summary": "The project is attributed to Smith/Packett (Roanoke, VA), whose president and principal is Hunter D. Smith; the company main line is 540-774-7762 and the site is on East McMurray Road in Peters Township. The LLC named on the plan (Canonsburg AL Investors, LLC) appears in business registry listings tied to Smith/Packett officers, but no page I saw confirms it as the owner of this project, so verify with the township before contacting. No civil engineer, architect, parcel number, or general contractor was found in the pages reviewed."
  },
  "57edf11b4b47": {
   "address": {
@@ -2801,6 +2821,33 @@
   "researched_at": "2026-12-10T19:34:06+00:00",
   "summary": ""
  },
+ "8f10707b7ea9": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0364,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "8f10707b7ea9"
+  ],
+  "last_seen_at_research": "2026-12",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "1 Woodlawn Rd, Aliquippa, PA 15001",
+   "name": "United States Gypsum Company (USG; inferred from the agenda title, not confirmed on an owner page)",
+   "phone": "+1 (724) 857-4300",
+   "source_url": "https://www.mapquest.com/us/pennsylvania/u-s-gypsum-439917186",
+   "website": "https://www.usg.com"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "8f10707b7ea9",
+  "project_name": "USG Company-New Gypsum Storage",
+  "researched_at": "2026-12-10T20:09:05+00:00",
+  "summary": "The December 2026 Beaver County Planning Commission agenda lists this project as a City of Aliquippa consistency letter, and the owner is most likely United States Gypsum Company, USG's Aliquippa plant, based on the agenda title and a third-party directory listing. To reach the decision-maker, call the Aliquippa plant at (724) 857-4300 and ask who manages facilities projects for the new storage building, then request the City of Aliquippa site plan to identify the civil engineer and parcel."
+ },
  "9261f9d192c0": {
   "address": null,
   "builder_already_chosen": null,
@@ -3005,6 +3052,26 @@
   "project_name": "Horne Special Exception",
   "researched_at": "2026-12-10T19:46:51+00:00",
   "summary": "The applicant appears to be Horne's Auto Service, a business owned by James Horne, which was destroyed by fire in August 2025 and is being rebuilt; no official website was found, and the phone (724) 745-9124 comes from directory listings. No civil engineer, architect, project manager, or general contractor was identified in the sources, so to reach the decision maker, call the number above or contact the Cecil Township zoning office about Application #2026-0007 for the plan preparers."
+ },
+ "9b49d5e3f334": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0257,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "9b49d5e3f334"
+  ],
+  "last_seen_at_research": "2026-12",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "9b49d5e3f334",
+  "project_name": "Meadow at Dutch Ridge",
+  "researched_at": "2026-12-10T20:09:05+00:00",
+  "summary": "The only confirmed source is the December 15, 2026 Beaver County Planning Commission agenda, which lists a Meadow at Dutch Ridge land development in Brighton Township for review and forwarding to the township; it names no owner, developer, engineer, architect, builder, or address. To reach the people behind it, ask Brighton Township (brightontwp.org) for the land development application and the Planning Commission packet, or ask the county planning office, which is where the plan is in review."
  },
  "9ba2348e88dc": {
   "address": null,
@@ -3597,10 +3664,10 @@
  "c36759410264": {
   "address": {
    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-   "street": "619 East McMurray Road, Peters Township, PA"
+   "street": "619 East McMurray Road, Peters Township, PA 15317 (mailing city McMurray)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0262,
+  "cost_usd": 0.1033,
   "dropped_unsourced": 0,
   "firms": [
    {
@@ -3610,6 +3677,12 @@
     "role": "civil_engineer",
     "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
     "website": "www.klhengineers.com"
+   },
+   {
+    "city": "Pittsburgh, PA (per directory listing; unconfirmed)",
+    "name": "American Terrazzo Corporation",
+    "role": "developer",
+    "source_url": "https://citizenportal.ai/articles/10811443/pennsylvania/washington-county/peters/commission-approves-american-terrazzo-plan-at-619-east-mcmurray-with-conditions"
    }
   ],
   "keys": [
@@ -3617,10 +3690,22 @@
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "date": "2026-10-10",
+    "headline": "Commission approves American Terrazzo plan at 619 East McMurray with conditions",
+    "url": "https://citizenportal.ai/articles/10811443/pennsylvania/washington-county/peters/commission-approves-american-terrazzo-plan-at-619-east-mcmurray-with-conditions",
+    "what_it_says": "Reports Planning Commission approval on Oct. 8 of a 10,000 sq ft multi-tenant building at 619 East McMurray, naming American Terrazzo Corporation as the applicant; this conflicts with the township's 'Delallo' label and should be verified."
+   },
+   {
+    "headline": "Delallo Project Narrative (KLH Engineers)",
+    "url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
+    "what_it_says": "KLH narrative describes a 10,000 SF, 5-unit commercial building at 619 East McMurray Road with David Delallo as owner; Unit 1 proposed as a restaurant; tenants not yet determined; no general contractor named."
+   }
+  ],
   "owner": {
    "kind": "person",
-   "name": "David Delallo",
+   "name": "David Delallo (individual, per project narrative); a news report names American Terrazzo Corporation as the applicant",
    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative"
   },
   "people": [
@@ -3628,20 +3713,30 @@
     "name": "David Delallo",
     "role": "owner",
     "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-    "title": "Property owner (per project narrative)"
+    "title": "Property owner responsible for ownership and upkeep, per project narrative"
+   },
+   {
+    "name": "John F. Delallo",
+    "organization": "American Terrazzo Company",
+    "phone": "(412) 835-4320",
+    "role": "owner",
+    "source_url": "https://www.smallbusinessdb.com/american-terrazzo-company-pittsburgh-pa-15241.htm",
+    "title": "Listed contact for American Terrazzo Company, 91 Fort Couch Road, Pittsburgh (directory listing; NOT confirmed as this project's principal)"
    },
    {
     "name": "Michael A. Rizzo, P.E.",
-    "organization": "KLH Engineers",
+    "organization": "KLH Engineers, Inc.",
+    "phone": "412.494.0510",
     "role": "civil_engineer",
     "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
     "title": "Project Manager"
    }
   ],
+  "plan_parties_seen": 2,
   "project_id": "c36759410264",
   "project_name": "Delallo LDP - 619 E. McMurray Road",
-  "researched_at": "2026-12-10T19:46:31+00:00",
-  "summary": "The project narrative identifies David Delallo as the person responsible for owning and maintaining the 619 East McMurray Road site, and KLH Engineers, Inc. (Pittsburgh; 412.494.0510; www.klhengineers.com) prepared the plans, with Michael A. Rizzo, P.E. as project manager. To reach them, call KLH Engineers at 412.494.0510 about the Delallo plan, and check Peters Township Planning Department (724-942-5005) for the approved plan set; no general contractor, architect, or owner website is named in the sources."
+  "researched_at": "2026-12-10T20:09:10+00:00",
+  "summary": "The township's Delallo LDP narrative names David Delallo as the owner responsible for the property, and KLH Engineers (Michael A. Rizzo, P.E., 412.494.0510, www.klhengineers.com) prepared the plans. An October 2026 news report instead names American Terrazzo Corporation as the applicant for the same 10,000 sq ft building, so call the township planning office at 724-942-5005 and KLH to confirm who the owner/decision-maker is and reach David Delallo or the American Terrazzo principal."
  },
  "c48fe0d84385": {
   "address": null,
