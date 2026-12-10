@@ -10,6 +10,14 @@ on:
         description: "Run one source by id (blank = all)"
         required: false
         default: ""
+      research_only:
+        description: "Skip collecting and reading; only research who's behind the leads"
+        type: boolean
+        default: false
+      research_limit:
+        description: "Research at most this many leads (blank = as many as the cap allows)"
+        required: false
+        default: ""
 
 permissions:
   contents: write   # to save what was found back to the repo
@@ -42,6 +50,7 @@ jobs:
         run: python -m pytest -q tests
 
       - name: Run the collectors
+        if: ${{ !inputs.research_only }}
         working-directory: collectors
         env:
           ONLY: ${{ inputs.only }}
@@ -53,6 +62,7 @@ jobs:
           fi
 
       - name: Read new documents with AI
+        if: ${{ !inputs.research_only }}
         continue-on-error: true   # a reader problem must never stop the collector results from saving
         working-directory: collectors
         env:
@@ -67,6 +77,20 @@ jobs:
           python -m wl.match
           echo '### Ranking check against the 2026 Butler answer key' >> "$GITHUB_STEP_SUMMARY"
           python -m wl.evaluate | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Research who's behind the Strong and Maybe leads
+        continue-on-error: true   # a research problem must never stop the results from saving
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_RESEARCH: "2.00"
+          LIMIT: ${{ inputs.research_limit }}
+        run: |
+          if [ -n "$LIMIT" ]; then
+            python -m wl.research --limit "$LIMIT"
+          else
+            python -m wl.research
+          fi
 
       - name: Save what was found
         if: always()

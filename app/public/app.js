@@ -5,6 +5,7 @@ const state = {
   projects: [],
   byId: new Map(),
   meta: null,
+  research: {}, // project id (or an older id) -> who's behind it, from the web research step
   marks: new Map(), // project id -> { knew, not_for_us, watching, notes: [] }
   marksRaw: [],
   keyIndex: new Map(), // any mention key -> project id, so marks survive a project's id changing
@@ -138,6 +139,9 @@ function markTags(id) {
   if (m.watching) t.push(`<span class="tag watch">Watching</span>`);
   if (m.knew) t.push(m.knew.value === "New to us" ? `<span class="tag knew">New to Waller</span>` : `<span class="tag knew">Knew via ${esc(m.knew.value || "other")}</span>`);
   if (m.not_for_us) t.push(`<span class="tag no">Not for us${m.not_for_us.value ? ": " + esc(m.not_for_us.value) : ""}</span>`);
+  const p = state.byId.get(id);
+  const r = p && researchFor(p);
+  if (r && (r.owner || (r.people || []).length || (r.firms || []).length)) t.push(`<span class="tag">Contacts found</span>`);
   if (m.notes.length) t.push(`<span class="tag">${m.notes.length} note${m.notes.length > 1 ? "s" : ""}</span>`);
   return t.join("");
 }
@@ -297,6 +301,54 @@ function renderBoard() {
   draw();
 }
 
+// ---------- Who's behind it ----------
+
+const ROLE_LABEL = {
+  owner: "Owner", developer: "Developer", civil_engineer: "Civil engineer", architect: "Architect", builder: "Builder",
+  attorney: "Attorney", other: "Other",
+};
+function researchFor(p) {
+  for (const k of [p.id, ...(p.keys || [])]) if (state.research[k]) return state.research[k];
+  return null;
+}
+function host(u) {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch {
+    return "source";
+  }
+}
+const src = (u) => (u ? ` <a class="small" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">(${esc(host(u))})</a>` : "");
+const tel = (ph) => (ph ? ` · <a href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">${esc(ph)}</a>` : "");
+const mail = (em) => (em ? ` · <a href="mailto:${esc(em)}">${esc(em)}</a>` : "");
+const site = (w) => (w ? ` · <a href="${esc(safeUrl(/^https?:/.test(w) ? w : "https://" + w))}" target="_blank" rel="noopener">website</a>` : "");
+
+function whoPanel(p) {
+  const docPeople = [["Owner", p.owner], ["Applicant", p.applicant], ["Architect", p.architect], ["Engineer", p.engineer], ["Builder", p.contractor]].filter((x) => x[1]);
+  const r = researchFor(p);
+  const parts = [];
+  if (docPeople.length) {
+    parts.push(`<div class="small muted">From the meeting documents</div>
+      <dl class="facts">${docPeople.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`);
+  }
+  if (r) {
+    if (r.builder_already_chosen) parts.push(`<p class="err" style="margin:8px 0">A page says a builder has already been picked. Check before reaching out.</p>`);
+    const rows = [];
+    if (r.owner) rows.push(`<li><b>${esc(r.owner.name)}</b> · owner${site(r.owner.website)}${tel(r.owner.phone)}${r.owner.mailing_address ? ` · ${esc(r.owner.mailing_address)}` : ""}${src(r.owner.source_url)}</li>`);
+    for (const x of r.people || []) rows.push(`<li><b>${esc(x.name)}</b>${x.title ? ", " + esc(x.title) : ""}${x.organization ? ", " + esc(x.organization) : ""} · ${esc(ROLE_LABEL[x.role] || x.role)}${tel(x.phone)}${mail(x.email)}${src(x.source_url)}</li>`);
+    for (const x of r.firms || []) rows.push(`<li><b>${esc(x.name)}</b> · ${esc(ROLE_LABEL[x.role] || x.role)}${x.city ? ", " + esc(x.city) : ""}${site(x.website)}${tel(x.phone)}${src(x.source_url)}</li>`);
+    if (r.address) rows.push(`<li>${esc(r.address.street)}${r.address.parcel ? ` · parcel ${esc(r.address.parcel)}` : ""}${src(r.address.source_url)}</li>`);
+    parts.push(`<div class="small muted" style="margin-top:${docPeople.length ? 10 : 0}px">From web research, ${esc(fmtDate(r.researched_at))}</div>
+      ${r.summary ? `<p style="margin:4px 0 6px">${esc(r.summary)}</p>` : ""}
+      ${rows.length ? `<ul class="who-list">${rows.join("")}</ul>` : `<p class="muted small" style="margin:0">The research didn't find anyone it could back up with a source.</p>`}
+      ${(r.news || []).length ? `<div class="small muted" style="margin-top:8px">In the news</div><ul class="who-list">${r.news.map((n) => `<li><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(n.headline)}</a>${n.date ? ` · ${esc(n.date)}` : ""}<br><span class="small">${esc(n.what_it_says)}</span></li>`).join("")}</ul>` : ""}`);
+  }
+  if (!r) {
+    parts.push(`<p class="muted small" style="margin:${parts.length ? "8px" : "0"} 0 0">${p.fit === "Strong" || p.fit === "Maybe" ? "Web research hasn't run on this one yet. Strong and Maybe leads are researched each morning, best first." : "Long shots and Skips aren't researched, to save money."}</p>`);
+  }
+  return parts.join("");
+}
+
 // ---------- Lead card ----------
 
 function renderLead(id) {
@@ -304,7 +356,6 @@ function renderLead(id) {
   if (!p) return main(`<a class="back" href="#/board">← All leads</a><div class="empty">This project isn't in today's list. It may have been merged into another one.</div>`);
   const m = marksFor(p.id);
   const canEdit = state.me?.can_edit;
-  const people = [["Owner", p.owner], ["Applicant", p.applicant], ["Architect", p.architect], ["Engineer", p.engineer], ["Builder", p.contractor]].filter((x) => x[1]);
   const facts = [
     ["Work", workLabel(p.work_type)],
     ["Building", useLabel(p.building_use)],
@@ -342,7 +393,7 @@ function renderLead(id) {
 
         <div class="panel box" style="margin-top:16px">
           <h3>Who's behind it</h3>
-          ${people.length ? `<dl class="facts">${people.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : `<p class="muted small" style="margin:0">No names in the public records yet. Finding the owner and architect comes with the outreach tools.</p>`}
+          ${whoPanel(p)}
         </div>
 
         <div class="panel box" style="margin-top:16px">
@@ -478,12 +529,14 @@ function route() {
 
 async function start() {
   try {
-    const [me, projects, meta, marks] = await Promise.all([
+    const [me, projects, meta, marks, research] = await Promise.all([
       api("/api/me"),
       fetch("/data/projects.json").then((r) => r.json()),
       fetch("/data/meta.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       api("/api/marks"),
+      fetch("/data/research.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     ]);
+    state.research = research || {};
     state.me = me;
     state.projects = Array.isArray(projects) ? projects : projects.projects || [];
     state.byId = new Map(state.projects.map((p) => [p.id, p]));

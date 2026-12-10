@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "mkdir -p public/data && cp ../data/projects.json public/data/projects.json && node scripts/meta.mjs",
+    "build": "node scripts/meta.mjs",
     "dev": "npm run build && wrangler dev",
     "test": "node --test tests/"
   },
