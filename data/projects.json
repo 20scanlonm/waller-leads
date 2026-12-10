@@ -2375,6 +2375,136 @@
   ]
  },
  {
+  "id": "cfd6706853e9",
+  "keys": [
+   "02ddc5a6e097",
+   "035ba1252099",
+   "0a3e13ac449b",
+   "c5ea54b0947b",
+   "cfd6706853e9",
+   "d3576cefdc67",
+   "f2f6c7bf9134"
+  ],
+  "name": "Holy Rosary Church Consolidation Plan",
+  "other_names": [
+   "Application #2026-0010 Selah Grace Christian Land Development",
+   "Holy Rosary Church Consolidation Plan",
+   "Holy Rosary Church Consolidation Plan (Application #2026-0002)",
+   "Selah Grace Christian Land Development",
+   "Selah Grace Christian Land Development Site Plan (Application #2026-0010)",
+   "Selah Grace Christian Site Plan"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": "\"0\" Beech St. Muse, PA  15350",
+  "parcel_ids": [
+   "140-009-02-05-0001-00",
+   "140-009-02-05-0002-00"
+  ],
+  "county_plan_numbers": [],
+  "applicant": "Danielle Black & Selah Christian Arts Center",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "church",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-01-15",
+  "last_seen": "2026-07-16",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 7,
+  "timeline": [
+   {
+    "date": "2026-01-15",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "sketch",
+    "action": "submitted (Application #2026-0002) for January 15, 2026 Planning Commission agenda",
+    "next_date": "2026-01-15",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01152026-506",
+    "quote": "Application #2026-0002 Holy Rosary Church Consolidation Plan \u2022 Applicant:  Danielle Black, Selah Christian Arts Center \u2022 Location:  \u201c0\u201d Beech St. / 53 Birch Alley, Muse, PA  15350"
+   },
+   {
+    "date": "2026-02-02",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Application #2026-0002 up for Board consideration; Planning Commission recommended approval January 15, 2026",
+    "next_date": "2026-02-02",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_02022026-508",
+    "quote": "Consider Application #2026-0002 for the Holy Rosary Church Consolidation Plan. Applicant: Danielle Black & Selah Christian Arts Center, Location: 53 Birch Alley / \u201c0\u201d Beech St. Muse, C-3 Village Commercial Zoning District."
+   },
+   {
+    "date": "2026-02-02",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_02022026-508",
+    "quote": "#40-2026 MOTION AND A SECOND TO APPROVE APPLICATION #2026-0002 FOR THE HOLY ROSARY CHURCH CONSOLIDATION PLAN.  APPLICANT:  DANIELLE BLACK & SELAH CHRISTIAN ARTS CENTER, LOCATION:  53 BIRCH ALLEY / \u201c0\u201d BEECH STREET, MUSE, C-1 VILLAGE COMMERCIAL ZONING DISTRICT."
+   },
+   {
+    "date": "2026-05-21",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "listed under New Business",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_05212026-532",
+    "quote": "Application #2026-0010 Selah Grace Christian Land Development"
+   },
+   {
+    "date": "2026-06-18",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "listed on agenda (old business)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06182026-538",
+    "quote": "Application #2026-0010 Selah Grace Christian Land Development"
+   },
+   {
+    "date": "2026-07-06",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "sketch",
+    "action": "Planning Commission recommended approval (June 18, 2026); Board considering approval contingent on Township Engineer comments",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07062026-541",
+    "quote": "Consider Application #2026-0010, for the Selah Grace Christian Land Development Site \nPlan, contingent upon addressing comments from the Township Engineer.  Applicant:  Danielle \nBlack/Selah Christian Arts Center, Location: \u201c0\u201d Beech St. Muse, C-3 Village Commercial Zoning \nDistrict."
+   },
+   {
+    "date": "2026-07-16",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "approved by Board of Supervisors on July 6, 2026 (#2026-0010)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07162026-544",
+    "quote": "#2026-0010 for the Selah Grace Christian Site Plan"
+   }
+  ],
+  "score": 55,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 church building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+12 commercial subdivision",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+8 stage: sketch"
+  ]
+ },
+ {
   "id": "f82292504131",
   "keys": [
    "f82292504131"
@@ -4021,6 +4151,74 @@
   ]
  },
  {
+  "id": "f1d455077993",
+  "keys": [
+   "38b17007322c",
+   "f1d455077993"
+  ],
+  "name": "North Catholic H.S. LLR",
+  "other_names": [
+   "North Catholic H.S. LLR #26053"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26053"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-03-18",
+  "last_seen": "2026-03-18",
+  "next_date": null,
+  "sources": [
+   "Butler County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Reviewed; comment to relabel LOT 1A as part of LOT 1",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "quote": "North Catholic H.S. LLR # 26053 Subdivision / Consolidation with Easement"
+   },
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "major plan comments released; no comments",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "quote": "North Catholic H.S. LLR # 26053\nSubdivision / Consolidation with Easement\n\u2022 No Comments"
+   }
+  ],
+  "score": 47,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 school building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+12 commercial subdivision",
+   "+10 church, school or nonprofit owner (Waller's niche)"
+  ]
+ },
+ {
   "id": "9261f9d192c0",
   "keys": [
    "9261f9d192c0"
@@ -4418,136 +4616,6 @@
   ]
  },
  {
-  "id": "cfd6706853e9",
-  "keys": [
-   "02ddc5a6e097",
-   "035ba1252099",
-   "0a3e13ac449b",
-   "c5ea54b0947b",
-   "cfd6706853e9",
-   "d3576cefdc67",
-   "f2f6c7bf9134"
-  ],
-  "name": "Holy Rosary Church Consolidation Plan",
-  "other_names": [
-   "Application #2026-0010 Selah Grace Christian Land Development",
-   "Holy Rosary Church Consolidation Plan",
-   "Holy Rosary Church Consolidation Plan (Application #2026-0002)",
-   "Selah Grace Christian Land Development",
-   "Selah Grace Christian Land Development Site Plan (Application #2026-0010)",
-   "Selah Grace Christian Site Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "\"0\" Beech St. Muse, PA  15350",
-  "parcel_ids": [
-   "140-009-02-05-0001-00",
-   "140-009-02-05-0002-00"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Danielle Black & Selah Christian Arts Center",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "church",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-01-15",
-  "last_seen": "2026-07-16",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 7,
-  "timeline": [
-   {
-    "date": "2026-01-15",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "sketch",
-    "action": "submitted (Application #2026-0002) for January 15, 2026 Planning Commission agenda",
-    "next_date": "2026-01-15",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01152026-506",
-    "quote": "Application #2026-0002 Holy Rosary Church Consolidation Plan \u2022 Applicant:  Danielle Black, Selah Christian Arts Center \u2022 Location:  \u201c0\u201d Beech St. / 53 Birch Alley, Muse, PA  15350"
-   },
-   {
-    "date": "2026-02-02",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Application #2026-0002 up for Board consideration; Planning Commission recommended approval January 15, 2026",
-    "next_date": "2026-02-02",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_02022026-508",
-    "quote": "Consider Application #2026-0002 for the Holy Rosary Church Consolidation Plan. Applicant: Danielle Black & Selah Christian Arts Center, Location: 53 Birch Alley / \u201c0\u201d Beech St. Muse, C-3 Village Commercial Zoning District."
-   },
-   {
-    "date": "2026-02-02",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_02022026-508",
-    "quote": "#40-2026 MOTION AND A SECOND TO APPROVE APPLICATION #2026-0002 FOR THE HOLY ROSARY CHURCH CONSOLIDATION PLAN.  APPLICANT:  DANIELLE BLACK & SELAH CHRISTIAN ARTS CENTER, LOCATION:  53 BIRCH ALLEY / \u201c0\u201d BEECH STREET, MUSE, C-1 VILLAGE COMMERCIAL ZONING DISTRICT."
-   },
-   {
-    "date": "2026-05-21",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "listed under New Business",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_05212026-532",
-    "quote": "Application #2026-0010 Selah Grace Christian Land Development"
-   },
-   {
-    "date": "2026-06-18",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "listed on agenda (old business)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06182026-538",
-    "quote": "Application #2026-0010 Selah Grace Christian Land Development"
-   },
-   {
-    "date": "2026-07-06",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "sketch",
-    "action": "Planning Commission recommended approval (June 18, 2026); Board considering approval contingent on Township Engineer comments",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07062026-541",
-    "quote": "Consider Application #2026-0010, for the Selah Grace Christian Land Development Site \nPlan, contingent upon addressing comments from the Township Engineer.  Applicant:  Danielle \nBlack/Selah Christian Arts Center, Location: \u201c0\u201d Beech St. Muse, C-3 Village Commercial Zoning \nDistrict."
-   },
-   {
-    "date": "2026-07-16",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "approved by Board of Supervisors on July 6, 2026 (#2026-0010)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07162026-544",
-    "quote": "#2026-0010 for the Selah Grace Christian Site Plan"
-   }
-  ],
-  "score": 45,
-  "fit": "Maybe",
-  "reasons": [
-   "+30 church building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "+8 stage: sketch"
-  ]
- },
- {
   "id": "1ec9789091e0",
   "keys": [
    "1ec9789091e0"
@@ -4918,6 +4986,75 @@
   "reasons": [
    "+8 unknown building",
    "+30 new building",
+   "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "e5b9e7c19f85",
+  "keys": [
+   "e5b9e7c19f85",
+   "fb5fe1c84bd3"
+  ],
+  "name": "Nixon UM Church",
+  "other_names": [
+   "Nixon UM Church # 26043"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Penn Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26043"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "lot_line_revision",
+  "building_use": "church",
+  "size_text": "5 to 3 lots",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-02-18",
+  "last_seen": "2026-02-18",
+  "next_date": null,
+  "sources": [
+   "Butler County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-02-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Major plan (lot line revision 5 to 3) reviewed; no comments",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_02182026-671",
+    "quote": "Nixon UM Church # 26043 Lot Line Revision 5 to 3 \u2022 No Comments."
+   },
+   {
+    "date": "2026-02-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "no comments; comments released on major plan",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_02182026-671",
+    "quote": "Nixon UM Church # 26043 Lot Line Revision 5 to 3 o No Comments."
+   }
+  ],
+  "score": 43,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 church building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+3 lot line revision",
+   "+10 church, school or nonprofit owner (Waller's niche)",
    "+5 stage: preliminary"
   ]
  },
@@ -7445,26 +7582,31 @@
   ]
  },
  {
-  "id": "f1d455077993",
+  "id": "ecf59944bbff",
   "keys": [
-   "38b17007322c",
-   "f1d455077993"
+   "39517f809502",
+   "56bc511aeec4",
+   "ecf59944bbff",
+   "fd74d4eb8f35"
   ],
-  "name": "North Catholic H.S. LLR",
+  "name": "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
   "other_names": [
-   "North Catholic H.S. LLR #26053"
+   "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
+   "S-09-2025 South Fayette Township School District, Preliminary and Final Minor Subdivision / Consolidation Application, Parcels 327-E-1 & 404-C-1",
+   "South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation Plan (S-09-2025)"
   ],
-  "county": "Butler",
+  "county": "Allegheny",
   "state": "PA",
-  "municipality": "Cranberry Township",
+  "municipality": "South Fayette Township",
   "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26053"
+  "parcel_ids": [
+   "327-E-1",
+   "404-C-1"
   ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
+  "county_plan_numbers": [],
+  "applicant": "South Fayette Township School District",
+  "owner": "South Fayette Township School District",
+  "engineer": "Gibson-Thomas Engineering",
   "architect": null,
   "contractor": null,
   "work_type": "commercial_subdivision",
@@ -7473,43 +7615,66 @@
   "building_sqft": null,
   "acres": null,
   "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-03-18",
-  "last_seen": "2026-03-18",
+  "gc_relevant": true,
+  "first_seen": "2026-01-22",
+  "last_seen": "2026-02-11",
   "next_date": null,
   "sources": [
-   "Butler County Planning Commission"
+   "South Fayette Township"
   ],
-  "mention_count": 2,
+  "mention_count": 4,
   "timeline": [
    {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
+    "date": "2026-01-22",
+    "source": "South Fayette Township",
     "doc_type": "agenda",
-    "stage": "other",
-    "action": "Reviewed; comment to relabel LOT 1A as part of LOT 1",
+    "stage": "preliminary",
+    "action": "Review and discuss (old business)",
     "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "quote": "North Catholic H.S. LLR # 26053 Subdivision / Consolidation with Easement"
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_01222026-886",
+    "quote": "Review And Discuss S-09-2025 South Fayette Township School District, Preliminary \nAnd Final Minor Subdivision/Consolidation Application, Parcels 327-E-1 & 404-C-1, \nZoned CD-1, Conservation."
    },
    {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
+    "date": "2026-01-22",
+    "source": "South Fayette Township",
     "doc_type": "minutes",
-    "stage": "other",
-    "action": "major plan comments released; no comments",
+    "stage": "preliminary",
+    "action": "recommended for approval with a request to modify the requirement for spot elevations, subject to Gibson-Thomas Engineering review letter dated January 15, 2026 and Allegheny County review letter dated January 7, 2026",
     "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "quote": "North Catholic H.S. LLR # 26053\nSubdivision / Consolidation with Easement\n\u2022 No Comments"
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01222026-886",
+    "quote": "Consolidation of 2 parcels into 1."
+   },
+   {
+    "date": "2026-02-11",
+    "source": "South Fayette Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "discussed and considered (agenda item)",
+    "next_date": "2026-02-11",
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_02112026-911",
+    "quote": "DISCUSS AND CONSIDER S-09-2025 SOUTH FAYETTE TOWNSHIP SCHOOL DISTRICT, PRELIMINARY AND FINAL MINOR SUBDIVISION/CONSOLIDATION APPLICATION, PARCELS 327-E-1 & 404-C-1, ZONED CD-1, CONSERVATION."
+   },
+   {
+    "date": "2026-02-11",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved with modification of 215-13.L.6",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
+    "quote": "approve S-09-2025 South Fayette Township School District, Preliminary and Final Minor Subdivision / Consolidation Application, Parcels 327-E-1 & 404-C-1, Zoned CD-1, Conservation with the modification of 215-13.L.6."
    }
   ],
   "score": 37,
   "fit": "Long shot",
   "reasons": [
    "+30 school building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
    "+12 commercial subdivision",
-   "+10 church, school or nonprofit owner (Waller's niche)"
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "+5 stage: preliminary",
+   "-10 public owner (usually a public bid)",
+   "-5 no news in 10 months"
   ]
  },
  {
@@ -8405,75 +8570,6 @@
   ]
  },
  {
-  "id": "e5b9e7c19f85",
-  "keys": [
-   "e5b9e7c19f85",
-   "fb5fe1c84bd3"
-  ],
-  "name": "Nixon UM Church",
-  "other_names": [
-   "Nixon UM Church # 26043"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Penn Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26043"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "lot_line_revision",
-  "building_use": "church",
-  "size_text": "5 to 3 lots",
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-02-18",
-  "last_seen": "2026-02-18",
-  "next_date": null,
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-02-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "Major plan (lot line revision 5 to 3) reviewed; no comments",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_02182026-671",
-    "quote": "Nixon UM Church # 26043 Lot Line Revision 5 to 3 \u2022 No Comments."
-   },
-   {
-    "date": "2026-02-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "no comments; comments released on major plan",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_02182026-671",
-    "quote": "Nixon UM Church # 26043 Lot Line Revision 5 to 3 o No Comments."
-   }
-  ],
-  "score": 33,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 church building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+3 lot line revision",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "+5 stage: preliminary"
-  ]
- },
- {
   "id": "bf1140a2ed5b",
   "keys": [
    "62b9fb864f0e",
@@ -8994,6 +9090,63 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+12 commercial subdivision",
    "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "de2222ebf839",
+  "keys": [
+   "de2222ebf839"
+  ],
+  "name": "South Fayette Township School District Campus Parcel Consolidation",
+  "other_names": [
+   "South Fayette Township School District Campus Parcel Consolidation"
+  ],
+  "county": "Allegheny",
+  "state": "PA",
+  "municipality": "South Fayette Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "South Fayette Township School District",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "school",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "South Fayette Township"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "South Fayette Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "being worked through",
+    "next_date": null,
+    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
+    "quote": "We are also working through the South Fayette Township School District's consolidation for the campus parcels."
+   }
+  ],
+  "score": 32,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 school building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+12 commercial subdivision",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "-10 public owner (usually a public bid)",
+   "-5 no news in 10 months"
   ]
  },
  {
@@ -11156,102 +11309,6 @@
   ]
  },
  {
-  "id": "ecf59944bbff",
-  "keys": [
-   "39517f809502",
-   "56bc511aeec4",
-   "ecf59944bbff",
-   "fd74d4eb8f35"
-  ],
-  "name": "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
-  "other_names": [
-   "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
-   "S-09-2025 South Fayette Township School District, Preliminary and Final Minor Subdivision / Consolidation Application, Parcels 327-E-1 & 404-C-1",
-   "South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation Plan (S-09-2025)"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [
-   "327-E-1",
-   "404-C-1"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "South Fayette Township School District",
-  "owner": "South Fayette Township School District",
-  "engineer": "Gibson-Thomas Engineering",
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "school",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-01-22",
-  "last_seen": "2026-02-11",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 4,
-  "timeline": [
-   {
-    "date": "2026-01-22",
-    "source": "South Fayette Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Review and discuss (old business)",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_01222026-886",
-    "quote": "Review And Discuss S-09-2025 South Fayette Township School District, Preliminary \nAnd Final Minor Subdivision/Consolidation Application, Parcels 327-E-1 & 404-C-1, \nZoned CD-1, Conservation."
-   },
-   {
-    "date": "2026-01-22",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "recommended for approval with a request to modify the requirement for spot elevations, subject to Gibson-Thomas Engineering review letter dated January 15, 2026 and Allegheny County review letter dated January 7, 2026",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01222026-886",
-    "quote": "Consolidation of 2 parcels into 1."
-   },
-   {
-    "date": "2026-02-11",
-    "source": "South Fayette Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "discussed and considered (agenda item)",
-    "next_date": "2026-02-11",
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Agenda/_02112026-911",
-    "quote": "DISCUSS AND CONSIDER S-09-2025 SOUTH FAYETTE TOWNSHIP SCHOOL DISTRICT, PRELIMINARY AND FINAL MINOR SUBDIVISION/CONSOLIDATION APPLICATION, PARCELS 327-E-1 & 404-C-1, ZONED CD-1, CONSERVATION."
-   },
-   {
-    "date": "2026-02-11",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved with modification of 215-13.L.6",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_02112026-911",
-    "quote": "approve S-09-2025 South Fayette Township School District, Preliminary and Final Minor Subdivision / Consolidation Application, Parcels 327-E-1 & 404-C-1, Zoned CD-1, Conservation with the modification of 215-13.L.6."
-   }
-  ],
-  "score": 27,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 school building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "+5 stage: preliminary",
-   "-10 public owner (usually a public bid)",
-   "-5 no news in 10 months"
-  ]
- },
- {
   "id": "8bf1f7b65c19",
   "keys": [
    "8bf1f7b65c19"
@@ -12762,63 +12819,6 @@
    "+8 unknown building",
    "+8 other",
    "+6 stage: variance"
-  ]
- },
- {
-  "id": "de2222ebf839",
-  "keys": [
-   "de2222ebf839"
-  ],
-  "name": "South Fayette Township School District Campus Parcel Consolidation",
-  "other_names": [
-   "South Fayette Township School District Campus Parcel Consolidation"
-  ],
-  "county": "Allegheny",
-  "state": "PA",
-  "municipality": "South Fayette Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": "South Fayette Township School District",
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "school",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-01-14",
-  "last_seen": "2026-01-14",
-  "next_date": null,
-  "sources": [
-   "South Fayette Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-01-14",
-    "source": "South Fayette Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "being worked through",
-    "next_date": null,
-    "url": "https://www.southfayettepa.com/AgendaCenter/ViewFile/Minutes/_01142026-885",
-    "quote": "We are also working through the South Fayette Township School District's consolidation for the campus parcels."
-   }
-  ],
-  "score": 22,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 school building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "-10 public owner (usually a public bid)",
-   "-5 no news in 10 months"
   ]
  },
  {
@@ -21084,6 +21084,73 @@
   "reasons": [
    "+8 other building",
    "+5 site work",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "aeeb770609e4",
+  "keys": [
+   "ab3111d754de",
+   "aeeb770609e4"
+  ],
+  "name": "Ordinance #1-2026 \u2013 SD Special Development District text amendment (house of worship, college/university, schools as by-right commercial use)",
+  "other_names": [
+   "Ordinance #1-2026 SD Special Development District text amendment",
+   "Ordinance #1-2026 \u2013 SD Special Development District text amendment (house of worship, college/university, schools as by-right commercial use)"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-05",
+  "last_seen": "2026-01-05",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-01-05",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Hearing to be opened (Resolution #31-2026); Ordinance #1-2026 considered (Resolution #32-2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01052026-501",
+    "quote": "#32-2026 Consider Ordinance #1-2026, which amends the Cecil Township Code of Ordinances\nSection 240-34, SD Special Development District, to add  Subsection G(2), allowing for  \u201cHOUSE\nOF WORSHIP\u201d, \u201cCOLLEGE OR UNIVERSITY\u201d"
+   },
+   {
+    "date": "2026-01-05",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "adopted",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_01052026-501",
+    "quote": "#32-2026 MOTION AND A SECOND TO ADOPT AND ENACT ORDINANCE #1-2026, WHICH AMENDS THE CECIL TOWNSHIP CODE OF ORDINANCES SECTION 240-34, SD SPECIAL DEVELOPMENT DISTRICT TO ADD SUBSECTION G(2)"
+   }
+  ],
+  "score": 8,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+10 church, school or nonprofit owner (Waller's niche)",
    "-5 no news in 10 months"
   ]
  },
@@ -39736,73 +39803,6 @@
    "+8 unknown building",
    "+5 site work",
    "-15 stage: under construction"
-  ]
- },
- {
-  "id": "aeeb770609e4",
-  "keys": [
-   "ab3111d754de",
-   "aeeb770609e4"
-  ],
-  "name": "Ordinance #1-2026 \u2013 SD Special Development District text amendment (house of worship, college/university, schools as by-right commercial use)",
-  "other_names": [
-   "Ordinance #1-2026 SD Special Development District text amendment",
-   "Ordinance #1-2026 \u2013 SD Special Development District text amendment (house of worship, college/university, schools as by-right commercial use)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "ordinance_or_policy",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-01-05",
-  "last_seen": "2026-01-05",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-01-05",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "Hearing to be opened (Resolution #31-2026); Ordinance #1-2026 considered (Resolution #32-2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01052026-501",
-    "quote": "#32-2026 Consider Ordinance #1-2026, which amends the Cecil Township Code of Ordinances\nSection 240-34, SD Special Development District, to add  Subsection G(2), allowing for  \u201cHOUSE\nOF WORSHIP\u201d, \u201cCOLLEGE OR UNIVERSITY\u201d"
-   },
-   {
-    "date": "2026-01-05",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "other",
-    "action": "adopted",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_01052026-501",
-    "quote": "#32-2026 MOTION AND A SECOND TO ADOPT AND ENACT ORDINANCE #1-2026, WHICH AMENDS THE CECIL TOWNSHIP CODE OF ORDINANCES SECTION 240-34, SD SPECIAL DEVELOPMENT DISTRICT TO ADD SUBSECTION G(2)"
-   }
-  ],
-  "score": -2,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+10 church, school or nonprofit owner (Waller's niche)",
-   "-5 no news in 10 months"
   ]
  },
  {

@@ -274,7 +274,11 @@ def score(p: dict, today: date | None = None) -> dict:
     use = "school" if CHILDCARE.search(text) else (p["building_use"] or "unknown")
     add(USE_POINTS.get(use, 8), f"{'childcare' if CHILDCARE.search(text) else use.replace('_', ' ')} building")
     if not p["gc_relevant"] or p["work_type"] in PAPERWORK:
-        add(-15, "paperwork so far (lots or land changes, no building named yet)")
+        if NICHE.search(text):
+            # A lot change at a church or school often comes a year or two before it builds: worth a call.
+            add(-5, "paperwork so far, but at a church, school or nonprofit (often comes before a building)")
+        else:
+            add(-15, "paperwork so far (lots or land changes, no building named yet)")
     add(WORK_POINTS.get(p["work_type"] or "other", 8), (p["work_type"] or "other").replace("_", " "))
     if NICHE.search(text):
         add(10, "church, school or nonprofit owner (Waller's niche)")
