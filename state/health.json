@@ -1,68 +1,111 @@
 {
   "beaver-county-planning": {
     "downloaded": 1,
-    "error": null,
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='beavercountypa.gov', port=443): Max retries exceeded with url: /departments/planning-commission/planning-redevelopment-board (Caused by ConnectTimeoutError(<HTTPSConnection(host='beavercountypa.gov', port=443) at 0x7cb2f9d8cc20>, 'Connection to beavercountypa.gov timed out. (connect timeout=45)'))",
     "failed_downloads": 1,
-    "failures_in_row": 0,
+    "failures_in_row": 1,
     "found": 2,
     "last_ok": "2026-12-10T00:30:40+00:00",
-    "last_run": "2026-12-10T00:30:40+00:00",
+    "last_run": "2026-12-10T02:30:16+00:00",
     "needs_ocr": 1,
     "new": 2
   },
   "butler-county-planning": {
-    "downloaded": 21,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 21,
-    "last_ok": "2026-12-10T00:23:55+00:00",
-    "last_run": "2026-12-10T00:23:55+00:00",
+    "last_ok": "2026-12-10T02:29:48+00:00",
+    "last_run": "2026-12-10T02:29:48+00:00",
     "needs_ocr": 0,
-    "new": 21
+    "new": 0
   },
   "cecil-twp": {
-    "downloaded": 60,
+    "downloaded": 11,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 71,
-    "last_ok": "2026-12-10T00:26:56+00:00",
-    "last_run": "2026-12-10T00:26:56+00:00",
-    "needs_ocr": 15,
-    "new": 71
+    "last_ok": "2026-12-10T02:29:51+00:00",
+    "last_run": "2026-12-10T02:29:51+00:00",
+    "needs_ocr": 0,
+    "new": 11
   },
   "greene-county-planning": {
-    "downloaded": 6,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 53,
-    "last_ok": "2026-12-10T00:31:04+00:00",
-    "last_run": "2026-12-10T00:31:04+00:00",
+    "last_ok": "2026-12-10T02:33:34+00:00",
+    "last_run": "2026-12-10T02:33:34+00:00",
     "needs_ocr": 0,
-    "new": 6
+    "new": 0
   },
   "middlesex-twp-butler": {
-    "downloaded": 58,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 58,
-    "last_ok": "2026-12-10T00:24:28+00:00",
-    "last_run": "2026-12-10T00:24:28+00:00",
-    "needs_ocr": 17,
-    "new": 58
+    "last_ok": "2026-12-10T02:29:49+00:00",
+    "last_run": "2026-12-10T02:29:49+00:00",
+    "needs_ocr": 0,
+    "new": 0
   },
   "morgantown-wv": {
-    "downloaded": 58,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 58,
-    "last_ok": "2026-12-10T00:28:36+00:00",
-    "last_run": "2026-12-10T00:28:36+00:00",
-    "needs_ocr": 13,
-    "new": 58
+    "last_ok": "2026-12-10T02:30:13+00:00",
+    "last_run": "2026-12-10T02:30:13+00:00",
+    "needs_ocr": 0,
+    "new": 0
+  },
+  "peters-twp-plans-under-review": {
+    "downloaded": 0,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 1,
+    "last_ok": "2026-12-10T02:35:04+00:00",
+    "last_run": "2026-12-10T02:35:04+00:00",
+    "needs_ocr": 0,
+    "new": 1
+  },
+  "pittsburgh-planning-notices": {
+    "downloaded": 0,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 1,
+    "last_ok": "2026-12-10T02:35:07+00:00",
+    "last_run": "2026-12-10T02:35:07+00:00",
+    "needs_ocr": 0,
+    "new": 1
+  },
+  "south-fayette-twp": {
+    "downloaded": 55,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 55,
+    "last_ok": "2026-12-10T02:33:35+00:00",
+    "last_run": "2026-12-10T02:33:35+00:00",
+    "needs_ocr": 0,
+    "new": 55
+  },
+  "wheeling-planning": {
+    "downloaded": 0,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 1,
+    "found": 0,
+    "last_run": "2026-12-10T02:35:08+00:00",
+    "needs_ocr": 0,
+    "new": 0
   }
 }
