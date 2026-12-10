@@ -46,7 +46,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ocrmypdf tesseract-ocr antiword > /dev/null
+          sudo apt-get install -y -qq ocrmypdf tesseract-ocr antiword poppler-utils > /dev/null
           pip install -r collectors/requirements.txt
 
       - name: Test the parsers
@@ -81,6 +81,14 @@ jobs:
           python -m wl.match
           echo '### Ranking check against the 2026 Butler answer key' >> "$GITHUB_STEP_SUMMARY"
           python -m wl.evaluate | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Read names off posted plan drawings
+        if: ${{ !inputs.research_only }}
+        continue-on-error: true
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m wl.plansets
 
       - name: Research who's behind the Strong and Maybe leads
         continue-on-error: true   # a research problem must never stop the results from saving

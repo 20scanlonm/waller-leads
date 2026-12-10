@@ -1,11 +1,21 @@
 // Copies the data files into public/data and writes meta.json: when this copy of the data was made.
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 mkdirSync("public/data", { recursive: true });
 copyFileSync("../data/projects.json", "public/data/projects.json");
 // Research arrives after the first research run; until then the app shows an empty list.
 if (existsSync("../data/research.json")) copyFileSync("../data/research.json", "public/data/research.json");
 else writeFileSync("public/data/research.json", "{}");
+// Names printed on posted plan drawings, grouped by lead.
+const parties = {};
+if (existsSync("../data/plansets.json")) {
+  const plans = JSON.parse(readFileSync("../data/plansets.json", "utf8"));
+  for (const [url, v] of Object.entries(plans)) {
+    if (!v.project_id || !(v.parties || []).length) continue;
+    (parties[v.project_id] ||= []).push({ url, link_text: v.link_text, project_name: v.project_name, building: v.building || null, address: v.address || null, parties: v.parties });
+  }
+}
+writeFileSync("public/data/parties.json", JSON.stringify(parties));
 let updated = null;
 try {
   updated = execSync("git log -1 --format=%cI -- ../data/projects.json", { encoding: "utf8" }).trim() || null;

@@ -249,6 +249,22 @@ def clean(found: dict, seen: set[str], own_docs: set[str] | None = None) -> tupl
             "builder_already_chosen": builder, "summary": str(found.get("summary") or "")[:600]}, dropped
 
 
+def plan_parties(p: dict) -> list[str]:
+    """Owners, engineers and architects printed on the lead's posted plan drawings (wl.plansets)."""
+    path = DATA / "plansets.json"
+    if not path.exists():
+        return []
+    ids = {p["id"], *(p.get("keys") or [])}
+    out = []
+    for url, v in json.loads(path.read_text()).items():
+        if v.get("project_id") in ids:
+            for x in v.get("parties") or []:
+                who = ", ".join(str(x[k]) for k in ("company", "person", "address", "phone", "email") if x.get(k))
+                if who:
+                    out.append(f"- {x.get('role')}: {who} (plan sheet {url})")
+    return out[:20]
+
+
 def brief(p: dict) -> str:
     """What we already know about the project, for the prompt."""
     lines = [f"Project: {p['name']}"]
@@ -265,6 +281,10 @@ def brief(p: dict) -> str:
         lines.append("County plan number: " + ", ".join(p["county_plan_numbers"]))
     if p.get("parcel_ids"):
         lines.append("Parcel: " + ", ".join(p["parcel_ids"]))
+    parties = plan_parties(p)
+    if parties:
+        lines.append("Named on the posted plan drawings (start from these; find the person who decides and a phone):")
+        lines.extend(parties)
     lines.append("Meetings where it came up (newest first):")
     for t in sorted(p.get("timeline") or [], key=lambda t: t.get("date") or "", reverse=True)[:6]:
         lines.append(f"- {t.get('date')}: {t.get('source')} {t.get('doc_type')}: {t.get('action') or ''} "
@@ -318,6 +338,8 @@ def due(p: dict, done: dict | None, today: date) -> bool:
     if not done:
         return True
     if (p.get("last_seen") or "") > (done.get("last_seen_at_research") or ""):
+        return True
+    if len(plan_parties(p)) > done.get("plan_parties_seen", 0):  # new names from the posted drawings
         return True
     return (today - date.fromisoformat(done["researched_at"][:10])).days >= REFRESH_DAYS
 
@@ -383,6 +405,7 @@ def main(argv: list[str] | None = None) -> int:
                     **found, "project_id": p["id"], "keys": p.get("keys") or [p["id"]], "project_name": p["name"],
                     "researched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": MODEL,
                     "cost_usd": round(cost, 4), "dropped_unsourced": dropped, "last_seen_at_research": p.get("last_seen"),
+                    "plan_parties_seen": len(plan_parties(p)),
                 }
                 names = len(found["people"]) + len(found["firms"]) + (1 if found["owner"] else 0)
                 n_names += names

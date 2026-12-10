@@ -7,6 +7,7 @@ const state = {
   meta: null,
   lookups: [], // Apollo lookups already paid for
   apolloReady: false,
+  parties: {}, // project id -> names printed on its posted plan drawings
   research: {}, // project id (or an older id) -> who's behind it, from the web research step
   marks: new Map(), // project id -> { knew, not_for_us, watching, notes: [] }
   marksRaw: [],
@@ -143,7 +144,8 @@ function markTags(id) {
   if (m.not_for_us) t.push(`<span class="tag no">Not for us${m.not_for_us.value ? ": " + esc(m.not_for_us.value) : ""}</span>`);
   const p = state.byId.get(id);
   const r = p && researchFor(p);
-  if (r && (r.owner || (r.people || []).length || (r.firms || []).length)) t.push(`<span class="tag">Contacts found</span>`);
+  const hasPlan = p && [p.id, ...(p.keys || [])].some((k) => state.parties[k]);
+  if (hasPlan || (r && (r.owner || (r.people || []).length || (r.firms || []).length))) t.push(`<span class="tag">Contacts found</span>`);
   if (m.notes.length) t.push(`<span class="tag">${m.notes.length} note${m.notes.length > 1 ? "s" : ""}</span>`);
   return t.join("");
 }
@@ -359,6 +361,12 @@ function whoPanel(p) {
   const docPeople = [["Owner", p.owner], ["Applicant", p.applicant], ["Architect", p.architect], ["Engineer", p.engineer], ["Builder", p.contractor]].filter((x) => x[1]);
   const r = researchFor(p);
   const parts = [];
+  const plans = [p.id, ...(p.keys || [])].flatMap((k) => state.parties[k] || []);
+  if (plans.length) {
+    const PLAN_ROLE = { owner: "Owner", applicant: "Applicant", developer: "Developer", civil_engineer: "Civil engineer", architect: "Architect", surveyor: "Surveyor", landscape_architect: "Landscape architect", traffic_engineer: "Traffic engineer", builder: "Builder", other: "Other" };
+    const rows = plans.flatMap((pl) => pl.parties.map((x) => `<li><b>${esc(x.company || x.person)}</b>${x.company && x.person ? ", " + esc(x.person) : ""} · ${esc(PLAN_ROLE[x.role] || x.role)}${tel(x.phone)}${mail(x.email)}${x.address ? ` · <span class="small">${esc(x.address)}</span>` : ""} <a class="small" href="${esc(safeUrl(pl.url))}" target="_blank" rel="noopener">(plan sheet)</a></li>`));
+    parts.push(`<div class="small muted">From the posted plan drawings</div><ul class="who-list">${rows.join("")}</ul>`);
+  }
   if (docPeople.length) {
     parts.push(`<div class="small muted">From the meeting documents</div>
       <dl class="facts">${docPeople.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`);
@@ -586,14 +594,16 @@ function route() {
 
 async function start() {
   try {
-    const [me, projects, meta, marks, research, lookups] = await Promise.all([
+    const [me, projects, meta, marks, research, lookups, parties] = await Promise.all([
       api("/api/me"),
       fetch("/data/projects.json").then((r) => r.json()),
       fetch("/data/meta.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
       api("/api/marks"),
       fetch("/data/research.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       api("/api/lookups").catch(() => ({ lookups: [], apollo_ready: false })),
+      fetch("/data/parties.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     ]);
+    state.parties = parties || {};
     state.lookups = lookups.lookups || [];
     state.apolloReady = !!lookups.apollo_ready;
     state.research = research || {};
