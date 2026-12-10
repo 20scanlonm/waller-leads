@@ -72,10 +72,18 @@ export function whoIs(email: string, env: Pick<Env, "OWNER_EMAIL" | "OWNER_NAME"
 
 const MARK_KINDS = ["knew", "not_for_us", "watching", "pursue", "note", "same_as"] as const;
 type MarkKind = (typeof MARK_KINDS)[number];
-const KNEW_HOW = ["New to us", "ConstructConnect", "Builders Exchange", "Dodge", "Word of mouth", "Already bidding", "Other"];
+// Where Waller already heard about a job. Dodge was dropped (Waller stopped using it); older "Dodge" answers still count.
+const KNEW_HOW = ["New to us", "ConstructConnect", "PlanHub", "Builders Exchange", "Word of mouth", "Past client", "Already bidding", "Other"];
+/** How Waller heard about a lead it adds by hand (a subset of KNEW_HOW, so the Scorecard reads it the same way). */
+const HEARD_FROM = ["Word of mouth", "Past client", "ConstructConnect", "PlanHub", "Builders Exchange", "Other"];
+const BUILDING_USES = ["church", "school", "college", "nonprofit", "medical", "senior_living", "office", "retail", "restaurant", "industrial", "warehouse", "government", "public_safety", "multifamily", "mixed_use", "recreation", "hotel", "other"];
+const WORK_TYPES = ["new_building", "addition", "renovation", "site_work", "other"];
+const PERSON_ROLES = ["owner", "architect", "civil_engineer", "developer", "other"];
+/** What kind of entry a log note is ("Note" is plain). */
+const NOTE_KINDS = ["Note", "I called them", "They called", "We met", "I emailed from my own email"];
 const NOT_FOR_US_WHY = ["Too small", "Too far", "Wrong kind of work", "Builder already picked", "Already over", "Other"];
 
-export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; value: string; detail: string; also_ids: string[] } | string {
+export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; value: string; detail: string; also_ids: string[]; person: string } | string {
   if (!body || typeof body !== "object") return "Send a JSON object.";
   const b = body as Record<string, unknown>;
   const project_id = typeof b.project_id === "string" ? b.project_id.trim() : "";
@@ -89,11 +97,13 @@ export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; 
   } else if (kind === "knew" && value && !KNEW_HOW.includes(value)) return `How Waller knew must be one of ${KNEW_HOW.join(", ")}.`;
   if (kind === "not_for_us" && value && !NOT_FOR_US_WHY.includes(value)) return `Why must be one of ${NOT_FOR_US_WHY.join(", ")}.`;
   if (kind === "note" && !detail) return "A note needs some text.";
+  if (kind === "note" && value && !NOTE_KINDS.includes(value)) return `A log entry must be one of ${NOTE_KINDS.join(", ")}.`;
   if (kind === "same_as" && (!/^[a-z0-9]{6,40}$/i.test(value) || value === project_id)) return "Pick the other lead this is the same job as.";
   const also_ids = Array.isArray(b.also_ids)
     ? b.also_ids.filter((x): x is string => typeof x === "string" && /^[a-z0-9]{6,40}$/i.test(x)).slice(0, 200)
     : [];
-  return { project_id, kind, value, detail, also_ids };
+  const person = kind === "note" && typeof b.person === "string" ? b.person.trim().slice(0, 160) : "";
+  return { project_id, kind, value, detail, also_ids, person };
 }
 
 const OUTCOMES = ["replied_interested", "replied_not_now", "wrong_person", "not_interested", "no_answer", "left_voicemail", "talked", "meeting_set", "letter_mailed", "went_to_meeting", "bid_invite", "bid_submitted", "won", "lost"];
@@ -163,6 +173,46 @@ export class Board extends DurableObject<Env> {
       removed INTEGER NOT NULL DEFAULT 0
     )`);
     this.sql.exec(`CREATE INDEX IF NOT EXISTS marks_project ON marks(project_id)`);
+    try {
+      // Who a log entry was with ("I called them", "We met"), so a person's page can show it.
+      this.sql.exec(`ALTER TABLE marks ADD COLUMN person TEXT NOT NULL DEFAULT ''`);
+    } catch {
+      // already there
+    }
+    // Leads the team adds by hand (a referral, a past client calling). Kept here, never in data/projects.json, so the
+    // daily run can't overwrite them, and marked so the Scorecard never counts them as found by the app.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS leads (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      municipality TEXT NOT NULL DEFAULT '',
+      county TEXT NOT NULL DEFAULT '',
+      state TEXT NOT NULL DEFAULT '',
+      building_use TEXT NOT NULL DEFAULT '',
+      work_type TEXT NOT NULL DEFAULT '',
+      size_text TEXT NOT NULL DEFAULT '',
+      est_value_usd REAL,
+      heard_from TEXT NOT NULL DEFAULT '',
+      detail TEXT NOT NULL DEFAULT '',
+      by_name TEXT NOT NULL,
+      at TEXT NOT NULL,
+      removed INTEGER NOT NULL DEFAULT 0
+    )`);
+    // People the team adds by hand: a referral, someone met at a meeting, a better contact than research found.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS people (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      project_id TEXT NOT NULL DEFAULT '',
+      name TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      organization TEXT NOT NULL DEFAULT '',
+      role TEXT NOT NULL DEFAULT '',
+      email TEXT NOT NULL DEFAULT '',
+      phone TEXT NOT NULL DEFAULT '',
+      address TEXT NOT NULL DEFAULT '',
+      note TEXT NOT NULL DEFAULT '',
+      by_name TEXT NOT NULL,
+      at TEXT NOT NULL,
+      removed INTEGER NOT NULL DEFAULT 0
+    )`);
     // Apollo lookups: one row per person asked about, found or not, so nobody pays twice for the same person.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS lookups (
       key TEXT PRIMARY KEY,
@@ -507,15 +557,15 @@ export class Board extends DurableObject<Env> {
     if (used >= cap) throw new Error(`This month's $${cap} for writing is used up ($${used.toFixed(2)} so far). The owner can raise it in Settings, or it starts over on the 1st.`);
   }
 
-  async rewrite(plan_id: number, how: RewriteHow, email: { subject: string; body: string }, who: Person) {
+  async rewrite(plan_id: number, how: RewriteHow | "both", email: { subject: string; body: string }, who: Person, instruction?: string) {
     const p = this.plan(plan_id);
     if (!p) throw new Error("That plan is gone.");
     if (p.status !== "draft") throw new Error("That email already went out.");
     this.checkCap();
-    const r = await rewriteEmail(this.env.ANTHROPIC_API_KEY, how, email, this.env.ANTHROPIC_API_BASE);
+    const r = await rewriteEmail(this.env.ANTHROPIC_API_KEY, instruction ?? REWRITES[how as RewriteHow], email, this.env.ANTHROPIC_API_BASE);
     const draft = { ...p.draft, email: { subject: r.subject, body: r.body }, checks: r.checks.length ? r.checks : p.draft.checks };
     this.sql.exec(`UPDATE plans SET draft = ? WHERE id = ?`, JSON.stringify(draft), plan_id);
-    this.sql.exec(`INSERT INTO spend (at, kind, what, credits, usd, by_name) VALUES (?, 'claude', ?, 0, ?, ?)`, new Date().toISOString(), `Rewrote the email to ${p.contact.name} (${how})`, r.usd, who.name);
+    this.sql.exec(`INSERT INTO spend (at, kind, what, credits, usd, by_name) VALUES (?, 'claude', ?, 0, ?, ?)`, new Date().toISOString(), `Rewrote the email to ${p.contact.name} (${how === "both" ? "mentions both jobs" : how})`, r.usd, who.name);
     return this.outreach();
   }
 
@@ -793,6 +843,10 @@ export class Board extends DurableObject<Env> {
       `NEW LEADS (${fresh.length} Strong or Maybe this week)`,
       ...(fresh.length ? fresh.slice(0, 10).map((p) => `- ${p.name}, ${where(p)} (${p.fit})`) : ["- None new this week."]),
       "",
+      ...(() => {
+        const added = this.sql.exec(`SELECT name FROM leads WHERE removed = 0 AND at >= ?`, new Date(Date.now() - 7 * day).toISOString()).toArray();
+        return added.length ? [`ADDED BY HAND THIS WEEK (${added.length})`, ...added.slice(0, 10).map((l) => `- ${l.name}`), ""] : [];
+      })(),
       `OUTREACH THIS WEEK`,
       `- Plans approved: ${n("approved")}`,
       `- Emails sent: ${n("email_sent") + n("follow_up_sent")}`,
@@ -883,10 +937,93 @@ export class Board extends DurableObject<Env> {
   }
 
   list() {
-    return this.sql.exec(`SELECT id, project_id, kind, value, detail, by_name, at FROM marks WHERE removed = 0 ORDER BY id`).toArray();
+    return this.sql.exec(`SELECT id, project_id, kind, value, detail, person, by_name, at FROM marks WHERE removed = 0 ORDER BY id`).toArray();
   }
 
-  add(m: { project_id: string; kind: string; value: string; detail: string; also_ids: string[] }, who: Person) {
+  // ---------- leads and people added by hand ----------
+
+  crm() {
+    return {
+      leads: this.sql.exec(`SELECT * FROM leads WHERE removed = 0 ORDER BY at DESC`).toArray(),
+      people: this.sql.exec(`SELECT * FROM people WHERE removed = 0 ORDER BY id`).toArray(),
+    };
+  }
+
+  lead(id: string) {
+    return this.sql.exec(`SELECT * FROM leads WHERE id = ? AND removed = 0`, id).toArray()[0] ?? null;
+  }
+
+  /** A hand-added lead in the shape the outreach writer reads. Null if it isn't one. */
+  leadAsProject(id: string): Record<string, unknown> | null {
+    const l = this.lead(id);
+    if (!l) return null;
+    return {
+      id: l.id, keys: [l.id], name: l.name, municipality: l.municipality || null, county: l.county || null, state: l.state || null,
+      building_use: l.building_use || "unknown", work_type: l.work_type || null, size_text: l.size_text || null, timeline: [],
+      next_date: null, manual_detail: l.detail || "", heard_from: l.heard_from || "",
+    };
+  }
+
+  addLead(l: LeadInput, contact: PersonInput | null, who: Person) {
+    const bytes = crypto.getRandomValues(new Uint8Array(6));
+    // "m" + hex: never collides with the daily run's ids (12 hex characters) and passes every id check.
+    const id = "m" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 11);
+    const at = new Date().toISOString();
+    this.sql.exec(`INSERT INTO leads (id, name, municipality, county, state, building_use, work_type, size_text, est_value_usd, heard_from, detail, by_name, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      id, l.name, l.municipality, l.county, l.state, l.building_use, l.work_type, l.size_text, l.est_value_usd, l.heard_from, l.detail, who.name, at);
+    // Adding it means going after it, and says how Waller heard: the same marks the triage buttons make.
+    this.add({ project_id: id, kind: "pursue", value: "", detail: "", also_ids: [], person: "" }, who);
+    if (l.heard_from) this.add({ project_id: id, kind: "knew", value: l.heard_from, detail: "", also_ids: [], person: "" }, who);
+    if (contact) this.addPerson({ ...contact, project_id: id }, who);
+    return { id, ...this.crm(), marks: this.list() };
+  }
+
+  editLead(id: string, l: LeadInput) {
+    if (!this.lead(id)) throw new Error("That lead isn't here.");
+    this.sql.exec(`UPDATE leads SET name = ?, municipality = ?, county = ?, state = ?, building_use = ?, work_type = ?, size_text = ?, est_value_usd = ?, heard_from = ?, detail = ? WHERE id = ?`,
+      l.name, l.municipality, l.county, l.state, l.building_use, l.work_type, l.size_text, l.est_value_usd, l.heard_from, l.detail, id);
+    return this.crm();
+  }
+
+  /** Only for a lead added by mistake: once anyone has written to someone about it, it stays (stop going after it instead). */
+  removeLead(id: string, who: Person) {
+    this.ensureOutreach();
+    if (!this.lead(id)) throw new Error("That lead isn't here.");
+    const n = Number(this.sql.exec(`SELECT COUNT(*) AS n FROM plans WHERE project_id = ? AND status != 'stopped'`, id).toArray()[0]?.n ?? 0);
+    if (n) throw new Error("Outreach has started on this lead, so it can't be removed. Use \"Stop going after this lead\" instead.");
+    this.sql.exec(`UPDATE leads SET removed = 1 WHERE id = ?`, id);
+    this.sql.exec(`UPDATE people SET removed = 1 WHERE project_id = ?`, id);
+    this.sql.exec(`UPDATE marks SET removed = 1 WHERE project_id = ?`, id);
+    this.event(null, id, "lead_removed", "A lead added by hand was removed", who);
+    return { ...this.crm(), marks: this.list() };
+  }
+
+  addPerson(x: PersonInput & { project_id: string }, who: Person) {
+    this.sql.exec(`INSERT INTO people (project_id, name, title, organization, role, email, phone, address, note, by_name, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      x.project_id, x.name, x.title, x.organization, x.role, x.email, x.phone, x.address, x.note, who.name, new Date().toISOString());
+    return this.crm();
+  }
+
+  removePerson(id: number) {
+    this.sql.exec(`UPDATE people SET removed = 1 WHERE id = ?`, id);
+    return this.crm();
+  }
+
+  /** Everything the team has entered, as one file: the backup before a move, and the way out if Waller ever leaves the app. */
+  backup() {
+    this.ensureOutreach();
+    const all = (t: string) => this.sql.exec(`SELECT * FROM ${t}`).toArray();
+    const settings = all("settings").filter((r) => !["ms_auth", "ms_state"].includes(String(r.key)));
+    return {
+      made_at: new Date().toISOString(),
+      note: "Everything the Waller Leads team entered. The leads the app finds each morning are in data/projects.json in the code repository.",
+      leads_added_by_hand: all("leads"), people_added_by_hand: all("people"), marks: all("marks"), plans: all("plans"),
+      messages: all("messages"), replies: all("replies"), events: all("events"), steps: all("steps"), email_lookups: all("lookups"),
+      spend: all("spend"), settings,
+    };
+  }
+
+  add(m: { project_id: string; kind: string; value: string; detail: string; also_ids: string[]; person?: string }, who: Person) {
     // "knew", "not_for_us" and "watching" are one-per-project switches: a new one replaces the old one.
     // also_ids: older ids the same project had, so a switch set under an old id is replaced too.
     if (m.kind !== "note" && m.kind !== "same_as") {
@@ -896,8 +1033,8 @@ export class Board extends DurableObject<Env> {
     }
     const at = new Date().toISOString();
     this.sql.exec(
-      `INSERT INTO marks (project_id, kind, value, detail, by_email, by_name, at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      m.project_id, m.kind, m.value, m.detail, who.email, who.name, at,
+      `INSERT INTO marks (project_id, kind, value, detail, person, by_email, by_name, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      m.project_id, m.kind, m.value, m.detail, m.person ?? "", who.email, who.name, at,
     );
     const ids = new Set([m.project_id, ...m.also_ids]);
     return this.list().filter((r) => ids.has(r.project_id as string));
@@ -997,6 +1134,51 @@ export default {
         return Response.redirect(`${url.origin}/#/help?mailbox=${encodeURIComponent((e instanceof Error ? e.message : "failed").slice(0, 200))}`, 302);
       }
     }
+    if (url.pathname === "/api/crm" && req.method === "GET") {
+      return json(await board.crm());
+    }
+    if (url.pathname === "/api/export" && req.method === "GET") {
+      if (who.role !== "owner") return new Response("Only the owner downloads the backup.", { status: 403 });
+      return new Response(JSON.stringify(await board.backup(), null, 1), {
+        headers: { "content-type": "application/json", "content-disposition": `attachment; filename="waller-leads-backup-${etDate()}.json"`, "cache-control": "no-store" },
+      });
+    }
+    if (url.pathname.startsWith("/api/leads/") || url.pathname.startsWith("/api/people/")) {
+      if (req.method !== "POST") return json({ error: "Not found" }, 404);
+      if (who.role === "viewer") return json({ error: "Viewers can look but not add or change leads." }, 403);
+      const b = ((await req.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+      try {
+        switch (url.pathname) {
+          case "/api/leads/add": {
+            const l = cleanLead(b.lead);
+            if (typeof l === "string") return json({ error: l }, 400);
+            const c = cleanPerson(b.contact);
+            if (typeof c === "string") return json({ error: c }, 400);
+            return json(await board.addLead(l, c, who));
+          }
+          case "/api/leads/edit": {
+            const l = cleanLead(b.lead);
+            if (typeof l === "string") return json({ error: l }, 400);
+            return json(await board.editLead(str(b.id, 20), l));
+          }
+          case "/api/leads/remove":
+            return json(await board.removeLead(str(b.id, 20), who));
+          case "/api/people/add": {
+            const c = cleanPerson(b.person);
+            if (!c) return json({ error: "Give the person's name." }, 400);
+            if (typeof c === "string") return json({ error: c }, 400);
+            const project_id = str(b.project_id, 40);
+            if (project_id && !/^[a-z0-9]{6,40}$/i.test(project_id)) return json({ error: "That lead id is malformed." }, 400);
+            return json(await board.addPerson({ ...c, project_id }, who));
+          }
+          case "/api/people/remove":
+            return json(await board.removePerson(Number(b.id)));
+        }
+      } catch (e) {
+        return json({ error: e instanceof Error ? e.message : String(e) }, 400);
+      }
+      return json({ error: "Not found" }, 404);
+    }
     if (url.pathname.startsWith("/api/outreach") || url.pathname === "/api/settings" || url.pathname === "/api/microsoft/disconnect") {
       return outreachApi(req, url, env, board, who);
     }
@@ -1013,6 +1195,53 @@ const SETTING_KEYS = ["sender_name", "sender_title", "sender_phone", "sender_ema
 async function senderOf(board: DurableObjectStub<Board>): Promise<Sender> {
   const s = await board.settings();
   return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "" };
+}
+
+type LeadInput = { name: string; municipality: string; county: string; state: string; building_use: string; work_type: string; size_text: string; est_value_usd: number | null; heard_from: string; detail: string };
+type PersonInput = { name: string; title: string; organization: string; role: string; email: string; phone: string; address: string; note: string };
+
+/** "$4.5M", "about 4 million", "800k", "$2,500,000" -> dollars; anything else -> null. */
+export function parseMoney(text: string): number | null {
+  const m = /(\$)?\s*([\d,]+(?:\.\d+)?)\s*(m|mm|mil|million|k|thousand)?\b/i.exec(text.replace(/about|around|roughly|~/gi, ""));
+  // A bare number is probably square feet or acres, not dollars: only "$..." or "... million/k" counts.
+  if (!m || (!m[1] && !m[3])) return null;
+  let n = Number(m[2].replace(/,/g, ""));
+  const unit = (m[3] ?? "").toLowerCase();
+  if (unit.startsWith("m")) n *= 1e6;
+  else if (unit.startsWith("k") || unit === "thousand") n *= 1e3;
+  return Number.isFinite(n) && n >= 10_000 ? Math.round(n) : null;
+}
+
+export function cleanLead(x: unknown): LeadInput | string {
+  if (!x || typeof x !== "object") return "Send the lead.";
+  const b = x as Record<string, unknown>;
+  const name = str(b.name, 200);
+  if (!name) return "Give the job a name, like \"St. Anne's fellowship hall\".";
+  const heard_from = str(b.heard_from, 40);
+  if (heard_from && !HEARD_FROM.includes(heard_from)) return `How Waller heard must be one of ${HEARD_FROM.join(", ")}.`;
+  const building_use = str(b.building_use, 40);
+  const work_type = str(b.work_type, 40);
+  const size_text = str(b.size_text, 120);
+  return {
+    name, municipality: str(b.municipality, 120), county: str(b.county, 80), state: ["PA", "OH", "WV"].includes(str(b.state, 2)) ? str(b.state, 2) : "",
+    building_use: BUILDING_USES.includes(building_use) ? building_use : "", work_type: WORK_TYPES.includes(work_type) ? work_type : "",
+    size_text, est_value_usd: parseMoney(size_text), heard_from, detail: str(b.detail, 2000),
+  };
+}
+
+export function cleanPerson(x: unknown): PersonInput | string | null {
+  if (!x || typeof x !== "object") return null;
+  const b = x as Record<string, unknown>;
+  const name = str(b.name, 160);
+  const email = str(b.email, 200);
+  const phone = str(b.phone, 60);
+  if (!name) return email || phone ? "Give the person's name." : null;
+  if (email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return "That email address doesn't look right.";
+  const role = str(b.role, 40);
+  return {
+    name, title: str(b.title, 160), organization: str(b.organization, 200), role: PERSON_ROLES.includes(role) ? role : "other",
+    email, phone, address: str(b.address, 300), note: str(b.note, 1000),
+  };
 }
 
 function cleanContact(x: unknown): Contact | null {
@@ -1090,7 +1319,7 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         const project_id = str(b.project_id, 40);
         const contact = cleanContact(b.contact);
         if (!contact) return json({ error: "Pick who to write to." }, 400);
-        const p = await loadProject(req, env, project_id);
+        const p = (await loadProject(req, env, project_id)) ?? (await board.leadAsProject(project_id));
         if (!p) return json({ error: "That lead isn't in today's list." }, 404);
         await board.checkCap();
         const sender = await senderOf(board);
@@ -1113,10 +1342,20 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
       case "/api/outreach/queue":
         return json(await board.queue(Number(b.message_id), who));
       case "/api/outreach/rewrite": {
-        const how = str(b.how, 20) as RewriteHow;
-        if (!(how in REWRITES)) return json({ error: "Pick shorter, friendlier or direct." }, 400);
+        const how = str(b.how, 20);
         const e = (b.email ?? {}) as Record<string, unknown>;
-        return json(await board.rewrite(Number(b.plan_id), how, { subject: str(e.subject, 160), body: str(e.body, 6000) }, who));
+        const email = { subject: str(e.subject, 160), body: str(e.body, 6000) };
+        if (how === "both") {
+          // The same person already heard from Waller about another job: one note about both instead of a second cold email.
+          const o = (b.other ?? {}) as Record<string, unknown>;
+          const other = str(o.name, 200);
+          if (!other) return json({ error: "Which other job?" }, 400);
+          const when = str(o.when, 40);
+          return json(await board.rewrite(Number(b.plan_id), "both", email, who,
+            `This person already heard from Waller${when ? ` on ${when}` : ""} about another project: "${other}". Rewrite the email as a short, friendly second note that mentions both projects together, without repeating the first email. Don't claim anything about the other project beyond its name. Keep it under 110 words.`));
+        }
+        if (!(how in REWRITES)) return json({ error: "Pick shorter, friendlier or direct." }, 400);
+        return json(await board.rewrite(Number(b.plan_id), how as RewriteHow, email, who));
       }
       case "/api/outreach/step":
         return json(await board.doStep(Number(b.step_id), str(b.result, 30), str(b.note, 2000), who));

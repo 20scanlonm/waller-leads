@@ -217,3 +217,34 @@ pre.msg.big { font-size: 16px; padding: 12px 14px; }
 #toast.show { transform: translate(-50%, 0); }
 #toast .btn { min-height: 36px; background: #fff; color: #12324f; border: 0; }
 #toast .x { background: none; border: 0; color: #cfe0ef; font-size: 22px; cursor: pointer; padding: 0 4px; }
+
+/* ---------- Keeping track: people, history, hand-added leads ---------- */
+.fit-Added { background: #ece8f8; color: #4b3a8f; }
+.sec { margin-top: 26px; }
+.sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sec-head h2 { margin: 0; }
+.sec .rows { margin-top: 10px; }
+.prow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; }
+a.prow:hover { border-color: #b9c4cc; }
+.prow .name { font-weight: 700; }
+.prow .name a { color: inherit; }
+.prow .meta { font-size: 14px; color: var(--ink-2); }
+.prow .side { white-space: nowrap; color: var(--ink-2); }
+.hist-list { list-style: none; margin: 10px 0; padding: 0; }
+.hist-list li { padding: 10px 0 10px 4px; border-top: 1px solid var(--line); }
+.hist-list .h-top { display: flex; gap: 8px; align-items: baseline; }
+.hist-list .h-ico { width: 20px; text-align: center; flex: none; }
+.hist-list .h-meta { font-size: 14px; color: var(--ink-2); margin-left: 28px; }
+.hist-list .h-text { margin: 4px 0 0 28px; }
+.hist-list blockquote { margin: 6px 0 0 28px; padding: 6px 10px; border-left: 3px solid var(--line); background: var(--bg); font-size: 14px; color: var(--ink-2); }
+.hist-list .h-body { margin: 4px 0 0 28px; }
+.hist-list .h-body summary { cursor: pointer; color: var(--accent); font-size: 15px; }
+.hist-list .h-record .h-top b { font-weight: 600; color: var(--ink-2); }
+.logform { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.logform .btns { margin-top: 8px; }
+.dupe { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.join { border-color: #f0dc9c; background: #fffaf0; }
+.warnbox { display: block; background: #fff3cd; }
+.warnbox .btn { margin-top: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } .top nav a { padding: 8px 10px; } }

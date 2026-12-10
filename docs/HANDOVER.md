@@ -52,8 +52,10 @@ app on Cloudflare. They don't move by themselves, so moving while the app is sti
 
 ## If the move waits until after January 4
 
-Then the app's data has to come along. Ask whoever maintains the code to add an export and import button first; don't
-delete the old Worker until the new one shows the same marks and outreach.
+Then the app's data has to come along: leads and people added by hand, notes, outreach, replies and results. Settings and
+help → **Download a backup** saves all of it as one file. An import button for the new copy still has to be built, so
+ask whoever maintains the code to add it first, and don't delete the old Worker until the new one shows the same leads,
+people, notes and outreach.
 
 ## Keeping it running
 
@@ -64,3 +66,5 @@ delete the old Worker until the new one shows the same marks and outreach.
 - **Every two years** the Outlook client secret expires. Put a new one into Cloudflare before it does (docs/MAILBOX.md).
 - **Adding a person:** add them to `MEMBERS` in Cloudflare (and to the Access policy if they aren't `@wallercorporation.com`).
 - **Removing a person:** take them out of `MEMBERS`. They can't get in from that moment.
+- **Backups:** the owner can download everything the team has entered (Settings and help → Download a backup). Worth
+  doing once a month, and always before any change to the Cloudflare account.

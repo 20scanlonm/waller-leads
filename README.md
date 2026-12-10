@@ -23,8 +23,19 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
      holds it 10 minutes (Undo) and then sends from Outlook, or opens it in the person's own mail app until Outlook is
      connected. The app then sets the follow-up (a week later), a call (3 days later) and the public meeting.
    - **Call:** tap-to-call, what to say, then one tap for how it went; the app sets the next step.
-   - **Leads** (search everything), **Results** (the Scorecard for Mr. Waller's 13-week test, plus recent activity),
-     and **Settings and help** (top right).
+   - **Each lead** shows its people and one **History**: public meetings, decisions, every email and reply with its
+     text, calls, and notes (including calls and meetings logged by hand).
+   - **People:** everyone on the leads that matter, from research, plan drawings, meeting documents, outreach and people
+     added by hand. The same email is the same person; the same name at two different firms is only flagged "maybe
+     the same". Before a second email to someone who already heard from Waller about another job, the app says so and
+     offers one note about both jobs.
+   - **Leads** (search covers people, firms, phone numbers and notes; **+ Add a lead** for jobs Waller heard about
+     another way), **Results** (the Scorecard for Mr. Waller's 13-week test, plus recent activity), and **Settings and
+     help** (top right, including Download a backup).
+   - **Leads added by hand** live in the app's own storage (never `data/projects.json`, so the daily run can't touch
+     them), get ids starting with `m`, and are counted apart on Results so they never count as found by the app. Adding
+     one checks for close matches first, and a found lead that looks like one added by hand offers "Same job: join
+     them".
    - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings).
 3. **Prompts:** a morning text on weekdays (Twilio, `docs/TEXTS.md`) and the Monday summary email (Outlook).
 4. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/TEXTS.md` (the morning text), `docs/HANDOVER.md`

@@ -16,6 +16,11 @@ const state = {
   keyIndex: new Map(), // any mention key -> project id, so marks survive a project's id changing
   filters: loadFilters(),
   shown: 50,
+  foundProjects: [], // what the daily run found (data/projects.json)
+  manual: [], // leads added by hand
+  people: [], // people added by hand
+  dir: null, // the people directory, rebuilt when anything changes
+  hay: null, // search text per lead
   extraLeads: 0, // "Show 3 more new leads" taps today
   triage: null, // { id, step } while a new lead is being sorted
 };
@@ -56,7 +61,7 @@ const STAGE_LABEL = {
 };
 const DOC_LABEL = { agenda: "Agenda", minutes: "Minutes", notice: "Public notice", page: "Web page" };
 
-const FITS = ["Strong", "Maybe", "Long shot", "Skip"];
+const FITS = ["Strong", "Maybe", "Added", "Long shot", "Skip"];
 const fitClass = (f) => "fit-" + (f || "Skip").split(" ")[0];
 
 // ---------- Small helpers ----------
@@ -106,9 +111,13 @@ function place(p) {
   return [p.municipality, p.county && `${p.county} County`, p.state].filter(Boolean).join(", ");
 }
 function loadFilters() {
-  const base = { q: "", fits: ["Strong", "Maybe"], county: "", use: "", sort: "score", hideNo: true, onlyWatch: false };
+  const base = { q: "", fits: ["Strong", "Maybe", "Added"], county: "", use: "", sort: "score", hideNo: true, onlyWatch: false, v: 2 };
   try {
-    return { ...base, ...JSON.parse(localStorage.getItem("wl-filters") || "{}") };
+    const saved = { ...base, ...JSON.parse(localStorage.getItem("wl-filters") || "{}") };
+    // Filters saved before hand-added leads existed: show those too.
+    if ((saved.v || 1) < 2) saved.fits = [...new Set([...saved.fits, "Added"])];
+    saved.v = 2;
+    return saved;
   } catch {
     return base;
   }
@@ -186,6 +195,8 @@ function applyMerges() {
 
 function setMarks(rows) {
   state.marksRaw = rows;
+  state.hay = null;
+  state.dir = null;
   applyMerges();
   state.marks.clear();
   for (const r of rows) {
@@ -232,7 +243,7 @@ function row(p, side) {
 
 // ---------- Plain words ----------
 
-const FIT_WORD = { Strong: "Great fit", Maybe: "Worth a look", "Long shot": "Long shot", Skip: "Skip" };
+const FIT_WORD = { Strong: "Great fit", Maybe: "Worth a look", Added: "Added by hand", "Long shot": "Long shot", Skip: "Skip" };
 const fitWord = (f) => FIT_WORD[f] || f || "";
 const NEW_LEADS_PER_DAY = 3;
 
@@ -242,7 +253,7 @@ function whyLine(p) {
   const what = [workLabel(p.work_type), use !== "Not sure yet" ? use.toLowerCase() : null].filter(Boolean).join(", ");
   const size = p.est_value_usd ? `about ${money(p.est_value_usd)}` : p.building_sqft ? `${Number(p.building_sqft).toLocaleString()} sq ft` : null;
   const today = todayStr();
-  const when = p.next_date && p.next_date >= today ? `on an agenda ${fmtDate(p.next_date)}` : p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : null;
+  const when = p.manual ? `added ${fmtDate(p.first_seen)}` : p.next_date && p.next_date >= today ? `on an agenda ${fmtDate(p.next_date)}` : p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : null;
   return [what, size, when].filter(Boolean).join(" · ");
 }
 
@@ -264,9 +275,15 @@ function bestContact(p) {
   // Only someone we can actually reach: an email, a phone or a mailing address.
   const cs = contactsFor(p).filter((c) => c.role !== "builder" && (c.email || c.phone || c.address));
   const reach = (c) => (c.email ? 0 : c.phone ? 1 : c.address ? 2 : 3);
-  return [...cs].sort((a, b) => reach(a) - reach(b) || (ROLE_RANK[a.role] ?? 5) - (ROLE_RANK[b.role] ?? 5))[0] || null;
+  // Someone the team added by hand comes first: they know who to talk to better than research does.
+  return [...cs].sort((a, b) => reach(a) - reach(b) || (b.manual ? 1 : 0) - (a.manual ? 1 : 0) || (ROLE_RANK[a.role] ?? 5) - (ROLE_RANK[b.role] ?? 5))[0] || null;
 }
-const firstName = (n) => String(n || "").split(/\s+/)[0];
+/** "Pastor Jim Hart" -> "Jim"; "Monongalia County Board of Education" -> the whole name. */
+const firstName = (n) => {
+  const words = String(n || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).filter((w) => !/^(pastor|father|fr\.?|rev\.?|reverend|dr\.?|mr\.?|mrs\.?|ms\.?|msgr\.?|deacon)$/i.test(w));
+  if (ORGISH.test(String(n || ""))) return String(n || "");
+  return words[0] || String(n || "");
+};
 const projOf = (id) => state.byId.get(state.keyIndex.get(id) || id);
 const leadName = (id) => projOf(id)?.name || "a lead";
 const planById = (id) => state.out.plans.find((x) => x.id === Number(id));
@@ -348,7 +365,7 @@ function buildQueue() {
     items.push({ key: "stuck:" + pl.id, type: "Needs a next step", href: "#/stuck/" + pl.id, title: leadName(pl.project_id), sub: pl.contact.name, why: `Nothing is planned with ${firstName(pl.contact.name)} right now.`, btn: "Decide", order: 4 });
   const room = Math.max(0, NEW_LEADS_PER_DAY + (state.extraLeads || 0) - triagedToday());
   for (const p of untriaged().slice(0, room))
-    items.push({ key: "lead:" + p.id, type: "New lead", href: "#/p/" + p.id, title: p.name, sub: place(p), why: whyLine(p), btn: "Look at it", order: 5, fit: p.fit });
+    items.push({ key: "lead:" + p.id, type: "New lead", href: "#/p/" + p.id, title: p.name, sub: place(p), why: (maybeSameJob(p).length ? "Might be a job you already added by hand. " : "") + whyLine(p), btn: "Look at it", order: 5, fit: p.fit });
   return items.sort((a, b) => a.order - b.order);
 }
 
@@ -416,9 +433,9 @@ function renderToday() {
 
 // ---------- Marks, from any page ----------
 
-async function mark(p, kind, value = "", detail = "") {
+async function mark(p, kind, value = "", detail = "", person = "") {
   const also_ids = (p.keys || []).filter((k) => k !== p.id);
-  const { marks } = await api("/api/marks", { project_id: p.id, also_ids, kind, value, detail });
+  const { marks } = await api("/api/marks", { project_id: p.id, also_ids, kind, value, detail, person });
   const mine = new Set([p.id, ...(p.keys || [])]);
   const changed = new Set(marks.map((r) => r.project_id));
   setMarks([...state.marksRaw.filter((r) => !mine.has(r.project_id) && !changed.has(r.project_id)), ...marks]);
@@ -509,6 +526,25 @@ function renderLead(id) {
     ["Best person to reach", c ? `${c.name}${c.title ? ", " + c.title : ""}${c.organization ? ", " + c.organization : ""}` : "Not found yet"],
   ];
 
+  const people = contactsFor(p);
+  const dir = buildPeople();
+  const keysSet = new Set([p.id, ...(p.keys || [])]);
+  const same = canEdit ? maybeSameJob(p) : [];
+  const writing = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
+  const personLine = (c, i) => {
+    const e = entryFor(dir, c);
+    const elsewhere = e ? [...e.leads.keys()].filter((id) => !keysSet.has(id)).length : 0;
+    const touched = e ? e.touches.some((t) => !keysSet.has(state.keyIndex.get(t.project_id) || t.project_id)) : false;
+    const badge = touched ? `<span class="tag watch">In touch on another lead</span>` : elsewhere ? `<span class="tag">On ${elsewhere} other lead${elsewhere === 1 ? "" : "s"}</span>` : "";
+    const canWrite = canEdit && m.pursue && !writing.has(c.name.toLowerCase()) && (c.email || c.phone || c.address);
+    const reach = [c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "", c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""].filter(Boolean).join(" · ") || (c.address ? esc(c.address) : `<span class="muted">No phone or email yet</span>`);
+    return `<div class="prow"><div>
+        <div class="name">${e ? `<a href="${personHref(e)}">${esc(c.name)}</a>` : esc(c.name)} ${badge}</div>
+        <div class="meta">${esc([roleWord(c.role), c.title, c.organization].filter(Boolean).join(" · "))}</div>
+        <div class="meta">${reach}</div></div>
+      <div class="side">${canWrite ? `<button class="btn" data-write="${i}">Write</button>` : ""}</div></div>`;
+  };
+
   main(`
     <a class="back" href="#/">← Today</a>
     <div class="lead-top">
@@ -517,39 +553,73 @@ function renderLead(id) {
       <div class="where">${esc(place(p))}</div>
       <div class="why">${esc(whyLine(p))}</div>
     </div>
-    ${q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")} · <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">see the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>` : ""}
+    ${p.manual ? `<blockquote class="quote">${p.manual.detail ? `“${esc(p.manual.detail)}”` : "Nothing typed in about it yet."}<cite>Added by hand by ${esc(p.manual.by_name)}, ${esc(fmtDate(String(p.manual.at).slice(0, 10)))}${p.manual.heard_from ? ` · heard from ${esc(p.manual.heard_from.toLowerCase())}` : ""}${canEdit ? ` · <a href="#/add/${esc(p.manual.id)}">change</a>` : ""}</cite></blockquote>`
+      : q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")} · <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">see the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>` : ""}
+    ${same.length ? `<div class="ask quiet join"><div class="q">Might be the same job as ${same.length === 1 ? "this one" : "one of these"}</div>
+      ${same.map((x) => `<div class="dupe"><div><a href="#/p/${esc(x.id)}"><b>${esc(x.name)}</b></a><div class="small muted">${esc(place(x))} · ${esc(fitWord(x.fit))}${x.manual ? ` · added by ${esc(x.manual.by_name)}` : ""}</div></div>
+        <div class="btns"><button class="btn primary" data-join="${esc(x.id)}">Same job: join them</button><button class="btn" data-notsame="${esc(x.id)}">Different job</button></div></div>`).join("")}
+      <p class="small muted">Joining keeps one lead with everything from both. It can be undone under More details.</p></div>` : ""}
     <dl class="facts big">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     ${action}
     <div class="err" id="err"></div>
     ${canEdit && plans.length && m.pursue ? `<div class="stage"><div class="small muted">Where it stands</div><div class="btns">${STAGES.map(([k, v]) => `<button class="btn ${stage === k ? "on" : ""}" data-stage="${k}">${esc(v)}</button>`).join("")}</div></div>` : ""}
+
+    <section class="sec"><div class="sec-head"><h2>People</h2>${canEdit ? `<button class="btn" id="pfOpen">+ Add a person</button>` : ""}</div>
+      ${canEdit ? personFormHtml() : ""}
+      ${people.length ? `<div class="rows">${people.map(personLine).join("")}</div>` : `<p class="muted small">No one named yet.${p.manual ? "" : " Research runs every morning."}</p>`}
+    </section>
+
+    <section class="sec"><div class="sec-head"><h2>History</h2>${canEdit ? `<button class="btn" id="logOpen">+ Add a note or log a call</button>` : ""}</div>
+      ${canEdit ? logFormHtml(people.map((c) => c.name)) : ""}
+      ${historyHtml(historyFor(p), { limit: 6 })}
+    </section>
 
     <details class="more" ${state.openMore ? "open" : ""}>
       <summary>More details</summary>
       <div class="panel box"><h3>What we know</h3>
         <dl class="facts">${[["Work", workLabel(p.work_type)], ["Building", useLabel(p.building_use)], ["Size", sizeText(p) || p.size_text], ["Address", p.address], ["County plan #", (p.county_plan_numbers || []).join(", ")], ["Parcel", (p.parcel_ids || []).join(", ")], ["First seen", fmtDate(p.first_seen)], ["Last seen", fmtDate(p.last_seen)], ["Found in", (p.sources || []).join("; ")]].filter((x) => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
         ${(p.other_names || []).length ? `<p class="small muted">Also called: ${esc(p.other_names.slice(0, 6).join("; "))}</p>` : ""}</div>
-      <div class="panel box"><h3>Who's behind it</h3>${whoPanel(p)}</div>
-      ${outreachHistory(p)}
-      <div class="panel box"><h3>Every time it came up</h3>
-        <ul class="timeline">${[...(p.timeline || [])].sort((a, b) => (b.date || "").localeCompare(a.date || "")).map((t) => `
-          <li><div class="when">${esc(fmtDate(t.date) || "Date unknown")} · ${esc(STAGE_LABEL[t.stage] || "Mentioned")}</div>
-            <div class="src">${esc(t.source)} · <a href="${esc(safeUrl(t.url))}" target="_blank" rel="noopener">${esc(DOC_LABEL[t.doc_type] || "Document")}</a></div>
-            ${t.action ? `<div>${esc(t.action)}</div>` : ""}${t.quote ? `<blockquote>${esc(t.quote)}</blockquote>` : ""}</li>`).join("")}</ul></div>
-      <div class="panel box"><h3>Why it's "${esc(fitWord(p.fit))}" (score ${p.score})</h3>
+      ${p.manual ? "" : `<div class="panel box"><h3>What the research found</h3>${whoPanel(p)}</div>`}
+      ${p.manual ? "" : `<div class="panel box"><h3>Why it's "${esc(fitWord(p.fit))}" (score ${p.score})</h3>
         <ul class="reasons">${(p.reasons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <p class="small muted">Great fit is 60 or more. Worth a look is 40 to 59. Houses are always Skip.</p></div>
+        <p class="small muted">Great fit is 60 or more. Worth a look is 40 to 59. Houses are always Skip.</p></div>`}
       ${canEdit ? `<div class="panel box"><h3>Had Waller already heard about it?</h3>
         <div class="btns">${state.me.knew_how.map((v) => `<button class="btn ${m.knew?.value === v ? "on" : ""}" data-knew2="${esc(v)}">${esc(v === "New to us" ? "No, new to us" : v)}</button>`).join("")}</div>
         ${m.knew ? `<p class="small muted">Answered by ${esc(m.knew.by_name)} on ${esc(fmtDate(m.knew.at))}.</p>` : ""}</div>` : ""}
-      <div class="panel box"><h3>Notes</h3>
-        ${canEdit ? `<textarea id="note" placeholder="Who you talked to, what they said"></textarea><div class="btns" style="margin-top:6px"><button class="btn" id="addNote">Add note</button></div>` : ""}
-        <ul class="notes">${m.notes.slice().reverse().map((n) => `<li><b>${esc(n.by_name)}</b> · ${esc(fmtDate(n.at))}<br>${esc(n.detail)}${canEdit ? ` <a href="#" data-del="${n.id}" class="small">remove</a>` : ""}</li>`).join("")}</ul></div>
       ${canEdit ? `<div class="panel box"><h3>Same job as another lead?</h3>
         ${(p.merged || []).length ? `<p class="small">Joined here: ${p.merged.map((x) => `${esc(x.name)} <a href="#" data-unmerge="${esc(x.id)}" class="small">undo</a>`).join("; ")}</p>` : ""}
         <input id="sameq" class="inp" placeholder="Type part of the other lead's name"><div id="samehits" class="btns col"></div></div>` : ""}
+      ${canEdit && p.manual ? `<p><a class="btn" href="#/add/${esc(p.manual.id)}">Change or remove this lead</a></p>` : ""}
       ${canEdit && m.pursue ? `<p><button class="btn" id="stopChasing">Stop going after this lead</button></p>` : ""}
     </details>
   `);
+  wireHistory();
+  wireLogForm(() => p, () => renderLead(p.id));
+  wirePersonForm(p.id, () => renderLead(p.id));
+  document.querySelectorAll("[data-join]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    try {
+      await mark(p, "same_as", b.dataset.join);
+      toast("Joined into one lead.");
+      const to = state.keyIndex.get(p.id) || p.id;
+      if (location.hash === "#/p/" + to) renderLead(to);
+      else location.hash = "#/p/" + to;
+    } catch (e) {
+      toast(e.message);
+      b.disabled = false;
+    }
+  }));
+  document.querySelectorAll("[data-notsame]").forEach((b) => b.addEventListener("click", () => {
+    let d = [];
+    try {
+      d = JSON.parse(localStorage.getItem("wl-notsame") || "[]");
+    } catch {}
+    d.push([p.id, b.dataset.notsame].sort().join("|"));
+    try {
+      localStorage.setItem("wl-notsame", JSON.stringify(d));
+    } catch {}
+    renderLead(p.id);
+  }));
 
   const err = document.getElementById("err");
   const guard = (f) => async (...a) => {
@@ -635,12 +705,6 @@ function renderLead(id) {
     toast("Stopped. It's off your list.");
     renderLead(p.id);
   }));
-  document.getElementById("addNote")?.addEventListener("click", guard(async () => {
-    const text = document.getElementById("note").value.trim();
-    if (!text) return;
-    await mark(p, "note", "", text);
-    renderLead(p.id);
-  }));
   document.querySelectorAll("[data-del]").forEach((a) => a.addEventListener("click", guard(async (e) => {
     e.preventDefault();
     await unmark(p, m.notes.find((n) => n.id === Number(a.dataset.del)));
@@ -692,24 +756,6 @@ function renderLead(id) {
   })));
 }
 
-/** Inside "More details": who's been written to, what happened, and a way to write to someone else. */
-function outreachHistory(p) {
-  const plans = plansFor(p);
-  const taken = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
-  const all = contactsFor(p);
-  const others = all.map((c, i) => ({ c, i })).filter(({ c }) => !taken.has(c.name.toLowerCase())).slice(0, 8);
-  const STATUS = { draft: "Email written, not sent", active: "Going after it", done: "Finished", stopped: "Stopped" };
-  if (!plans.length && !others.length) return "";
-  return `<div class="panel box"><h3>Outreach</h3>
-    ${plans.map((pl) => {
-      const ev = state.out.events.filter((e) => e.plan_id === pl.id);
-      return `<div class="hist"><b>${esc(pl.contact.name)}</b> · ${esc(STATUS[pl.status] || pl.status)}${pl.status !== "draft" && pl.plays.includes("letter") ? ` · <a href="#/letter/${pl.id}" target="_blank">letter</a>` : ""}
-        ${ev.length ? `<ul class="notes">${ev.slice(0, 8).map((e) => `<li>${esc(EVENT_LABEL[e.kind] || e.kind)} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : ""}</div>`;
-    }).join("")}
-    ${state.me.can_edit && others.length ? `<div class="small muted" style="margin-top:8px">Write to someone else:</div><div class="btns">${others.map(({ c, i }) => `<button class="btn" data-write="${i}">${esc(c.name)}${c.email ? " ✉" : ""}${c.phone ? " ☎" : ""}</button>`).join("")}</div>` : ""}
-  </div>`;
-}
-
 // ---------- Look over an email, then send ----------
 
 /** After an email is opened in the person's own mail app: did it go? */
@@ -744,6 +790,7 @@ function renderReview(id) {
     p?.next_date && p.next_date >= todayStr() && p.next_date <= addDays(todayStr(), 45) ? `A reminder about the public meeting on ${fmtDate(p.next_date)}.` : null,
   ].filter(Boolean);
   const canEdit = state.me.can_edit;
+  const recent = recentContact(pl);
   const send = c.email ? (isOutlook() ? "Send" : "Open in my email") : c.phone ? "OK, I'll call instead" : "OK, I'll mail a letter";
   main(`
     <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
@@ -758,6 +805,8 @@ function renderReview(id) {
       </ul>
       ${d.angle ? `<p class="small muted" style="margin:6px 0 0">Why ${esc(firstName(c.name))}: ${esc(d.angle)}</p>` : ""}
     </div>
+    ${recent ? `<div class="banner warnbox"><div>${recent.sent ? `${esc(firstName(c.name))} already heard from Waller about “${esc(recent.lead)}” on ${esc(recent.when)}${recent.replied ? " and wrote back" : ", with no reply yet"}. Two separate cold emails close together can feel like a lot.` : `There's also a draft to ${esc(firstName(c.name))} about “${esc(recent.lead)}” waiting to be looked over.`}</div>
+      ${recent.sent && c.email && canEdit ? `<button class="btn" id="both">Mention both jobs in one email</button>` : ""}</div>` : ""}
     ${c.email ? `
       <label class="lbl">Subject</label><input id="subj" class="inp big" value="${esc(d.email.subject)}" ${canEdit ? "" : "disabled"}>
       <label class="lbl">Email <span class="small muted">(tap to change anything; your signature is added at the end)</span></label>
@@ -789,6 +838,19 @@ function renderReview(id) {
       free(b);
     }
   }));
+  document.getElementById("both")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    err.textContent = "";
+    busy(b, "Rewriting…");
+    try {
+      setOut(await api("/api/outreach/rewrite", { plan_id: pl.id, how: "both", email: vals(), other: { name: recent.lead, when: recent.when } }));
+      renderReview(pl.id);
+      toast("Rewritten to mention both jobs. Check it over.");
+    } catch (e) {
+      err.textContent = e.message;
+      free(b);
+    }
+  });
   document.getElementById("send")?.addEventListener("click", async (ev) => {
     const b = ev.currentTarget;
     err.textContent = "";
@@ -1022,7 +1084,590 @@ function renderReply(id) {
   document.getElementById("handled")?.addEventListener("click", run("/api/outreach/reply/done", () => ({ reply_id: r.id }), () => next(key)));
 }
 
+// ---------- Leads added by hand ----------
+
+/** A hand-added lead, in the same shape as the leads the daily run finds. fit "Added" keeps it out of the app's own numbers. */
+function manualAsProject(l) {
+  const day = String(l.at || "").slice(0, 10);
+  return {
+    id: l.id, keys: [l.id], name: l.name, municipality: l.municipality || null, county: l.county || null, state: l.state || null,
+    address: null, building_use: l.building_use || null, work_type: l.work_type || null, size_text: l.size_text || null,
+    est_value_usd: l.est_value_usd || null, building_sqft: null, acres: null, first_seen: day, last_seen: day, next_date: null,
+    sources: ["Added by hand"], timeline: [], score: 0, fit: "Added", reasons: [], other_names: [], manual: l,
+  };
+}
+
+/** Rebuild the lead list from the daily run's leads plus the hand-added ones (marks and joins are re-applied). */
+function rebuildProjects() {
+  state.rawProjects = [...state.foundProjects, ...state.manual.map(manualAsProject)];
+  setMarks(state.marksRaw);
+}
+
+async function loadCrm() {
+  try {
+    const { leads, people } = await api("/api/crm");
+    state.manual = leads || [];
+    state.people = people || [];
+  } catch {}
+}
+function setCrm(data) {
+  if (data.leads) state.manual = data.leads;
+  if (data.people) state.people = data.people;
+  if (data.marks) state.marksRaw = data.marks;
+  rebuildProjects();
+}
+
+const NAME_STOP = new Set("the of and a an at for to in on new building buildings project plan plans site land development phase addition additions renovation renovations expansion center township twp borough city county lot lots subdivision final preliminary sketch proposed st saint street road rd ave avenue drive dr inc llc".split(" "));
+const nameWords = (s) => new Set(String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !NAME_STOP.has(w)));
+const sameText = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+/** How alike two jobs look: shared name words, plus a point for the same town. Two or more means "might be the same job". */
+function likeness(a, b) {
+  const wa = nameWords(a.name);
+  let shared = 0;
+  for (const w of nameWords(b.name)) if (wa.has(w)) shared++;
+  const town = sameText(a.municipality, b.municipality);
+  if (!shared) return 0;
+  return shared + (town ? 1 : 0) + (sameText(a.county, b.county) ? 0.5 : 0);
+}
+function similarLeads(x, pool) {
+  return pool.map((p) => ({ p, s: likeness(x, p) })).filter((o) => o.s >= 2).sort((a, b) => b.s - a.s).slice(0, 4).map((o) => o.p);
+}
+/** Hand-added leads that might be this job (or, on a hand-added lead, found leads that might be). Dismissed pairs stay dismissed. */
+function maybeSameJob(p) {
+  let dismissed = [];
+  try {
+    dismissed = JSON.parse(localStorage.getItem("wl-notsame") || "[]");
+  } catch {}
+  const mine = new Set([p.id, ...(p.keys || [])]);
+  const pool = state.projects.filter((x) => !mine.has(x.id) && (p.fit === "Added" ? x.fit !== "Added" && x.fit !== "Skip" : x.fit === "Added"));
+  return similarLeads(p, pool).filter((x) => !dismissed.includes([p.id, x.id].sort().join("|")));
+}
+
+// ---------- People ----------
+
+const ORG_STOP = /\b(the|inc|incorporated|llc|llp|pllc|pc|corp|corporation|co|company|ltd)\b/g;
+const normOrg = (s) => String(s || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").replace(ORG_STOP, " ").replace(/\s+/g, " ").trim();
+const TITLES = new Set(["mr", "mrs", "ms", "dr", "jr", "sr", "pe", "ra", "aia", "esq", "rev", "pastor", "father", "fr"]);
+const normPerson = (s) => String(s || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z ]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !TITLES.has(w)).join(" ");
+const PLACEHOLDER = /not (named|identified|listed|known)|unknown|unnamed|\btbd\b|n\/a|design team|excerpt/i;
+const ORGISH = /\b(inc|llc|llp|corp|company|church|parish|ministr|school|district|county|township|borough|city|board|authority|associates|architects?|engineers?|engineering|group|partners|development|university|college|hospital|foundation|trust|bank|center|council|commission|department|services|properties|holdings|realty|construction|builders?|design|studio|collaborative)\b/i;
+const ROLE_WORD = { owner: "Owner", applicant: "Applicant", developer: "Developer", architect: "Architect", civil_engineer: "Engineer", engineer: "Engineer", surveyor: "Surveyor", landscape_architect: "Landscape architect", traffic_engineer: "Traffic engineer", builder: "Builder", attorney: "Attorney", other: "Other" };
+const roleWord = (r) => ROLE_WORD[r] || "";
+
+function keyOfContact(c) {
+  const email = String(c.email || "").trim().toLowerCase();
+  if (c.kind === "firm") return "f:" + normOrg(c.name);
+  if (email) return "e:" + email;
+  return "p:" + normPerson(c.name) + "@" + normOrg(c.organization);
+}
+
+/**
+ * Everyone on the leads that matter (great fit, worth a look, added by hand, or being worked), from research, plan
+ * drawings, meeting documents, outreach and people added by hand. The same email is the same person. Without an email,
+ * the same name at the same firm (or with no firm given) is the same person; the same name at two different firms is
+ * shown as "maybe the same", never joined on its own.
+ */
+function buildPeople() {
+  const sig = [state.marksRaw.length, state.lookups.length, state.out.plans.length, state.out.events.length, state.people.length, state.projects.length, (state.out.replies || []).length, state.out.messages.length].join("|");
+  if (state.dir && state.dir.sig === sig) return state.dir;
+  const byKey = new Map();
+  const alias = new Map();
+  const inScope = (pid) => {
+    const p = state.byId.get(pid);
+    if (!p) return false;
+    const m = marksFor(p.id);
+    return p.fit === "Strong" || p.fit === "Maybe" || p.fit === "Added" || m.pursue || m.notes.length || plansFor(p).length;
+  };
+  const add = (raw, pidRaw, source) => {
+    const name = String(raw.name || "").replace(/\s*\(.*$/, "").replace(/\s+-\s+.*$/, "").trim();
+    if (!name || name.length < 3 || PLACEHOLDER.test(raw.name || "")) return;
+    const pid = pidRaw ? state.keyIndex.get(pidRaw) || pidRaw : null;
+    if (pid && !inScope(pid)) return;
+    const kind = raw.kind || (raw.organization ? "person" : ORGISH.test(name) ? "firm" : "person");
+    const c = { ...raw, name, kind };
+    const key = keyOfContact(c);
+    if (key === "f:" || key === "p:@") return;
+    let e = byKey.get(key);
+    if (!e) {
+      e = { key, kind, name, org: kind === "person" ? raw.organization || "" : "", titles: new Set(), emails: new Set(), phones: new Set(), addresses: new Set(), leads: new Map(), planIds: new Set(), sources: new Set(), manual: [], maybe: [] };
+      byKey.set(key, e);
+    }
+    alias.set(key, key);
+    if (!e.org && raw.organization && kind === "person") e.org = raw.organization;
+    if (raw.title) e.titles.add(raw.title);
+    if (raw.email) e.emails.add(String(raw.email).toLowerCase());
+    if (raw.phone) e.phones.add(String(raw.phone));
+    if (raw.address) e.addresses.add(String(raw.address));
+    if (pid) {
+      if (!e.leads.has(pid)) e.leads.set(pid, new Set());
+      if (raw.role) e.leads.get(pid).add(raw.role);
+    }
+    if (raw.plan_id) e.planIds.add(raw.plan_id);
+    if (raw.manual_id) e.manual.push(raw.manual_id);
+    e.sources.add(source);
+    // A firm a person works for gets its own entry too, so "Gateway Engineers" lists its people and all its leads.
+    if (kind === "person" && raw.organization && ORGISH.test(raw.organization)) add({ name: raw.organization, kind: "firm", role: raw.role }, pidRaw, source);
+  };
+  for (const p of state.projects) {
+    if (!inScope(p.id)) continue;
+    for (const [f, role] of [["owner", "owner"], ["applicant", "applicant"], ["architect", "architect"], ["engineer", "civil_engineer"]]) {
+      if (p[f]) add({ name: p[f], kind: ORGISH.test(p[f]) ? "firm" : "person", role }, p.id, "meeting documents");
+    }
+    const r = researchFor(p);
+    if (r) {
+      if (r.owner) add({ name: r.owner.name, kind: ORGISH.test(r.owner.name || "") ? "firm" : "person", role: "owner", phone: r.owner.phone, address: r.owner.mailing_address }, p.id, "web research");
+      for (const x of r.people || []) {
+        const l = lookupFor(x.name);
+        add({ name: x.name, title: x.title, organization: x.organization, role: x.role, email: x.email || l?.found?.email || null, phone: x.phone, kind: "person" }, p.id, "web research");
+      }
+      for (const x of r.firms || []) add({ name: x.name, kind: "firm", role: x.role, phone: x.phone }, p.id, "web research");
+    }
+    for (const pl of [p.id, ...(p.keys || [])].flatMap((k) => state.parties[k] || [])) {
+      for (const x of pl.parties) {
+        if (x.person) add({ name: x.person, organization: x.company, role: x.role, email: x.email, phone: x.phone, address: x.address, kind: "person" }, p.id, "plan drawings");
+        else if (x.company) add({ name: x.company, kind: "firm", role: x.role, email: x.email, phone: x.phone, address: x.address }, p.id, "plan drawings");
+      }
+    }
+  }
+  for (const pl of state.out.plans) add({ ...pl.contact, plan_id: pl.id }, pl.project_id, "outreach");
+  for (const x of state.people) add({ name: x.name, title: x.title, organization: x.organization, role: x.role, email: x.email, phone: x.phone, address: x.address, kind: x.organization || !ORGISH.test(x.name) ? "person" : "firm", manual_id: x.id }, x.project_id || null, "added by hand");
+
+  // Same name, no email: join to the entry with an email at the same firm (or where either has no firm); otherwise "maybe".
+  const persons = [...byKey.values()].filter((e) => e.kind === "person");
+  const byName = new Map();
+  for (const e of persons) {
+    const n = normPerson(e.name);
+    if (!byName.has(n)) byName.set(n, []);
+    byName.get(n).push(e);
+  }
+  for (const group of byName.values()) {
+    if (group.length < 2) continue;
+    for (const e of group) {
+      if (!byKey.has(e.key) || e.key.startsWith("e:")) continue;
+      const target = group.find((o) => o !== e && byKey.has(o.key) && (normOrg(o.org) === normOrg(e.org) || !normOrg(o.org) || !normOrg(e.org)) && (o.key.startsWith("e:") || normOrg(o.org).length > normOrg(e.org).length));
+      if (!target) continue;
+      for (const f of ["titles", "emails", "phones", "addresses", "planIds", "sources"]) for (const v of e[f]) target[f].add(v);
+      for (const [pid, roles] of e.leads) {
+        if (!target.leads.has(pid)) target.leads.set(pid, new Set());
+        for (const r of roles) target.leads.get(pid).add(r);
+      }
+      target.manual.push(...e.manual);
+      if (!target.org) target.org = e.org;
+      byKey.delete(e.key);
+      alias.set(e.key, target.key);
+    }
+    const left = group.filter((e) => byKey.has(e.key));
+    for (const e of left) e.maybe = left.filter((o) => o !== e).map((o) => o.key);
+  }
+  const resolve = (k) => {
+    let x = k;
+    for (let i = 0; i < 5 && alias.get(x) && alias.get(x) !== x; i++) x = alias.get(x);
+    return byKey.has(x) ? x : null;
+  };
+  // What's happened with each: emails, replies, calls and other results, and log entries that name them.
+  const SHOWN = new Set(["talked", "left_voicemail", "no_answer", "not_interested", "wrong_person", "meeting_set", "letter_mailed", "went_to_meeting", "bid_invite", "bid_submitted", "won", "lost", "checked_in", "answered"]);
+  for (const e of byKey.values()) {
+    e.touches = [];
+    for (const m of state.out.messages) if (e.planIds.has(m.plan_id) && (m.status === "sent" || m.status === "queued")) e.touches.push({ at: m.sent_at || m.due_at, project_id: m.project_id, kind: "email", m });
+    for (const r of state.out.replies || []) if (e.planIds.has(r.plan_id)) e.touches.push({ at: r.date, project_id: r.project_id, kind: "reply", r });
+    for (const ev of state.out.events) if (e.planIds.has(ev.plan_id) && SHOWN.has(ev.kind) && !String(ev.detail).startsWith("Email reply:")) e.touches.push({ at: ev.at, project_id: ev.project_id, kind: "event", ev });
+    for (const n of state.marksRaw) {
+      if (n.kind !== "note" || !n.person) continue;
+      const pid = state.keyIndex.get(n.project_id) || n.project_id;
+      const hit = e.kind === "person" ? normPerson(n.person) === normPerson(e.name) : normOrg(n.person) === normOrg(e.name);
+      if (hit && (e.leads.has(pid) || !e.leads.size)) e.touches.push({ at: n.at, project_id: n.project_id, kind: "note", n });
+    }
+    e.touches.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    e.last = e.touches[0]?.at || null;
+  }
+  state.dir = { sig, byKey, resolve };
+  return state.dir;
+}
+const entryFor = (dir, c) => {
+  const k = dir.resolve(keyOfContact({ ...c, kind: c.kind || (c.organization ? "person" : ORGISH.test(c.name || "") ? "firm" : "person") }));
+  return k ? dir.byKey.get(k) : null;
+};
+const personHref = (e) => "#/person/" + encodeURIComponent(e.key);
+
+/** Another job where Waller already reached out to the person this draft goes to (sent in the last 30 days, or still a draft). */
+function recentContact(pl) {
+  const dir = buildPeople();
+  const e = entryFor(dir, pl.contact);
+  if (!e) return null;
+  const p = projOf(pl.project_id);
+  const mine = new Set(p ? plansFor(p).map((x) => x.id) : [pl.id]);
+  const since = Date.now() - 30 * 86400000;
+  let best = null;
+  for (const pid of e.planIds) {
+    if (mine.has(pid)) continue;
+    const op = planById(pid);
+    if (!op || op.status === "stopped") continue;
+    const sent = state.out.messages.filter((m) => m.plan_id === pid && (m.status === "sent" || m.status === "queued")).map((m) => m.sent_at || m.due_at).sort().at(-1);
+    const replied = (state.out.replies || []).some((r) => r.plan_id === pid);
+    const c = sent && Date.parse(sent) >= since ? { lead: leadName(op.project_id), when: fmtDate(sent), at: sent, sent: true, replied }
+      : op.status === "draft" || (op.status === "active" && !sent) ? { lead: leadName(op.project_id), at: op.created_at, sent: false } : null;
+    if (c && (!best || String(c.at) > String(best.at))) best = c;
+  }
+  return best;
+}
+
+// ---------- One history per lead ----------
+
+const NOTE_LABEL = { "": "Note", Note: "Note", "I called them": "Called", "They called": "They called", "We met": "Met", "I emailed from my own email": "Emailed (own email)" };
+/** Everything that's happened on a lead, newest first: public meetings, decisions, emails and replies with their text, calls, notes. */
+function historyFor(p) {
+  const keys = new Set([p.id, ...(p.keys || [])]);
+  const plans = plansFor(p);
+  const planIds = new Set(plans.map((x) => x.id));
+  const cname = (planId) => planById(planId)?.contact.name || "";
+  const out = [];
+  for (const t of p.timeline || [])
+    out.push({ at: t.date || "", kind: "record", title: `${STAGE_LABEL[t.stage] || "Mentioned"}: ${t.source}`, text: t.action || "", quote: t.quote, url: t.url, doc: DOC_LABEL[t.doc_type] || "Document" });
+  for (const l of state.manual) if (keys.has(l.id))
+    out.push({ at: l.at, kind: "added", title: `Added by hand${l.heard_from ? ` (heard from: ${l.heard_from.toLowerCase()})` : ""}`, by: l.by_name, text: l.detail });
+  for (const r of state.marksRaw) {
+    if (!keys.has(r.project_id)) continue;
+    if (r.kind === "pursue") out.push({ at: r.at, kind: "decide", title: "Decided to go after it", by: r.by_name });
+    else if (r.kind === "not_for_us") out.push({ at: r.at, kind: "decide", title: `Marked not for us${r.value ? `: ${r.value.toLowerCase()}` : ""}`, by: r.by_name });
+    else if (r.kind === "note") out.push({ at: r.at, kind: "note", title: `${NOTE_LABEL[r.value] || r.value}${r.person ? ` · ${r.person}` : ""}`, by: r.by_name, text: r.detail, markId: r.id });
+    else if (r.kind === "knew" && r.value !== "New to us") out.push({ at: r.at, kind: "decide", title: `Waller had already heard of it: ${r.value}`, by: r.by_name });
+  }
+  for (const m of state.out.messages) {
+    if (!planIds.has(m.plan_id)) continue;
+    if (m.status === "sent") out.push({ at: m.sent_at, kind: "email", title: `${m.kind === "first" ? "Email" : "Follow-up"} to ${cname(m.plan_id) || m.to_email}`, by: m.by_name, text: m.subject, body: m.body });
+    else if (m.status === "queued") out.push({ at: m.due_at, kind: "email", title: `Email to ${cname(m.plan_id) || m.to_email} (going out shortly)`, text: m.subject, body: m.body });
+  }
+  for (const r of state.out.replies || []) {
+    if (!planIds.has(r.plan_id)) continue;
+    out.push({ at: r.date, kind: "reply", title: `${cname(r.plan_id) || r.from_addr} wrote back: ${(REPLY_KIND[r.kind] || r.kind).toLowerCase()}`, text: r.summary, body: r.text });
+    if (r.status === "answered" && r.answer) out.push({ at: r.date + "~", kind: "email", title: `Answered ${cname(r.plan_id) || r.from_addr}`, body: r.answer });
+  }
+  const SHOWN = new Set(["talked", "left_voicemail", "no_answer", "not_interested", "wrong_person", "meeting_set", "letter_mailed", "went_to_meeting", "bid_invite", "bid_submitted", "won", "lost", "checked_in", "stopped"]);
+  for (const e of state.out.events) {
+    if (!planIds.has(e.plan_id) || !SHOWN.has(e.kind) || String(e.detail).startsWith("Email reply:")) continue;
+    const who = cname(e.plan_id);
+    out.push({ at: e.at, kind: ["talked", "left_voicemail", "no_answer"].includes(e.kind) ? "call" : "result", title: `${EVENT_LABEL[e.kind] || e.kind}${who && e.kind !== "stopped" ? ` · ${who}` : ""}`, by: e.by_name, text: e.kind === "stopped" ? "" : e.detail });
+  }
+  return out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+const HIST_ICON = { record: "📄", added: "➕", decide: "✔", note: "✎", email: "✉", reply: "↩", call: "☎", result: "★" };
+function historyHtml(items, opts = {}) {
+  if (!items.length) return `<p class="muted small">Nothing yet.</p>`;
+  const canEdit = state.me?.can_edit;
+  return `<ul class="hist-list">${items.map((h, i) => `
+    <li class="h-${h.kind}${opts.limit && i >= opts.limit ? " h-more" : ""}" ${opts.limit && i >= opts.limit ? "hidden" : ""}>
+      <div class="h-top"><span class="h-ico">${HIST_ICON[h.kind] || "•"}</span><b>${esc(h.title)}</b></div>
+      <div class="h-meta">${esc(fmtDate(String(h.at).slice(0, 10)) || "Date unknown")}${h.by ? ` · ${esc(h.by)}` : ""}${h.lead ? ` · <a href="#/p/${esc(h.lead.id)}">${esc(h.lead.name)}</a>` : ""}${h.url ? ` · <a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">see the ${esc(h.doc.toLowerCase())}</a>` : ""}${h.markId && canEdit ? ` · <a href="#" data-del="${h.markId}">remove</a>` : ""}</div>
+      ${h.text ? `<div class="h-text">${esc(h.text)}</div>` : ""}
+      ${h.quote && h.quote !== h.text ? `<blockquote>${esc(h.quote)}</blockquote>` : ""}
+      ${h.body ? `<details class="h-body"><summary>Read it</summary><pre class="msg">${esc(h.body)}</pre></details>` : ""}
+    </li>`).join("")}</ul>
+    ${opts.limit && items.length > opts.limit ? `<button class="btn" data-showall>Show all ${items.length}</button>` : ""}`;
+}
+function wireHistory() {
+  document.querySelectorAll("[data-showall]").forEach((b) => b.addEventListener("click", () => {
+    b.parentElement.querySelectorAll(".h-more").forEach((li) => (li.hidden = false));
+    b.remove();
+  }));
+}
+
+/** The small "log something" form: what happened, with whom, and a line about it. */
+function logFormHtml(people, leads) {
+  return `<div class="logform" id="logform" hidden>
+    <div class="small muted">What happened?</div>
+    <div class="btns" id="logkinds">${Object.keys(NOTE_LABEL).filter((k) => k !== "").map((k, i) => `<button class="btn ${i === 0 ? "on" : ""}" data-lk="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+    ${leads ? `<label class="lbl">Which lead?</label><select id="logLead" class="inp">${leads.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select>` : ""}
+    ${people && people.length ? `<label class="lbl">With whom? <span class="small muted">(optional)</span></label><select id="logWho" class="inp"><option value="">Nobody in particular</option>${people.map((n) => `<option>${esc(n)}</option>`).join("")}</select>` : ""}
+    <label class="lbl">What about it?</label><textarea id="logText" rows="3" placeholder="What they said, what's next"></textarea>
+    <div class="btns"><button class="btn primary" id="logSave">Save</button><button class="btn" id="logCancel">Cancel</button></div>
+  </div>`;
+}
+function wireLogForm(getProject, after) {
+  const form = document.getElementById("logform");
+  if (!form) return;
+  let kind = "Note";
+  document.getElementById("logOpen")?.addEventListener("click", (e) => {
+    form.hidden = false;
+    e.currentTarget.hidden = true;
+    document.getElementById("logText").focus();
+  });
+  document.getElementById("logCancel").onclick = () => {
+    form.hidden = true;
+    document.getElementById("logOpen").hidden = false;
+  };
+  form.querySelectorAll("[data-lk]").forEach((b) => b.addEventListener("click", () => {
+    kind = b.dataset.lk;
+    form.querySelectorAll("[data-lk]").forEach((x) => x.classList.toggle("on", x === b));
+  }));
+  document.getElementById("logSave").onclick = async (e) => {
+    const text = document.getElementById("logText").value.trim();
+    if (!text) return (document.getElementById("logText").placeholder = "Write a line first");
+    e.currentTarget.disabled = true;
+    try {
+      await mark(getProject(), "note", kind === "Note" ? "" : kind, text, document.getElementById("logWho")?.value || "");
+      toast("Saved.");
+      after();
+    } catch (err) {
+      toast(err.message);
+      e.currentTarget.disabled = false;
+    }
+  };
+}
+
+/** "Add a person": a referral, someone met at a meeting, a better contact than research found. */
+function personFormHtml() {
+  return `<div class="logform" id="personform" hidden>
+    <label class="lbl">Name</label><input id="pf-name" class="inp" placeholder="Bob Smith">
+    <label class="lbl">Their part in it</label><select id="pf-role" class="inp">
+      <option value="owner">Owner's side (pastor, board member, owner)</option><option value="architect">Architect</option><option value="civil_engineer">Engineer</option><option value="developer">Developer</option><option value="other">Other</option></select>
+    <label class="lbl">Company or organization <span class="small muted">(optional)</span></label><input id="pf-org" class="inp" placeholder="Grace Church">
+    <label class="lbl">Title <span class="small muted">(optional)</span></label><input id="pf-title" class="inp" placeholder="Building committee chair">
+    <label class="lbl">Phone</label><input id="pf-phone" class="inp" inputmode="tel" placeholder="724-555-0100">
+    <label class="lbl">Email</label><input id="pf-email" class="inp" inputmode="email" placeholder="bob@example.com">
+    <label class="lbl">Anything to remember? <span class="small muted">(optional)</span></label><input id="pf-note" class="inp" placeholder="The pastor said to call him">
+    <div class="btns"><button class="btn primary" id="pfSave">Add them</button><button class="btn" id="pfCancel">Cancel</button></div>
+  </div>`;
+}
+function wirePersonForm(projectId, after) {
+  const form = document.getElementById("personform");
+  if (!form) return;
+  document.getElementById("pfOpen")?.addEventListener("click", (e) => {
+    form.hidden = false;
+    e.currentTarget.hidden = true;
+    document.getElementById("pf-name").focus();
+  });
+  document.getElementById("pfCancel").onclick = () => {
+    form.hidden = true;
+    document.getElementById("pfOpen").hidden = false;
+  };
+  document.getElementById("pfSave").onclick = async (e) => {
+    const v = (k) => document.getElementById("pf-" + k).value.trim();
+    e.currentTarget.disabled = true;
+    try {
+      setCrm(await api("/api/people/add", { project_id: projectId || "", person: { name: v("name"), role: v("role"), organization: v("org"), title: v("title"), phone: v("phone"), email: v("email"), note: v("note") } }));
+      toast(`Added ${v("name")}.`);
+      after();
+    } catch (err) {
+      toast(err.message);
+      e.currentTarget.disabled = false;
+    }
+  };
+}
+
+// ---------- People pages ----------
+
+function personRow(e, extra = "") {
+  const where = [e.titles.size ? [...e.titles][0] : "", e.org].filter(Boolean).join(", ");
+  return `<a class="prow" href="${personHref(e)}">
+    <div><div class="name">${esc(e.name)}${e.kind === "firm" ? ` <span class="tag">Firm</span>` : ""}</div>
+      ${where ? `<div class="meta">${esc(where)}</div>` : ""}
+      <div class="meta">On ${e.leads.size} lead${e.leads.size === 1 ? "" : "s"}${e.last ? ` · last in touch ${esc(fmtDate(String(e.last).slice(0, 10)))}` : ""}${extra}</div></div>
+    <div class="side">${e.phones.size ? "☎" : ""}${e.emails.size ? " ✉" : ""}</div></a>`;
+}
+
+function renderPeople() {
+  const dir = buildPeople();
+  const all = [...dir.byKey.values()];
+  const q = (state.peopleQ || "").trim().toLowerCase();
+  main(`
+    <div class="today-head"><h1>People</h1>${state.me.can_edit ? `<button class="btn" id="pfOpen">+ Add a person</button>` : ""}</div>
+    ${personFormHtml()}
+    <div class="filters"><input type="search" id="pq" placeholder="Search a name, firm, email or phone" value="${esc(state.peopleQ || "")}"></div>
+    <div id="plist"></div>`);
+  const draw = () => {
+    const qq = (state.peopleQ || "").trim().toLowerCase();
+    const hit = (e) => !qq || [e.name, e.org, ...e.titles, ...e.emails, ...e.phones].join(" ").toLowerCase().includes(qq) || (qq.replace(/\D/g, "").length >= 4 && [...e.phones].some((ph) => ph.replace(/\D/g, "").includes(qq.replace(/\D/g, ""))));
+    const touched = all.filter((e) => e.last && hit(e)).sort((a, b) => String(b.last).localeCompare(String(a.last)));
+    const rest = all.filter((e) => !e.last && hit(e)).sort((a, b) => b.leads.size - a.leads.size || a.name.localeCompare(b.name));
+    const shown = state.peopleShown || 40;
+    document.getElementById("plist").innerHTML = `
+      <h2>Been in touch (${touched.length})</h2>
+      ${touched.length ? `<div class="rows">${touched.map((e) => personRow(e)).join("")}</div>` : `<div class="empty">${qq ? "Nobody you've been in touch with matches." : "Nobody yet. Everyone Waller writes to, calls or logs a note about shows up here."}</div>`}
+      <h2>Everyone else on the leads (${rest.length})</h2>
+      ${rest.length ? `<div class="rows">${rest.slice(0, shown).map((e) => personRow(e)).join("")}</div>${rest.length > shown ? `<button class="more" id="pmore">Show more (${rest.length - shown} left)</button>` : ""}` : `<div class="empty">Nobody matches.</div>`}`;
+    document.getElementById("pmore")?.addEventListener("click", () => {
+      state.peopleShown = shown + 40;
+      draw();
+    });
+  };
+  document.getElementById("pq").addEventListener("input", (e) => {
+    state.peopleQ = e.target.value;
+    state.peopleShown = 40;
+    draw();
+  });
+  if (q) document.getElementById("pq").focus();
+  wirePersonForm("", renderPeople);
+  draw();
+}
+
+function renderPerson(key) {
+  const dir = buildPeople();
+  const e = dir.byKey.get(dir.resolve(key) || key);
+  if (!e) return main(`<a class="back" href="#/people">← People</a><div class="empty">That person isn't on any current lead.</div>`);
+  const firm = e.kind === "person" && e.org ? dir.byKey.get(dir.resolve("f:" + normOrg(e.org))) : null;
+  const staff = e.kind === "firm" ? [...dir.byKey.values()].filter((o) => o.kind === "person" && normOrg(o.org) === normOrg(e.name)) : [];
+  const leads = [...e.leads.keys()].map((id) => state.byId.get(id)).filter(Boolean).sort((a, b) => (marksFor(b.id).pursue ? 1 : 0) - (marksFor(a.id).pursue ? 1 : 0) || b.score - a.score);
+  const items = e.touches.map((t) => {
+    const lead = projOf(t.project_id);
+    if (t.kind === "email") return { at: t.at, kind: "email", title: `${t.m.kind === "first" ? "Email" : "Follow-up"} sent`, by: t.m.by_name, text: t.m.subject, body: t.m.body, lead };
+    if (t.kind === "reply") return { at: t.at, kind: "reply", title: `Wrote back: ${(REPLY_KIND[t.r.kind] || t.r.kind).toLowerCase()}`, text: t.r.summary, body: t.r.text, lead };
+    if (t.kind === "note") return { at: t.at, kind: "note", title: NOTE_LABEL[t.n.value] || t.n.value, by: t.n.by_name, text: t.n.detail, lead };
+    return { at: t.at, kind: ["talked", "left_voicemail", "no_answer"].includes(t.ev.kind) ? "call" : "result", title: EVENT_LABEL[t.ev.kind] || t.ev.kind, by: t.ev.by_name, text: t.ev.detail, lead };
+  });
+  const maybe = e.maybe.map((k) => dir.byKey.get(k)).filter(Boolean);
+  const tel = (ph) => `<a class="btn" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">☎ ${esc(ph)}</a>`;
+  main(`
+    <a class="back" href="#/people">← People</a>
+    <h1>${esc(e.name)}</h1>
+    <div class="muted">${esc([...e.titles][0] || "")}${e.titles.size && e.org ? ", " : ""}${firm ? `<a href="${personHref(firm)}">${esc(e.org)}</a>` : esc(e.org || "")}${e.kind === "firm" ? "Firm or organization" : ""}</div>
+    <div class="btns" style="margin:12px 0">${[...e.phones].map(tel).join("")}${[...e.emails].map((m) => `<a class="btn" href="mailto:${esc(m)}">✉ ${esc(m)}</a>`).join("")}</div>
+    ${[...e.addresses].length ? `<p class="small">${[...e.addresses].map(esc).join("<br>")}</p>` : ""}
+    ${maybe.length ? `<p class="warn">Maybe the same person as ${maybe.map((o) => `<a href="${personHref(o)}">${esc(o.name)}${o.org ? ` (${esc(o.org)})` : ""}</a>`).join(", ")}. The app keeps them apart because the firms differ.</p>` : ""}
+    <p class="small muted">Found in: ${esc([...e.sources].join(", "))}.</p>
+    ${staff.length ? `<h2>People there</h2><div class="rows">${staff.map((o) => personRow(o)).join("")}</div>` : ""}
+    <h2>Leads they're on (${leads.length})</h2>
+    ${leads.length ? `<div class="rows">${leads.map((p) => row(p, [...(e.leads.get(p.id) || [])].map(roleWord).filter(Boolean).join(", "))).join("")}</div>` : `<div class="empty">Not on a current lead.</div>`}
+    <h2>History with ${esc(e.kind === "firm" ? "them" : firstName(e.name))}</h2>
+    ${state.me.can_edit && leads.length ? `<button class="btn" id="logOpen">+ Add a note or log a call</button>${logFormHtml([e.name], leads)}` : ""}
+    ${historyHtml(items, { limit: 10 })}
+  `);
+  wireHistory();
+  wireLogForm(() => state.byId.get(document.getElementById("logLead").value), () => renderPerson(e.key));
+  document.querySelectorAll("[data-del]").forEach((a) => a.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    const row = state.marksRaw.find((r) => r.id === Number(a.dataset.del));
+    const p = row && projOf(row.project_id);
+    if (p) await unmark(p, row);
+    renderPerson(e.key);
+  }));
+}
+
+// ---------- Add (or change) a lead by hand ----------
+
+const USE_CHOICES = [["church", "Church"], ["school", "School"], ["college", "College"], ["nonprofit", "Nonprofit"], ["medical", "Medical"], ["senior_living", "Senior living"], ["office", "Office"], ["retail", "Retail"], ["restaurant", "Restaurant"], ["industrial", "Industrial"], ["warehouse", "Warehouse"], ["government", "Government"], ["public_safety", "Fire, police or EMS"], ["multifamily", "Apartments"], ["mixed_use", "Mixed use"], ["recreation", "Recreation"], ["hotel", "Hotel"], ["other", "Something else"]];
+const WORK_CHOICES = [["new_building", "New building"], ["addition", "Addition"], ["renovation", "Renovation"], ["site_work", "Site work"], ["other", "Not sure"]];
+const HEARD = ["Word of mouth", "Past client", "ConstructConnect", "PlanHub", "Builders Exchange", "Other"];
+const COUNTIES = ["Allegheny", "Beaver", "Butler", "Greene", "Lawrence", "Washington", "Westmoreland", "Erie", "Mercer", "Blair", "Ohio", "Monongalia", "Marshall", "Brooke", "Hancock", "Columbiana", "Mahoning", "Belmont", "Jefferson"];
+
+function renderAdd(editId) {
+  const ed = editId ? state.manual.find((l) => l.id === editId) : null;
+  if (editId && !ed) return main(`<a class="back" href="#/board">← Leads</a><div class="empty">That lead isn't here.</div>`);
+  const v = (k) => esc(ed?.[k] ?? "");
+  const sel = (id, list, cur) => `<select id="${id}" class="inp"><option value="">Choose…</option>${list.map(([k, t]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  main(`
+    <a class="back" href="${ed ? "#/p/" + esc(ed.id) : "#/board"}">← ${ed ? "Back" : "Leads"}</a>
+    <h1>${ed ? "Change this lead" : "Add a lead"}</h1>
+    ${ed ? "" : `<p class="muted">For a job Waller heard about another way: a referral, a past client, a bid site. It goes straight onto your list, and it's kept apart from the leads the app finds so Mr. Waller's numbers stay honest.</p>`}
+    <label class="lbl">What's the job?</label><input id="f-name" class="inp big" value="${v("name")}" placeholder="St. Anne's fellowship hall">
+    <label class="lbl">Town</label><input id="f-town" class="inp" value="${v("municipality")}" placeholder="Peters Township">
+    <div class="two-col"><div><label class="lbl">County</label><input id="f-county" class="inp" list="counties" value="${v("county")}" placeholder="Washington"><datalist id="counties">${COUNTIES.map((c) => `<option>${c}</option>`).join("")}</datalist></div>
+      <div><label class="lbl">State</label><select id="f-state" class="inp">${["PA", "OH", "WV", ""].map((s) => `<option value="${s}" ${(ed?.state ?? "PA") === s ? "selected" : ""}>${s || "Other"}</option>`).join("")}</select></div></div>
+    <div class="two-col"><div><label class="lbl">Kind of building</label>${sel("f-use", USE_CHOICES, ed?.building_use)}</div><div><label class="lbl">New or existing?</label>${sel("f-work", WORK_CHOICES, ed?.work_type)}</div></div>
+    <label class="lbl">Rough size or budget <span class="small muted">(optional)</span></label><input id="f-size" class="inp" value="${v("size_text")}" placeholder="about $4M, 20,000 sq ft">
+    <label class="lbl">How did Waller hear about it?</label>
+    <div class="btns" id="f-heard">${HEARD.map((h) => `<button class="btn ${ed?.heard_from === h ? "on" : ""}" data-h="${esc(h)}">${esc(h)}</button>`).join("")}</div>
+    <label class="lbl">What do you know about it?</label>
+    <textarea id="f-detail" rows="4" placeholder="What they're planning and when they want to start.">${v("detail")}</textarea>
+    <p class="small muted">The email Claude writes uses only what's typed here, and never says how Waller heard about the job or who told you.</p>
+    ${ed ? "" : `<h2>Who to reach <span class="small muted">(optional)</span></h2>
+      <label class="lbl">Name</label><input id="c-name" class="inp" placeholder="Pastor Jim Hart">
+      <div class="two-col"><div><label class="lbl">Organization</label><input id="c-org" class="inp" placeholder="St. Anne Parish"></div><div><label class="lbl">Title</label><input id="c-title" class="inp" placeholder="Pastor"></div></div>
+      <div class="two-col"><div><label class="lbl">Phone</label><input id="c-phone" class="inp" inputmode="tel"></div><div><label class="lbl">Email</label><input id="c-email" class="inp" inputmode="email"></div></div>`}
+    <div id="dupes"></div>
+    <div class="bigbtns sendrow"><button class="btn big primary" id="save">${ed ? "Save" : "Add it"}</button></div>
+    ${ed ? `<p><button class="btn" id="remove">Remove this lead</button> <span class="small muted">Only for a lead added by mistake.</span></p>` : ""}
+    <div class="err" id="err"></div>`);
+  let heard = ed?.heard_from || "";
+  document.querySelectorAll("[data-h]").forEach((b) => b.addEventListener("click", () => {
+    heard = b.dataset.h;
+    document.querySelectorAll("[data-h]").forEach((x) => x.classList.toggle("on", x === b));
+  }));
+  const val = (id) => document.getElementById(id)?.value.trim() || "";
+  const lead = () => ({ name: val("f-name"), municipality: val("f-town"), county: val("f-county").replace(/\s+county$/i, ""), state: val("f-state"), building_use: val("f-use"), work_type: val("f-work"), size_text: val("f-size"), heard_from: heard, detail: val("f-detail") });
+  const contact = () => (val("c-name") || val("c-email") || val("c-phone") ? { name: val("c-name"), organization: val("c-org"), title: val("c-title"), phone: val("c-phone"), email: val("c-email"), role: "owner" } : null);
+  const err = document.getElementById("err");
+  const save = async (b) => {
+    b.disabled = true;
+    try {
+      if (ed) {
+        setCrm(await api("/api/leads/edit", { id: ed.id, lead: lead() }));
+        toast("Saved.");
+        location.hash = "#/p/" + ed.id;
+      } else {
+        const res = await api("/api/leads/add", { lead: lead(), contact: contact() });
+        setCrm(res);
+        toast("Added. It's on your list.");
+        location.hash = "#/p/" + res.id;
+      }
+    } catch (e) {
+      err.textContent = e.message;
+      b.disabled = false;
+    }
+  };
+  document.getElementById("save").addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    err.textContent = "";
+    const l = lead();
+    if (!l.name) return (err.textContent = "Give the job a name.");
+    if (!heard) return (err.textContent = "Pick how Waller heard about it. It keeps the Results page honest.");
+    // Before adding: is it a job the app already has?
+    const dupes = ed || b.dataset.checked ? [] : similarLeads(l, state.projects.filter((p) => p.fit !== "Skip"));
+    if (dupes.length) {
+      b.dataset.checked = "1";
+      b.textContent = "No, it's a different job. Add it";
+      document.getElementById("dupes").innerHTML = `<div class="ask"><div class="q">Is it one of these? The app may already have it.</div>
+        ${dupes.map((p) => `<div class="dupe"><div><b>${esc(p.name)}</b><div class="small muted">${esc(place(p))} · ${esc(fitWord(p.fit))}</div></div><button class="btn primary" data-same="${esc(p.id)}">Yes, this one</button></div>`).join("")}</div>`;
+      document.querySelectorAll("[data-same]").forEach((x) => x.addEventListener("click", async () => {
+        const p = state.byId.get(x.dataset.same);
+        try {
+          if (!marksFor(p.id).pursue) await mark(p, "pursue");
+          if (!marksFor(p.id).knew) await mark(p, "knew", heard);
+          const c = contact();
+          if (c && c.name) setCrm(await api("/api/people/add", { project_id: p.id, person: c }));
+          if (l.detail) await mark(p, "note", "", l.detail);
+          toast("Got it. It's on your list.");
+          location.hash = "#/p/" + p.id;
+        } catch (e) {
+          err.textContent = e.message;
+        }
+      }));
+      document.getElementById("dupes").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    save(b);
+  });
+  document.getElementById("remove")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    if (!b.dataset.sure) {
+      b.dataset.sure = "1";
+      b.textContent = "Remove it? Tap again";
+      return;
+    }
+    try {
+      setCrm(await api("/api/leads/remove", { id: ed.id }));
+      toast("Removed.");
+      location.hash = "#/board";
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  });
+}
+
 // ---------- All leads ----------
+
+/** Everything a search can match on a lead: its names and places, everyone on it, notes, and what was typed in by hand. */
+function hayOf(p) {
+  state.hay ||= new Map();
+  let h = state.hay.get(p.id);
+  if (h === undefined) {
+    const keys = new Set([p.id, ...(p.keys || [])]);
+    const notes = state.marksRaw.filter((x) => x.kind === "note" && keys.has(x.project_id)).map((x) => `${x.detail} ${x.person || ""}`);
+    h = [p.name, ...(p.other_names || []), p.municipality, p.county, p.address, p.owner, p.applicant, p.architect, p.engineer, ...(p.county_plan_numbers || []), ...(p.parcel_ids || []), p.manual?.detail, researchFor(p)?.summary,
+      ...contactsFor(p).flatMap((c) => [c.name, c.organization, c.title, c.email, c.phone]), ...notes].filter(Boolean).join(" ").toLowerCase();
+    state.hay.set(p.id, h);
+  }
+  return h;
+}
 
 function filtered() {
   const f = state.filters;
@@ -1035,9 +1680,7 @@ function filtered() {
     if (f.hideNo && m.not_for_us) return false;
     if (f.onlyWatch && !m.pursue && !m.watching) return false;
     if (q) {
-      const hay = [p.name, ...(p.other_names || []), p.municipality, p.county, p.address, p.owner, p.applicant, p.architect, p.engineer, ...(p.county_plan_numbers || []), ...(p.parcel_ids || [])]
-        .filter(Boolean).join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!hayOf(p).includes(q)) return false;
     }
     return true;
   });
@@ -1056,9 +1699,9 @@ function renderBoard() {
   const uses = [...USE_GROUPS.map((g) => g[0]), "Not sure yet"];
   const counts = Object.fromEntries(FITS.map((x) => [x, state.projects.filter((p) => p.fit === x).length]));
   main(`
-    <h1>Leads</h1>
+    <div class="today-head"><h1>Leads</h1>${state.me.can_edit ? `<a class="btn" href="#/add">+ Add a lead</a>` : ""}</div>
     <div class="filters">
-      <input type="search" id="q" placeholder="Search a name, town or owner" value="${esc(f.q)}">
+      <input type="search" id="q" placeholder="Search leads, people, firms or notes" value="${esc(f.q)}">
       <button class="btn" id="showFilters">${state.showFilters ? "Hide filters" : "Filters"}</button>
     </div>
     <div class="filters" ${state.showFilters ? "" : "hidden"}>
@@ -1242,6 +1885,10 @@ function contactsFor(p) {
     if (r.owner) add({ name: r.owner.name, organization: null, role: "owner", phone: r.owner.phone, address: r.owner.mailing_address, source_url: r.owner.source_url });
     for (const x of r.firms || []) add({ name: x.name, role: x.role, phone: x.phone, source_url: x.source_url });
   }
+  const keys = new Set([p.id, ...(p.keys || [])]);
+  for (const x of state.people || []) {
+    if (keys.has(x.project_id)) add({ name: x.name, title: x.title || null, organization: x.organization || null, role: x.role || "other", email: x.email || null, phone: x.phone || null, address: x.address || null, manual: true });
+  }
   return out;
 }
 
@@ -1303,7 +1950,10 @@ function settingsHtml() {
           ? `<p style="margin:0 0 8px">Not connected. Sign in with the Waller mailbox the emails should come from.</p><a class="btn primary" href="/api/microsoft/connect">Connect Outlook</a>`
           : `<p class="small muted" style="margin:0">Not set up yet. Waller's IT person registers the app in Microsoft 365 once (about 15 minutes, steps in docs/MAILBOX.md), then a Connect button shows up here. Until then, Send opens each email in your own mail app.</p>`}
       <p class="small muted" id="msNote">${esc(new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") === "connected" ? "Outlook is connected." : new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") || "")}</p>
-    </div>`;
+    </div>
+    <h2>Backup</h2>
+    <div class="panel box"><p class="small" style="margin-top:0">One file with everything the team has entered: leads and people added by hand, notes, emails, replies and results. Download one before any move, and now and then. (The leads the app finds are kept in the code repository.)</p>
+      <a class="btn" href="/api/export" download>Download a backup</a></div>`;
 }
 
 
@@ -1321,12 +1971,16 @@ async function renderScorecard() {
   const today = todayStr();
   const since = (d, days) => d && d.slice(0, 10) >= addDays(today, -days);
   const live = state.projects.filter((p) => p.fit === "Strong" || p.fit === "Maybe");
-  const knew = [...state.marks.entries()].filter(([, m]) => m.knew).map(([id, m]) => ({ p: state.byId.get(id), v: m.knew.value })).filter((x) => x.p);
+  // Leads added by hand were known to Waller by definition: they never count toward "does the app find new work?".
+  const knew = [...state.marks.entries()].filter(([, m]) => m.knew).map(([id, m]) => ({ p: state.byId.get(id), v: m.knew.value })).filter((x) => x.p && x.p.fit !== "Added");
   const newToUs = knew.filter((x) => x.v === "New to us").length;
   const how = {};
   for (const x of knew) if (x.v !== "New to us") how[x.v] = (how[x.v] || 0) + 1;
-  const ev = state.out.events;
+  const isHand = (e) => projOf(e.project_id)?.fit === "Added";
+  const ev = state.out.events.filter((e) => !isHand(e));
+  const evHand = state.out.events.filter(isHand);
   const count = (k, days) => ev.filter((e) => e.kind === k && (!days || since(e.at, days))).length;
+  const countH = (k, days) => evHand.filter((e) => e.kind === k && (!days || since(e.at, days))).length;
   const withContacts = live.filter((p) => contactsFor(p).length).length;
   const sum = (arr, f) => arr.reduce((a, x) => a + (Number(f(x)) || 0), 0);
   const money = (n) => `$${n.toFixed(2)}`;
@@ -1395,6 +2049,17 @@ async function renderScorecard() {
       row("Jobs lost", count("lost"), count("lost", 7)),
     ])}
 
+    <h2>Leads added by hand</h2>
+    <p class="small muted">Jobs Waller heard about another way. They're counted here and not above, so the numbers above show only what the app found.</p>
+    ${table([
+      row("Leads added", state.manual.length, state.manual.filter((l) => since(l.at, 7)).length),
+      row("Emails sent", countH("email_sent") + countH("follow_up_sent"), countH("email_sent", 7) + countH("follow_up_sent", 7)),
+      row("Calls: talked to someone", countH("talked"), countH("talked", 7)),
+      row("Meetings set", countH("meeting_set"), countH("meeting_set", 7)),
+      row("Invited to bid", countH("bid_invite"), countH("bid_invite", 7)),
+      row("Jobs won", countH("won"), countH("won", 7)),
+    ])}
+
     <h2>4. What it costs</h2>
     <table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 30 days</th></tr></thead><tbody>
       ${row("Daily run: reading documents, plan drawings, research (Claude)", money(runAll), money(run30))}
@@ -1423,6 +2088,13 @@ function renderHelp() {
       <li><b>Calls, letters and meetings</b> show up on the day they're due. After a call, tap what happened; the app sets up the next step.</li>
       <li>When the list is empty, you're done for the day.</li>
     </ol>
+    <h2>Keeping track</h2>
+    <ul>
+      <li><b>Each lead's page</b> shows the people on it and its <b>History</b>: every public meeting it came up in, every email and reply (tap "Read it"), every call, and every note. Use <b>+ Add a note or log a call</b> for anything that happened outside the app, like a call from your own phone.</li>
+      <li><b>People</b> lists everyone on the leads. A person's page shows every lead they're on and everything Waller has sent them or heard back. If someone already heard from Waller about another job, the app says so before you email them again.</li>
+      <li><b>+ Add a lead</b> (on Leads) is for jobs Waller heard about another way. They're kept apart from the leads the app finds, so the Results page stays honest.</li>
+      <li><b>Search</b> on Leads finds names, towns, people, firms, phone numbers and notes.</li>
+    </ul>
     <h2>The labels</h2>
     <ul>
       <li><b>Great fit:</b> the kind of job Waller does well. Churches, schools, nonprofits and offices rank highest, and new buildings and additions rank above paperwork.</li>
@@ -1491,10 +2163,13 @@ function route() {
   const h = location.hash || "#/";
   document.body.classList.remove("print-letter");
   if (h.startsWith("#/outreach")) return (location.hash = "#/");
-  const tab = h.startsWith("#/board") || h.startsWith("#/p/") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
+  const tab = h.startsWith("#/board") || h.startsWith("#/p/") || h.startsWith("#/add") ? "board" : h.startsWith("#/people") || h.startsWith("#/person/") ? "people" : h.startsWith("#/help") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
   if (!h.startsWith("#/p/")) state.openMore = false;
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
+  else if (h.startsWith("#/person/")) renderPerson(decodeURIComponent(h.slice(9)));
+  else if (h.startsWith("#/people")) renderPeople();
+  else if (h.startsWith("#/add")) renderAdd(h.startsWith("#/add/") ? decodeURIComponent(h.slice(6)) : null);
   else if (h.startsWith("#/review/")) renderReview(h.slice(9));
   else if (h.startsWith("#/msg/")) renderMsg(h.slice(6));
   else if (h.startsWith("#/step/")) renderStep(h.slice(7));
@@ -1510,7 +2185,7 @@ function route() {
 
 async function start() {
   try {
-    const [me, projects, meta, marks, research, lookups, parties] = await Promise.all([
+    const [me, projects, meta, marks, research, lookups, parties, crm] = await Promise.all([
       api("/api/me"),
       fetch("/data/projects.json").then((r) => r.json()),
       fetch("/data/meta.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
@@ -1518,13 +2193,17 @@ async function start() {
       fetch("/data/research.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
       api("/api/lookups").catch(() => ({ lookups: [], apollo_ready: false })),
       fetch("/data/parties.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      api("/api/crm").catch(() => ({ leads: [], people: [] })),
     ]);
     state.parties = parties || {};
     state.lookups = lookups.lookups || [];
     state.apolloReady = !!lookups.apollo_ready;
     state.research = research || {};
     state.me = me;
-    state.rawProjects = Array.isArray(projects) ? projects : projects.projects || [];
+    state.foundProjects = Array.isArray(projects) ? projects : projects.projects || [];
+    state.manual = crm.leads || [];
+    state.people = crm.people || [];
+    state.rawProjects = [...state.foundProjects, ...state.manual.map(manualAsProject)];
     state.projects = state.rawProjects;
     state.byId = new Map(state.projects.map((p) => [p.id, p]));
     state.meta = meta;

@@ -66,7 +66,8 @@ client, an award, a price, a schedule promise or a certification.
 ${WALLER_FACTS}
 
 WHAT YOU MAY SAY ABOUT THEM: only what the public record says (the meeting, the board, the date, what was proposed). \
-Say it the way the record does. Never say how you found the person or their email. Never mention research, websites, \
+Say it the way the record does. When the brief says there's no public record yet and gives "What Waller was told", use only \
+that instead, and never say how Waller heard about the project or who told Waller. Never say how you found the person or their email. Never mention research, websites, \
 bulletins, databases or Apollo. Never guess a budget, a size or a timeline the record doesn't give. Never congratulate.
 
 STYLE: plain, warm, short, like a local builder writing to a neighbor. No em dashes or en dashes. No exclamation points. \
@@ -141,8 +142,10 @@ export function brief(p: Project, c: Contact, sender: Sender, today: string, own
     `What: ${p.work_type ?? ""} ${use !== "unknown" ? `(${use})` : ""} ${p.size_text ? `· ${p.size_text}` : ""}`,
     `Owner type: ${ownerType(use, ownerKind)}`,
     p.next_date ? `Next meeting on record: ${p.next_date}` : "",
-    "Public record (newest first):",
-    ...tl.map((t) => `- ${t.date}: ${t.source}, ${t.doc_type}: ${t.action ?? ""}`),
+    ...(tl.length ? ["Public record (newest first):", ...tl.map((t) => `- ${t.date}: ${t.source}, ${t.doc_type}: ${t.action ?? ""}`)] : []),
+    ...(p.manual_detail !== undefined
+      ? ["No public record yet: Waller heard about this project directly.", `What Waller was told (use only this; never say who told Waller or how Waller heard): ${p.manual_detail || "only the project name and place above"}`]
+      : []),
     "",
     `Writing to: ${c.name}${c.title ? `, ${c.title}` : ""}${c.organization ? `, ${c.organization}` : ""}${c.role ? ` (role on the project: ${c.role})` : ""}`,
     `Closest Waller work to mention: ${NEAREST[use] ?? "the schools, civic buildings and commercial work on Waller's list, whichever fits best"}`,
@@ -238,14 +241,14 @@ const REWRITE_TOOL = {
 };
 
 /** Rewrite the first email one way (shorter, friendlier, more direct), under the same rules as the first draft. */
-export async function rewriteEmail(key: string | undefined, how: RewriteHow, email: { subject: string; body: string }, base?: string): Promise<{ subject: string; body: string; checks: string[]; usd: number }> {
+export async function rewriteEmail(key: string | undefined, instruction: string, email: { subject: string; body: string }, base?: string): Promise<{ subject: string; body: string; checks: string[]; usd: number }> {
   const { input, usd } = await callTool(key, base, {
     model: WRITER_MODEL,
     max_tokens: 1200,
     system: SYSTEM.replace("Call save_outreach once.", "Call save_email once."),
     tools: [REWRITE_TOOL],
     tool_choice: { type: "tool", name: "save_email" },
-    messages: [{ role: "user", content: `Here is a first email Waller is about to send.\n\nSubject: ${email.subject}\n\n${email.body}\n\n${REWRITES[how]} Don't add any fact that isn't already in it. Don't write a signature.` }],
+    messages: [{ role: "user", content: `Here is a first email Waller is about to send.\n\nSubject: ${email.subject}\n\n${email.body}\n\n${instruction} Don't add any fact that isn't already in it. Don't write a signature.` }],
   }, "save_email");
   const list = Array.isArray(input.checks) ? input.checks.map((y) => tidy(y, 200)).filter(Boolean).slice(0, 3) : [];
   return { subject: tidy(input.subject, 120) || email.subject, body: tidy(input.body) || email.body, checks: list, usd };
