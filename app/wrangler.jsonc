@@ -15,6 +15,9 @@
     // The Worker checks the login before any page or data file is served.
     "run_worker_first": true
   },
+  // Team marks on leads: one SQLite Durable Object for the whole company.
+  "durable_objects": { "bindings": [{ "name": "BOARD", "class_name": "Board" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Board"] }],
   "vars": {
     "OWNER_EMAIL": "20scanlonm@gmail.com",
     "OWNER_NAME": "Marty Scanlon",

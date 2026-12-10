@@ -42,6 +42,8 @@ STREET = {"road": "rd", "street": "st", "drive": "dr", "avenue": "ave", "lane": 
           "west": "w", "north": "n", "south": "s"}
 
 CASE_NO = re.compile(r"#\s?(\d{5})\b")
+# A town's own application number, like "Application #2026-0032" or "Land Development Application # 2026-01".
+APP_NO = re.compile(r"\bapplication\s*(?:no\.?|number)?\s*#?\s*((?:19|20)\d{2}-\d{2,4})\b", re.I)
 STAGE_FIX = {"land_development_application": "preliminary"}
 HOUSE_WORK = {"residential_subdivision"}
 HOUSE_USE = {"single_family"}
@@ -126,6 +128,9 @@ def match(mentions: list[dict], corrections: dict | None = None) -> list[list[in
         county = (m.get("county") or "").lower()
         for num in CASE_NO.findall(m.get("name", "")):
             tie(f"case|{county}|{num}", i)
+        for num in set(APP_NO.findall(f"{m.get('name', '')} {m.get('evidence_quote') or ''}")):
+            if munis[i]:
+                tie(f"app|{county}|{munis[i]}|{num}", i, strong=False)
         for p in m.get("parcel_ids") or []:
             if len(norm_parcel(p)) >= 6:
                 tie(f"parcel|{county}|{norm_parcel(p)}", i, strong=False)
@@ -174,7 +179,10 @@ def build_project(ms: list[dict]) -> dict:
     ms = sorted(ms, key=lambda m: (m.get("meeting_date") or "", m.get("source_id")))
     names = [m["name"] for m in ms]
     clean = [CASE_NO.sub("", n).strip(" #-") for n in names]
-    key = min(f"{m.get('doc_id')}|{m.get('name')}" for m in ms)
+    # The id comes from the earliest mention, so it stays put as later meetings join the project. "keys" lists an id for
+    # every mention, so the app can still find a project the team marked if merging ever picks a different earliest one.
+    mkey = lambda m: hashlib.sha1(f"{m.get('doc_id')}|{m.get('name')}".encode()).hexdigest()[:12]
+    first = min(ms, key=lambda m: (m.get("meeting_date") or "9999", str(m.get("doc_id")), str(m.get("name"))))
     timeline = []
     seen = set()
     for m in ms:
@@ -190,7 +198,8 @@ def build_project(ms: list[dict]) -> dict:
     dates = [m["meeting_date"] for m in ms if m.get("meeting_date")]
     nexts = sorted(m["next_date"] for m in ms if m.get("next_date"))
     return {
-        "id": hashlib.sha1(key.encode()).hexdigest()[:12],
+        "id": mkey(first),
+        "keys": sorted({mkey(m) for m in ms}),
         "name": Counter(clean).most_common(1)[0][0] if clean else names[0],
         "other_names": sorted(set(names))[:8],
         "county": most_common([m.get("county") for m in ms]),

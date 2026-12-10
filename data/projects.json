@@ -1,6 +1,13 @@
 [
  {
-  "id": "5c4c70e10231",
+  "id": "315263cadc63",
+  "keys": [
+   "315263cadc63",
+   "3a194c513c62",
+   "3cc7d58ed5c8",
+   "5c4c70e10231",
+   "96ba6bfb5d76"
+  ],
   "name": "Holy Sepulcher",
   "other_names": [
    "Holy Sepulcher #26060",
@@ -102,23 +109,40 @@
   ]
  },
  {
-  "id": "03b45b3095c8",
+  "id": "8e8502651a10",
+  "keys": [
+   "03b45b3095c8",
+   "13c285a81e72",
+   "41ff12cdd979",
+   "42f2c09913ae",
+   "4d8d78552bfd",
+   "6f27e16a200e",
+   "7171dc1dc527",
+   "8e8502651a10",
+   "9356aa94451f",
+   "97d268c8321c",
+   "a086d27319f2",
+   "fb786cb6d173",
+   "fef8187abf75"
+  ],
   "name": "Cool Valley Illustrative Site Plan",
   "other_names": [
+   "Application #2026-0012: Young/American Dreamers Appeal",
+   "Board of Supervisors Appeal of Permit #2026-044",
+   "Board of Supervisors Appeal of Permit #2026-044 (Application #2026-0006)",
    "Cool Valley Conditional Use",
    "Cool Valley Conditional Use Application #2026-0012",
    "Cool Valley Development",
    "Cool Valley Illustrative Site Application #2026-0012",
-   "Cool Valley Illustrative Site Application 2026-0012",
-   "Cool Valley Illustrative Site Plan",
-   "Cool Valley Illustrative Site Plan (Cool Valley Development)"
+   "Cool Valley Illustrative Site Application 2026-0012"
   ],
   "county": "Washington",
   "state": "PA",
   "municipality": "Cecil Township",
-  "address": "Lewicki Rd. Canonsburg, PA  15317",
+  "address": "1034 Greenfield Dr. Canonsburg, PA 15317",
   "parcel_ids": [
    "1.40-014-00-00-0021-00",
+   "140-008-01-00-0039-00",
    "140-010-00-00-0009-00",
    "140-014-00-00-0003-00",
    "140-014-00-00-0004-00",
@@ -143,12 +167,12 @@
   "est_value_usd": null,
   "gc_relevant": true,
   "first_seen": "2026-05-21",
-  "last_seen": "2026-08-20",
-  "next_date": null,
+  "last_seen": "2026-12-21",
+  "next_date": "2026-12-21",
   "sources": [
    "Cecil Township"
   ],
-  "mention_count": 10,
+  "mention_count": 13,
   "timeline": [
    {
     "date": "2026-05-21",
@@ -241,6 +265,16 @@
     "quote": "THE PROPOSED USES ARE COMMERCIAL, MEDICAL, MULTI-FAMILY RESIDENTIAL, AND TOWNHOUSE DEVELOPMENT."
    },
    {
+    "date": "2026-08-17",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "agenda item listed for hearing",
+    "next_date": "2026-08-17",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08172026-546",
+    "quote": "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044 \n  Location:  1034 Greenfield Dr. Canonsburg, PA  15317  \n  Parcel ID #:  140-008-01-00-0039-00"
+   },
+   {
     "date": "2026-08-20",
     "source": "Cecil Township",
     "doc_type": "agenda",
@@ -249,19 +283,43 @@
     "next_date": null,
     "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08202026-551",
     "quote": "#2026-0012 \u201cCool Valley Illustrative Site Plan\u201d Conditional Use"
+   },
+   {
+    "date": "2026-09-09",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "variance",
+    "action": "Listed on agenda as Old Business",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09092026-553",
+    "quote": "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044 \n  Location:  1034 Greenfield Dr. Canonsburg, PA  15317"
+   },
+   {
+    "date": "2026-12-21",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "variance",
+    "action": "appeal of permit revocation; request for permit reinstatement on agenda",
+    "next_date": "2026-12-21",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_12212026-576",
+    "quote": "Application #2026-0012:  Young/American Dreamers Appeal  Location:  1034 Greenfield Dr. Canonsburg, PA  15317"
    }
   ],
-  "score": 78,
+  "score": 76,
   "fit": "Strong",
   "reasons": [
    "+30 mixed use building",
    "+30 new building",
-   "+8 stage: conditional use",
+   "+6 stage: variance",
    "+10 active in the last 4 months"
   ]
  },
  {
   "id": "19b0575cef59",
+  "keys": [
+   "19b0575cef59",
+   "e9eb837c2398"
+  ],
   "name": "Thoma Meat Market",
   "other_names": [
    "Thoma Meat Market #26204"
@@ -326,6 +384,10 @@
  },
  {
   "id": "c48fe0d84385",
+  "keys": [
+   "c48fe0d84385",
+   "cb933b1fe9d0"
+  ],
   "name": "Daycare",
   "other_names": [
    "Daycare #26056"
@@ -390,6 +452,9 @@
  },
  {
   "id": "859bccbe3d01",
+  "keys": [
+   "859bccbe3d01"
+  ],
   "name": "Porsche Dealership Land Development Plan",
   "other_names": [
    "Porsche Dealership Land Development Plan"
@@ -442,6 +507,9 @@
  },
  {
   "id": "51702cb94f76",
+  "keys": [
+   "51702cb94f76"
+  ],
   "name": "Smith Packett - East McMurray Assisted Living & Memory Care",
   "other_names": [
    "Smith Packett - East McMurray Assisted Living & Memory Care"
@@ -494,6 +562,10 @@
  },
  {
   "id": "257ed3f392a9",
+  "keys": [
+   "00f6648c81b3",
+   "257ed3f392a9"
+  ],
   "name": "Additions and Alterations to Freeport Area High School",
   "other_names": [
    "Additions and Alterations to Freeport Area High School #26211"
@@ -559,7 +631,14 @@
   ]
  },
  {
-  "id": "5473e6d26f49",
+  "id": "13ef5c31052a",
+  "keys": [
+   "13ef5c31052a",
+   "3f2e8ce8293d",
+   "5473e6d26f49",
+   "65999f09a226",
+   "a1a791ec1c40"
+  ],
   "name": "SP-02-2026 Wembley Arena Club Court Expansion",
   "other_names": [
    "SP-02-2026 Wembley Areana Club Court Expansion, Preliminary and Final Land Development Application",
@@ -655,6 +734,11 @@
  },
  {
   "id": "970ddbafa23b",
+  "keys": [
+   "970ddbafa23b",
+   "991b1cca9a5e",
+   "fde1a7eabe9b"
+  ],
   "name": "Public Works Building Conceptual Design",
   "other_names": [
    "Public Works Building Conceptual Design",
@@ -728,7 +812,12 @@
   ]
  },
  {
-  "id": "83579048d3cf",
+  "id": "620d499f4fe1",
+  "keys": [
+   "620d499f4fe1",
+   "83579048d3cf",
+   "85ebde221511"
+  ],
   "name": "Gospel Fellowship Presbyterian Church Revised Final Land Development",
   "other_names": [
    "Gospel Fellowship Presbyterian Church Revised Final Land Development"
@@ -805,6 +894,12 @@
  },
  {
   "id": "9ba2348e88dc",
+  "keys": [
+   "5d0e1b04dd38",
+   "6b6235439d67",
+   "996faf896cd9",
+   "9ba2348e88dc"
+  ],
   "name": "Quincy Heights Retail Development",
   "other_names": [
    "Quincy Heights Retail Development #26207",
@@ -871,6 +966,10 @@
  },
  {
   "id": "7c27dbf628ac",
+  "keys": [
+   "2a77e891926c",
+   "7c27dbf628ac"
+  ],
   "name": "Brickyard Park Holding No 4",
   "other_names": [
    "Brickyard Park Holding No 4 #26139",
@@ -936,6 +1035,14 @@
  },
  {
   "id": "6271056e0a3f",
+  "keys": [
+   "026618144b0c",
+   "6271056e0a3f",
+   "757147a0cd97",
+   "76bc7b2c9a82",
+   "91a2b632671d",
+   "a4c88885f7dc"
+  ],
   "name": "Heritage Law Office Land Development",
   "other_names": [
    "Heritage Law Office Consolidation #26099",
@@ -1041,6 +1148,9 @@
  },
  {
   "id": "b52f3e4af544",
+  "keys": [
+   "b52f3e4af544"
+  ],
   "name": "Cooper Lake Admin Building",
   "other_names": [
    "Cooper Lake Admin Building #26084"
@@ -1094,6 +1204,10 @@
  },
  {
   "id": "f09f0161e230",
+  "keys": [
+   "6c4d290ae43d",
+   "f09f0161e230"
+  ],
   "name": "Mars Eyecare",
   "other_names": [
    "Mars Eyecare # 26041"
@@ -1157,6 +1271,9 @@
  },
  {
   "id": "68ad3b0b6ac1",
+  "keys": [
+   "68ad3b0b6ac1"
+  ],
   "name": "Waynesburg University Dorm 2026",
   "other_names": [
    "Waynesburg University Dorm 2026"
@@ -1207,7 +1324,13 @@
   ]
  },
  {
-  "id": "aa1217a577df",
+  "id": "244425b15be5",
+  "keys": [
+   "244425b15be5",
+   "6096b7621260",
+   "aa1217a577df",
+   "fd0f559a97b0"
+  ],
   "name": "Independent Enterprises Rezoning",
   "other_names": [
    "Application #2026-0021 Independent Enterprises Rezoning",
@@ -1296,6 +1419,9 @@
  },
  {
   "id": "9f230aa1e161",
+  "keys": [
+   "9f230aa1e161"
+  ],
   "name": "Maharg Road Land Development",
   "other_names": [
    "Maharg Road Land Development #26252"
@@ -1350,6 +1476,10 @@
  },
  {
   "id": "475985cf7a93",
+  "keys": [
+   "474438bf7a76",
+   "475985cf7a93"
+  ],
   "name": "Unionville Road Self Storage",
   "other_names": [
    "Unionville Road Self Storage #26170"
@@ -1412,6 +1542,10 @@
  },
  {
   "id": "803e1a130525",
+  "keys": [
+   "55b11360d6be",
+   "803e1a130525"
+  ],
   "name": "VCS Office Building",
   "other_names": [
    "VCS Office Building # 26012"
@@ -1476,6 +1610,12 @@
  },
  {
   "id": "6c9d60e2b41f",
+  "keys": [
+   "1a95b71f1ad2",
+   "377488024523",
+   "6c9d60e2b41f",
+   "9b2146016fd5"
+  ],
   "name": "Walnut Square Subdivision",
   "other_names": [
    "Walnut Square Land Development # 26006",
@@ -1541,16 +1681,23 @@
   ]
  },
  {
-  "id": "bd1ff351a3f8",
-  "name": "Southpointe Golf Club Building Expansion Site Plan (Application #2026-0032)",
+  "id": "e0a731a90c99",
+  "keys": [
+   "bd1ff351a3f8",
+   "e0a731a90c99"
+  ],
+  "name": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan",
   "other_names": [
+   "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan",
    "Southpointe Golf Club Building Expansion Site Plan (Application #2026-0032)"
   ],
   "county": "Washington",
   "state": "PA",
   "municipality": "Cecil Township",
-  "address": "Southpointe Blvd. Canonsburg",
-  "parcel_ids": [],
+  "address": "360 Southpointe Blvd. Canonsburg",
+  "parcel_ids": [
+   "140-010-00-0008-01"
+  ],
   "county_plan_numbers": [],
   "applicant": "Southpointe Golf Club",
   "owner": null,
@@ -1564,14 +1711,24 @@
   "acres": null,
   "est_value_usd": null,
   "gc_relevant": true,
-  "first_seen": "2026-12-07",
+  "first_seen": "2026-11-19",
   "last_seen": "2026-12-07",
   "next_date": null,
   "sources": [
    "Cecil Township"
   ],
-  "mention_count": 1,
+  "mention_count": 2,
   "timeline": [
+   {
+    "date": "2026-11-19",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "new business on agenda for November 19, 2026",
+    "next_date": "2026-11-19",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11192026-571",
+    "quote": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan \n\u2022 Applicant:  Southpointe Golf Club \n\u2022 Location: 360 Southpointe Blvd. Canonsburg \n\u2022 Parcel ID #:  140-010-00-0008-01"
+   },
    {
     "date": "2026-12-07",
     "source": "Cecil Township",
@@ -1593,7 +1750,15 @@
   ]
  },
  {
-  "id": "3f2b1f8491d8",
+  "id": "80d0eb76aefd",
+  "keys": [
+   "286b93546662",
+   "3f2b1f8491d8",
+   "623310c4fefc",
+   "80d0eb76aefd",
+   "e7390f2091bd",
+   "ed7b6c0a7626"
+  ],
   "name": "Amber Grove",
   "other_names": [
    "Amber Grove #26117",
@@ -1706,6 +1871,12 @@
  },
  {
   "id": "b51aa761925f",
+  "keys": [
+   "77575cf0d5b8",
+   "7e9229e2eb6d",
+   "8e900851d4f2",
+   "b51aa761925f"
+  ],
   "name": "Adams Corner E2-R Land Development",
   "other_names": [
    "Adams Corner E2 Subdivision #26045",
@@ -1791,6 +1962,14 @@
  },
  {
   "id": "ce337725d5ad",
+  "keys": [
+   "4fcb894f0523",
+   "5438f67e88de",
+   "545e2cd43c68",
+   "c9b555765fe5",
+   "ce337725d5ad",
+   "ddf414a1b6fa"
+  ],
   "name": "VAR26-051 / Abundant Life Recovery Housing Network / 1493 University Ave",
   "other_names": [
    "CON26-052 / Abundant Life Recovery Housing Network / 1493 University Ave",
@@ -1888,6 +2067,9 @@
  },
  {
   "id": "57edf11b4b47",
+  "keys": [
+   "57edf11b4b47"
+  ],
   "name": "Butler County Expansion 911 Garage",
   "other_names": [
    "Butler County Expansion 911 Garage #26250"
@@ -1941,6 +2123,11 @@
  },
  {
   "id": "30419fa979e8",
+  "keys": [
+   "30419fa979e8",
+   "4e707196aaba",
+   "69d673b41f70"
+  ],
   "name": "Pullman Recreation Complex",
   "other_names": [
    "Pullman Recreation Complex #26068"
@@ -2014,6 +2201,10 @@
  },
  {
   "id": "83c85845359d",
+  "keys": [
+   "21c4460bf8c1",
+   "83c85845359d"
+  ],
   "name": "Butler Airport Maintenance Building",
   "other_names": [
    "Butler Airport Maintenance Building #26054"
@@ -2077,6 +2268,9 @@
  },
  {
   "id": "423885f260d4",
+  "keys": [
+   "423885f260d4"
+  ],
   "name": "Cooper's Lake Administrative Building",
   "other_names": [
    "Cooper's Lake Administrative Building"
@@ -2127,60 +2321,10 @@
   ]
  },
  {
-  "id": "e0a731a90c99",
-  "name": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan",
-  "other_names": [
-   "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "360 Southpointe Blvd. Canonsburg",
-  "parcel_ids": [
-   "140-010-00-0008-01"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Southpointe Golf Club",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "addition",
-  "building_use": "recreation",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-11-19",
-  "last_seen": "2026-11-19",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-11-19",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "new business on agenda for November 19, 2026",
-    "next_date": "2026-11-19",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11192026-571",
-    "quote": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan \n\u2022 Applicant:  Southpointe Golf Club \n\u2022 Location: 360 Southpointe Blvd. Canonsburg \n\u2022 Parcel ID #:  140-010-00-0008-01"
-   }
-  ],
-  "score": 55,
-  "fit": "Maybe",
-  "reasons": [
-   "+20 recreation building",
-   "+25 addition",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "f82292504131",
+  "keys": [
+   "f82292504131"
+  ],
   "name": "The Paisley Country Market",
   "other_names": [
    "The Paisley Country Market"
@@ -2234,6 +2378,9 @@
  },
  {
   "id": "b1a899848550",
+  "keys": [
+   "b1a899848550"
+  ],
   "name": "Ridgefield Residential Land Development Plan (Preliminary)",
   "other_names": [
    "Ridgefield Residential Land Development Plan (Preliminary)"
@@ -2286,6 +2433,10 @@
  },
  {
   "id": "dc5bc01b05df",
+  "keys": [
+   "d6de08926095",
+   "dc5bc01b05df"
+  ],
   "name": "640 E. McMurray Multifamily Residence",
   "other_names": [
    "640 E. McMurray Multifamily Residence",
@@ -2349,6 +2500,13 @@
  },
  {
   "id": "1cb0e20143ec",
+  "keys": [
+   "0b4a33dae37e",
+   "1cb0e20143ec",
+   "37bf00323e39",
+   "d1b086472456",
+   "d96bb45e78cd"
+  ],
   "name": "Bass Pro / TF South Fayette Developer's Agreement First Addendum",
   "other_names": [
    "Bass Pro / TF South Fayette Developer's Agreement First Addendum",
@@ -2444,6 +2602,9 @@
  },
  {
   "id": "d06ce4ed884c",
+  "keys": [
+   "d06ce4ed884c"
+  ],
   "name": "Application Z-05-2026",
   "other_names": [
    "Application Z-05-2026"
@@ -2498,6 +2659,11 @@
  },
  {
   "id": "faa6cd51c921",
+  "keys": [
+   "d513a47c2a23",
+   "ddc05443c8ce",
+   "faa6cd51c921"
+  ],
   "name": "Family Life Ministries",
   "other_names": [
    "Family Life Ministries #26129"
@@ -2572,6 +2738,12 @@
  },
  {
   "id": "71c963fd4155",
+  "keys": [
+   "43cbc303665f",
+   "71c963fd4155",
+   "a397793d5515",
+   "e6ccb3e4ab41"
+  ],
   "name": "MAP26-028 / Frank Salucci / 990 Elmer Prince Drive",
   "other_names": [
    "MAP26-028 / Frank Salucci / 990 Elmer Prince Drive",
@@ -2656,6 +2828,9 @@
  },
  {
   "id": "c36759410264",
+  "keys": [
+   "c36759410264"
+  ],
   "name": "Delallo LDP - 619 E. McMurray Road",
   "other_names": [
    "Delallo LDP - 619 E. McMurray Road"
@@ -2708,6 +2883,16 @@
  },
  {
   "id": "022cccc3b469",
+  "keys": [
+   "022cccc3b469",
+   "0627477f2667",
+   "2aa9c7e873e5",
+   "3f6c4bdc8ede",
+   "51f31f3a3319",
+   "b1fe18313297",
+   "b86f373309a3",
+   "e4cd7c72bf45"
+  ],
   "name": "LaFayette 180 Project",
   "other_names": [
    "LaFayette 180 Project",
@@ -2837,6 +3022,9 @@
  },
  {
   "id": "aab3f3bd1527",
+  "keys": [
+   "aab3f3bd1527"
+  ],
   "name": "Canonsburg General Hospital Variance",
   "other_names": [
    "Canonsburg General Hospital Variance"
@@ -2891,6 +3079,9 @@
  },
  {
   "id": "9acaa5428f31",
+  "keys": [
+   "9acaa5428f31"
+  ],
   "name": "Horne Special Exception",
   "other_names": [
    "Horne Special Exception"
@@ -2945,6 +3136,10 @@
  },
  {
   "id": "6fc33296c3e1",
+  "keys": [
+   "6fc33296c3e1",
+   "c9c736c0001f"
+  ],
   "name": "ARMCO Park Cabins",
   "other_names": [
    "ARMCO Park Cabins #26177"
@@ -3007,6 +3202,9 @@
  },
  {
   "id": "ae8d96a6692d",
+  "keys": [
+   "ae8d96a6692d"
+  ],
   "name": "Cranberry Shoppes",
   "other_names": [
    "Cranberry Shoppes #26151"
@@ -3060,6 +3258,10 @@
  },
  {
   "id": "b9a3718f421b",
+  "keys": [
+   "8bf82785c6ca",
+   "b9a3718f421b"
+  ],
   "name": "Original Log Cabin Expansion",
   "other_names": [
    "Original Log Cabin Expansion #26063"
@@ -3123,6 +3325,10 @@
  },
  {
   "id": "f1948021bff2",
+  "keys": [
+   "02439ddcbe43",
+   "f1948021bff2"
+  ],
   "name": "Application #2026-20 Preliminary/Final Land Development St. Marks Outparcel Soccer Fields",
   "other_names": [
    "Application #2026-20 Preliminary/Final Land Development St. Marks Outparcel Soccer Fields"
@@ -3188,6 +3394,14 @@
  },
  {
   "id": "a47614734aee",
+  "keys": [
+   "3afc23241129",
+   "5803ce7028fb",
+   "a47614734aee",
+   "ae29de8182ba",
+   "b95a3ea5451e",
+   "bff15e1bfa4a"
+  ],
   "name": "CON26-077 / Jose Solis Garcia / 350 High St",
   "other_names": [
    "CON26-077 / 350 High St",
@@ -3295,6 +3509,9 @@
  },
  {
   "id": "116738cfba18",
+  "keys": [
+   "116738cfba18"
+  ],
   "name": "4093 Washington Road Mixed Use Development - Land Development Plan",
   "other_names": [
    "4093 Washington Road Mixed Use Development - Land Development Plan"
@@ -3347,6 +3564,9 @@
  },
  {
   "id": "f76fcbf7331b",
+  "keys": [
+   "f76fcbf7331b"
+  ],
   "name": "Camden Village",
   "other_names": [
    "Camden Village"
@@ -3398,6 +3618,9 @@
  },
  {
   "id": "2af5e472db0f",
+  "keys": [
+   "2af5e472db0f"
+  ],
   "name": "The Preserve at Peters Township Multifamily Apartments",
   "other_names": [
    "The Preserve at Peters Township Multifamily Apartments"
@@ -3449,6 +3672,9 @@
  },
  {
   "id": "e22137952401",
+  "keys": [
+   "e22137952401"
+  ],
   "name": "South Fayette Township School District new bus garage",
   "other_names": [
    "South Fayette Township School District new bus garage"
@@ -3502,7 +3728,16 @@
   ]
  },
  {
-  "id": "551daa91c647",
+  "id": "6cf7ba7fb1d7",
+  "keys": [
+   "14fa1cd0a4be",
+   "2e2fb18140d8",
+   "3b10720245c7",
+   "551daa91c647",
+   "6cf7ba7fb1d7",
+   "6f70d4a2af2f",
+   "87d401836f4a"
+  ],
   "name": "Ownership Transfer of 344 High St (The Bank to Yellow Banana)",
   "other_names": [
    "Ownership Transfer of 344 High St (The Bank to Yellow Banana)",
@@ -3624,6 +3859,9 @@
  },
  {
   "id": "ae14f12cae9d",
+  "keys": [
+   "ae14f12cae9d"
+  ],
   "name": "Spitzer Acura LDP",
   "other_names": [
    "Spitzer Acura LDP"
@@ -3675,6 +3913,9 @@
  },
  {
   "id": "9261f9d192c0",
+  "keys": [
+   "9261f9d192c0"
+  ],
   "name": "SP25-110-III / Type III Site Plan, 150 Fairmont Road-area townhome development (ARJ, LLC)",
   "other_names": [
    "SP25-110-III / Type III Site Plan, 150 Fairmont Road-area townhome development (ARJ, LLC)"
@@ -3727,6 +3968,9 @@
  },
  {
   "id": "0761d0648b78",
+  "keys": [
+   "0761d0648b78"
+  ],
   "name": "AGH Hospital Development",
   "other_names": [
    "AGH Hospital Development"
@@ -3778,6 +4022,10 @@
  },
  {
   "id": "5e13a07a4041",
+  "keys": [
+   "0ae0f23a5e95",
+   "5e13a07a4041"
+  ],
   "name": "VAR26-035 / Matt Wise / 200 Belmar Ave",
   "other_names": [
    "VAR26-035 / Matt Wise / 200 Belmar Ave"
@@ -3843,6 +4091,10 @@
  },
  {
   "id": "3c3a811c22e2",
+  "keys": [
+   "3c3a811c22e2",
+   "8f1f2ce6ff28"
+  ],
   "name": "VAR26-027 / Mark A Downs / 15 Court St",
   "other_names": [
    "VAR26-027 / Mark A Downs / 15 Court St",
@@ -3908,6 +4160,11 @@
  },
  {
   "id": "ebd3c0dffa82",
+  "keys": [
+   "44a694348244",
+   "8a3316ae1865",
+   "ebd3c0dffa82"
+  ],
   "name": "Karns City Jr-Sr High School",
   "other_names": [
    "Karns City Jr-Sr High School #26247"
@@ -3985,6 +4242,10 @@
  },
  {
   "id": "217200e8b4ab",
+  "keys": [
+   "1976130f147a",
+   "217200e8b4ab"
+  ],
   "name": "Park Place Clubhouse Expansion",
   "other_names": [
    "Park Place Clubhouse Expansion # 26007"
@@ -4049,6 +4310,15 @@
  },
  {
   "id": "cfd6706853e9",
+  "keys": [
+   "02ddc5a6e097",
+   "035ba1252099",
+   "0a3e13ac449b",
+   "c5ea54b0947b",
+   "cfd6706853e9",
+   "d3576cefdc67",
+   "f2f6c7bf9134"
+  ],
   "name": "Holy Rosary Church Consolidation Plan",
   "other_names": [
    "Application #2026-0010 Selah Grace Christian Land Development",
@@ -4170,6 +4440,9 @@
  },
  {
   "id": "1ec9789091e0",
+  "keys": [
+   "1ec9789091e0"
+  ],
   "name": "South Fayette Library building project",
   "other_names": [
    "South Fayette Library building project"
@@ -4222,6 +4495,10 @@
  },
  {
   "id": "4517df2e149a",
+  "keys": [
+   "0ca961cf67b6",
+   "4517df2e149a"
+  ],
   "name": "VAR26-MCD \u2013 1 Medical Center Dr signage variance",
   "other_names": [
    "VAR26-MCD / Dee Angstadt / 1 Medical Center Dr",
@@ -4287,6 +4564,10 @@
  },
  {
   "id": "99f105fda859",
+  "keys": [
+   "5c44732071b0",
+   "99f105fda859"
+  ],
   "name": "Misty Hollow Energy & Data Campus",
   "other_names": [
    "Misty Hollow Energy & Data Campus #26220"
@@ -4354,6 +4635,9 @@
  },
  {
   "id": "9d9a0d49b2c2",
+  "keys": [
+   "9d9a0d49b2c2"
+  ],
   "name": "Brendan Mannella",
   "other_names": [
    "Brendan Mannella #26154"
@@ -4407,6 +4691,9 @@
  },
  {
   "id": "fc85da582906",
+  "keys": [
+   "fc85da582906"
+  ],
   "name": "Geibel Accessory Building",
   "other_names": [
    "Geibel Accessory Building #26156"
@@ -4460,6 +4747,10 @@
  },
  {
   "id": "c94bf5468f2e",
+  "keys": [
+   "c94bf5468f2e",
+   "dc96dc25dd1a"
+  ],
   "name": "Baglier Bullpen Building",
   "other_names": [
    "Baglier Bullpen Building #26069"
@@ -4522,7 +4813,12 @@
   ]
  },
  {
-  "id": "091d8b037a2b",
+  "id": "ea3d0d98a3ec",
+  "keys": [
+   "091d8b037a2b",
+   "44ae0e254825",
+   "ea3d0d98a3ec"
+  ],
   "name": "Application #2026-0015 Amity Asphalt Paving, Inc. Land Development",
   "other_names": [
    "Amity Asphalt Land Development Site Plan (Application #2026-0015)",
@@ -4598,6 +4894,12 @@
  },
  {
   "id": "5bc24687482e",
+  "keys": [
+   "037b1abb9dad",
+   "5bc24687482e",
+   "9b877a245f7a",
+   "d342a44a5c1d"
+  ],
   "name": "SP25-110-III / ARJ, LLC / 329 Hartman Run Road",
   "other_names": [
    "SP25-110-III / ARJ, LLC / 329 Hartman Run Road",
@@ -4684,6 +4986,9 @@
  },
  {
   "id": "3a00e7fbe6a8",
+  "keys": [
+   "3a00e7fbe6a8"
+  ],
   "name": "Hastings Masterplan Revisions (PP-01-2026)",
   "other_names": [
    "Hastings Masterplan Revisions (PP-01-2026)"
@@ -4735,6 +5040,9 @@
  },
  {
   "id": "4312539815a2",
+  "keys": [
+   "4312539815a2"
+  ],
   "name": "Henry Farm PRD \u2013 Final Phase 1 and 2",
   "other_names": [
    "Henry Farm PRD \u2013 Final Phase 1 and 2 #26146"
@@ -4788,6 +5096,11 @@
  },
  {
   "id": "4d66fff56665",
+  "keys": [
+   "226e92681e36",
+   "32240070e98c",
+   "4d66fff56665"
+  ],
   "name": "American Legion Subdivision Plan",
   "other_names": [
    "American Legion Post 793 Subdivision Plan",
@@ -4865,6 +5178,9 @@
  },
  {
   "id": "eeb4ed5536c4",
+  "keys": [
+   "eeb4ed5536c4"
+  ],
   "name": "Cole Compressor Station",
   "other_names": [
    "Cole Compressor Station"
@@ -4917,6 +5233,9 @@
  },
  {
   "id": "3626cb83a982",
+  "keys": [
+   "3626cb83a982"
+  ],
   "name": "Home Goods at McDowell Shops - Land Development Plan",
   "other_names": [
    "Home Goods at McDowell Shops - Land Development Plan"
@@ -4969,6 +5288,11 @@
  },
  {
   "id": "ed2f12739cab",
+  "keys": [
+   "11a35c2c3b91",
+   "2eab49a6a3e6",
+   "ed2f12739cab"
+  ],
   "name": "Graf Lean-to",
   "other_names": [
    "Graf Lean-to #26101"
@@ -5041,7 +5365,140 @@
   ]
  },
  {
-  "id": "ff54714a5f79",
+  "id": "75b5b7c7c6c0",
+  "keys": [
+   "17170ab6c496",
+   "349d5d62a235",
+   "37da97ad3f65",
+   "4d27fa5ba5b7",
+   "75b5b7c7c6c0",
+   "a99caf3f86f1",
+   "f775908cf56c"
+  ],
+  "name": "Fairfield Loft Garages Site Plan",
+  "other_names": [
+   "Application #2026-0004 Fairfield Loft Garages Site Plan",
+   "Fairfield Loft Garages Site Plan",
+   "Fairfield Loft Garages Site Plan (#2026-0004)",
+   "Trecki Variance"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": "96 Cecil Henderson Rd. Canonsburg, PA  15317",
+  "parcel_ids": [
+   "140-006-00-00-0035-20",
+   "140-006-00-00-0035-26",
+   "140-011-00-00-0043-02"
+  ],
+  "county_plan_numbers": [],
+  "applicant": "Fairfield Southpointe LP",
+  "owner": null,
+  "engineer": "The Gateway Engineers",
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "mixed_use",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-19",
+  "last_seen": "2026-07-20",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 7,
+  "timeline": [
+   {
+    "date": "2026-03-19",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "sketch",
+    "action": "listed on agenda (new business)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_03192026-519",
+    "quote": "Application #2026-0004 Fairfield Loft Garages Site Plan \n\u2022 Applicant:  Fairfield Southpointe LP"
+   },
+   {
+    "date": "2026-04-16",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed under Old Business; meeting cancelled",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04162026-525",
+    "quote": "1.) Application #2026-0004 Fairfield Loft Garages Site Plan"
+   },
+   {
+    "date": "2026-05-21",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed under Old Business",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_05212026-532",
+    "quote": "Application #2026-0004 Fairfield Loft Garages Site Plan"
+   },
+   {
+    "date": "2026-06-01",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "sketch",
+    "action": "Board to consider Application #2026-0004 site plan approval, contingent upon addressing Township Engineer comments; Planning Commission recommended approval May 21, 2026",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06012026-534",
+    "quote": "Consider Application #2026-0004 for the Fairfield Loft Garages Site Plan, contingent upon addressing comments from the Township Engineer."
+   },
+   {
+    "date": "2026-06-01",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "sketch",
+    "action": "approved contingent upon addressing township engineer comments (Resolution #112-2026, Application #2026-0004)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_06012026-534",
+    "quote": "APPROVE APPLICATION #2026-0004 FOR THE FAIRFIELD LOFT GARAGES SITE PLAN, CONTINGENT UPON ADDRESSING COMMENTS FROM THE TOWNSHIP ENGINEER."
+   },
+   {
+    "date": "2026-06-18",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "approved by Board of Supervisors on June 1, 2026 (review of previous decisions)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06182026-538",
+    "quote": "The Board of Supervisors approved Application #2026-0004 for the Fairfield Loft Garages \nSite Plan on Monday, June 1, 2026."
+   },
+   {
+    "date": "2026-07-20",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "variance",
+    "action": "hearing scheduled",
+    "next_date": "2026-07-20",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07202026-540",
+    "quote": "Application #2026-0004:  Trecki Variance \n  Location:  103 William St. McDonald, PA  15057 \n  Parcel ID #s:  140-006-00-00-0035-20 & -26 \n  C-1 General Commercial Zoning District \n\u2022 Nature of Request:  6-ft side yard setback variance"
+   }
+  ],
+  "score": 41,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 mixed use building",
+   "+5 site work",
+   "+6 stage: variance"
+  ]
+ },
+ {
+  "id": "17a1ff93d7f8",
+  "keys": [
+   "17a1ff93d7f8",
+   "bfd019f8aa04",
+   "e3fe05711b98",
+   "ff54714a5f79"
+  ],
   "name": "Pfeifer Farm Wedding Venue Conditional Use Application (Application #2026-08)",
   "other_names": [
    "Pfeifer Farm Wedding Venue Conditional Use",
@@ -5129,6 +5586,12 @@
  },
  {
   "id": "ef67d6349fa5",
+  "keys": [
+   "0859e3b61f85",
+   "ced77d8348e5",
+   "ded13a22c070",
+   "ef67d6349fa5"
+  ],
   "name": "VAR26-090 / Homayoun Hajiran / 562 Aspen St",
   "other_names": [
    "VAR26-090 / Homayoun Hajiran / 562 Aspen St"
@@ -5213,6 +5676,10 @@
  },
  {
   "id": "4e5ced89a328",
+  "keys": [
+   "4e5ced89a328",
+   "b67d69cde8a1"
+  ],
   "name": "VAR26-067 / Dennis / 1043 Ridgeway Ave",
   "other_names": [
    "VAR26-067 / Dennis / 1043 Ridgeway Ave"
@@ -5276,6 +5743,20 @@
  },
  {
   "id": "0b04d79f05fb",
+  "keys": [
+   "01d319f949a2",
+   "0b04d79f05fb",
+   "16327920acf4",
+   "2d38341de9e6",
+   "3c8a0044045d",
+   "4bed3f4de627",
+   "653d63bee129",
+   "75ca9ff1e357",
+   "bc3fd3276d59",
+   "cb8259b5d533",
+   "fea48bd867c4",
+   "ff744817b2f2"
+  ],
   "name": "VAR26-019 / Advantage Health / 699 Burroughs St",
   "other_names": [
    "VAR26-019 / Advantage Health / 699 Burroughs St",
@@ -5435,6 +5916,9 @@
  },
  {
   "id": "66123783bc18",
+  "keys": [
+   "66123783bc18"
+  ],
   "name": "Council Bill 2026-1011 (DCP-MPZC-2026-00219) - 1070 Banksville Ave. rezoning",
   "other_names": [
    "Council Bill 2026-1011 (DCP-MPZC-2026-00219) - 1070 Banksville Ave. rezoning"
@@ -5489,6 +5973,9 @@
  },
  {
   "id": "44a94127624d",
+  "keys": [
+   "44a94127624d"
+  ],
   "name": "Costco",
   "other_names": [
    "Costco #26260"
@@ -5543,6 +6030,9 @@
  },
  {
   "id": "269b1111e64f",
+  "keys": [
+   "269b1111e64f"
+  ],
   "name": "Patriot Automotive Parkign Expansion",
   "other_names": [
    "Patriot Automotive Parkign Expansion # 26145"
@@ -5595,7 +6085,12 @@
   ]
  },
  {
-  "id": "8d8a59bf6766",
+  "id": "7c8cc9e80952",
+  "keys": [
+   "7c8cc9e80952",
+   "8d8a59bf6766",
+   "dce48b150f9b"
+  ],
   "name": "Gerber Collision Site Plan (Application #2026-0024)",
   "other_names": [
    "Gerber Collision Land Development Site Plan",
@@ -5671,6 +6166,9 @@
  },
  {
   "id": "dfe049b48944",
+  "keys": [
+   "dfe049b48944"
+  ],
   "name": "Generations Room Update",
   "other_names": [
    "Generations Room Update"
@@ -5721,6 +6219,10 @@
  },
  {
   "id": "d5a3c624ab62",
+  "keys": [
+   "a1d09b52fbdc",
+   "d5a3c624ab62"
+  ],
   "name": "Hope Learning Center Playground Land Development",
   "other_names": [
    "Hope Learning Center Playground Land Development"
@@ -5782,6 +6284,13 @@
  },
  {
   "id": "d2c761193a81",
+  "keys": [
+   "23ca39c26fca",
+   "53552706040d",
+   "60a3182ef632",
+   "660ceb4ab217",
+   "d2c761193a81"
+  ],
   "name": "Highpointe at Middlesex Crossings \u2013 Partial bond release reduction",
   "other_names": [
    "Highpointe at Middlesex Crossings",
@@ -5877,6 +6386,12 @@
  },
  {
   "id": "67269ca0edec",
+  "keys": [
+   "116d74b95527",
+   "617994dc98e4",
+   "67269ca0edec",
+   "7da3421a948e"
+  ],
   "name": "CON26-026 / Apothecary Ale House / 227 Spruce St",
   "other_names": [
    "CON26-026 / Apothecary Ale House / 227 Spruce St",
@@ -5966,6 +6481,9 @@
  },
  {
   "id": "bb4365bf8281",
+  "keys": [
+   "bb4365bf8281"
+  ],
   "name": "Waterdam Plaza - Rite Aid Conversion",
   "other_names": [
    "Waterdam Plaza - Rite Aid Conversion"
@@ -6017,6 +6535,9 @@
  },
  {
   "id": "cc53f52606a1",
+  "keys": [
+   "cc53f52606a1"
+  ],
   "name": "Coen Markets Revised Site Plan",
   "other_names": [
    "Coen Markets Revised Site Plan"
@@ -6069,6 +6590,10 @@
  },
  {
   "id": "30d5ca3e659b",
+  "keys": [
+   "30d5ca3e659b",
+   "b723e9959fcd"
+  ],
   "name": "Cigars International bond reduction",
   "other_names": [
    "Cigars International bond reduction"
@@ -6130,6 +6655,9 @@
  },
  {
   "id": "40db227a3d7c",
+  "keys": [
+   "40db227a3d7c"
+  ],
   "name": "Stonegate Project",
   "other_names": [
    "Stonegate Project"
@@ -6182,6 +6710,11 @@
  },
  {
   "id": "c74cecbc10f2",
+  "keys": [
+   "7aef89311c6c",
+   "7e3ec08dce74",
+   "c74cecbc10f2"
+  ],
   "name": "Scooter's Coffee",
   "other_names": [
    "Scooter's Coffee #26112"
@@ -6256,6 +6789,11 @@
  },
  {
   "id": "dff06d8f87e9",
+  "keys": [
+   "3f9823d975c5",
+   "7aa6b027cee3",
+   "dff06d8f87e9"
+  ],
   "name": "Meijer Land Development",
   "other_names": [
    "Meijer Land Development #26133"
@@ -6330,6 +6868,10 @@
  },
  {
   "id": "9be1b0b09f19",
+  "keys": [
+   "9be1b0b09f19",
+   "c1ef199ce4c6"
+  ],
   "name": "Boylan Funeral Home LD",
   "other_names": [
    "Boylan Funeral Home LD #26065"
@@ -6393,6 +6935,10 @@
  },
  {
   "id": "cd152ef00695",
+  "keys": [
+   "cd152ef00695",
+   "fb6824cd3da9"
+  ],
   "name": "Parcel D2 Land Development",
   "other_names": [
    "Parcel D2 Land Development # 26018"
@@ -6456,7 +7002,14 @@
   ]
  },
  {
-  "id": "612540c49f6c",
+  "id": "10e9b2346606",
+  "keys": [
+   "10e9b2346606",
+   "5ca992798e42",
+   "612540c49f6c",
+   "9081cce25663",
+   "9edf73e13c4d"
+  ],
   "name": "Coleman Mitchell Building Addition Site Plan (Application #2026-0022)",
   "other_names": [
    "Coleman Mitchell Building Addition Site Plan (Application #2026-0022)",
@@ -6555,6 +7108,9 @@
  },
  {
   "id": "a6901f5f0784",
+  "keys": [
+   "a6901f5f0784"
+  ],
   "name": "Sienna Village 2",
   "other_names": [
    "Sienna Village 2"
@@ -6605,6 +7161,9 @@
  },
  {
   "id": "05f63b556f1d",
+  "keys": [
+   "05f63b556f1d"
+  ],
   "name": "South Fayette Township School District three projects",
   "other_names": [
    "South Fayette Township School District three projects"
@@ -6657,6 +7216,10 @@
  },
  {
   "id": "7ad09249e0ab",
+  "keys": [
+   "7ad09249e0ab",
+   "83bfc2de18ba"
+  ],
   "name": "Public Works facility improvements",
   "other_names": [
    "Public Works Facility Improvements",
@@ -6719,6 +7282,10 @@
  },
  {
   "id": "f1d455077993",
+  "keys": [
+   "38b17007322c",
+   "f1d455077993"
+  ],
   "name": "North Catholic H.S. LLR",
   "other_names": [
    "North Catholic H.S. LLR #26053"
@@ -6783,6 +7350,19 @@
  },
  {
   "id": "5c456f0b3c58",
+  "keys": [
+   "05b6418c176c",
+   "4f41977f4f8d",
+   "5c456f0b3c58",
+   "62713ea7e3d2",
+   "6d4db4f7f864",
+   "6eb09e2fb5a9",
+   "b3eb190d327a",
+   "d3164989f062",
+   "e35d85efb928",
+   "e3cae0848fd8",
+   "f2d093966b0c"
+  ],
   "name": "VAR26-073 / City Neon USA / 781 Chestnut Ridge Rd",
   "other_names": [
    "VAR26-073 / 781 Chestnut Ridge Rd",
@@ -6912,6 +7492,14 @@
  },
  {
   "id": "72f49563bdaa",
+  "keys": [
+   "2225a05fb137",
+   "6072edeaf165",
+   "72f49563bdaa",
+   "7492cda03020",
+   "8ca5a76af24d",
+   "eeb3c3b8761e"
+  ],
   "name": "VAR26-078 / Anusha Nag / 3109 University Ave",
   "other_names": [
    "VAR26-078 / 3109 University Ave",
@@ -7019,6 +7607,18 @@
  },
  {
   "id": "dddda4c77aad",
+  "keys": [
+   "0eb5451d45b4",
+   "40b04436e98a",
+   "5113660b1289",
+   "71edecd225ad",
+   "82655bfb8b5a",
+   "99718ff54fef",
+   "9d263d4eeabf",
+   "af563479e3b2",
+   "dddda4c77aad",
+   "ecca033055d8"
+  ],
   "name": "VAR26-046 / Michael Callen / 1137 Munsey Ave",
   "other_names": [
    "VAR26-046 / Michael Callen / 1137 Munsey Ave",
@@ -7156,6 +7756,9 @@
  },
  {
   "id": "d34234d36051",
+  "keys": [
+   "d34234d36051"
+  ],
   "name": "Saint Mark Soccer Fields",
   "other_names": [
    "Saint Mark Soccer Fields #26248"
@@ -7209,6 +7812,9 @@
  },
  {
   "id": "a73a53f4ddf3",
+  "keys": [
+   "a73a53f4ddf3"
+  ],
   "name": "Wegmans Grocery",
   "other_names": [
    "Wegmans Grocery #26157"
@@ -7263,6 +7869,9 @@
  },
  {
   "id": "359d8ab0a374",
+  "keys": [
+   "359d8ab0a374"
+  ],
   "name": "Cleveland Cliffs",
   "other_names": [
    "Cleveland Cliffs #26094"
@@ -7315,6 +7924,10 @@
  },
  {
   "id": "06cf58d2abb0",
+  "keys": [
+   "06cf58d2abb0",
+   "8d8c45a208e5"
+  ],
   "name": "Seven Brew",
   "other_names": [
    "Seven Brew #26055"
@@ -7379,6 +7992,12 @@
  },
  {
   "id": "cd22e430a7f0",
+  "keys": [
+   "49ea90098361",
+   "8172c6cb7060",
+   "8c5430d591ae",
+   "cd22e430a7f0"
+  ],
   "name": "Sheetz Tollgate School Road",
   "other_names": [
    "Sheetz Tollgate School Road #26070",
@@ -7465,6 +8084,10 @@
  },
  {
   "id": "eb87a1dbd883",
+  "keys": [
+   "98ae65428afe",
+   "eb87a1dbd883"
+  ],
   "name": "Heichel Land Development",
   "other_names": [
    "Heichel Land Development # 26004"
@@ -7529,6 +8152,12 @@
  },
  {
   "id": "cb6513ddf4f5",
+  "keys": [
+   "5b73059e663b",
+   "9297a08290e2",
+   "ad315986315b",
+   "cb6513ddf4f5"
+  ],
   "name": "VAR25-119 / City Neon / 356 High St",
   "other_names": [
    "VAR25-119 / City Neon / 356 High St",
@@ -7613,6 +8242,10 @@
  },
  {
   "id": "e5b9e7c19f85",
+  "keys": [
+   "e5b9e7c19f85",
+   "fb5fe1c84bd3"
+  ],
   "name": "Nixon UM Church",
   "other_names": [
    "Nixon UM Church # 26043"
@@ -7678,6 +8311,12 @@
  },
  {
   "id": "bf1140a2ed5b",
+  "keys": [
+   "62b9fb864f0e",
+   "9a3c848959c6",
+   "a4d38ce122e2",
+   "bf1140a2ed5b"
+  ],
   "name": "Morgantown Sober Living Inc. reasonable accommodation / 318 Wilson Ave",
   "other_names": [
    "Morgantown Sober Living Inc. reasonable accommodation / 318 Wilson Ave",
@@ -7767,6 +8406,9 @@
  },
  {
   "id": "970c30c5ffd2",
+  "keys": [
+   "970c30c5ffd2"
+  ],
   "name": "Madison Simpson zoning map amendment, 2 Waverly Street (R-1A to R-2)",
   "other_names": [
    "Madison Simpson zoning map amendment, 2 Waverly Street (R-1A to R-2)"
@@ -7818,6 +8460,9 @@
  },
  {
   "id": "da9d16ddfd57",
+  "keys": [
+   "da9d16ddfd57"
+  ],
   "name": "South Fayette School District Elementary School commercial permit",
   "other_names": [
    "South Fayette School District Elementary School commercial permit"
@@ -7871,6 +8516,9 @@
  },
  {
   "id": "c8a5a6e502f7",
+  "keys": [
+   "c8a5a6e502f7"
+  ],
   "name": "Tractor Supply Plans",
   "other_names": [
    "Tractor Supply Plans"
@@ -7924,6 +8572,12 @@
  },
  {
   "id": "31aceb708a77",
+  "keys": [
+   "25bf294b218f",
+   "280c00558fd3",
+   "31aceb708a77",
+   "b6ea85f859fa"
+  ],
   "name": "North Pointe LLR",
   "other_names": [
    "North Pointe LLR #26074",
@@ -7999,83 +8653,11 @@
   ]
  },
  {
-  "id": "fef8187abf75",
-  "name": "Board of Supervisors Appeal of Permit #2026-044",
-  "other_names": [
-   "Application #2026-0012: Young/American Dreamers Appeal",
-   "Board of Supervisors Appeal of Permit #2026-044",
-   "Board of Supervisors Appeal of Permit #2026-044 (Application #2026-0006)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "1034 Greenfield Dr. Canonsburg, PA 15317",
-  "parcel_ids": [
-   "140-008-01-00-0039-00"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Board of Supervisors",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-08-17",
-  "last_seen": "2026-12-21",
-  "next_date": "2026-12-21",
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 3,
-  "timeline": [
-   {
-    "date": "2026-08-17",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "agenda item listed for hearing",
-    "next_date": "2026-08-17",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08172026-546",
-    "quote": "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044 \n  Location:  1034 Greenfield Dr. Canonsburg, PA  15317  \n  Parcel ID #:  140-008-01-00-0039-00"
-   },
-   {
-    "date": "2026-09-09",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "variance",
-    "action": "Listed on agenda as Old Business",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09092026-553",
-    "quote": "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044 \n  Location:  1034 Greenfield Dr. Canonsburg, PA  15317"
-   },
-   {
-    "date": "2026-12-21",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "variance",
-    "action": "appeal of permit revocation; request for permit reinstatement on agenda",
-    "next_date": "2026-12-21",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_12212026-576",
-    "quote": "Application #2026-0012:  Young/American Dreamers Appeal  Location:  1034 Greenfield Dr. Canonsburg, PA  15317"
-   }
-  ],
-  "score": 32,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other",
-   "+6 stage: variance",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "10f7a51998b5",
+  "keys": [
+   "10f7a51998b5",
+   "23d7a7c33cdf"
+  ],
   "name": "VAR26-094 / Robert Bucklew / 307 Nolan St",
   "other_names": [
    "VAR26-094 / Robert Bucklew / 307 Nolan St"
@@ -8140,6 +8722,9 @@
  },
  {
   "id": "9ba98d9a7442",
+  "keys": [
+   "9ba98d9a7442"
+  ],
   "name": "Application Z-08-2026 - 126 Sygan Road nail salon variance",
   "other_names": [
    "Application Z-08-2026 - 126 Sygan Road nail salon variance"
@@ -8194,6 +8779,9 @@
  },
  {
   "id": "abb9dceda4ee",
+  "keys": [
+   "abb9dceda4ee"
+  ],
   "name": "Hastings Masterplan Revisions (PP-02-2026)",
   "other_names": [
    "Hastings Masterplan Revisions (PP-02-2026)"
@@ -8246,6 +8834,10 @@
  },
  {
   "id": "5d05fb2c8e06",
+  "keys": [
+   "5d05fb2c8e06",
+   "8335b772925e"
+  ],
   "name": "McCarthy Small Flow Treatment Facility",
   "other_names": [
    "McCarthy Small Flow Treatment Facility"
@@ -8308,6 +8900,11 @@
  },
  {
   "id": "5396c43fc48d",
+  "keys": [
+   "5396c43fc48d",
+   "72b83c404c68",
+   "ba4b0519302e"
+  ],
   "name": "VAR26-086 / James Fisher / 124 Sheldon Ave",
   "other_names": [
    "VAR26-086 / 124 Sheldon Ave (James Fisher)",
@@ -8382,6 +8979,14 @@
  },
  {
   "id": "83edc895ff8b",
+  "keys": [
+   "09f2ae1be8d8",
+   "0b8faba92132",
+   "51da4bade7e2",
+   "78ea90e725b2",
+   "83edc895ff8b",
+   "e2f3cae225e4"
+  ],
   "name": "VAR26-083 / Duane Paugh / 940 Southpoint Cir",
   "other_names": [
    "VAR26-083 / 940 Southpoint Cir",
@@ -8489,6 +9094,10 @@
  },
  {
   "id": "77b4762d5443",
+  "keys": [
+   "2c3e53640f95",
+   "77b4762d5443"
+  ],
   "name": "Flynns Tires",
   "other_names": [
    "Flynns Tires #26186"
@@ -8552,6 +9161,10 @@
  },
  {
   "id": "fa0065da43ff",
+  "keys": [
+   "76101e72e623",
+   "fa0065da43ff"
+  ],
   "name": "Selah Christian Arts Center Parking Lot Highway Occupancy Permit",
   "other_names": [
    "Selah Christian Arts Center Parking Lot Highway Occupancy Permit"
@@ -8612,112 +9225,11 @@
   ]
  },
  {
-  "id": "f775908cf56c",
-  "name": "Fairfield Loft Garages Site Plan",
-  "other_names": [
-   "Application #2026-0004 Fairfield Loft Garages Site Plan",
-   "Fairfield Loft Garages Site Plan",
-   "Fairfield Loft Garages Site Plan (#2026-0004)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "96 Cecil Henderson Rd. Canonsburg, PA  15317",
-  "parcel_ids": [
-   "140-011-00-00-0043-02"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Fairfield Southpointe LP",
-  "owner": null,
-  "engineer": "The Gateway Engineers",
-  "architect": null,
-  "contractor": null,
-  "work_type": "site_work",
-  "building_use": "mixed_use",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-03-19",
-  "last_seen": "2026-06-18",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 6,
-  "timeline": [
-   {
-    "date": "2026-03-19",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "sketch",
-    "action": "listed on agenda (new business)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_03192026-519",
-    "quote": "Application #2026-0004 Fairfield Loft Garages Site Plan \n\u2022 Applicant:  Fairfield Southpointe LP"
-   },
-   {
-    "date": "2026-04-16",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "listed under Old Business; meeting cancelled",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_04162026-525",
-    "quote": "1.) Application #2026-0004 Fairfield Loft Garages Site Plan"
-   },
-   {
-    "date": "2026-05-21",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "listed under Old Business",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_05212026-532",
-    "quote": "Application #2026-0004 Fairfield Loft Garages Site Plan"
-   },
-   {
-    "date": "2026-06-01",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "sketch",
-    "action": "Board to consider Application #2026-0004 site plan approval, contingent upon addressing Township Engineer comments; Planning Commission recommended approval May 21, 2026",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06012026-534",
-    "quote": "Consider Application #2026-0004 for the Fairfield Loft Garages Site Plan, contingent upon addressing comments from the Township Engineer."
-   },
-   {
-    "date": "2026-06-01",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "sketch",
-    "action": "approved contingent upon addressing township engineer comments (Resolution #112-2026, Application #2026-0004)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_06012026-534",
-    "quote": "APPROVE APPLICATION #2026-0004 FOR THE FAIRFIELD LOFT GARAGES SITE PLAN, CONTINGENT UPON ADDRESSING COMMENTS FROM THE TOWNSHIP ENGINEER."
-   },
-   {
-    "date": "2026-06-18",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "permit",
-    "action": "approved by Board of Supervisors on June 1, 2026 (review of previous decisions)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06182026-538",
-    "quote": "The Board of Supervisors approved Application #2026-0004 for the Fairfield Loft Garages \nSite Plan on Monday, June 1, 2026."
-   }
-  ],
-  "score": 30,
-  "fit": "Long shot",
-  "reasons": [
-   "+30 mixed use building",
-   "+5 site work",
-   "-5 stage: permit"
-  ]
- },
- {
   "id": "cce60124de4d",
+  "keys": [
+   "3e6af938ab09",
+   "cce60124de4d"
+  ],
   "name": "Old Cecil Jail renovation (American Spirit Grant application)",
   "other_names": [
    "Old Cecil Jail renovation (American Spirit Grant application)",
@@ -8779,6 +9291,10 @@
  },
  {
   "id": "006edbc3d288",
+  "keys": [
+   "006edbc3d288",
+   "fb935839152d"
+  ],
   "name": "CMYBA Keystone DCNR Grant Application \u2013 main facility upgrades, Canonsburg",
   "other_names": [
    "CMYBA Keystone DCNR Grant Application \u2013 main facility upgrades",
@@ -8840,6 +9356,9 @@
  },
  {
   "id": "1c7415b8fbb0",
+  "keys": [
+   "1c7415b8fbb0"
+  ],
   "name": "CMYBA Keystone DCNR Grant Application \u2013 main facility upgrades (Canonsburg)",
   "other_names": [
    "CMYBA Keystone DCNR Grant Application \u2013 main facility upgrades (Canonsburg)"
@@ -8890,6 +9409,12 @@
  },
  {
   "id": "4882c8129b18",
+  "keys": [
+   "29bb9ab026cb",
+   "4882c8129b18",
+   "83cfb64fea68",
+   "ce45eeecdab8"
+  ],
   "name": "CON25-109 / Brandon DiCenso / 52 Campus Dr",
   "other_names": [
    "CON25-109 / 52 Campus Dr (Neighborhood Convenience Store)",
@@ -8975,6 +9500,12 @@
  },
  {
   "id": "a59fb545b82d",
+  "keys": [
+   "3bb88fbd94bf",
+   "a59fb545b82d",
+   "a802871e5190",
+   "dac860d8b801"
+  ],
   "name": "CON25-117 / Nicholas Romanoli / 130 Fayette St",
   "other_names": [
    "CON25-117 / 130 Fayette St (Dwelling, Two-Family)",
@@ -9059,6 +9590,10 @@
  },
  {
   "id": "57252d60a81b",
+  "keys": [
+   "57252d60a81b",
+   "b998a3ab5746"
+  ],
   "name": "Municipal Building generator replacement",
   "other_names": [
    "Emergency power study for the Municipal Center",
@@ -9120,6 +9655,9 @@
  },
  {
   "id": "27e828616fab",
+  "keys": [
+   "27e828616fab"
+  ],
   "name": "Valley Medical Facilities-AHN-Beaver Hospital",
   "other_names": [
    "Valley Medical Facilities-AHN-Beaver Hospital"
@@ -9173,6 +9711,9 @@
  },
  {
   "id": "b3cfde1b6958",
+  "keys": [
+   "b3cfde1b6958"
+  ],
   "name": "Cronimet Corporation-Barge Designs Solutions",
   "other_names": [
    "Cronimet Corporation-Barge Designs Solutions"
@@ -9226,6 +9767,10 @@
  },
  {
   "id": "0c6f579dfd72",
+  "keys": [
+   "0c6f579dfd72",
+   "7e251188412c"
+  ],
   "name": "GNT Landscaping; Rochester Road",
   "other_names": [
    "GNT Landscaping; Rochester Road #26227"
@@ -9289,7 +9834,15 @@
   ]
  },
  {
-  "id": "c4aa61819f0a",
+  "id": "f845e4f307bf",
+  "keys": [
+   "09e308c81149",
+   "c4aa61819f0a",
+   "caa4f6563699",
+   "d9818c9d42f6",
+   "eaa01f28a082",
+   "f845e4f307bf"
+  ],
   "name": "Silver Creek Phase 1 land development",
   "other_names": [
    "Silver Creek Phase 1 Land Development",
@@ -9404,6 +9957,10 @@
  },
  {
   "id": "ec9a71e57c45",
+  "keys": [
+   "6275be770e43",
+   "ec9a71e57c45"
+  ],
   "name": "Silver Creek Phase 2 land development",
   "other_names": [
    "Silver Creek Phase 2 land development",
@@ -9467,6 +10024,14 @@
  },
  {
   "id": "84526e34ec0f",
+  "keys": [
+   "170e5419ca4a",
+   "2d1496bcb215",
+   "4b0fd52a3d52",
+   "78eb9143b1ee",
+   "84526e34ec0f",
+   "bfafa471604d"
+  ],
   "name": "Sienna B2",
   "other_names": [
    "Sienna B2",
@@ -9570,7 +10135,11 @@
   ]
  },
  {
-  "id": "10a8884596f6",
+  "id": "c5a4d50e76e9",
+  "keys": [
+   "10a8884596f6",
+   "c5a4d50e76e9"
+  ],
   "name": "United Mining Equipment bond release",
   "other_names": [
    "United Mining Equipment bond release"
@@ -9633,6 +10202,12 @@
  },
  {
   "id": "a717a2322d38",
+  "keys": [
+   "3d3619bc8ab0",
+   "408afb9dc41c",
+   "7285105b7f50",
+   "a717a2322d38"
+  ],
   "name": "MAP26-001 / Madison Simpson / 225 Waverly Street",
   "other_names": [
    "MAP26-001 / Madison Simpson / 225 Waverly Street"
@@ -9717,6 +10292,10 @@
  },
  {
   "id": "03c2c5b70928",
+  "keys": [
+   "03c2c5b70928",
+   "79342bec5971"
+  ],
   "name": "3836 Washington Road, LLC Land Development Plan",
   "other_names": [
    "3836 Washington Road, LLC",
@@ -9780,6 +10359,9 @@
  },
  {
   "id": "39fe37d07c74",
+  "keys": [
+   "39fe37d07c74"
+  ],
   "name": "Newcastle Final Plan",
   "other_names": [
    "Newcastle Final Plan"
@@ -9832,6 +10414,9 @@
  },
  {
   "id": "c2b4a0a7d017",
+  "keys": [
+   "c2b4a0a7d017"
+  ],
   "name": "4100 Washington Road - Land Development Plan",
   "other_names": [
    "4100 Washington Road - Land Development Plan"
@@ -9884,6 +10469,9 @@
  },
  {
   "id": "132f614dfe42",
+  "keys": [
+   "132f614dfe42"
+  ],
   "name": "Coughlin's Law South Hills",
   "other_names": [
    "Coughlin's Law South Hills"
@@ -9936,6 +10524,9 @@
  },
  {
   "id": "546e79572803",
+  "keys": [
+   "546e79572803"
+  ],
   "name": "Fairview Park Nature Trail",
   "other_names": [
    "Fairview Park Nature Trail"
@@ -9989,6 +10580,10 @@
  },
  {
   "id": "e5dc148b2472",
+  "keys": [
+   "7d96018c949a",
+   "e5dc148b2472"
+  ],
   "name": "Sturgeon Park Playground (DCED GTRP grant resolution)",
   "other_names": [
    "Sturgeon Park Playground (DCED GTRP grant resolution)",
@@ -10050,6 +10645,10 @@
  },
  {
   "id": "4a75b0f75bad",
+  "keys": [
+   "234d203333e6",
+   "4a75b0f75bad"
+  ],
   "name": "Clearview Mall No 3",
   "other_names": [
    "Clearview Mall No 3 #26215"
@@ -10114,6 +10713,9 @@
  },
  {
   "id": "e230477dca7f",
+  "keys": [
+   "e230477dca7f"
+  ],
   "name": "St. Alphonsus Subdivision",
   "other_names": [
    "St. Alphonsus Subdivision #26081"
@@ -10167,6 +10769,9 @@
  },
  {
   "id": "0a15c76c415e",
+  "keys": [
+   "0a15c76c415e"
+  ],
   "name": "St Ferdinand",
   "other_names": [
    "St Ferdinand #26095"
@@ -10220,6 +10825,9 @@
  },
  {
   "id": "2e05f5a9b415",
+  "keys": [
+   "2e05f5a9b415"
+  ],
   "name": "Tree of Life / Parcel 118 consolidation",
   "other_names": [
    "Tree of Life / Parcel 118 consolidation"
@@ -10273,6 +10881,12 @@
  },
  {
   "id": "ecf59944bbff",
+  "keys": [
+   "39517f809502",
+   "56bc511aeec4",
+   "ecf59944bbff",
+   "fd74d4eb8f35"
+  ],
   "name": "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
   "other_names": [
    "S-09-2025 South Fayette Township School District Preliminary and Final Minor Subdivision/Consolidation",
@@ -10363,6 +10977,9 @@
  },
  {
   "id": "8bf1f7b65c19",
+  "keys": [
+   "8bf1f7b65c19"
+  ],
   "name": "Rezoning of tax parcels 140-007-00-0061 and 140-007-00-00-0026 off Reissing Road (R-1 to C-1)",
   "other_names": [
    "Rezoning of tax parcels 140-007-00-0061 and 140-007-00-00-0026 off Reissing Road (R-1 to C-1)"
@@ -10419,6 +11036,9 @@
  },
  {
   "id": "c04abda37e50",
+  "keys": [
+   "c04abda37e50"
+  ],
   "name": "Requested rezoning along Reissing Rd.",
   "other_names": [
    "Requested rezoning along Reissing Rd."
@@ -10472,6 +11092,9 @@
  },
  {
   "id": "8727081200e8",
+  "keys": [
+   "8727081200e8"
+  ],
   "name": "MarkWest Liberty Bluestone property at corner of SR8 and SR228E",
   "other_names": [
    "MarkWest Liberty Bluestone property at corner of SR8 and SR228E"
@@ -10523,6 +11146,14 @@
  },
  {
   "id": "1c282761cc97",
+  "keys": [
+   "1c282761cc97",
+   "60cf7a9dd258",
+   "6da84a986c8c",
+   "94bf9b559d79",
+   "bd822c766404",
+   "dbb9970ac624"
+  ],
   "name": "VAR26-085 / Jessica Parsons / 229 Cornell Ave",
   "other_names": [
    "VAR26-085 / 229 Cornell Ave",
@@ -10630,6 +11261,10 @@
  },
  {
   "id": "91ff3525dc07",
+  "keys": [
+   "91ff3525dc07",
+   "d9c78cac0345"
+  ],
   "name": "VAR26-059 / Grant Dovey / 464 W Virginia Ave",
   "other_names": [
    "VAR26-059 / Grant Dovey / 464 W Virginia Ave"
@@ -10694,6 +11329,9 @@
  },
  {
   "id": "8d70e20398f2",
+  "keys": [
+   "8d70e20398f2"
+  ],
   "name": "Turkeyfoot Road Development",
   "other_names": [
    "Turkeyfoot Road Development"
@@ -10745,6 +11383,9 @@
  },
  {
   "id": "b44af318063a",
+  "keys": [
+   "b44af318063a"
+  ],
   "name": "Ordinance 2026-04 Zoning Map Amendment (PED Districts and Proposed Sturgeon Rezoning)",
   "other_names": [
    "Ordinance 2026-04 Zoning Map Amendment (PED Districts and Proposed Sturgeon Rezoning)"
@@ -10798,6 +11439,9 @@
  },
  {
   "id": "e60036d63375",
+  "keys": [
+   "e60036d63375"
+  ],
   "name": "Ordinance 2026-04 Sturgeon Rezoning (Exhibit B)",
   "other_names": [
    "Ordinance 2026-04 Sturgeon Rezoning (Exhibit B)"
@@ -10850,7 +11494,12 @@
   ]
  },
  {
-  "id": "7895b3d5d2d8",
+  "id": "e40cba8c402b",
+  "keys": [
+   "328cd2e62fdc",
+   "7895b3d5d2d8",
+   "e40cba8c402b"
+  ],
   "name": "Lammert/Nelson Plan \u2013 Lot Consolidation Preliminary/Final Subdivision",
   "other_names": [
    "Application #2026-21 lot line revision of the Lammert/Nelson Plan",
@@ -10932,6 +11581,10 @@
  },
  {
   "id": "e08628bfb95d",
+  "keys": [
+   "9d04abd2c8df",
+   "e08628bfb95d"
+  ],
   "name": "Conditional Use Permit transfer \u2013 Morgantown Art Bar / 268 High Street",
   "other_names": [
    "Conditional Use Permit for 268 High Street",
@@ -10998,6 +11651,9 @@
  },
  {
   "id": "535a750f3c73",
+  "keys": [
+   "535a750f3c73"
+  ],
   "name": "Mayview Public Works site stormwater basin adjustment",
   "other_names": [
    "Mayview Public Works site stormwater basin adjustment"
@@ -11048,6 +11704,9 @@
  },
  {
   "id": "420d58107bed",
+  "keys": [
+   "420d58107bed"
+  ],
   "name": "Sturgeon and Morgan Parks playground renovations (DCNR Grant)",
   "other_names": [
    "Sturgeon and Morgan Parks playground renovations (DCNR Grant)"
@@ -11099,6 +11758,9 @@
  },
  {
   "id": "cc8d7e058b35",
+  "keys": [
+   "cc8d7e058b35"
+  ],
   "name": "Application Z-03-2026 (Apex Newbury, LLC, 2200 Alpha Drive)",
   "other_names": [
    "Application Z-03-2026 (Apex Newbury, LLC, 2200 Alpha Drive)"
@@ -11152,6 +11814,10 @@
  },
  {
   "id": "289d8573a36a",
+  "keys": [
+   "098e892bad46",
+   "289d8573a36a"
+  ],
   "name": "Spryn",
   "other_names": [
    "Spryn #26199"
@@ -11219,6 +11885,10 @@
  },
  {
   "id": "b59609f68de7",
+  "keys": [
+   "73148a658238",
+   "b59609f68de7"
+  ],
   "name": "Russell Lot Consolidation plan",
   "other_names": [
    "Russell Lot Consolidation plan #26201"
@@ -11284,6 +11954,9 @@
  },
  {
   "id": "7023862accd0",
+  "keys": [
+   "7023862accd0"
+  ],
   "name": "S-05-2026 Woodward Subdivision Plan, Preliminary and Final Minor Subdivision Application",
   "other_names": [
    "S-05-2026 Woodward Subdivision Plan, Preliminary and Final Minor Subdivision Application"
@@ -11343,6 +12016,9 @@
  },
  {
   "id": "382c6f3ee525",
+  "keys": [
+   "382c6f3ee525"
+  ],
   "name": "UPMC facility walkthrough",
   "other_names": [
    "UPMC facility walkthrough"
@@ -11394,6 +12070,10 @@
  },
  {
   "id": "2638d36b6881",
+  "keys": [
+   "2638d36b6881",
+   "b6913a0db729"
+  ],
   "name": "Newbury Market Co-Development Agreement",
   "other_names": [
    "Newbury Market Co-Development Agreement"
@@ -11455,6 +12135,10 @@
  },
  {
   "id": "0bccf00af0cf",
+  "keys": [
+   "0bccf00af0cf",
+   "ba7b586254c9"
+  ],
   "name": "Newbury Development Agreement Sixth Amendment",
   "other_names": [
    "Newbury Development Agreement Sixth Amendment"
@@ -11515,61 +12199,10 @@
   ]
  },
  {
-  "id": "37da97ad3f65",
-  "name": "Trecki Variance",
-  "other_names": [
-   "Trecki Variance"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "103 William St. McDonald, PA  15057",
-  "parcel_ids": [
-   "140-006-00-00-0035-20",
-   "140-006-00-00-0035-26"
-  ],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-07-20",
-  "last_seen": "2026-07-20",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-07-20",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "variance",
-    "action": "hearing scheduled",
-    "next_date": "2026-07-20",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07202026-540",
-    "quote": "Application #2026-0004:  Trecki Variance \n  Location:  103 William St. McDonald, PA  15057 \n  Parcel ID #s:  140-006-00-00-0035-20 & -26 \n  C-1 General Commercial Zoning District \n\u2022 Nature of Request:  6-ft side yard setback variance"
-   }
-  ],
-  "score": 22,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "+8 other",
-   "+6 stage: variance"
-  ]
- },
- {
   "id": "db4fc6d87b04",
+  "keys": [
+   "db4fc6d87b04"
+  ],
   "name": "VAR26-008 / ARJ LLC / 264 Hartman Run Rd",
   "other_names": [
    "VAR26-008 / ARJ LLC / 264 Hartman Run Rd"
@@ -11625,6 +12258,9 @@
  },
  {
   "id": "5595a330b910",
+  "keys": [
+   "5595a330b910"
+  ],
   "name": "VAR26-009 / ARJ LLC / 264 Hartman Run Rd",
   "other_names": [
    "VAR26-009 / ARJ LLC / 264 Hartman Run Rd"
@@ -11680,6 +12316,9 @@
  },
  {
   "id": "ae0176162121",
+  "keys": [
+   "ae0176162121"
+  ],
   "name": "VAR26-010 / ARJ LLC / 264 Hartman Run Rd",
   "other_names": [
    "VAR26-010 / ARJ LLC / 264 Hartman Run Rd"
@@ -11735,6 +12374,9 @@
  },
  {
   "id": "c997b2b4ea61",
+  "keys": [
+   "c997b2b4ea61"
+  ],
   "name": "VAR26-011 / ARJ LLC / 264 Hartman Run Rd",
   "other_names": [
    "VAR26-011 / ARJ LLC / 264 Hartman Run Rd"
@@ -11790,6 +12432,9 @@
  },
  {
   "id": "e0b840b66707",
+  "keys": [
+   "e0b840b66707"
+  ],
   "name": "VAR26-012 / ARJ LLC / 264 Hartman Run Rd",
   "other_names": [
    "VAR26-012 / ARJ LLC / 264 Hartman Run Rd"
@@ -11845,6 +12490,9 @@
  },
  {
   "id": "de2222ebf839",
+  "keys": [
+   "de2222ebf839"
+  ],
   "name": "South Fayette Township School District Campus Parcel Consolidation",
   "other_names": [
    "South Fayette Township School District Campus Parcel Consolidation"
@@ -11899,6 +12547,9 @@
  },
  {
   "id": "a62aadb89595",
+  "keys": [
+   "a62aadb89595"
+  ],
   "name": "PennDot proposed modification of Davis Road/SR228 intersection",
   "other_names": [
    "PennDot proposed modification of Davis Road/SR228 intersection"
@@ -11950,6 +12601,12 @@
  },
  {
   "id": "58f4927f8b6c",
+  "keys": [
+   "58f4927f8b6c",
+   "82bb69bf2c9d",
+   "9c8e100f8373",
+   "9e496dfd0fea"
+  ],
   "name": "VAR26-036 / Dave Vitez / 395 Laurel St",
   "other_names": [
    "VAR26-036 / Dave Vitez / 395 Laurel St",
@@ -12036,6 +12693,11 @@
  },
  {
   "id": "4b14ccb1802d",
+  "keys": [
+   "4b14ccb1802d",
+   "a6ff111c88f1",
+   "b023ceac5604"
+  ],
   "name": "CRP Properties Lot Consolidation",
   "other_names": [
    "CRP Properties Lot Consolidation #26013",
@@ -12113,6 +12775,9 @@
  },
  {
   "id": "2559f7714757",
+  "keys": [
+   "2559f7714757"
+  ],
   "name": "Level Up Pickleball Club",
   "other_names": [
    "Level Up Pickleball Club"
@@ -12165,6 +12830,11 @@
  },
  {
   "id": "6d4c95aea083",
+  "keys": [
+   "05ac11ea3299",
+   "104bca90750e",
+   "6d4c95aea083"
+  ],
   "name": "EE Taylor Site Plan",
   "other_names": [
    "#2025-0017 EE Taylor Site Plan",
@@ -12240,6 +12910,9 @@
  },
  {
   "id": "fc86e551960c",
+  "keys": [
+   "fc86e551960c"
+  ],
   "name": "Quaresima Lot Line Revision Subdivision Plan",
   "other_names": [
    "Quaresima Lot Line Revision Subdivision Plan"
@@ -12295,71 +12968,11 @@
   ]
  },
  {
-  "id": "f06f2e0d1642",
-  "name": "Lambert-Fisher Papp Road Land Development Plan",
-  "other_names": [
-   "Lambert-Fisher Papp Road Land Development Plan",
-   "Lambert-Fisher Papp Road Land Development Plan (Application #2026-0018)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "Cecil Henderson Rd. @ Papp Rd. Canonsburg",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Andrew Good / Lambert-Fisher LTD",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "other",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-09-08",
-  "last_seen": "2026-09-08",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-09-08",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Consider approval; Planning Commission recommended approval contingent upon adding Wall Pack lighting to proposed parking area (Aug 20, 2026)",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09082026-555",
-    "quote": "Consider Application #2026-0018 for the Lambert-Fisher Papp Road Land Development Plan.  Applicant: Andrew Good / Lambert-Fisher LTD, Location: Cecil Henderson Rd. @ Papp Rd. Canonsburg, in the C-1 General Commercial Zoning District."
-   },
-   {
-    "date": "2026-09-08",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved; Planning Commission recommended approval contingent on adding wall pack lighting to proposed parking area",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_09082026-555",
-    "quote": "APPLICATION #2026-0018 FOR THE LAMBERT-FISHER PAPP ROAD LAND DEVELOPMENT PLAN. APPLICANT: ANDREW GOOD/LAMBERT-FISHER LTD, LOCATION: CECIL-HENDERSON ROAD @ PAPP ROAD"
-   }
-  ],
-  "score": 20,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 other building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+5 stage: preliminary",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "14b3b2385211",
+  "keys": [
+   "14b3b2385211",
+   "ae45460aa6e4"
+  ],
   "name": "Application #2026-17 Subdivision of Land Villa Vista Corp",
   "other_names": [
    "Application #2026-17 Subdivision of Land (Villa Vista Corp)",
@@ -12426,6 +13039,44 @@
  },
  {
   "id": "76a16e57166c",
+  "keys": [
+   "0339f0c11dd0",
+   "0a5064ba8013",
+   "0ceda852de40",
+   "1419c2f6530b",
+   "1a99f35c0a13",
+   "1af4b918816f",
+   "1bc956abb25e",
+   "1c818be26746",
+   "1e33c99774cc",
+   "215f2acb12dc",
+   "3e0a53af66a3",
+   "4415b58a7e89",
+   "5a6d1f82025f",
+   "627fa93f4b5d",
+   "67174bfd495c",
+   "683fd27b88f8",
+   "76a16e57166c",
+   "7b56c7e8c896",
+   "82f51ddb9c11",
+   "8535ef68601f",
+   "863a35e7d850",
+   "92332527fe29",
+   "92d1b1413dc3",
+   "9c2c4e2fc2d9",
+   "9fe22a0f5864",
+   "a2105ef0b339",
+   "aa55fcdcb417",
+   "ab33c176b3c9",
+   "ac23b1591aa2",
+   "b96cd3c3a48f",
+   "c4837fbd09f1",
+   "c88bf0ff8d7e",
+   "d2fda419c6a3",
+   "e74b9b5d7a70",
+   "fa0e111b178f",
+   "fefadf9a5e7c"
+  ],
   "name": "Activity Center Rehabilitation Project",
   "other_names": [
    "515 Millers Run Road Project",
@@ -12817,6 +13468,9 @@
  },
  {
   "id": "951fba41fbe3",
+  "keys": [
+   "951fba41fbe3"
+  ],
   "name": "S-07-2026 Kulenich-Kerr Plan, Preliminary And Final Minor Subdivision/Consolidation",
   "other_names": [
    "S-07-2026 Kulenich-Kerr Plan, Preliminary And Final Minor Subdivision/Consolidation"
@@ -12873,6 +13527,10 @@
  },
  {
   "id": "9b37be8dff46",
+  "keys": [
+   "6b48205db815",
+   "9b37be8dff46"
+  ],
   "name": "Apex Newbury South Phase bond reduction",
   "other_names": [
    "Apex Newbury South Phase bond reduction"
@@ -12934,6 +13592,9 @@
  },
  {
   "id": "ef185f1efc2d",
+  "keys": [
+   "ef185f1efc2d"
+  ],
   "name": "HVAC leak-down test at township building",
   "other_names": [
    "HVAC leak-down test at township building"
@@ -12985,6 +13646,9 @@
  },
  {
   "id": "bf8cf9992ced",
+  "keys": [
+   "bf8cf9992ced"
+  ],
   "name": "Trailhead on Mayview Road (DCNR grant)",
   "other_names": [
    "Trailhead on Mayview Road (DCNR grant)"
@@ -13036,6 +13700,9 @@
  },
  {
   "id": "aa99e668fac1",
+  "keys": [
+   "aa99e668fac1"
+  ],
   "name": "Apex Apartment construction project",
   "other_names": [
    "Apex Apartment construction project"
@@ -13088,6 +13755,10 @@
  },
  {
   "id": "f1f22d2bf47c",
+  "keys": [
+   "6394d10e667f",
+   "f1f22d2bf47c"
+  ],
   "name": "CON26-064 / Toni Groves / 645 E Brockway Ave",
   "other_names": [
    "CON26-064 / Toni Groves / 645 E Brockway Ave"
@@ -13153,6 +13824,9 @@
  },
  {
   "id": "55b0a0ecd4d8",
+  "keys": [
+   "55b0a0ecd4d8"
+  ],
   "name": "Public Hearing on I-1 Ordinance Text Change, Section 240-32 (C) (15)",
   "other_names": [
    "Public Hearing on I-1 Ordinance Text Change, Section 240-32 (C) (15)"
@@ -13205,6 +13879,9 @@
  },
  {
   "id": "1c3f53f8abf9",
+  "keys": [
+   "1c3f53f8abf9"
+  ],
   "name": "Grey Hawk PRD Phase 1",
   "other_names": [
    "Grey Hawk PRD Phase 1"
@@ -13256,6 +13933,11 @@
  },
  {
   "id": "e3a968ea42c6",
+  "keys": [
+   "e3a968ea42c6",
+   "f6364bf4f064",
+   "fc33071094ca"
+  ],
   "name": "MAP26-029 / Mark Stephens / 100 Finnell Street",
   "other_names": [
    "MAP26-029 / Mark Stephens / 100 Finnell Street"
@@ -13331,6 +14013,9 @@
  },
  {
   "id": "32ae06cbf692",
+  "keys": [
+   "32ae06cbf692"
+  ],
   "name": "SP-06-2025 Alpine Pointe Lot 4, Preliminary and Final Land Development Application, Parcel 482-G-3, Zoned B-1",
   "other_names": [
    "SP-06-2025 Alpine Pointe Lot 4, Preliminary and Final Land Development Application, Parcel 482-G-3, Zoned B-1"
@@ -13386,6 +14071,10 @@
  },
  {
   "id": "d59a24aa1cf0",
+  "keys": [
+   "71d867ca74fc",
+   "d59a24aa1cf0"
+  ],
   "name": "Prospect Volunteer Fire Company Consolidation",
   "other_names": [
    "Prospect Volunteer Fire Company Consolidation # 26026"
@@ -13451,6 +14140,10 @@
  },
  {
   "id": "dd037c1a34ec",
+  "keys": [
+   "0c1721f0081b",
+   "dd037c1a34ec"
+  ],
   "name": "Pine Valley Plan of Lots",
   "other_names": [
    "Pine Valley Plan of Lots #26003"
@@ -13518,6 +14211,9 @@
  },
  {
   "id": "df3aac0575c8",
+  "keys": [
+   "df3aac0575c8"
+  ],
   "name": "Simms Variance (Application #2026-0009)",
   "other_names": [
    "Simms Variance (Application #2026-0009)"
@@ -13573,6 +14269,9 @@
  },
  {
   "id": "b6b741975c5b",
+  "keys": [
+   "b6b741975c5b"
+  ],
   "name": "Allen Headley Jr. Estate",
   "other_names": [
    "Allen Headley Jr. Estate"
@@ -13628,6 +14327,10 @@
  },
  {
   "id": "1620a013619e",
+  "keys": [
+   "0ad9108c12e2",
+   "1620a013619e"
+  ],
   "name": "VAR26-072 / City Neon USA / 150 Clay St",
   "other_names": [
    "VAR26-072 / City Neon USA / 150 Clay St"
@@ -13692,7 +14395,12 @@
   ]
  },
  {
-  "id": "f469d923accd",
+  "id": "467ebe7fd661",
+  "keys": [
+   "2b62b660aafa",
+   "467ebe7fd661",
+   "f469d923accd"
+  ],
   "name": "SUB26-017 / John Jamison / 710 Park Side Lane",
   "other_names": [
    "SUB26-017 / John Jamison / 710 Park Side Lane"
@@ -13775,6 +14483,11 @@
  },
  {
   "id": "f59c9ca01fe9",
+  "keys": [
+   "6ca1bb96431e",
+   "96cd7172f948",
+   "f59c9ca01fe9"
+  ],
   "name": "SUB26-007 / Glenmark Real Estate, LLC. / 101 & 201 Fieldview Ave.",
   "other_names": [
    "SUB26-007 / Glenmark Real Estate, LLC. / 101 & 201 Fieldview Ave."
@@ -13850,6 +14563,10 @@
  },
  {
   "id": "1157c146bb18",
+  "keys": [
+   "1157c146bb18",
+   "a02fe3d905d8"
+  ],
   "name": "Hastings Development master plan revision",
   "other_names": [
    "Hastings Development master plan revision",
@@ -13912,6 +14629,9 @@
  },
  {
   "id": "59dc2f46da8f",
+  "keys": [
+   "59dc2f46da8f"
+  ],
   "name": "Buckner Variance",
   "other_names": [
    "Buckner Variance"
@@ -13965,6 +14685,9 @@
  },
  {
   "id": "a5e482ec3558",
+  "keys": [
+   "a5e482ec3558"
+  ],
   "name": "Sienna Village II bond release",
   "other_names": [
    "Sienna Village II bond release"
@@ -14018,6 +14741,9 @@
  },
  {
   "id": "942b64cbf823",
+  "keys": [
+   "942b64cbf823"
+  ],
   "name": "Highpointe at Middlesex Crossing bond release",
   "other_names": [
    "Highpointe at Middlesex Crossing bond release"
@@ -14071,6 +14797,9 @@
  },
  {
   "id": "92114371dc05",
+  "keys": [
+   "92114371dc05"
+  ],
   "name": "New development on Leslie (blasting ordinance question)",
   "other_names": [
    "New development on Leslie (blasting ordinance question)"
@@ -14121,6 +14850,13 @@
  },
  {
   "id": "aff1072392e8",
+  "keys": [
+   "aff1072392e8",
+   "bec5f342cf53",
+   "cb7ad3a7df21",
+   "d02d8b487d25",
+   "e42d96e31dbb"
+  ],
   "name": "VAR26-030 / City Neon USA / 2188 University Ave",
   "other_names": [
    "VAR26-030 / City Neon USA / 2188 University Ave"
@@ -14215,6 +14951,12 @@
  },
  {
   "id": "7ff77e3880a2",
+  "keys": [
+   "66cda2149630",
+   "7ff77e3880a2",
+   "8cd750ae4405",
+   "ae0143319374"
+  ],
   "name": "VAR25-122 / Matt Lacy / 670 Southview St",
   "other_names": [
    "VAR25-122 / Matt Lacy / 670 Southview St",
@@ -14299,6 +15041,9 @@
  },
  {
   "id": "506cc3deec26",
+  "keys": [
+   "506cc3deec26"
+  ],
   "name": "Apex Newbury walkthrough (fire safety)",
   "other_names": [
    "Apex Newbury walkthrough (fire safety)"
@@ -14349,6 +15094,9 @@
  },
  {
   "id": "fbe8eaa6ac0c",
+  "keys": [
+   "fbe8eaa6ac0c"
+  ],
   "name": "Zoning ordinance amendment (parcel rezonings)",
   "other_names": [
    "Zoning ordinance amendment (parcel rezonings)"
@@ -14401,6 +15149,9 @@
  },
  {
   "id": "1506a4dff357",
+  "keys": [
+   "1506a4dff357"
+  ],
   "name": "Ordinance 2026-04 rezoning (Sturgeon parcels, Southern Beltway PED rezone, R-1 amendments)",
   "other_names": [
    "Ordinance 2026-04 rezoning (Sturgeon parcels, Southern Beltway PED rezone, R-1 amendments)"
@@ -14453,6 +15204,9 @@
  },
  {
   "id": "fc2dc7b7226c",
+  "keys": [
+   "fc2dc7b7226c"
+  ],
   "name": "Application Z-01-2026 (39 Oakmont Court one-story addition)",
   "other_names": [
    "Application Z-01-2026 (39 Oakmont Court one-story addition)"
@@ -14506,6 +15260,9 @@
  },
  {
   "id": "de8983af4e67",
+  "keys": [
+   "de8983af4e67"
+  ],
   "name": "Wykes Street Consolidation",
   "other_names": [
    "Wykes Street Consolidation"
@@ -14558,6 +15315,9 @@
  },
  {
   "id": "ac4c3763ae68",
+  "keys": [
+   "ac4c3763ae68"
+  ],
   "name": "Tikkun Properties Plan",
   "other_names": [
    "Tikkun Properties Plan"
@@ -14610,6 +15370,10 @@
  },
  {
   "id": "50d510b7e229",
+  "keys": [
+   "50d510b7e229",
+   "bb932b6d7c17"
+  ],
   "name": "CERTA Plan of Lots",
   "other_names": [
    "CERTA Plan of Lots #26200"
@@ -14674,6 +15438,10 @@
  },
  {
   "id": "d160b03fef37",
+  "keys": [
+   "bdef4ad77d9f",
+   "d160b03fef37"
+  ],
   "name": "Austin Plan No 3",
   "other_names": [
    "Austin Plan No 3 #26192"
@@ -14740,6 +15508,11 @@
  },
  {
   "id": "77f6c620edd8",
+  "keys": [
+   "69ee2c5c2e27",
+   "77f6c620edd8",
+   "f5cbcf0114f3"
+  ],
   "name": "MABT STP Expansion",
   "other_names": [
    "MABT STP Expansion #26109"
@@ -14813,6 +15586,11 @@
  },
  {
   "id": "2df51b350811",
+  "keys": [
+   "2df51b350811",
+   "740083fa8cf0",
+   "85679faa6a43"
+  ],
   "name": "PA American Water SW",
   "other_names": [
    "PA American Water SW #26105"
@@ -14886,6 +15664,9 @@
  },
  {
   "id": "b85d06ec7384",
+  "keys": [
+   "b85d06ec7384"
+  ],
   "name": "Data center ordinance revisions (Ordinance \u00a7 175-141 and Chapter 89)",
   "other_names": [
    "Data center ordinance revisions (Ordinance \u00a7 175-141 and Chapter 89)"
@@ -14937,6 +15718,31 @@
  },
  {
   "id": "e98b87cc1bb6",
+  "keys": [
+   "02457c5741b6",
+   "057542dd8da4",
+   "0865574a3f0b",
+   "2c1520ccb1e3",
+   "2e5f4a14cb73",
+   "41b48eafd9da",
+   "4ab7e406b257",
+   "4bcff5367525",
+   "53e486e36687",
+   "5412869445f9",
+   "64d0b7294df0",
+   "6f5840f73de9",
+   "871c1363ae99",
+   "8897b8127c01",
+   "91a3db934db6",
+   "942489ba75d6",
+   "aebe501f8ec0",
+   "b77f3b390c4e",
+   "c6fb8eb5182e",
+   "e98b87cc1bb6",
+   "ef89e99a2b90",
+   "f5484b446e48",
+   "fa02096ce142"
+  ],
   "name": "Fairview Park Multipurpose Fields",
   "other_names": [
    "Fairview Park Ballfields Project",
@@ -15218,6 +16024,10 @@
  },
  {
   "id": "c9fa95a6c6a8",
+  "keys": [
+   "8b6c23260ec7",
+   "c9fa95a6c6a8"
+  ],
   "name": "Fairview Park Stormwater Management System",
   "other_names": [
    "Fairview Park Stormwater Management System",
@@ -15282,6 +16092,9 @@
  },
  {
   "id": "1766dc755e29",
+  "keys": [
+   "1766dc755e29"
+  ],
   "name": "BE&R Construction building envelope work",
   "other_names": [
    "BE&R Construction building envelope work"
@@ -15332,7 +16145,18 @@
   ]
  },
  {
-  "id": "dc34956761a5",
+  "id": "530daefa1091",
+  "keys": [
+   "0e50d93507f4",
+   "530daefa1091",
+   "5986fd564b13",
+   "59f57f4f7bbb",
+   "6a16ce6d1da0",
+   "74f6d2f62dbd",
+   "a224473477ce",
+   "b28625a784db",
+   "dc34956761a5"
+  ],
   "name": "Duke Lane Neiswonger Construction",
   "other_names": [
    "Duke Lane Neiswonger Construction #26075"
@@ -15468,6 +16292,14 @@
  },
  {
   "id": "527ae298e815",
+  "keys": [
+   "359f316a2c3c",
+   "527ae298e815",
+   "8eff66ec1576",
+   "d9920f4a0bb8",
+   "da422c86a1d2",
+   "ee9e53a505c7"
+  ],
   "name": "Henderson Crossing",
   "other_names": [
    "Henderson Crossing #26097",
@@ -15564,6 +16396,9 @@
  },
  {
   "id": "4ea3742252b2",
+  "keys": [
+   "4ea3742252b2"
+  ],
   "name": "Liberty Grove Subdivision and Land Development Plan",
   "other_names": [
    "Liberty Grove Subdivision and Land Development Plan"
@@ -15616,6 +16451,10 @@
  },
  {
   "id": "255506f6bcfc",
+  "keys": [
+   "255506f6bcfc",
+   "a716dccce3e6"
+  ],
   "name": "Markwest Liberty Midstream and Resource LLC/MPLX for Sheldon Rd.",
   "other_names": [
    "Markwest Liberty Midstream and Resource LLC/MPLX Sheldon Rd.",
@@ -15679,7 +16518,11 @@
   ]
  },
  {
-  "id": "bb78036f2965",
+  "id": "1786865497ee",
+  "keys": [
+   "1786865497ee",
+   "bb78036f2965"
+  ],
   "name": "Blighted property removal at SR8/228 East (Act 152 funding request)",
   "other_names": [
    "Act 152 blighted property removal at SR8/228 East",
@@ -15741,6 +16584,9 @@
  },
  {
   "id": "8735d4fd51a0",
+  "keys": [
+   "8735d4fd51a0"
+  ],
   "name": "Alpine Point Lot 4 Preliminary and Final Land Development (SP-06-2025)",
   "other_names": [
    "Alpine Point Lot 4 Preliminary and Final Land Development (SP-06-2025)"
@@ -15795,6 +16641,9 @@
  },
  {
   "id": "b75b42aa0dde",
+  "keys": [
+   "b75b42aa0dde"
+  ],
   "name": "South Fayette Township School District New Primary School \u2013 Sewage Planning Module",
   "other_names": [
    "South Fayette Township School District New Primary School \u2013 Sewage Planning Module"
@@ -15849,6 +16698,10 @@
  },
  {
   "id": "37588b79c291",
+  "keys": [
+   "37588b79c291",
+   "7c59b3d1c723"
+  ],
   "name": "Woodland Trace Lots 12 & 13",
   "other_names": [
    "Woodland Trace Lots 12 & 13 #26243"
@@ -15913,6 +16766,10 @@
  },
  {
   "id": "bedf8eec2901",
+  "keys": [
+   "4f0355df37a2",
+   "bedf8eec2901"
+  ],
   "name": "Gary Schneider Consolidation Plan",
   "other_names": [
    "Gary Schneider Consolidation Plan #26236"
@@ -15977,6 +16834,10 @@
  },
  {
   "id": "b88ec8370dff",
+  "keys": [
+   "4bb8efb19e22",
+   "b88ec8370dff"
+  ],
   "name": "Subdivision Plan for Lands of Baglier, Nasiadka & Mitchell",
   "other_names": [
    "Subdivision Plan for Lands of Baglier, Nasiadka & Mitchell #26241"
@@ -16041,6 +16902,10 @@
  },
  {
   "id": "7fd61991ffbd",
+  "keys": [
+   "660542876f7e",
+   "7fd61991ffbd"
+  ],
   "name": "Grabe / Maalouf",
   "other_names": [
    "Grabe / Maalouf #26232"
@@ -16105,6 +16970,10 @@
  },
  {
   "id": "22f2e069ab2e",
+  "keys": [
+   "22f2e069ab2e",
+   "e3270f850763"
+  ],
   "name": "Berry LLR",
   "other_names": [
    "Berry LLR #26242"
@@ -16169,6 +17038,10 @@
  },
  {
   "id": "648315797924",
+  "keys": [
+   "648315797924",
+   "be7959068db6"
+  ],
   "name": "Geibel Plan No 2",
   "other_names": [
    "Geibel Plan No 2 #26246"
@@ -16232,7 +17105,13 @@
   ]
  },
  {
-  "id": "c7fd704d236d",
+  "id": "4b6f74714e8a",
+  "keys": [
+   "218c3b9e5f69",
+   "4b6f74714e8a",
+   "c7fd704d236d",
+   "f13d5a8864c5"
+  ],
   "name": "Black, Yeager & Weigle Lot Line Revision No.2",
   "other_names": [
    "Black, Yeager & Weigle Lot Line Revision No.2",
@@ -16324,6 +17203,9 @@
  },
  {
   "id": "43518c024a35",
+  "keys": [
+   "43518c024a35"
+  ],
   "name": "Wyatt Policz Lot Split",
   "other_names": [
    "Wyatt Policz Lot Split"
@@ -16377,7 +17259,12 @@
   ]
  },
  {
-  "id": "bac69f9eb428",
+  "id": "cf7e1465505f",
+  "keys": [
+   "5c49a93e455d",
+   "bac69f9eb428",
+   "cf7e1465505f"
+  ],
   "name": "Brash Plan \u2013 Consolidation for Robert Brash Preliminary/Final Subdivision",
   "other_names": [
    "Brash Plan \u2013 Consolidation for Robert Brash Preliminary/Final Subdivision",
@@ -16455,6 +17342,9 @@
  },
  {
   "id": "40009d6fea47",
+  "keys": [
+   "40009d6fea47"
+  ],
   "name": "GSS Inc. FELHC-HOYTDALE Section 106 Process",
   "other_names": [
    "GSS Inc. FELHC-HOYTDALE Section 106 Process"
@@ -16507,6 +17397,9 @@
  },
  {
   "id": "c506fae37270",
+  "keys": [
+   "c506fae37270"
+  ],
   "name": "Brookvue 1A and 2A",
   "other_names": [
    "Brookvue 1A and 2A #26257"
@@ -16561,6 +17454,9 @@
  },
  {
   "id": "63e2d3c04247",
+  "keys": [
+   "63e2d3c04247"
+  ],
   "name": "Amherst Amendment No 19 Lot 207",
   "other_names": [
    "Amherst Amendment No 19 Lot 207 #26259"
@@ -16615,6 +17511,9 @@
  },
  {
   "id": "2a8bbea36c39",
+  "keys": [
+   "2a8bbea36c39"
+  ],
   "name": "C. Brown Plan",
   "other_names": [
    "C. Brown Plan #26256"
@@ -16669,6 +17568,9 @@
  },
  {
   "id": "be762274d67f",
+  "keys": [
+   "be762274d67f"
+  ],
   "name": "N. Drushel Plan",
   "other_names": [
    "N. Drushel Plan #26255"
@@ -16723,6 +17625,9 @@
  },
  {
   "id": "9a7cf669c4ea",
+  "keys": [
+   "9a7cf669c4ea"
+  ],
   "name": "Sager Plan of Lots",
   "other_names": [
    "Sager Plan of Lots #26261"
@@ -16777,6 +17682,9 @@
  },
  {
   "id": "302e73d2c736",
+  "keys": [
+   "302e73d2c736"
+  ],
   "name": "Woodland Reserve",
   "other_names": [
    "Woodland Reserve #26262"
@@ -16830,7 +17738,12 @@
   ]
  },
  {
-  "id": "acad927161bb",
+  "id": "f0efe3e4e025",
+  "keys": [
+   "acad927161bb",
+   "f0efe3e4e025",
+   "f415e8713d26"
+  ],
   "name": "Ordinance 2026-04 amending Chapter 240 Zoning and Official Zoning Map",
   "other_names": [
    "Ordinance 2026-04 Amending Chapter 240 Zoning and Official Zoning Map",
@@ -16905,6 +17818,10 @@
  },
  {
   "id": "ce08906954c1",
+  "keys": [
+   "0217fc89d6ed",
+   "ce08906954c1"
+  ],
   "name": "Alleghney Mineral Corp & Slippery Rock Municipal Authority",
   "other_names": [
    "Alleghney Mineral Corp & Slippery Rock Municipal Authority #26237"
@@ -16970,7 +17887,16 @@
   ]
  },
  {
-  "id": "ac7926d785d2",
+  "id": "d451e21990d8",
+  "keys": [
+   "12c48d52c8bb",
+   "20ae8262465c",
+   "66e39d967098",
+   "ac7926d785d2",
+   "c35d93995e2d",
+   "d451e21990d8",
+   "f9af859b8410"
+  ],
   "name": "Trust Musko",
   "other_names": [
    "Trust Musko #26051"
@@ -17085,6 +18011,9 @@
  },
  {
   "id": "fec63121b3e9",
+  "keys": [
+   "fec63121b3e9"
+  ],
   "name": "Schwab & McClain",
   "other_names": [
    "Schwab & McClain #26152"
@@ -17139,6 +18068,9 @@
  },
  {
   "id": "7cd079dbc220",
+  "keys": [
+   "7cd079dbc220"
+  ],
   "name": "Z Drennen Plan",
   "other_names": [
    "Z Drennen Plan #26155"
@@ -17193,6 +18125,9 @@
  },
  {
   "id": "30a6b7f6dd26",
+  "keys": [
+   "30a6b7f6dd26"
+  ],
   "name": "Brash Plan",
   "other_names": [
    "Brash Plan # 26147"
@@ -17247,6 +18182,9 @@
  },
  {
   "id": "e1b524088f8a",
+  "keys": [
+   "e1b524088f8a"
+  ],
   "name": "Flinn LLR",
   "other_names": [
    "Flinn LLR # 26158"
@@ -17300,7 +18238,11 @@
   ]
  },
  {
-  "id": "d1b3134b612f",
+  "id": "f2582ac1b1c0",
+  "keys": [
+   "d1b3134b612f",
+   "f2582ac1b1c0"
+  ],
   "name": "Autumn Woods Rev. Plan of Subdivision Plan 2, Rev 2",
   "other_names": [
    "Autumn Woods # 26144",
@@ -17367,6 +18309,9 @@
  },
  {
   "id": "e9665fe1b811",
+  "keys": [
+   "e9665fe1b811"
+  ],
   "name": "Hewett Plan",
   "other_names": [
    "Hewett Plan # 26143"
@@ -17421,6 +18366,9 @@
  },
  {
   "id": "845855d8fa4b",
+  "keys": [
+   "845855d8fa4b"
+  ],
   "name": "Caveglia Trust Plan",
   "other_names": [
    "Caveglia Trust Plan # 26138"
@@ -17475,6 +18423,11 @@
  },
  {
   "id": "97e6e570b24f",
+  "keys": [
+   "177d4a7253bf",
+   "97e6e570b24f",
+   "d13a4417a84b"
+  ],
   "name": "Boden Lot Consolidation",
   "other_names": [
    "Boden Lot Consolidation #26096"
@@ -17549,6 +18502,11 @@
  },
  {
   "id": "e7eba3a659f5",
+  "keys": [
+   "807b716e2e06",
+   "8881a08d24e2",
+   "e7eba3a659f5"
+  ],
   "name": "Log Cabin Inn Subdivision",
   "other_names": [
    "Log Cabin Inn Subdivision #26120"
@@ -17623,6 +18581,11 @@
  },
  {
   "id": "2ea0f79c2256",
+  "keys": [
+   "2ea0f79c2256",
+   "35acedb8f87b",
+   "9f15a35deaf9"
+  ],
   "name": "Werle",
   "other_names": [
    "Werle #26125"
@@ -17697,6 +18660,11 @@
  },
  {
   "id": "aca3c56cf8ec",
+  "keys": [
+   "05723e1029d7",
+   "1b7525414b7c",
+   "aca3c56cf8ec"
+  ],
   "name": "Elliott Plan",
   "other_names": [
    "Elliott Plan #26119"
@@ -17771,6 +18739,10 @@
  },
  {
   "id": "731c42e29055",
+  "keys": [
+   "731c42e29055",
+   "978a2798da1b"
+  ],
   "name": "Jackson Point Ph 3",
   "other_names": [
    "Jackson Point Ph 3 # 26034"
@@ -17837,6 +18809,9 @@
  },
  {
   "id": "5414ffcbac6c",
+  "keys": [
+   "5414ffcbac6c"
+  ],
   "name": "Iron Ridge Residential Development \u2013 Phase 1",
   "other_names": [
    "Iron Ridge Residential Development \u2013 Phase 1"
@@ -17888,7 +18863,13 @@
   ]
  },
  {
-  "id": "4c0f3302724c",
+  "id": "8f25d247785d",
+  "keys": [
+   "1cde7352f54e",
+   "4c0f3302724c",
+   "682916c998b1",
+   "8f25d247785d"
+  ],
   "name": "Township Building Generations Room Floor Replacement Project",
   "other_names": [
    "Generations Room Floor Replacement (Generation's Room Renovations)",
@@ -17974,11 +18955,20 @@
   ]
  },
  {
-  "id": "ebd482f03402",
+  "id": "c8de546a99c7",
+  "keys": [
+   "4b619e6849fb",
+   "c8de546a99c7",
+   "da4549edc324",
+   "ebd482f03402",
+   "f06f2e0d1642"
+  ],
   "name": "Lambert Fisher Papp Rd. Land Development",
   "other_names": [
    "Lambert Fisher Papp Rd. Land Development",
-   "Lambert Fisher Papp Rd. Site Plan"
+   "Lambert Fisher Papp Rd. Site Plan",
+   "Lambert-Fisher Papp Road Land Development Plan",
+   "Lambert-Fisher Papp Road Land Development Plan (Application #2026-0018)"
   ],
   "county": "Washington",
   "state": "PA",
@@ -18006,7 +18996,7 @@
   "sources": [
    "Cecil Township"
   ],
-  "mention_count": 3,
+  "mention_count": 5,
   "timeline": [
    {
     "date": "2026-07-16",
@@ -18027,6 +19017,26 @@
     "next_date": null,
     "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08202026-551",
     "quote": "Application #2026-0018 Lambert Fisher Papp Rd. Land Development"
+   },
+   {
+    "date": "2026-09-08",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Consider approval; Planning Commission recommended approval contingent upon adding Wall Pack lighting to proposed parking area (Aug 20, 2026)",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_09082026-555",
+    "quote": "Consider Application #2026-0018 for the Lambert-Fisher Papp Road Land Development Plan.  Applicant: Andrew Good / Lambert-Fisher LTD, Location: Cecil Henderson Rd. @ Papp Rd. Canonsburg, in the C-1 General Commercial Zoning District."
+   },
+   {
+    "date": "2026-09-08",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved; Planning Commission recommended approval contingent on adding wall pack lighting to proposed parking area",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_09082026-555",
+    "quote": "APPLICATION #2026-0018 FOR THE LAMBERT-FISHER PAPP ROAD LAND DEVELOPMENT PLAN. APPLICANT: ANDREW GOOD/LAMBERT-FISHER LTD, LOCATION: CECIL-HENDERSON ROAD @ PAPP ROAD"
    },
    {
     "date": "2026-09-17",
@@ -18051,6 +19061,10 @@
  },
  {
   "id": "852a586e2b46",
+  "keys": [
+   "852a586e2b46",
+   "bdd3d5e95ca5"
+  ],
   "name": "Former Behling Property land development (Mayview Road)",
   "other_names": [
    "Former Behling Property land development (Mayview Road)",
@@ -18114,6 +19128,10 @@
  },
  {
   "id": "3f27ede6e975",
+  "keys": [
+   "3f27ede6e975",
+   "420e112aa33c"
+  ],
   "name": "Silver Creek Model Homes holding tank agreement (Lots 101 and 133)",
   "other_names": [
    "Silver Creek Model Homes Lots 101 and 133 \u2013 holding tank agreement",
@@ -18176,6 +19194,9 @@
  },
  {
   "id": "d18d97b1d1bc",
+  "keys": [
+   "d18d97b1d1bc"
+  ],
   "name": "Former public works site fuel tank removal",
   "other_names": [
    "Former public works site fuel tank removal"
@@ -18227,6 +19248,9 @@
  },
  {
   "id": "3e92a688f1bf",
+  "keys": [
+   "3e92a688f1bf"
+  ],
   "name": "Former Public Works Site \u2013 removal of telephone pole and equipment",
   "other_names": [
    "Former Public Works Site \u2013 removal of telephone pole and equipment"
@@ -18278,6 +19302,9 @@
  },
  {
   "id": "a1327a2d9766",
+  "keys": [
+   "a1327a2d9766"
+  ],
   "name": "Former Public Works Site \u2013 above ground fuel tank evacuation",
   "other_names": [
    "Former Public Works Site \u2013 above ground fuel tank evacuation"
@@ -18329,6 +19356,9 @@
  },
  {
   "id": "a418d51a0e9c",
+  "keys": [
+   "a418d51a0e9c"
+  ],
   "name": "SUB26-025 / Paul Khoury / 400 Ensign Avenue",
   "other_names": [
    "SUB26-025 / Paul Khoury / 400 Ensign Avenue"
@@ -18383,6 +19413,10 @@
  },
  {
   "id": "2ca08b4922fc",
+  "keys": [
+   "2ca08b4922fc",
+   "95223677a44b"
+  ],
   "name": "Panhandle Trail Paving Project - Phase 2 (DCED Multimodal grant resolution)",
   "other_names": [
    "Panhandle Trail Paving Project - Phase 2",
@@ -18445,6 +19479,9 @@
  },
  {
   "id": "5f867f8767d3",
+  "keys": [
+   "5f867f8767d3"
+  ],
   "name": "Fairview Park dumpster pad",
   "other_names": [
    "Fairview Park dumpster pad"
@@ -18496,6 +19533,9 @@
  },
  {
   "id": "6ce3b3dca815",
+  "keys": [
+   "6ce3b3dca815"
+  ],
   "name": "Ballfields electricity",
   "other_names": [
    "Ballfields electricity"
@@ -18546,7 +19586,12 @@
   ]
  },
  {
-  "id": "bdc47fbf9590",
+  "id": "8c5ab0080669",
+  "keys": [
+   "8c5ab0080669",
+   "a71e5694e805",
+   "bdc47fbf9590"
+  ],
   "name": "Smith Henney Lot Line Adjustment Plan (S-02-2026)",
   "other_names": [
    "S-02-2026 Smith Henney Lot Line Adjustment Plan",
@@ -18624,6 +19669,9 @@
  },
  {
   "id": "d2cab6b9de69",
+  "keys": [
+   "d2cab6b9de69"
+  ],
   "name": "Cemetery Hill stormwater work / paving project",
   "other_names": [
    "Cemetery Hill stormwater work / paving project"
@@ -18674,7 +19722,12 @@
   ]
  },
  {
-  "id": "7a8aa362eaa4",
+  "id": "931bff4a8e20",
+  "keys": [
+   "7a8aa362eaa4",
+   "931bff4a8e20",
+   "b798418510bd"
+  ],
   "name": "Kosky Plan of Lots Second Revision (S-01-2026)",
   "other_names": [
    "Kosky Plan of Lots Second Revision (S-01-2026)",
@@ -18752,6 +19805,9 @@
  },
  {
   "id": "b7b0d44a0a80",
+  "keys": [
+   "b7b0d44a0a80"
+  ],
   "name": "Fairview Park Multipurpose Athletic Field Artificial Turf",
   "other_names": [
    "Fairview Park Multipurpose Athletic Field Artificial Turf"
@@ -18806,6 +19862,9 @@
  },
  {
   "id": "55f1722c9a78",
+  "keys": [
+   "55f1722c9a78"
+  ],
   "name": "Sewage Planning Module for the South Fayette Township School District's New Primary School (Resolution 2026-1)",
   "other_names": [
    "Sewage Planning Module for the South Fayette Township School District's New Primary School (Resolution 2026-1)"
@@ -18860,6 +19919,9 @@
  },
  {
   "id": "a40370c0f219",
+  "keys": [
+   "a40370c0f219"
+  ],
   "name": "Roots Natural Kitchen opening in Newbury Market Shops",
   "other_names": [
    "Roots Natural Kitchen opening in Newbury Market Shops"
@@ -18912,6 +19974,9 @@
  },
  {
   "id": "2a4c108a7943",
+  "keys": [
+   "2a4c108a7943"
+  ],
   "name": "Henrique Variance",
   "other_names": [
    "Henrique Variance"
@@ -18967,6 +20032,9 @@
  },
  {
   "id": "a13b33db9ce1",
+  "keys": [
+   "a13b33db9ce1"
+  ],
   "name": "Knisely Variance (Application #2026-0008)",
   "other_names": [
    "Knisely Variance (Application #2026-0008)"
@@ -19021,6 +20089,9 @@
  },
  {
   "id": "b43e0e84353d",
+  "keys": [
+   "b43e0e84353d"
+  ],
   "name": "Potential Land Development \u2013 WBG Boro",
   "other_names": [
    "Potential Land Development \u2013 WBG Boro"
@@ -19073,6 +20144,10 @@
  },
  {
   "id": "707feb3890d0",
+  "keys": [
+   "7056c48f14fe",
+   "707feb3890d0"
+  ],
   "name": "Potential Land Development \u2013 Cumberland Township",
   "other_names": [
    "Potential Land Development Expansion\u2013 Cumberland Township",
@@ -19126,6 +20201,9 @@
  },
  {
   "id": "34677d3a4819",
+  "keys": [
+   "34677d3a4819"
+  ],
   "name": "Potential Land Development \u2013 Monongahela Township",
   "other_names": [
    "Potential Land Development \u2013 Monongahela Township"
@@ -19177,61 +20255,10 @@
   ]
  },
  {
-  "id": "261ca7388c74",
-  "name": "Stephanie and James Procter Variance Request (Application #2026-15)",
-  "other_names": [
-   "Stephanie and James Procter Variance Request (Application #2026-15)"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Middlesex Township",
-  "address": null,
-  "parcel_ids": [
-   "230-2F57-25AA-0000"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Stephanie and James Procter",
-  "owner": "Stephanie and James Procter",
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "single_family",
-  "size_text": "0.41-acre lot",
-  "building_sqft": null,
-  "acres": 0.41,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-09-02",
-  "last_seen": "2026-09-02",
-  "next_date": null,
-  "sources": [
-   "Middlesex Township (Butler County)"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-09-02",
-    "source": "Middlesex Township (Butler County)",
-    "doc_type": "agenda",
-    "stage": "variance",
-    "action": "variance request listed on agenda",
-    "next_date": null,
-    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_09022026-499",
-    "quote": "Application #2026-15- Stephanie and James Procter Variance Request. A dimensional variance request for minimum side yard setbacks of 25.00 ft per the Township Ordinance, requesting 14.96 ft for a new SFD."
-   }
-  ],
-  "score": 9,
-  "fit": "Long shot",
-  "reasons": [
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+8 other",
-   "+6 stage: variance",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "a658ae3e4c0d",
+  "keys": [
+   "a658ae3e4c0d"
+  ],
   "name": "Case No. 2026-01 Short Term Rental Special Exemption at 450 Overbrook Road",
   "other_names": [
    "Case No. 2026-01 Short Term Rental Special Exemption at 450 Overbrook Road"
@@ -19286,6 +20313,9 @@
  },
  {
   "id": "f2e6ea4925d4",
+  "keys": [
+   "f2e6ea4925d4"
+  ],
   "name": "Application Z-07-2026 - 1224 Parkside Drive short term rental variance",
   "other_names": [
    "Application Z-07-2026 - 1224 Parkside Drive short term rental variance"
@@ -19340,6 +20370,9 @@
  },
  {
   "id": "0dcafc38de6c",
+  "keys": [
+   "0dcafc38de6c"
+  ],
   "name": "Application Z-04-2026 (Mearl Kamyk, 1017 Nicole Drive)",
   "other_names": [
    "Application Z-04-2026 (Mearl Kamyk, 1017 Nicole Drive)"
@@ -19394,6 +20427,9 @@
  },
  {
   "id": "6e25944bb260",
+  "keys": [
+   "6e25944bb260"
+  ],
   "name": "Application Z-02-2026 (Allyson Greenawald, 1292 Oakridge Road)",
   "other_names": [
    "Application Z-02-2026 (Allyson Greenawald, 1292 Oakridge Road)"
@@ -19448,6 +20484,9 @@
  },
  {
   "id": "364a132e8848",
+  "keys": [
+   "364a132e8848"
+  ],
   "name": "2026 Road Maintenance Projects (Contracts A, B, and C)",
   "other_names": [
    "2026 Road Maintenance Projects (Contracts A, B, and C)"
@@ -19499,6 +20538,9 @@
  },
  {
   "id": "ff5634eaa522",
+  "keys": [
+   "ff5634eaa522"
+  ],
   "name": "Sienna Village B2",
   "other_names": [
    "Sienna Village B2"
@@ -19551,6 +20593,9 @@
  },
  {
   "id": "8a8e3e375cad",
+  "keys": [
+   "8a8e3e375cad"
+  ],
   "name": "MAP26-029 / Mark Stephens / 100 Finnell Street",
   "other_names": [
    "MAP26-029 / Mark Stephens / 100 Finnell Street"
@@ -19604,6 +20649,9 @@
  },
  {
   "id": "226aa4b51dbb",
+  "keys": [
+   "226aa4b51dbb"
+  ],
   "name": "SUB26-007 / Glenmark Real Estate, LLC. / 101 and 201 Fieldview Avenue",
   "other_names": [
    "SUB26-007 / Glenmark Real Estate, LLC. / 101 and 201 Fieldview Avenue"
@@ -19656,7 +20704,12 @@
   ]
  },
  {
-  "id": "eaebe203bcb0",
+  "id": "9de84bac9125",
+  "keys": [
+   "03a3c6758956",
+   "9de84bac9125",
+   "eaebe203bcb0"
+  ],
   "name": "Route 50 / Hickory Grade Road / Old Pond Road Improvement Project",
   "other_names": [
    "Route 50 / Hickory Grade Road / Old Pond Road Improvement Project"
@@ -19729,6 +20782,9 @@
  },
  {
   "id": "341d8bba6ae3",
+  "keys": [
+   "341d8bba6ae3"
+  ],
   "name": "Battle Ridge Estates Pedestrian Enhancements",
   "other_names": [
    "Battle Ridge Estates Pedestrian Enhancements"
@@ -19781,6 +20837,9 @@
  },
  {
   "id": "3900dc43b8c8",
+  "keys": [
+   "3900dc43b8c8"
+  ],
   "name": "Hunting Ridge Pedestrian Enhancements",
   "other_names": [
    "Hunting Ridge Pedestrian Enhancements"
@@ -19833,6 +20892,9 @@
  },
  {
   "id": "7ad951e5e3d3",
+  "keys": [
+   "7ad951e5e3d3"
+  ],
   "name": "Proposed Ordinance \u2013 R-1 lot width, PED District boundaries, Sturgeon rezoning",
   "other_names": [
    "Proposed Ordinance \u2013 R-1 lot width, PED District boundaries, Sturgeon rezoning"
@@ -19884,6 +20946,9 @@
  },
  {
   "id": "7ab8122aecae",
+  "keys": [
+   "7ab8122aecae"
+  ],
   "name": "Waskowiak Appeal",
   "other_names": [
    "Waskowiak Appeal"
@@ -19937,7 +21002,13 @@
   ]
  },
  {
-  "id": "b8c600ab1194",
+  "id": "ef11c9b45d49",
+  "keys": [
+   "2a8d698e4786",
+   "5865c47c7f8d",
+   "b8c600ab1194",
+   "ef11c9b45d49"
+  ],
   "name": "O'Connor Beck Consolidation Plan",
   "other_names": [
    "O'Connor Beck Consolidation Plan",
@@ -20025,6 +21096,9 @@
  },
  {
   "id": "8461470ebe73",
+  "keys": [
+   "8461470ebe73"
+  ],
   "name": "Brash Plan \u2013 Consolidation for Robert Brash Preliminary/Final Subdivision",
   "other_names": [
    "Brash Plan \u2013 Consolidation for Robert Brash Preliminary/Final Subdivision"
@@ -20080,6 +21154,9 @@
  },
  {
   "id": "b3401d4c369c",
+  "keys": [
+   "b3401d4c369c"
+  ],
   "name": "VAR25-113 / Garrett Lane / 371 Mansion Ave",
   "other_names": [
    "VAR25-113 / Garrett Lane / 371 Mansion Ave"
@@ -20134,6 +21211,9 @@
  },
  {
   "id": "3ebb50503a22",
+  "keys": [
+   "3ebb50503a22"
+  ],
   "name": "S-04-2026 Weinmann Consolidation Plan, Preliminary and Final Minor Subdivision Application",
   "other_names": [
    "S-04-2026 Weinmann Consolidation Plan, Preliminary and Final Minor Subdivision Application"
@@ -20186,6 +21266,9 @@
  },
  {
   "id": "684c62817bb8",
+  "keys": [
+   "684c62817bb8"
+  ],
   "name": "Paul Bernola NPDES Permit",
   "other_names": [
    "Paul Bernola NPDES Permit"
@@ -20239,6 +21322,9 @@
  },
  {
   "id": "dbfb401b354f",
+  "keys": [
+   "dbfb401b354f"
+  ],
   "name": "Robert Borland-Whispering Woods Mobile Community",
   "other_names": [
    "Robert Borland-Whispering Woods Mobile Community"
@@ -20292,6 +21378,9 @@
  },
  {
   "id": "7f91c2d93a32",
+  "keys": [
+   "7f91c2d93a32"
+  ],
   "name": "J.P Graham Permit Renewal",
   "other_names": [
    "J.P Graham Permit Renewal"
@@ -20345,6 +21434,9 @@
  },
  {
   "id": "ce2a9b0e9dc5",
+  "keys": [
+   "ce2a9b0e9dc5"
+  ],
   "name": "Janice Polito NPDES Permit",
   "other_names": [
    "Janice Polito NPDES Permit"
@@ -20398,6 +21490,9 @@
  },
  {
   "id": "1f1dd0b5b61f",
+  "keys": [
+   "1f1dd0b5b61f"
+  ],
   "name": "UMH PA Independence LLC.",
   "other_names": [
    "UMH PA Independence LLC."
@@ -20451,6 +21546,9 @@
  },
  {
   "id": "67493e847d00",
+  "keys": [
+   "67493e847d00"
+  ],
   "name": "Paul Bernola Water Quality Management Part II Permit",
   "other_names": [
    "Paul Bernola Water Quality Management Part II Permit"
@@ -20504,6 +21602,9 @@
  },
  {
   "id": "689627215948",
+  "keys": [
+   "689627215948"
+  ],
   "name": "Amherst Amendment No 16 Lots 215 and 218",
   "other_names": [
    "Amherst Amendment No 16 Lots 215 and 218 # 26148"
@@ -20558,6 +21659,10 @@
  },
  {
   "id": "1edb208bf57f",
+  "keys": [
+   "1edb208bf57f",
+   "f1d2157dc7a3"
+  ],
   "name": "Stutz plan",
   "other_names": [
    "Stutz plan #26178"
@@ -20621,6 +21726,10 @@
  },
  {
   "id": "689ec25cb879",
+  "keys": [
+   "689ec25cb879",
+   "d09046b2b161"
+  ],
   "name": "Birckbichler",
   "other_names": [
    "Birckbichler #26185"
@@ -20686,6 +21795,10 @@
  },
  {
   "id": "e7e4d64b140b",
+  "keys": [
+   "08a27c2ffd3d",
+   "e7e4d64b140b"
+  ],
   "name": "Paraska Plan",
   "other_names": [
    "Paraska Plan #26184"
@@ -20749,6 +21862,10 @@
  },
  {
   "id": "de9662b872d3",
+  "keys": [
+   "9157ad9f552c",
+   "de9662b872d3"
+  ],
   "name": "Lammert Nelson",
   "other_names": [
    "Lammert Nelson #26179"
@@ -20812,6 +21929,10 @@
  },
  {
   "id": "a538c6347802",
+  "keys": [
+   "4d99c92073e5",
+   "a538c6347802"
+  ],
   "name": "R Bergbigler Plan",
   "other_names": [
    "R Bergbigler Plan # 26167"
@@ -20875,6 +21996,13 @@
  },
  {
   "id": "49476d0b3e61",
+  "keys": [
+   "3dc3239792ae",
+   "49476d0b3e61",
+   "7db1121ad05c",
+   "a5341d604a74",
+   "cd9ed342902e"
+  ],
   "name": "McGinnis",
   "other_names": [
    "McGinnis #26035"
@@ -20968,6 +22096,9 @@
  },
  {
   "id": "e85196d11617",
+  "keys": [
+   "e85196d11617"
+  ],
   "name": "Metz Lot Line Revision",
   "other_names": [
    "Metz Lot Line Revision #26086"
@@ -21021,6 +22152,9 @@
  },
  {
   "id": "c0bfb3827609",
+  "keys": [
+   "c0bfb3827609"
+  ],
   "name": "Myers/Stiehler Plan",
   "other_names": [
    "Myers/Stiehler Plan #26091"
@@ -21074,6 +22208,9 @@
  },
  {
   "id": "9e8763f5a153",
+  "keys": [
+   "9e8763f5a153"
+  ],
   "name": "Schaffner Plan",
   "other_names": [
    "Schaffner Plan #26093"
@@ -21127,6 +22264,9 @@
  },
  {
   "id": "67ed70763574",
+  "keys": [
+   "67ed70763574"
+  ],
   "name": "Haller Lands",
   "other_names": [
    "Haller Lands #26087"
@@ -21180,6 +22320,9 @@
  },
  {
   "id": "ce12237745a8",
+  "keys": [
+   "ce12237745a8"
+  ],
   "name": "Feracioly / Kingerski",
   "other_names": [
    "Feracioly / Kingerski #26088"
@@ -21233,6 +22376,9 @@
  },
  {
   "id": "b03d369de6ca",
+  "keys": [
+   "b03d369de6ca"
+  ],
   "name": "Amherst Amendment No 15",
   "other_names": [
    "Amherst Amendment No 15 #26085"
@@ -21286,6 +22432,9 @@
  },
  {
   "id": "369f158976b3",
+  "keys": [
+   "369f158976b3"
+  ],
   "name": "Dambaugh /Hatcher Plan",
   "other_names": [
    "Dambaugh /Hatcher Plan # 26076"
@@ -21339,6 +22488,9 @@
  },
  {
   "id": "07f9224d38c4",
+  "keys": [
+   "07f9224d38c4"
+  ],
   "name": "Park Place Amend No 79",
   "other_names": [
    "Park Place Amend No 79# 26077"
@@ -21392,6 +22544,9 @@
  },
  {
   "id": "65d3f49c8cd4",
+  "keys": [
+   "65d3f49c8cd4"
+  ],
   "name": "Gibbons / Chittester Plan",
   "other_names": [
    "Gibbons / Chittester Plan # 26078"
@@ -21445,6 +22600,10 @@
  },
  {
   "id": "53d64111963d",
+  "keys": [
+   "53d64111963d",
+   "7d1086b5e19d"
+  ],
   "name": "Iron Mountain",
   "other_names": [
    "Iron Mountain #26061"
@@ -21510,6 +22669,10 @@
  },
  {
   "id": "fb14116fba8b",
+  "keys": [
+   "5236cf9d5ff2",
+   "fb14116fba8b"
+  ],
   "name": "Chesterton",
   "other_names": [
    "Chesterton #26072"
@@ -21573,6 +22736,10 @@
  },
  {
   "id": "ec6f52e43230",
+  "keys": [
+   "337b8b34dbd4",
+   "ec6f52e43230"
+  ],
   "name": "Graham \u2013 Knox LLR",
   "other_names": [
    "Graham \u2013 Knox LLR #26066"
@@ -21636,6 +22803,10 @@
  },
  {
   "id": "5e795a019faf",
+  "keys": [
+   "53b537d5cd1b",
+   "5e795a019faf"
+  ],
   "name": "Boylan Funeral Home LLR",
   "other_names": [
    "Boylan Funeral Home LLR #26064"
@@ -21699,6 +22870,10 @@
  },
  {
   "id": "70dbf4a95ca4",
+  "keys": [
+   "70dbf4a95ca4",
+   "ce42a11a1d9b"
+  ],
   "name": "Adams Town Center Plan",
   "other_names": [
    "Adams Town Center Plan # 26019"
@@ -21764,6 +22939,10 @@
  },
  {
   "id": "2c9eea1413b5",
+  "keys": [
+   "2c9eea1413b5",
+   "d7e5f78a187c"
+  ],
   "name": "Woodland Trace Lots 33 & 34",
   "other_names": [
    "Woodland Trace Lots 33 & 34 # 26016"
@@ -21829,6 +23008,10 @@
  },
  {
   "id": "c2a945780939",
+  "keys": [
+   "6bc99b827038",
+   "c2a945780939"
+  ],
   "name": "Popovec Subdivision",
   "other_names": [
    "Popovec Subdivision # 26020"
@@ -21894,6 +23077,10 @@
  },
  {
   "id": "799e62812223",
+  "keys": [
+   "799e62812223",
+   "8a80262c7cf1"
+  ],
   "name": "R&R Irrevocable Trust",
   "other_names": [
    "R&R Irrevocable Trust #26028"
@@ -21959,6 +23146,10 @@
  },
  {
   "id": "4c7e32a2309f",
+  "keys": [
+   "0d5719bf19ea",
+   "4c7e32a2309f"
+  ],
   "name": "Meadow Creek Farms Rev no. 3",
   "other_names": [
    "Meadow Creek Farms Rev no. 3 #26015"
@@ -22024,6 +23215,10 @@
  },
  {
   "id": "89ed453285f7",
+  "keys": [
+   "23d46260d432",
+   "89ed453285f7"
+  ],
   "name": "Matson LLR",
   "other_names": [
    "Matson LLR #26017"
@@ -22089,6 +23284,10 @@
  },
  {
   "id": "0e0f9fef3bd0",
+  "keys": [
+   "0e0f9fef3bd0",
+   "6bcbdcf1b9e4"
+  ],
   "name": "Park Place Amendment No. 77",
   "other_names": [
    "Park Place Amendment No. 77 #26023"
@@ -22156,6 +23355,10 @@
  },
  {
   "id": "3af3512dd4ba",
+  "keys": [
+   "3af3512dd4ba",
+   "677016e6103a"
+  ],
   "name": "Fiedor Lot Line Revision",
   "other_names": [
    "Fiedor Lot Line Revision #26011"
@@ -22221,6 +23424,10 @@
  },
  {
   "id": "2624ca2eab3d",
+  "keys": [
+   "2624ca2eab3d",
+   "d5f3872c4d16"
+  ],
   "name": "Compton Plan",
   "other_names": [
    "Compton Plan #26010"
@@ -22286,6 +23493,10 @@
  },
  {
   "id": "aeee15e266b5",
+  "keys": [
+   "aeee15e266b5",
+   "ebdf4fc2415d"
+  ],
   "name": "Walchesky Plan No. 10",
   "other_names": [
    "Walchesky Plan No. 10 #26009"
@@ -22351,6 +23562,9 @@
  },
  {
   "id": "e575e7b8907f",
+  "keys": [
+   "e575e7b8907f"
+  ],
   "name": "Data center zoning curative amendment (Unified Development Ordinance)",
   "other_names": [
    "Data center zoning curative amendment (Unified Development Ordinance)"
@@ -22400,7 +23614,103 @@
   ]
  },
  {
+  "id": "f1fd7f42d58a",
+  "keys": [
+   "c25b8ad5a975",
+   "d7d9010bf5cd",
+   "df49828a60cc",
+   "f1fd7f42d58a"
+  ],
+  "name": "Morgan Lot Line Revision",
+  "other_names": [
+   "Brewer Special Exception",
+   "Morgan Lot Line Revision",
+   "Morgan Lot Line Revision Plan",
+   "Morgan Lot Line Revision Plan (Application #2026-0001)"
+  ],
+  "county": "Washington",
+  "state": "PA",
+  "municipality": "Cecil Township",
+  "address": "239 Profio Rd. McDonald, PA  15057",
+  "parcel_ids": [
+   "140-002-00-00-0019-00",
+   "140-008-00-00-0018-00"
+  ],
+  "county_plan_numbers": [],
+  "applicant": "Mark & Sandy Morgan",
+  "owner": "Mark & Sandy Morgan",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "single_family",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-15",
+  "last_seen": "2026-03-16",
+  "next_date": null,
+  "sources": [
+   "Cecil Township"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-01-15",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "submitted (Application #2026-0001) for January 15, 2026 Planning Commission agenda",
+    "next_date": "2026-01-15",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01152026-506",
+    "quote": "Application #2026-0001 Morgan Lot Line Revision \u2022 Applicant:  Mark & Sandy Morgan \u2022 Location:  239 Profio Rd. McDonald, PA  15057"
+   },
+   {
+    "date": "2026-02-02",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Application #2026-0001 up for Board consideration; Planning Commission recommended approval January 15, 2026",
+    "next_date": "2026-02-02",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_02022026-508",
+    "quote": "Consider Application #2026-0001 for the Morgan Lot Line Revision Plan. Applicants: Mark & Sandy Morgan, Location: 239 Profio Rd. McDonald, R-1 Low Density Residential Zoning District."
+   },
+   {
+    "date": "2026-02-02",
+    "source": "Cecil Township",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "approved",
+    "next_date": null,
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_02022026-508",
+    "quote": "#39-2026 MOTION AND A SECOND TO APPROVE APPLICATION #2026-0001 FOR THE MORGAN LOT LINE REVISION PLAN. APPLICANTS: MARK & SANDY MORGAN, LOCATION: 239 PROFIO ROAD, McDONALD, R-1 LOW DENSITY RESIDENTIAL ZONING DISTRICT."
+   },
+   {
+    "date": "2026-03-16",
+    "source": "Cecil Township",
+    "doc_type": "agenda",
+    "stage": "special_exception",
+    "action": "agenda item listed for new business at March 16, 2026 meeting",
+    "next_date": "2026-03-16",
+    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_03162026-513",
+    "quote": "Application #2026-0001: Brewer Special Exception\nLocation: 1001 Saieva Ln. Canonsburg, PA 15317\nParcel ID#: 140-008-00-00-0018-00"
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+8 stage: special exception"
+  ]
+ },
+ {
   "id": "d614d763cb7d",
+  "keys": [
+   "d614d763cb7d"
+  ],
   "name": "Data center ordinances public hearing",
   "other_names": [
    "Data center ordinances public hearing"
@@ -22451,6 +23761,10 @@
  },
  {
   "id": "c75f2db96841",
+  "keys": [
+   "c75f2db96841",
+   "ef43250c2e08"
+  ],
   "name": "Old Public Works Building Demolition Project",
   "other_names": [
    "Old Public Works Building Demolition Project"
@@ -22513,6 +23827,9 @@
  },
  {
   "id": "8bbbc92a9f26",
+  "keys": [
+   "8bbbc92a9f26"
+  ],
   "name": "SUB26-005 / John Jamison / 260 S. High Street",
   "other_names": [
    "SUB26-005 / John Jamison / 260 S. High Street"
@@ -22566,6 +23883,9 @@
  },
  {
   "id": "27880cef4039",
+  "keys": [
+   "27880cef4039"
+  ],
   "name": "Glenmark Real Estate, LLC minor subdivision (Greenbag Road)",
   "other_names": [
    "Glenmark Real Estate, LLC minor subdivision (Greenbag Road)"
@@ -22617,6 +23937,9 @@
  },
  {
   "id": "fcd0674faa6a",
+  "keys": [
+   "fcd0674faa6a"
+  ],
   "name": "Janocha Plan number two",
   "other_names": [
    "Janocha Plan number two"
@@ -22668,6 +23991,9 @@
  },
  {
   "id": "f13aac4afec0",
+  "keys": [
+   "f13aac4afec0"
+  ],
   "name": "S-08-2025 McCracken-Popp, Preliminary and Final Minor Subdivision Application, 110-114 Boxwood Drive, Zoned R-3",
   "other_names": [
    "S-08-2025 McCracken-Popp, Preliminary and Final Minor Subdivision Application, 110-114 Boxwood Drive, Zoned R-3"
@@ -22721,6 +24047,9 @@
  },
  {
   "id": "730a82c701a8",
+  "keys": [
+   "730a82c701a8"
+  ],
   "name": "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044",
   "other_names": [
    "Application #2026-0006: Board of Supervisors Appeal of Permit #2026-044"
@@ -22774,6 +24103,9 @@
  },
  {
   "id": "3ec3c2418305",
+  "keys": [
+   "3ec3c2418305"
+  ],
   "name": "Proposed text change in the I-1 Light Industrial Zoning District",
   "other_names": [
    "Proposed text change in the I-1 Light Industrial Zoning District"
@@ -22825,6 +24157,10 @@
  },
  {
   "id": "7671f0d539bf",
+  "keys": [
+   "7671f0d539bf",
+   "7ba980c22e0f"
+  ],
   "name": "Proposed Amendments to Articles 367, 1329, 1331, 1358, and 1385 of the City's Planning and Zoning Code Establishing Requirements for Accessory Dwelling Units and Updating Site Plan Review Standards",
   "other_names": [
    "Proposed Amendments to Articles 367, 1329, 1331, 1358, and 1385 of the City's Planning and Zoning Code Establishing Requirements for Accessory Dwelling Units (ADUs) and Updating Site Plan Review Standards",
@@ -22887,6 +24223,9 @@
  },
  {
   "id": "7ad8d0b1860c",
+  "keys": [
+   "7ad8d0b1860c"
+  ],
   "name": "Ordinance 2026-06, Passenger Vehicle Rental Establishments (Chapter 240 amendment)",
   "other_names": [
    "Ordinance 2026-06, Passenger Vehicle Rental Establishments (Chapter 240 amendment)"
@@ -22938,6 +24277,9 @@
  },
  {
   "id": "3df87b6d2deb",
+  "keys": [
+   "3df87b6d2deb"
+  ],
   "name": "Commercial building permits before June 30 deadline",
   "other_names": [
    "Commercial building permits before June 30 deadline"
@@ -22988,6 +24330,11 @@
  },
  {
   "id": "b4ff4de4cc28",
+  "keys": [
+   "2dc4b09a6c78",
+   "b4ff4de4cc28",
+   "fe54c6a8c218"
+  ],
   "name": "Jackson Pointe Subdivision Ph 3 No 2 (Meijer)",
   "other_names": [
    "Jackson Pointe Subdivision Ph 3 No 2 (Meijer) # 26132",
@@ -23064,6 +24411,12 @@
  },
  {
   "id": "428588bb0b31",
+  "keys": [
+   "428588bb0b31",
+   "8739d2012af6",
+   "be5c93050c55",
+   "c00d31beccdb"
+  ],
   "name": "SUB26-050 / Eli Henthorn, on behalf of Maxwell Harmon / 1851 Earl L. Core Road",
   "other_names": [
    "SUB26-050 / Eli Henthorn for Maxwell Harmon / 1851 Earl L. Core Road (Kroger)",
@@ -23151,6 +24504,15 @@
  },
  {
   "id": "97237bde0943",
+  "keys": [
+   "29f7fedeed1c",
+   "52156d4429b8",
+   "97237bde0943",
+   "a25acd3b4219",
+   "d47967a04f9b",
+   "e360d78ebe6a",
+   "fe90d574e500"
+  ],
   "name": "SUB26-005 / John Jamison / 260 S. High Street",
   "other_names": [
    "SUB26-005 / John Jamison / 260 S. High Street"
@@ -23267,6 +24629,10 @@
  },
  {
   "id": "a215e2079cc8",
+  "keys": [
+   "9648efbcce89",
+   "a215e2079cc8"
+  ],
   "name": "S-02-2026 Smith Henney Lot Line Adjustment Plan",
   "other_names": [
    "S-02-2026 Smith Henney Lot Line Adjustment Plan"
@@ -23331,6 +24697,9 @@
  },
  {
   "id": "85742701fbf2",
+  "keys": [
+   "85742701fbf2"
+  ],
   "name": "Doulin Plan",
   "other_names": [
    "Doulin Plan"
@@ -23382,6 +24751,9 @@
  },
  {
   "id": "61b803963e99",
+  "keys": [
+   "61b803963e99"
+  ],
   "name": "Jackson Pointe",
   "other_names": [
    "Jackson Pointe"
@@ -23432,60 +24804,10 @@
   ]
  },
  {
-  "id": "df49828a60cc",
-  "name": "Brewer Special Exception",
-  "other_names": [
-   "Brewer Special Exception"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "1001 Saieva Ln. Canonsburg, PA 15317",
-  "parcel_ids": [
-   "140-008-00-00-0018-00"
-  ],
-  "county_plan_numbers": [],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "single_family",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-03-16",
-  "last_seen": "2026-03-16",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-03-16",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "special_exception",
-    "action": "agenda item listed for new business at March 16, 2026 meeting",
-    "next_date": "2026-03-16",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_03162026-513",
-    "quote": "Application #2026-0001: Brewer Special Exception\nLocation: 1001 Saieva Ln. Canonsburg, PA 15317\nParcel ID#: 140-008-00-00-0018-00"
-   }
-  ],
-  "score": 1,
-  "fit": "Long shot",
-  "reasons": [
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+8 other",
-   "+8 stage: special exception"
-  ]
- },
- {
   "id": "98283825f40a",
+  "keys": [
+   "98283825f40a"
+  ],
   "name": "Case No. 2026-01 Special Exemption request for Short Term Rental at 450 Overbrook Road",
   "other_names": [
    "Case No. 2026-01 Special Exemption request for Short Term Rental at 450 Overbrook Road"
@@ -23539,6 +24861,11 @@
  },
  {
   "id": "c7e58b91e746",
+  "keys": [
+   "032db4c4ba11",
+   "53659618f2dc",
+   "c7e58b91e746"
+  ],
   "name": "VAR25-113 / Garrett Lane / 371 Mansion Ave",
   "other_names": [
    "VAR25-113 / Garrett Lane (single-family parking variance)",
@@ -23613,6 +24940,9 @@
  },
  {
   "id": "7a1626a1418e",
+  "keys": [
+   "7a1626a1418e"
+  ],
   "name": "Parks Laborer position advertisement",
   "other_names": [
    "Parks Laborer position advertisement"
@@ -23664,6 +24994,9 @@
  },
  {
   "id": "8ac182f2f968",
+  "keys": [
+   "8ac182f2f968"
+  ],
   "name": "Police Department hiring (not a project)",
   "other_names": [
    "Police Department hiring (not a project)"
@@ -23715,6 +25048,9 @@
  },
  {
   "id": "4447c25d1368",
+  "keys": [
+   "4447c25d1368"
+  ],
   "name": "Voettiner Plan of Lots",
   "other_names": [
    "Voettiner Plan of Lots"
@@ -23764,6 +25100,9 @@
  },
  {
   "id": "3a38ede10eba",
+  "keys": [
+   "3a38ede10eba"
+  ],
   "name": "Bocktown Subdivision",
   "other_names": [
    "Bocktown Subdivision"
@@ -23813,6 +25152,9 @@
  },
  {
   "id": "942ddc3fd614",
+  "keys": [
+   "942ddc3fd614"
+  ],
   "name": "Mastrangelo Subdivision Plan",
   "other_names": [
    "Mastrangelo Subdivision Plan"
@@ -23862,6 +25204,9 @@
  },
  {
   "id": "9198bc00db48",
+  "keys": [
+   "9198bc00db48"
+  ],
   "name": "Rettop Development Corp. Proposed Land Development for 58 lots",
   "other_names": [
    "Rettop Development Corp. Proposed Land Development for 58 lots"
@@ -23911,6 +25256,12 @@
  },
  {
   "id": "5d5bd90a034c",
+  "keys": [
+   "3f096174a7d3",
+   "5a5d65570bca",
+   "5d5bd90a034c",
+   "693ee153977f"
+  ],
   "name": "Glen Eden Lot 1",
   "other_names": [
    "Glen Eden Development Co. Subdivision Ph 2A Rev No. 1 #26258",
@@ -23994,6 +25345,9 @@
  },
  {
   "id": "a43903a88f4e",
+  "keys": [
+   "a43903a88f4e"
+  ],
   "name": "Serafine Plan",
   "other_names": [
    "Serafine Plan #26254"
@@ -24045,6 +25399,9 @@
  },
  {
   "id": "adb6f2419a32",
+  "keys": [
+   "adb6f2419a32"
+  ],
   "name": "Logan Plan",
   "other_names": [
    "Logan Plan #26251"
@@ -24096,6 +25453,9 @@
  },
  {
   "id": "05e204a8928e",
+  "keys": [
+   "05e204a8928e"
+  ],
   "name": "Davidson Road",
   "other_names": [
    "Davidson Road #26249"
@@ -24147,6 +25507,10 @@
  },
  {
   "id": "7baddca598b6",
+  "keys": [
+   "7baddca598b6",
+   "d363cfa30f9a"
+  ],
   "name": "Kaufman Run",
   "other_names": [
    "Kaufman Run #26230"
@@ -24208,6 +25572,10 @@
  },
  {
   "id": "ca55c0af3e7d",
+  "keys": [
+   "299103d4b5ad",
+   "ca55c0af3e7d"
+  ],
   "name": "Scott A. Clary Subdivision",
   "other_names": [
    "Scott A. Clary Subdivision #26233"
@@ -24269,6 +25637,10 @@
  },
  {
   "id": "7dc05ac8f5be",
+  "keys": [
+   "2b6a29b034d2",
+   "7dc05ac8f5be"
+  ],
   "name": "Lands of Kennedy, McKenna, Kennedy, Scott, Kennedy and Kennedy",
   "other_names": [
    "Lands of Kennedy, McKenna, Kennedy, Scott, Kennedy and Kennedy #26240"
@@ -24330,6 +25702,10 @@
  },
  {
   "id": "afea0b1ca323",
+  "keys": [
+   "13a64955ca7a",
+   "afea0b1ca323"
+  ],
   "name": "Brookvue Phase 2A (Glen Eden)",
   "other_names": [
    "Brookvue Phase 2A (Glen Eden) #26228"
@@ -24391,6 +25767,12 @@
  },
  {
   "id": "7bd238ea75f1",
+  "keys": [
+   "121bc535ffd4",
+   "1c21b71f0aba",
+   "4f6f670f3bb8",
+   "7bd238ea75f1"
+  ],
   "name": "Robin Run",
   "other_names": [
    "Preliminary Robin Run #26176",
@@ -24475,6 +25857,13 @@
  },
  {
   "id": "151cabdda3e0",
+  "keys": [
+   "033556383bc1",
+   "151cabdda3e0",
+   "2ac698b679c3",
+   "4775ff43957d",
+   "e1b415cdbf62"
+  ],
   "name": "P Smith Plan",
   "other_names": [
    "P Smith Plan #26113",
@@ -24568,6 +25957,10 @@
  },
  {
   "id": "93b3fd22b8de",
+  "keys": [
+   "93b3fd22b8de",
+   "fd3a01c630a1"
+  ],
   "name": "Villa Vista Corp Plan",
   "other_names": [
    "Villa Vista Corp Plan #26245"
@@ -24629,6 +26022,10 @@
  },
  {
   "id": "823e1c5d8530",
+  "keys": [
+   "74d373bc21ad",
+   "823e1c5d8530"
+  ],
   "name": "Laurel Hills PRD \u2013 Amendment No. 4 Lot 66",
   "other_names": [
    "Laurel Hills PRD \u2013 Amendment No. 4 Lot 66 #26231"
@@ -24690,6 +26087,10 @@
  },
  {
   "id": "dcd750464887",
+  "keys": [
+   "720aa0ac34f0",
+   "dcd750464887"
+  ],
   "name": "Seneca Trails Amendment 11",
   "other_names": [
    "Seneca Trails Amendment 11 #26229"
@@ -24751,6 +26152,10 @@
  },
  {
   "id": "096cf27c5a95",
+  "keys": [
+   "096cf27c5a95",
+   "9c89b3ce0c69"
+  ],
   "name": "Sahli Plan",
   "other_names": [
    "Sahli Plan #26238"
@@ -24812,6 +26217,10 @@
  },
  {
   "id": "e4a9ae0900a3",
+  "keys": [
+   "0a5bebac3f25",
+   "e4a9ae0900a3"
+  ],
   "name": "Rau Property Subdivision",
   "other_names": [
    "Rau Property Subdivision #26234"
@@ -24872,7 +26281,14 @@
   ]
  },
  {
-  "id": "ade8aba11d5b",
+  "id": "9eda87e406f7",
+  "keys": [
+   "054b179d8920",
+   "1085d464b6fb",
+   "23c80f751c10",
+   "9eda87e406f7",
+   "ade8aba11d5b"
+  ],
   "name": "Saline Sands & Nimbin Lands",
   "other_names": [
    "Saline Sands & Nimbin Lands #26126",
@@ -24966,6 +26382,10 @@
  },
  {
   "id": "a3df66084436",
+  "keys": [
+   "9dd5af75611c",
+   "a3df66084436"
+  ],
   "name": "Altmire Subdivision",
   "other_names": [
    "Altmire Subdivision #26212"
@@ -25029,6 +26449,10 @@
  },
  {
   "id": "3d6925edb532",
+  "keys": [
+   "3d6925edb532",
+   "a9e5b9ce5b3f"
+  ],
   "name": "Butler County Sunnyview Circle",
   "other_names": [
    "Butler County Sunnyview Circle #26214"
@@ -25090,6 +26514,10 @@
  },
  {
   "id": "27f63194d15b",
+  "keys": [
+   "27f63194d15b",
+   "aee08337ca14"
+  ],
   "name": "Melnick Plan",
   "other_names": [
    "Melnick Plan #26223"
@@ -25151,6 +26579,10 @@
  },
  {
   "id": "e5d7e742fe25",
+  "keys": [
+   "48c7eb293cc6",
+   "e5d7e742fe25"
+  ],
   "name": "Amherst Amendment No 18, Lot 216",
   "other_names": [
    "Amherst Amendment No 18, Lot 216 #26217"
@@ -25212,6 +26644,10 @@
  },
  {
   "id": "3b9fccd7f586",
+  "keys": [
+   "3b9fccd7f586",
+   "f0b9235d7aa0"
+  ],
   "name": "Thieleman Crossing Lots 104, 105, and 106 Revised",
   "other_names": [
    "Thieleman Crossing Lots 104, 105, and 106 Revised #26218"
@@ -25273,6 +26709,10 @@
  },
  {
   "id": "33f0f7e6bb27",
+  "keys": [
+   "33f0f7e6bb27",
+   "f4a77e012679"
+  ],
   "name": "Volkar Subdivision",
   "other_names": [
    "Volkar Subdivision #26219"
@@ -25334,6 +26774,10 @@
  },
  {
   "id": "3b15f13155a8",
+  "keys": [
+   "0258b39a2f94",
+   "3b15f13155a8"
+  ],
   "name": "Stariha Plan",
   "other_names": [
    "Stariha Plan #26225"
@@ -25395,6 +26839,10 @@
  },
  {
   "id": "d183e4693aaf",
+  "keys": [
+   "d183e4693aaf",
+   "fd17c3e68984"
+  ],
   "name": "Shaffer Plan",
   "other_names": [
    "Shaffer Plan #26213"
@@ -25456,6 +26904,10 @@
  },
  {
   "id": "65ece9cd268a",
+  "keys": [
+   "65ece9cd268a",
+   "6c56e5d417d4"
+  ],
   "name": "Virginia Morgan",
   "other_names": [
    "Virginia Morgan #26221"
@@ -25519,6 +26971,10 @@
  },
  {
   "id": "398921ae8319",
+  "keys": [
+   "398921ae8319",
+   "d28f570b5469"
+  ],
   "name": "Walker and Taylor",
   "other_names": [
    "Walker and Taylor #26224"
@@ -25580,6 +27036,10 @@
  },
  {
   "id": "cd0c8791765e",
+  "keys": [
+   "6e17b539e0b3",
+   "cd0c8791765e"
+  ],
   "name": "Kelley Consolidation Plan",
   "other_names": [
    "Kelley Consolidation Plan #26216"
@@ -25641,6 +27101,10 @@
  },
  {
   "id": "fdd4e7a3bf71",
+  "keys": [
+   "b250c9f4fdba",
+   "fdd4e7a3bf71"
+  ],
   "name": "Leonard/King",
   "other_names": [
    "Leonard/King #26209"
@@ -25702,6 +27166,10 @@
  },
  {
   "id": "09ed6b843e06",
+  "keys": [
+   "09ed6b843e06",
+   "f4eb7cac2e55"
+  ],
   "name": "Niederriter",
   "other_names": [
    "Niederriter #26222"
@@ -25763,6 +27231,10 @@
  },
  {
   "id": "24bf3b0d7e09",
+  "keys": [
+   "24bf3b0d7e09",
+   "b3e098eaa706"
+  ],
   "name": "Merten Plan",
   "other_names": [
    "Merten Plan #26210"
@@ -25824,6 +27296,10 @@
  },
  {
   "id": "72c2b72e770a",
+  "keys": [
+   "1ccab03db9aa",
+   "72c2b72e770a"
+  ],
   "name": "Myers/Stiehler Plan",
   "other_names": [
    "Myers/Stiehler Plan #26197"
@@ -25885,6 +27361,10 @@
  },
  {
   "id": "d0a21accb456",
+  "keys": [
+   "d0a21accb456",
+   "ee1058902ea8"
+  ],
   "name": "Robert Lipnichan ET AL",
   "other_names": [
    "Robert Lipnichan ET AL #26190"
@@ -25946,6 +27426,10 @@
  },
  {
   "id": "6730827b2562",
+  "keys": [
+   "00b58b9c0383",
+   "6730827b2562"
+  ],
   "name": "Dolmayer Plan of Lots No 2",
   "other_names": [
    "Dolmayer Plan of Lots No 2 #26191"
@@ -26011,6 +27495,10 @@
  },
  {
   "id": "ab481b3fcb0f",
+  "keys": [
+   "a0816ee0924c",
+   "ab481b3fcb0f"
+  ],
   "name": "Law Plan",
   "other_names": [
    "Law Plan #26187"
@@ -26072,6 +27560,12 @@
  },
  {
   "id": "f2a6bcb04251",
+  "keys": [
+   "15636868814c",
+   "5c3aa7ccd400",
+   "8182b2733a47",
+   "f2a6bcb04251"
+  ],
   "name": "Kriley Farm A Plan",
   "other_names": [
    "Kriley Farm A Plan #26202",
@@ -26135,6 +27629,10 @@
  },
  {
   "id": "d61ea0837d11",
+  "keys": [
+   "cdc3f82759ad",
+   "d61ea0837d11"
+  ],
   "name": "McElhaney",
   "other_names": [
    "McElhaney #26206"
@@ -26198,6 +27696,10 @@
  },
  {
   "id": "7e12f6dbf1b3",
+  "keys": [
+   "748e3c39188f",
+   "7e12f6dbf1b3"
+  ],
   "name": "Tuttle \u2013 Gorski Plan of Lots",
   "other_names": [
    "Tuttle \u2013 Gorski Plan of Lots #26195"
@@ -26259,6 +27761,10 @@
  },
  {
   "id": "fb4053e06343",
+  "keys": [
+   "7c834cd93620",
+   "fb4053e06343"
+  ],
   "name": "9541 Goehring Road",
   "other_names": [
    "9541 Goehring Road #26198"
@@ -26320,6 +27826,10 @@
  },
  {
   "id": "b076d603a620",
+  "keys": [
+   "598df38d9d0d",
+   "b076d603a620"
+  ],
   "name": "Seneca Trails No 10",
   "other_names": [
    "Seneca Trails No 10 #26196"
@@ -26381,6 +27891,10 @@
  },
  {
   "id": "0162a48aac2b",
+  "keys": [
+   "0162a48aac2b",
+   "ee561a9ee866"
+  ],
   "name": "Smith - Dinnerbell Plan of Lots",
   "other_names": [
    "Smith - Dinnerbell Plan of Lots #26193"
@@ -26442,6 +27956,10 @@
  },
  {
   "id": "8c461d1626ba",
+  "keys": [
+   "8c461d1626ba",
+   "c0e4b9c945f7"
+  ],
   "name": "Agony Hills Holding Plan",
   "other_names": [
    "Agony Hills Holding Plan #26194"
@@ -26502,7 +28020,15 @@
   ]
  },
  {
-  "id": "df62f5dfbc1c",
+  "id": "5d882b28d733",
+  "keys": [
+   "15ca08de532a",
+   "3a93b7a79bd5",
+   "5d882b28d733",
+   "732baa9ef175",
+   "dc0daadbd336",
+   "df62f5dfbc1c"
+  ],
   "name": "Old State Acres \u2013 Revision No. 1 Preliminary/Final Subdivision",
   "other_names": [
    "Old State Acres Rev No 1 #26188",
@@ -26608,7 +28134,15 @@
   ]
  },
  {
-  "id": "8b9a1b911670",
+  "id": "a3bbc77a5efe",
+  "keys": [
+   "800eb40cbddd",
+   "8b9a1b911670",
+   "a3bbc77a5efe",
+   "aa1c322ed863",
+   "c203081e8d21",
+   "cdceb22a404a"
+  ],
   "name": "Old State Acres \u2013 Revision No. 2 Preliminary/Final Subdivision",
   "other_names": [
    "Old State Acres Rev No 2 #26189",
@@ -26715,6 +28249,10 @@
  },
  {
   "id": "f2c8f722f23b",
+  "keys": [
+   "03a7f013715d",
+   "f2c8f722f23b"
+  ],
   "name": "McGaughey Plan #1",
   "other_names": [
    "McGaughey Plan #1 #26205"
@@ -26776,6 +28314,10 @@
  },
  {
   "id": "dbff81332ef6",
+  "keys": [
+   "05bc30a6b667",
+   "dbff81332ef6"
+  ],
   "name": "Quincy Heights 5 Gillespie",
   "other_names": [
    "Quincy Heights 5 Gillespie #26181"
@@ -26837,6 +28379,10 @@
  },
  {
   "id": "9c29e2b18243",
+  "keys": [
+   "42568cca5f9c",
+   "9c29e2b18243"
+  ],
   "name": "Anthele Properties Plan of Lots",
   "other_names": [
    "Anthele Properties Plan of Lots #26172"
@@ -26898,6 +28444,10 @@
  },
  {
   "id": "ebb975a6fba5",
+  "keys": [
+   "ebb975a6fba5",
+   "faaeeffd7052"
+  ],
   "name": "Freeport Flats Rev 2",
   "other_names": [
    "Freeport Flats Rev 2 #26173"
@@ -26959,6 +28509,10 @@
  },
  {
   "id": "052858028eba",
+  "keys": [
+   "052858028eba",
+   "dbc975b4a05a"
+  ],
   "name": "Bream Plan of Lots",
   "other_names": [
    "Bream Plan of Lots #26182"
@@ -27020,6 +28574,10 @@
  },
  {
   "id": "3fc7d208af9c",
+  "keys": [
+   "3fc7d208af9c",
+   "6d7e177d8479"
+  ],
   "name": "Revised Preliminary Meeder MSP",
   "other_names": [
    "Revised Preliminary Meeder MSP #26163"
@@ -27081,6 +28639,10 @@
  },
  {
   "id": "1963bfe897c8",
+  "keys": [
+   "1963bfe897c8",
+   "4aaa6ff6e3c3"
+  ],
   "name": "Meeder Phase 1 Final Revised",
   "other_names": [
    "Meeder Phase 1 Final Revised #26164"
@@ -27142,6 +28704,10 @@
  },
  {
   "id": "6be536ecc546",
+  "keys": [
+   "6be536ecc546",
+   "f1a6b5ad26f5"
+  ],
   "name": "Meeder Phase 2 & 3 Land Development Plans",
   "other_names": [
    "Meeder Phase 2 & 3 Land Development Plans #26165"
@@ -27203,6 +28769,10 @@
  },
  {
   "id": "150c205f897c",
+  "keys": [
+   "150c205f897c",
+   "eca662518a31"
+  ],
   "name": "Hartman Estates",
   "other_names": [
    "Hartman Estates #26175"
@@ -27264,6 +28834,10 @@
  },
  {
   "id": "8c3f1d1ac0b5",
+  "keys": [
+   "4db20c18f895",
+   "8c3f1d1ac0b5"
+  ],
   "name": "Londonderry Ridge",
   "other_names": [
    "Londonderry Ridge #26174"
@@ -27325,6 +28899,10 @@
  },
  {
   "id": "652cb214be1e",
+  "keys": [
+   "652cb214be1e",
+   "9b1e5ed96bb8"
+  ],
   "name": "Woodland Reserve Amend No 8 Lots 114 and 127",
   "other_names": [
    "Woodland Reserve Amend No 8 Lots 114 and 127 #26169"
@@ -27386,6 +28964,10 @@
  },
  {
   "id": "e0ea916e3b32",
+  "keys": [
+   "e0ea916e3b32",
+   "e63628434746"
+  ],
   "name": "Amherst Amendment 17",
   "other_names": [
    "Amherst Amendment 17 #26180"
@@ -27447,6 +29029,10 @@
  },
  {
   "id": "2700a12f7b43",
+  "keys": [
+   "2700a12f7b43",
+   "d00b4519de84"
+  ],
   "name": "Laurel Hills PRD Amend No 3 Lot 63",
   "other_names": [
    "Laurel Hills PRD Amend No 3 Lot 63 #26171"
@@ -27508,6 +29094,10 @@
  },
  {
   "id": "431d40ed34d7",
+  "keys": [
+   "431d40ed34d7",
+   "c1f8c509a827"
+  ],
   "name": "Franklin Hollow",
   "other_names": [
    "Franklin Hollow #26183"
@@ -27569,6 +29159,10 @@
  },
  {
   "id": "b09691850f79",
+  "keys": [
+   "32ba2af1017e",
+   "b09691850f79"
+  ],
   "name": "Seneca Trails Amend No 9 Lot 302",
   "other_names": [
    "Seneca Trails Amend No 9 Lot 302 #26166"
@@ -27630,6 +29224,9 @@
  },
  {
   "id": "aaf09bd4430d",
+  "keys": [
+   "aaf09bd4430d"
+  ],
   "name": "G Wilson Plan No 2",
   "other_names": [
    "G Wilson Plan No 2"
@@ -27679,6 +29276,9 @@
  },
  {
   "id": "cf5f68f7bf61",
+  "keys": [
+   "cf5f68f7bf61"
+  ],
   "name": "Lands of Hagg",
   "other_names": [
    "Lands of Hagg #26162"
@@ -27730,6 +29330,9 @@
  },
  {
   "id": "907a4894ff04",
+  "keys": [
+   "907a4894ff04"
+  ],
   "name": "Crawford",
   "other_names": [
    "Crawford #26161"
@@ -27781,6 +29384,9 @@
  },
  {
   "id": "40885684935e",
+  "keys": [
+   "40885684935e"
+  ],
   "name": "3218 Oneida Valley Road",
   "other_names": [
    "3218 Oneida Valley Road #26140"
@@ -27832,6 +29438,9 @@
  },
  {
   "id": "933ca5622ca3",
+  "keys": [
+   "933ca5622ca3"
+  ],
   "name": "Geibel Family Trust Subdivision",
   "other_names": [
    "Geibel Family Trust Subdivision #26153"
@@ -27883,6 +29492,9 @@
  },
  {
   "id": "b75d37e93dbb",
+  "keys": [
+   "b75d37e93dbb"
+  ],
   "name": "Bollinger Subdivision",
   "other_names": [
    "Bollinger Subdivision # 26136"
@@ -27934,6 +29546,9 @@
  },
  {
   "id": "212639cafcef",
+  "keys": [
+   "212639cafcef"
+  ],
   "name": "Spinneweber",
   "other_names": [
    "Spinneweber # 26135"
@@ -27985,6 +29600,9 @@
  },
  {
   "id": "55f65f69559a",
+  "keys": [
+   "55f65f69559a"
+  ],
   "name": "J. Fisher Plan",
   "other_names": [
    "J. Fisher Plan # 26141"
@@ -28036,6 +29654,9 @@
  },
  {
   "id": "4f2cb2bcd822",
+  "keys": [
+   "4f2cb2bcd822"
+  ],
   "name": "Weintzel Trust Plan",
   "other_names": [
    "Weintzel Trust Plan # 26150"
@@ -28087,6 +29708,9 @@
  },
  {
   "id": "8a5035a7fabd",
+  "keys": [
+   "8a5035a7fabd"
+  ],
   "name": "Doulin Plan No 1",
   "other_names": [
    "Doulin Plan No 1 # 26159"
@@ -28138,6 +29762,9 @@
  },
  {
   "id": "f7ab0c03a615",
+  "keys": [
+   "f7ab0c03a615"
+  ],
   "name": "Weleski Plan",
   "other_names": [
    "Weleski Plan # 26149"
@@ -28189,6 +29816,11 @@
  },
  {
   "id": "6acd44515fac",
+  "keys": [
+   "36969cdaeac3",
+   "6acd44515fac",
+   "a57bf6a4e438"
+  ],
   "name": "R McNany Plan No 3",
   "other_names": [
    "R McNany Plan No 3 #26131"
@@ -28260,6 +29892,11 @@
  },
  {
   "id": "5e5c7e176d07",
+  "keys": [
+   "14d102160cf9",
+   "287044e45121",
+   "5e5c7e176d07"
+  ],
   "name": "Lands of Squaw Valley",
   "other_names": [
    "Lands of Squaw Valley #26130"
@@ -28331,6 +29968,11 @@
  },
  {
   "id": "cc21cf079b40",
+  "keys": [
+   "2f0fc0b21e59",
+   "cc21cf079b40",
+   "e25f78235611"
+  ],
   "name": "Lands of Thompson and Bowser",
   "other_names": [
    "Lands of Thompson and Bowser #26123",
@@ -28403,6 +30045,11 @@
  },
  {
   "id": "68071745604d",
+  "keys": [
+   "514d6fd6de9d",
+   "68071745604d",
+   "fec750a124fe"
+  ],
   "name": "Barndo Lot 12",
   "other_names": [
    "Barndo Lot 12 #26128"
@@ -28474,6 +30121,11 @@
  },
  {
   "id": "e6c581449105",
+  "keys": [
+   "7d61f4a0b6c5",
+   "df13446a06a6",
+   "e6c581449105"
+  ],
   "name": "Graham Subdivision",
   "other_names": [
    "Graham Subdivision #26127"
@@ -28545,6 +30197,11 @@
  },
  {
   "id": "51b66ae3a173",
+  "keys": [
+   "51b66ae3a173",
+   "8280b7381c57",
+   "b86629605e89"
+  ],
   "name": "Dorsch Plan",
   "other_names": [
    "Dorsch Plan # 26108",
@@ -28617,6 +30274,11 @@
  },
  {
   "id": "6ed73cb30531",
+  "keys": [
+   "44effabf3b55",
+   "6ed73cb30531",
+   "b64cac97c9e7"
+  ],
   "name": "Virginia Village R2",
   "other_names": [
    "Virginia Village R2 #26106"
@@ -28687,7 +30349,29 @@
   ]
  },
  {
-  "id": "aa481bda04ef",
+  "id": "3a2489c317ef",
+  "keys": [
+   "13249c0639d8",
+   "19f27c5bf2c9",
+   "2533080f0c87",
+   "2fa3176e96e4",
+   "31057fbf51af",
+   "3a2489c317ef",
+   "51796aadcf02",
+   "56dd28221d75",
+   "57d55e7efa5c",
+   "64177eb44f80",
+   "6b4dc22da7ac",
+   "6fa9cf5a0464",
+   "7c26acea0dc5",
+   "8ac2e6e9549e",
+   "9c3cb6bf9cbd",
+   "9eb287d2afa3",
+   "a9f3dcf9b618",
+   "aa481bda04ef",
+   "dc2fb3f1822c",
+   "e1b96f1d0325"
+  ],
   "name": "Amber Grove Final Land Development",
   "other_names": [
    "Amber Grove #26116",
@@ -28890,6 +30574,11 @@
  },
  {
   "id": "1d920a520df9",
+  "keys": [
+   "1d920a520df9",
+   "a48c5c122bce",
+   "db053f59196e"
+  ],
   "name": "Land of Callen",
   "other_names": [
    "Land of Callen #26121"
@@ -28961,6 +30650,11 @@
  },
  {
   "id": "d14becf95f84",
+  "keys": [
+   "620d97da2596",
+   "b54922025760",
+   "d14becf95f84"
+  ],
   "name": "HRIP Subdivision",
   "other_names": [
    "HRIP Subdivision #26102"
@@ -29032,6 +30726,11 @@
  },
  {
   "id": "242de3fa1236",
+  "keys": [
+   "242de3fa1236",
+   "8be4b5a73c18",
+   "9f9c3cb38e1e"
+  ],
   "name": "Crestfield Subdivision",
   "other_names": [
    "Crestfield Subdivision #26111"
@@ -29103,6 +30802,11 @@
  },
  {
   "id": "68eae42183ea",
+  "keys": [
+   "68eae42183ea",
+   "bab8d13ce0b5",
+   "cf392ecabc35"
+  ],
   "name": "Thielman Crossing (Prazer)",
   "other_names": [
    "Thielman Crossing (Prazer) #26115"
@@ -29174,6 +30878,11 @@
  },
  {
   "id": "0565826f2484",
+  "keys": [
+   "0565826f2484",
+   "67fbd770a707",
+   "e9f0b1b4fcec"
+  ],
   "name": "Trout Plan",
   "other_names": [
    "Trout Plan #26114"
@@ -29245,6 +30954,11 @@
  },
  {
   "id": "b94225c1c103",
+  "keys": [
+   "7da8f9d3a65a",
+   "b94225c1c103",
+   "bb164b4979d4"
+  ],
   "name": "Laurel Hills Amendment 2",
   "other_names": [
    "Laurel Hills Amendment 2 #26110"
@@ -29316,6 +31030,11 @@
  },
  {
   "id": "420b1e41bff5",
+  "keys": [
+   "1cc646d42eea",
+   "420b1e41bff5",
+   "cf31f0d205d7"
+  ],
   "name": "Charles Day and William Cary",
   "other_names": [
    "Charles Day and William Cary #26122"
@@ -29387,6 +31106,11 @@
  },
  {
   "id": "0ad3429e4b4e",
+  "keys": [
+   "0ad3429e4b4e",
+   "696831bd3a6d",
+   "94a34bd1fa0f"
+  ],
   "name": "Coury Plan",
   "other_names": [
    "Coury Plan #26107"
@@ -29458,6 +31182,11 @@
  },
  {
   "id": "1c241a08d8a1",
+  "keys": [
+   "1c241a08d8a1",
+   "1e92f8db5935",
+   "de34a85ab17f"
+  ],
   "name": "Stimac Plan",
   "other_names": [
    "Stimac Plan #26124"
@@ -29529,6 +31258,11 @@
  },
  {
   "id": "98f541bd56f9",
+  "keys": [
+   "317f1fb6dc01",
+   "88989f4b2c75",
+   "98f541bd56f9"
+  ],
   "name": "Creekside Manor Amendment No 17, Lot 208",
   "other_names": [
    "Creekside Manor Amendment No 17, Lot 208 #26104"
@@ -29600,6 +31334,11 @@
  },
  {
   "id": "2ba9bb09a35d",
+  "keys": [
+   "2ba9bb09a35d",
+   "452ad7448656",
+   "9306aec0231b"
+  ],
   "name": "Seneca Trails Amendment No 8, Lot 308",
   "other_names": [
    "Seneca Trails Amendment No 8, Lot 308 #26103"
@@ -29671,6 +31410,11 @@
  },
  {
   "id": "74344f732559",
+  "keys": [
+   "5b367a532196",
+   "74344f732559",
+   "b7259223303f"
+  ],
   "name": "Fennell Estate Plan",
   "other_names": [
    "Fennell Estate Plan #26118"
@@ -29742,6 +31486,9 @@
  },
  {
   "id": "3743ba1e230b",
+  "keys": [
+   "3743ba1e230b"
+  ],
   "name": "Simmons",
   "other_names": [
    "Simmons #26092"
@@ -29793,6 +31540,9 @@
  },
  {
   "id": "765b570a6a1d",
+  "keys": [
+   "765b570a6a1d"
+  ],
   "name": "Ackerman Subdivision",
   "other_names": [
    "Ackerman Subdivision #26083"
@@ -29844,6 +31594,9 @@
  },
  {
   "id": "86b49f9ca07d",
+  "keys": [
+   "86b49f9ca07d"
+  ],
   "name": "Twin Oaks Ph 5",
   "other_names": [
    "Twin Oaks Ph 5 #26082"
@@ -29894,7 +31647,13 @@
   ]
  },
  {
-  "id": "bee8f68831f6",
+  "id": "8c762317379c",
+  "keys": [
+   "279db0fb7e70",
+   "8c762317379c",
+   "bee8f68831f6",
+   "c38c7e4f6748"
+  ],
   "name": "Johnston et al & Mckee",
   "other_names": [
    "Johnston et al & Mckee # 26029"
@@ -29976,6 +31735,10 @@
  },
  {
   "id": "f2cbdfc6db2e",
+  "keys": [
+   "9ee6e7bc8c4b",
+   "f2cbdfc6db2e"
+  ],
   "name": "Giacchino",
   "other_names": [
    "Giacchino #26050"
@@ -30037,6 +31800,10 @@
  },
  {
   "id": "35270bfb5e46",
+  "keys": [
+   "35270bfb5e46",
+   "a854f6cfff64"
+  ],
   "name": "M Kelley Plan No 2",
   "other_names": [
    "M Kelley Plan No 2 # 26031"
@@ -30098,6 +31865,10 @@
  },
  {
   "id": "4a3d0a9903e0",
+  "keys": [
+   "4a3d0a9903e0",
+   "570bfdadab4b"
+  ],
   "name": "Wiefling",
   "other_names": [
    "Wiefling # 26036"
@@ -30159,6 +31930,10 @@
  },
  {
   "id": "47af992767e6",
+  "keys": [
+   "47af992767e6",
+   "6b08cbf8f45d"
+  ],
   "name": "CREG III Subdivision",
   "other_names": [
    "CREG III Subdivision # 26040"
@@ -30220,6 +31995,10 @@
  },
  {
   "id": "e424824f8e48",
+  "keys": [
+   "3202483a36ab",
+   "e424824f8e48"
+  ],
   "name": "Arabian Fields Lot 2 Rev",
   "other_names": [
    "Arabian Fields Lot 2 Rev #26038"
@@ -30281,6 +32060,10 @@
  },
  {
   "id": "e1309c4293f6",
+  "keys": [
+   "3c7b1b5599b3",
+   "e1309c4293f6"
+  ],
   "name": "Albert",
   "other_names": [
    "Albert #26047"
@@ -30342,6 +32125,10 @@
  },
  {
   "id": "08a411f2732d",
+  "keys": [
+   "08a411f2732d",
+   "9541b921a22d"
+  ],
   "name": "Kosiorek",
   "other_names": [
    "Kosiorek #26042"
@@ -30403,6 +32190,10 @@
  },
  {
   "id": "3e43b4ebf973",
+  "keys": [
+   "3e43b4ebf973",
+   "bfbea0722c00"
+  ],
   "name": "Laurel Hills PRD Amend 1",
   "other_names": [
    "Laurel Hills PRD Amend 1 #26039"
@@ -30464,6 +32255,10 @@
  },
  {
   "id": "adf6a6720efa",
+  "keys": [
+   "adf6a6720efa",
+   "d74b2a592c7d"
+  ],
   "name": "Berbigler Plan",
   "other_names": [
    "Berbigler Plan #26033"
@@ -30525,6 +32320,10 @@
  },
  {
   "id": "25628a4e0fc7",
+  "keys": [
+   "25628a4e0fc7",
+   "5f713cba9016"
+  ],
   "name": "Creekside Amend No 15",
   "other_names": [
    "Creekside Amend No 15 #26032"
@@ -30586,6 +32385,10 @@
  },
  {
   "id": "f0ad2f29a8da",
+  "keys": [
+   "b028f2e5d9cf",
+   "f0ad2f29a8da"
+  ],
   "name": "Mushinski",
   "other_names": [
    "Mushinski #26049"
@@ -30650,6 +32453,10 @@
  },
  {
   "id": "8c74e1a23945",
+  "keys": [
+   "4fe34587e576",
+   "8c74e1a23945"
+  ],
   "name": "Mock",
   "other_names": [
    "Mock #26037"
@@ -30711,6 +32518,10 @@
  },
  {
   "id": "bb3575aabd1c",
+  "keys": [
+   "05d54774e20b",
+   "bb3575aabd1c"
+  ],
   "name": "Glade Run Phase 3B Rev1",
   "other_names": [
    "Glade Run Phase 3B Rev1 #26048"
@@ -30772,6 +32583,10 @@
  },
  {
   "id": "93d75bdca97a",
+  "keys": [
+   "78bbe2568cb9",
+   "93d75bdca97a"
+  ],
   "name": "Glade Run Phase 5A",
   "other_names": [
    "Glade Run Phase 5A #26030"
@@ -30833,6 +32648,10 @@
  },
  {
   "id": "3d1dfc820ae0",
+  "keys": [
+   "3d1dfc820ae0",
+   "9d73f3f0637a"
+  ],
   "name": "Roach",
   "other_names": [
    "Roach #26044"
@@ -30897,6 +32716,9 @@
  },
  {
   "id": "53e54a6313fa",
+  "keys": [
+   "53e54a6313fa"
+  ],
   "name": "Pre-application \u2013 McNany private driveway subdivision (Parcel 020-1F45-25)",
   "other_names": [
    "Pre-application \u2013 McNany private driveway subdivision (Parcel 020-1F45-25)"
@@ -30948,6 +32770,10 @@
  },
  {
   "id": "d54f520b06b8",
+  "keys": [
+   "043c0cf32d9c",
+   "d54f520b06b8"
+  ],
   "name": "Ryan Minor Subdivision Plan",
   "other_names": [
    "Ryan Minor Subdivision Plan #26024"
@@ -31011,6 +32837,10 @@
  },
  {
   "id": "faf637e089cc",
+  "keys": [
+   "1e0ffd02c7e9",
+   "faf637e089cc"
+  ],
   "name": "Bauer /Stuchal",
   "other_names": [
    "Bauer /Stuchal #26025"
@@ -31072,6 +32902,10 @@
  },
  {
   "id": "5c8cd0ec1aa9",
+  "keys": [
+   "5c8cd0ec1aa9",
+   "9f62d48c4ffc"
+  ],
   "name": "Henry Farm PRD",
   "other_names": [
    "Henry Farm PRD # 26022"
@@ -31133,6 +32967,10 @@
  },
  {
   "id": "e5ad9f5c0486",
+  "keys": [
+   "aa5a2f3fde86",
+   "e5ad9f5c0486"
+  ],
   "name": "Bielo Property Subdivision",
   "other_names": [
    "Bielo Property Subdivision #26021"
@@ -31194,6 +33032,10 @@
  },
  {
   "id": "091de47028d7",
+  "keys": [
+   "091de47028d7",
+   "da6e9227dc6d"
+  ],
   "name": "Deer Creek Rentals Subdivision Plan Revised",
   "other_names": [
    "Deer Creek Rentals Subdivision Plan Revised #26002"
@@ -31255,6 +33097,10 @@
  },
  {
   "id": "b6c2162a60f8",
+  "keys": [
+   "b6c2162a60f8",
+   "b7c21ff317e8"
+  ],
   "name": "Chupka Plan",
   "other_names": [
    "Chupka Plan #26008"
@@ -31316,6 +33162,10 @@
  },
  {
   "id": "266dd613de91",
+  "keys": [
+   "266dd613de91",
+   "a026c554364b"
+  ],
   "name": "Application #2026-0030 Mikulski Subdivision No. 1",
   "other_names": [
    "Application #2026-0030 Mikulski Subdivision No. 1",
@@ -31378,6 +33228,10 @@
  },
  {
   "id": "7e0723885a04",
+  "keys": [
+   "7e0723885a04",
+   "a519906fb079"
+  ],
   "name": "Application #2026-0031 Western Ranchette IV Subdivision Plan",
   "other_names": [
    "Application #2026-0031 Western Ranchette IV Subdivision Plan",
@@ -31440,7 +33294,12 @@
   ]
  },
  {
-  "id": "8b06d9d5f2e0",
+  "id": "fc0f0a1fe4be",
+  "keys": [
+   "8b06d9d5f2e0",
+   "e7ec8bcbc6e7",
+   "fc0f0a1fe4be"
+  ],
   "name": "Application #2026-0016 Silver Creek Phases 3 and 4 Subdivision Plan",
   "other_names": [
    "Application #2026-0016 Silver Creek Phases 3 and 4 Subdivision Plan",
@@ -31514,6 +33373,11 @@
  },
  {
   "id": "9e45b05dc067",
+  "keys": [
+   "4579a5fb7416",
+   "9e45b05dc067",
+   "be08802f2fa8"
+  ],
   "name": "Revision to Windsor Woods 6B Subdivision Plan",
   "other_names": [
    "Revision to Windsor Woods 6B Subdivision Plan",
@@ -31587,7 +33451,17 @@
   ]
  },
  {
-  "id": "df2ae9401d6c",
+  "id": "7c3852816cb1",
+  "keys": [
+   "2883b8f1ef68",
+   "5f6b1ead52ba",
+   "7c3852816cb1",
+   "8c508ee516ac",
+   "af5b4164cc0c",
+   "bd5240aa24cc",
+   "df2ae9401d6c",
+   "fcc9a937f70f"
+  ],
   "name": "Township Building Roof Replacement Project",
   "other_names": [
    "Municipal Building Roof Replacement (shingle and metal roof and gutters) and emergency roof repairs",
@@ -31716,6 +33590,10 @@
  },
  {
   "id": "6d1e0100d731",
+  "keys": [
+   "5ff4b3615a80",
+   "6d1e0100d731"
+  ],
   "name": "Quaresima Subdivision No. 2 Plan (Application #2026-0025)",
   "other_names": [
    "Quaresima Subdivision No. 2 Plan (Application #2026-0025)"
@@ -31775,6 +33653,9 @@
  },
  {
   "id": "d240762a7e69",
+  "keys": [
+   "d240762a7e69"
+  ],
   "name": "American Legion Subdivision Plan",
   "other_names": [
    "American Legion Subdivision Plan"
@@ -31824,6 +33705,12 @@
  },
  {
   "id": "076e233b7b82",
+  "keys": [
+   "076e233b7b82",
+   "56a40e08c69a",
+   "775b956bc9cc",
+   "bbf20b5a4ab1"
+  ],
   "name": "Iron Ridge PRD Phase 2 Subdivision Plan",
   "other_names": [
    "Iron Ridge PRD Phase 2 Subdivision Plan",
@@ -31907,7 +33794,13 @@
   ]
  },
  {
-  "id": "5295d46b61b0",
+  "id": "575bf88697f0",
+  "keys": [
+   "5295d46b61b0",
+   "575bf88697f0",
+   "919d6e0a31dd",
+   "b1a56a7c8e15"
+  ],
   "name": "Alto Piano Phase 9 Revised Lots 921-923",
   "other_names": [
    "Alto Piano Phase 9 Revised Lots 921-923",
@@ -31991,7 +33884,14 @@
   ]
  },
  {
-  "id": "ff485883fd10",
+  "id": "2efcb515af11",
+  "keys": [
+   "2efcb515af11",
+   "3e2efbc7cf04",
+   "6d5ab487b351",
+   "fdc26b1698d2",
+   "ff485883fd10"
+  ],
   "name": "Rank Plan of Lots #2 Revision Subdivision Plan",
   "other_names": [
    "Application #2026-0014 Rank Plan of Lots #2 Revision (Russell)",
@@ -32086,6 +33986,9 @@
  },
  {
   "id": "dcd11d2efa8e",
+  "keys": [
+   "dcd11d2efa8e"
+  ],
   "name": "Cecil Jail masonry work (JetJak, Inc. invoice)",
   "other_names": [
    "Cecil Jail masonry work (JetJak, Inc. invoice)"
@@ -32138,6 +34041,12 @@
  },
  {
   "id": "aba3d2d55ab0",
+  "keys": [
+   "384b719df65f",
+   "608cb9557137",
+   "aba3d2d55ab0",
+   "df9da0e1edaf"
+  ],
   "name": "Cecil Jail Restoration project",
   "other_names": [
    "Cecil Jail Restoration",
@@ -32223,6 +34132,9 @@
  },
  {
   "id": "a949b6007f3d",
+  "keys": [
+   "a949b6007f3d"
+  ],
   "name": "Silvercreek Phases 3 & 4 Subdivision & Land Development",
   "other_names": [
    "Silvercreek Phases 3 & 4 Subdivision & Land Development"
@@ -32271,7 +34183,13 @@
   ]
  },
  {
-  "id": "6e2a8c433e01",
+  "id": "47ff9ae4f1f7",
+  "keys": [
+   "470e7f1d3a8a",
+   "47ff9ae4f1f7",
+   "6e2a8c433e01",
+   "d08204f754f8"
+  ],
   "name": "Alto Piano Ph. 6 Revised Lots 607-609",
   "other_names": [
    "Alto Piano Ph. 6 Revised Lots 607-609",
@@ -32355,7 +34273,15 @@
   ]
  },
  {
-  "id": "be81a72648ec",
+  "id": "0809c3e438a1",
+  "keys": [
+   "0809c3e438a1",
+   "a98a525691fa",
+   "bbc6b389da7d",
+   "be81a72648ec",
+   "ce0c78820743",
+   "ef84001b636c"
+  ],
   "name": "Liberty Grove Plan of Lots",
   "other_names": [
    "Liberty Grove Plan of Lots",
@@ -32461,6 +34387,10 @@
  },
  {
   "id": "9563e04a1072",
+  "keys": [
+   "3c84ea214dce",
+   "9563e04a1072"
+  ],
   "name": "Former Public Works Building demolition",
   "other_names": [
    "Former Public Works Building demolition"
@@ -32523,6 +34453,9 @@
  },
  {
   "id": "ab560467df79",
+  "keys": [
+   "ab560467df79"
+  ],
   "name": "Former Behling Property land development (Mayview Road)",
   "other_names": [
    "Former Behling Property land development (Mayview Road)"
@@ -32571,69 +34504,12 @@
   ]
  },
  {
-  "id": "f1fd7f42d58a",
-  "name": "Morgan Lot Line Revision",
-  "other_names": [
-   "Morgan Lot Line Revision",
-   "Morgan Lot Line Revision Plan"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "239 Profio Rd. McDonald, PA  15057",
-  "parcel_ids": [
-   "140-002-00-00-0019-00"
-  ],
-  "county_plan_numbers": [],
-  "applicant": "Mark & Sandy Morgan",
-  "owner": "Mark & Sandy Morgan",
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "residential_subdivision",
-  "building_use": "single_family",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-01-15",
-  "last_seen": "2026-02-02",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-01-15",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "submitted (Application #2026-0001) for January 15, 2026 Planning Commission agenda",
-    "next_date": "2026-01-15",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_01152026-506",
-    "quote": "Application #2026-0001 Morgan Lot Line Revision \u2022 Applicant:  Mark & Sandy Morgan \u2022 Location:  239 Profio Rd. McDonald, PA  15057"
-   },
-   {
-    "date": "2026-02-02",
-    "source": "Cecil Township",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Application #2026-0001 up for Board consideration; Planning Commission recommended approval January 15, 2026",
-    "next_date": "2026-02-02",
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_02022026-508",
-    "quote": "Consider Application #2026-0001 for the Morgan Lot Line Revision Plan. Applicants: Mark & Sandy Morgan, Location: 239 Profio Rd. McDonald, R-1 Low Density Residential Zoning District."
-   }
-  ],
-  "score": 0,
-  "fit": "Skip",
-  "reasons": [
-   "House lots, not a job for a commercial builder"
-  ]
- },
- {
   "id": "3e7ea24905bf",
+  "keys": [
+   "3b14c09e287e",
+   "3e7ea24905bf",
+   "ab20200fa4c4"
+  ],
   "name": "Alto Piano Phase 6 Revised Lot 615 Subdivision Plan",
   "other_names": [
    "Alto Piano Phase 6 Revised Lot 615",
@@ -32704,6 +34580,11 @@
  },
  {
   "id": "ac6c4867331d",
+  "keys": [
+   "ac6c4867331d",
+   "bbecd69fb0b4",
+   "d4c23982af0d"
+  ],
   "name": "Application #2026-19 Subdivision of Land Holly McKenna",
   "other_names": [
    "Application #2026-19 Subdivision of Land (Holly McKenna)",
@@ -32776,18 +34657,27 @@
   ]
  },
  {
-  "id": "b23951c58bc8",
+  "id": "df68600ba332",
+  "keys": [
+   "261ca7388c74",
+   "a10c37c6bee6",
+   "a6f69be982da",
+   "b23951c58bc8",
+   "df68600ba332"
+  ],
   "name": "Application #2026-15 Preliminary Land Development Hemlock Fields",
   "other_names": [
    "Application #2026-15 Preliminary Land Development Hemlock Fields",
    "Evans Lane Hemlock Fields Townhomes",
-   "Hemlock Fields"
+   "Hemlock Fields",
+   "Stephanie and James Procter Variance Request (Application #2026-15)"
   ],
   "county": "Butler",
   "state": "PA",
   "municipality": "Middlesex Township",
   "address": null,
   "parcel_ids": [
+   "230-2F57-25AA-0000",
    "230-2F92-47A2C",
    "230-2F92-47A2C1",
    "230-S7-C1",
@@ -32796,7 +34686,7 @@
   ],
   "county_plan_numbers": [],
   "applicant": "Hemlock Fields LLC",
-  "owner": null,
+  "owner": "Stephanie and James Procter",
   "engineer": null,
   "architect": null,
   "contractor": null,
@@ -32804,7 +34694,7 @@
   "building_use": "multifamily",
   "size_text": "116 units; approximately 2,600 linear feet of roadway",
   "building_sqft": null,
-  "acres": null,
+  "acres": 0.41,
   "est_value_usd": null,
   "gc_relevant": true,
   "first_seen": "2026-08-26",
@@ -32813,7 +34703,7 @@
   "sources": [
    "Middlesex Township (Butler County)"
   ],
-  "mention_count": 4,
+  "mention_count": 5,
   "timeline": [
    {
     "date": "2026-08-26",
@@ -32824,6 +34714,16 @@
     "next_date": "2026-08-26",
     "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_08262026-498",
     "quote": "New Business \u2013 Preliminary pre-application meeting for Evans Lane Hemlock Fields Townhomes."
+   },
+   {
+    "date": "2026-09-02",
+    "source": "Middlesex Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "variance",
+    "action": "variance request listed on agenda",
+    "next_date": null,
+    "url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_09022026-499",
+    "quote": "Application #2026-15- Stephanie and James Procter Variance Request. A dimensional variance request for minimum side yard setbacks of 25.00 ft per the Township Ordinance, requesting 14.96 ft for a new SFD."
    },
    {
     "date": "2026-10-28",
@@ -32864,6 +34764,11 @@
  },
  {
   "id": "b94d8249b4bd",
+  "keys": [
+   "b94d8249b4bd",
+   "bb8fd3a1fd2c",
+   "f80a6c20c323"
+  ],
   "name": "River Stone Homes LLC Variance Request (Application #2026-16)",
   "other_names": [
    "Application #2026-18 Preliminary/Final Subdivision Plan Davidson Road Subdivision",
@@ -32936,7 +34841,11 @@
   ]
  },
  {
-  "id": "134a7d309f3a",
+  "id": "a30262fb0d43",
+  "keys": [
+   "134a7d309f3a",
+   "a30262fb0d43"
+  ],
   "name": "GreyHawk Planned Residential Development",
   "other_names": [
    "GreyHawk Planned Residential Development"
@@ -32995,7 +34904,13 @@
   ]
  },
  {
-  "id": "644467251dfe",
+  "id": "01bd2e044851",
+  "keys": [
+   "01bd2e044851",
+   "247aee7d1678",
+   "4f11fb4433c9",
+   "644467251dfe"
+  ],
   "name": "Weinzetl Trust Plan \u2013 Preliminary/Final Subdivision",
   "other_names": [
    "Weinzetl Trust Plan \u2013 Preliminary/Final Subdivision",
@@ -33077,7 +34992,14 @@
   ]
  },
  {
-  "id": "882d0091660b",
+  "id": "73e9406b2afc",
+  "keys": [
+   "73e9406b2afc",
+   "78ab881af1fe",
+   "882d0091660b",
+   "c33d60b4f7a0",
+   "c954811c35d5"
+  ],
   "name": "Lands of Haller Final Subdivision Plan (Application #2026-03)",
   "other_names": [
    "Haller Subdivision Zoning Hearing Board Case #26-02",
@@ -33170,7 +35092,13 @@
   ]
  },
  {
-  "id": "129ae4372908",
+  "id": "b25164f5ac85",
+  "keys": [
+   "129ae4372908",
+   "9efafdc66b08",
+   "b2193ec9896b",
+   "b25164f5ac85"
+  ],
   "name": "Haller DEP Planning Module Component 1 / Planning Waiver and Non-Building Declaration (Lands of Haller)",
   "other_names": [
    "Haller DEP Planning Module Component 1 / Planning Waiver and Non-Building Declaration (Lands of Haller)",
@@ -33251,7 +35179,11 @@
   ]
  },
  {
-  "id": "7512710045b8",
+  "id": "02f85c243894",
+  "keys": [
+   "02f85c243894",
+   "7512710045b8"
+  ],
   "name": "Grey Hawk PRD",
   "other_names": [
    "Grey Hawk PRD"
@@ -33311,6 +35243,9 @@
  },
  {
   "id": "059f940a2f5d",
+  "keys": [
+   "059f940a2f5d"
+  ],
   "name": "Black, Yeager & Weigle Lot Line Revision No.2",
   "other_names": [
    "Black, Yeager & Weigle Lot Line Revision No.2"
@@ -33363,6 +35298,9 @@
  },
  {
   "id": "49ad2f0f7ba7",
+  "keys": [
+   "49ad2f0f7ba7"
+  ],
   "name": "Sienna Village 2",
   "other_names": [
    "Sienna Village 2"
@@ -33412,6 +35350,9 @@
  },
  {
   "id": "551e7332ef4f",
+  "keys": [
+   "551e7332ef4f"
+  ],
   "name": "140 Davis Road Residential Development",
   "other_names": [
    "140 Davis Road Residential Development"
@@ -33463,6 +35404,18 @@
  },
  {
   "id": "0ec9dca48eac",
+  "keys": [
+   "0ec9dca48eac",
+   "151d252612bb",
+   "323b2ccb6497",
+   "405ca7b2406a",
+   "4659a51486bb",
+   "808700347fa0",
+   "98804913f3f1",
+   "ad3051845496",
+   "ce88efa3eacf",
+   "d5aa8ed030d3"
+  ],
   "name": "SUB26-017 / John Jamison / 710 Park Side Lane",
   "other_names": [
    "SUB26-017 (John Jamison minor/major subdivision, 710 Park Side Lane)",
@@ -33624,6 +35577,11 @@
  },
  {
   "id": "d494eaffe8be",
+  "keys": [
+   "0b03d5cc1697",
+   "a71b5cd0e6d1",
+   "d494eaffe8be"
+  ],
   "name": "SUB26-025 / Paul Khoury / 400 Ensign Avenue",
   "other_names": [
    "SUB26-025 / Paul Khoury / 362 Creston and 400 Ensign",
@@ -33696,6 +35654,12 @@
  },
  {
   "id": "d2eb6f48f6f3",
+  "keys": [
+   "b77733d39bf2",
+   "d2eb6f48f6f3",
+   "dc9a01f1ca99",
+   "fc8414f4f0a0"
+  ],
   "name": "SUB26-037 / Randall Murdock / 958 Southpoint Circle",
   "other_names": [
    "SUB26-037 / Randall Murdock / 958 Southpoint Circle",
@@ -33778,6 +35742,12 @@
  },
  {
   "id": "15c9ac9be8d8",
+  "keys": [
+   "15c9ac9be8d8",
+   "5622b3063254",
+   "62739bcd0b28",
+   "f6082679b289"
+  ],
   "name": "SUB26-039 / Dustin Winski / 820 Elysian Avenue",
   "other_names": [
    "SUB26-039 / Dustin Winski / 820 Elysian Avenue"
@@ -33859,6 +35829,9 @@
  },
  {
   "id": "0ba06a39c64c",
+  "keys": [
+   "0ba06a39c64c"
+  ],
   "name": "SUB26-011 / ARJ, LLC minor subdivision (Fairmont Road), 104 lots",
   "other_names": [
    "SUB26-011 / ARJ, LLC minor subdivision (Fairmont Road), 104 lots"
@@ -33908,6 +35881,18 @@
  },
  {
   "id": "ebdec8320698",
+  "keys": [
+   "1b147aa90e1a",
+   "37005b6712ab",
+   "44b69e488205",
+   "653f8222b460",
+   "8d1221af2521",
+   "aa8c44f9632a",
+   "bf68efb86679",
+   "d0b56ae87763",
+   "ebdec8320698",
+   "fbb28450bfda"
+  ],
   "name": "SUB26-006 / ARJ, LLC / 329 Hartman Run Road",
   "other_names": [
    "264 Hartman Run Rd townhome development (VAR26-008 through VAR26-012)",
@@ -34056,6 +36041,10 @@
  },
  {
   "id": "9e45aa4f6114",
+  "keys": [
+   "316e438e6466",
+   "9e45aa4f6114"
+  ],
   "name": "SUB25-38 / Linda and Donald Waycaster / 1479 Tremont Avenue",
   "other_names": [
    "SUB25-38 / Linda and Donald Waycaster / 1479 Tremont Avenue"
@@ -34118,6 +36107,9 @@
  },
  {
   "id": "775adbf448e7",
+  "keys": [
+   "775adbf448e7"
+  ],
   "name": "Taylor-Creehan Subdivision Plan",
   "other_names": [
    "Taylor-Creehan Subdivision Plan"
@@ -34167,6 +36159,10 @@
  },
  {
   "id": "a2de8469d0c2",
+  "keys": [
+   "69b3d20ac1ba",
+   "a2de8469d0c2"
+  ],
   "name": "Courtyards at Valley Brook Subdivision",
   "other_names": [
    "Courtyards at Valley Brook - Final Plan",
@@ -34227,6 +36223,9 @@
  },
  {
   "id": "3ad7c8751e15",
+  "keys": [
+   "3ad7c8751e15"
+  ],
   "name": "Greer Subdivision",
   "other_names": [
    "Greer Subdivision"
@@ -34276,6 +36275,9 @@
  },
  {
   "id": "1125e6a70c67",
+  "keys": [
+   "1125e6a70c67"
+  ],
   "name": "Juniper Woods Lot 200 - Plan of Lots",
   "other_names": [
    "Juniper Woods Lot 200 - Plan of Lots"
@@ -34325,6 +36327,9 @@
  },
  {
   "id": "b78819b31dc8",
+  "keys": [
+   "b78819b31dc8"
+  ],
   "name": "Mank Subdivision No. 2",
   "other_names": [
    "Mank Subdivision No. 2"
@@ -34374,6 +36379,9 @@
  },
  {
   "id": "ece44b9e3a26",
+  "keys": [
+   "ece44b9e3a26"
+  ],
   "name": "501 Bower Hill Road Subdivision Plan",
   "other_names": [
    "501 Bower Hill Road Subdivision Plan"
@@ -34423,6 +36431,9 @@
  },
  {
   "id": "77902684a37c",
+  "keys": [
+   "77902684a37c"
+  ],
   "name": "Fife Farm Lane No. 5",
   "other_names": [
    "Fife Farm Lane No. 5"
@@ -34472,6 +36483,9 @@
  },
  {
   "id": "b26ee7811994",
+  "keys": [
+   "b26ee7811994"
+  ],
   "name": "Mank Subdivision Plan",
   "other_names": [
    "Mank Subdivision Plan"
@@ -34521,6 +36535,9 @@
  },
  {
   "id": "33d52eac45d1",
+  "keys": [
+   "33d52eac45d1"
+  ],
   "name": "Tuscany II Residential Development",
   "other_names": [
    "Tuscany II Residential Development"
@@ -34570,6 +36587,9 @@
  },
  {
   "id": "0dfab4210d09",
+  "keys": [
+   "0dfab4210d09"
+  ],
   "name": "Woodbriar Estates Development Final Plan",
   "other_names": [
    "Woodbriar Estates Development Final Plan"
@@ -34619,6 +36639,9 @@
  },
  {
   "id": "d7ccd81e07e2",
+  "keys": [
+   "d7ccd81e07e2"
+  ],
   "name": "S-08-2026 Scenic Ridge Farm Plan No. 1",
   "other_names": [
    "S-08-2026 Scenic Ridge Farm Plan No. 1"
@@ -34669,7 +36692,14 @@
   ]
  },
  {
-  "id": "9811cde4d1fb",
+  "id": "721fb0ff92c1",
+  "keys": [
+   "09967273a3df",
+   "721fb0ff92c1",
+   "9811cde4d1fb",
+   "bfd7f959c3c2",
+   "fd8c40bbaae8"
+  ],
   "name": "PP-02-2026 Hastings Masterplan Revisions, Preliminary Land Development Application, Mayview Road",
   "other_names": [
    "PP-02-2026 Hastings Masterplan Revisions",
@@ -34760,7 +36790,24 @@
   ]
  },
  {
-  "id": "63ec4de03014",
+  "id": "6ae133d12620",
+  "keys": [
+   "1344d439d149",
+   "1e8060f82360",
+   "624cc9098b0e",
+   "63ec4de03014",
+   "6869572c4247",
+   "6a01e6164b38",
+   "6ae133d12620",
+   "6dba810c0594",
+   "7f7d3fbb9390",
+   "b2342f74f0a6",
+   "d74a1e225d28",
+   "de11535ab3ea",
+   "e98b373f3a5e",
+   "ea83f663565f",
+   "f29c521ad8f1"
+  ],
   "name": "F-01-2026 Hastings Phase 5",
   "other_names": [
    "F-01-2026 Hastings Phase 5",
@@ -34959,6 +37006,11 @@
  },
  {
   "id": "38e22b901493",
+  "keys": [
+   "38e22b901493",
+   "ddecaea7dfa8",
+   "f4de73811661"
+  ],
   "name": "S-05-2026 Woodward Subdivision Plan",
   "other_names": [
    "S-05-2026 Woodward Subdivision Plan",
@@ -35034,7 +37086,13 @@
   ]
  },
  {
-  "id": "8e15db2a7d4f",
+  "id": "dff62682bfc1",
+  "keys": [
+   "8e15db2a7d4f",
+   "cb730b9ddebd",
+   "dff62682bfc1",
+   "e546aaed1258"
+  ],
   "name": "S-06-2026 Cuddy Partners Plan No. 3",
   "other_names": [
    "S-06-2026 Cuddy Partners Plan No. 3",
@@ -35116,6 +37174,13 @@
  },
  {
   "id": "44c40e310c23",
+  "keys": [
+   "0f190d0f617f",
+   "2c98bcab603a",
+   "44c40e310c23",
+   "5cc5e617dddd",
+   "fb3451e6c228"
+  ],
   "name": "S-03-2026 Janocha Plan No.2",
   "other_names": [
    "Janocha Plan No. 2",
@@ -35216,6 +37281,12 @@
  },
  {
   "id": "92451b7144e7",
+  "keys": [
+   "36106c9a5c2f",
+   "3f36e0d84a56",
+   "92451b7144e7",
+   "b76a7d4e8d4e"
+  ],
   "name": "S-03-2026 Janocha Plan No. 2",
   "other_names": [
    "Janocha Plan No. 2",
@@ -35300,6 +37371,13 @@
  },
  {
   "id": "afceec4ea76f",
+  "keys": [
+   "379ddb6f66f5",
+   "6247fc5c86cf",
+   "76693c9143ed",
+   "afceec4ea76f",
+   "b0aa745ea0c1"
+  ],
   "name": "S-04-2026 Weinmann Consolidation Plan",
   "other_names": [
    "S-04-2026 Weinmann Consolidation Plan",
@@ -35393,6 +37471,9 @@
  },
  {
   "id": "125d872e4eee",
+  "keys": [
+   "125d872e4eee"
+  ],
   "name": "Stonegate plan hydrant review",
   "other_names": [
    "Stonegate plan hydrant review"
@@ -35441,7 +37522,17 @@
   ]
  },
  {
-  "id": "a653c2c1ad5e",
+  "id": "4fe68c38ee93",
+  "keys": [
+   "09841032b0f2",
+   "3dd7fd363565",
+   "4fe68c38ee93",
+   "a33b46e67226",
+   "a653c2c1ad5e",
+   "f28ea7dafcea",
+   "f9f25dc8e373",
+   "fd8404f12b9b"
+  ],
   "name": "PP-01-2026 Hastings Masterplan Revisions",
   "other_names": [
    "Hastings Masterplan Revisions (PP-01-2026)",
@@ -35563,7 +37654,17 @@
   ]
  },
  {
-  "id": "e0b649f33975",
+  "id": "049cebd2c719",
+  "keys": [
+   "049cebd2c719",
+   "06f15b2a01fe",
+   "4676d6bee620",
+   "63064b5f2e2f",
+   "6658603f74e2",
+   "a701e01c89c2",
+   "cccc6088f955",
+   "e0b649f33975"
+  ],
   "name": "F-02-2026 Walkers Mill Townhomes",
   "other_names": [
    "F-02-2026 Walkers Mill Townhomes",
@@ -35690,6 +37791,10 @@
  },
  {
   "id": "56fb1732112c",
+  "keys": [
+   "56fb1732112c",
+   "8769461f2dec"
+  ],
   "name": "Stonegate Plan Phases 3, 4, and 5",
   "other_names": [
    "Stonegate Phases 3, 4, and 5",
@@ -35750,6 +37855,9 @@
  },
  {
   "id": "6ce99765ad77",
+  "keys": [
+   "6ce99765ad77"
+  ],
   "name": "F&M Group's MacMilliam Subdivision Plan Number 1 sewage planning module",
   "other_names": [
    "F&M Group's MacMilliam Subdivision Plan Number 1 sewage planning module"
@@ -35799,6 +37907,9 @@
  },
  {
   "id": "205725c76bee",
+  "keys": [
+   "205725c76bee"
+  ],
   "name": "F&M Group's MacMillian Subdivision Plan Number 1",
   "other_names": [
    "F&M Group's MacMillian Subdivision Plan Number 1"
@@ -35848,6 +37959,9 @@
  },
  {
   "id": "3d881cd29723",
+  "keys": [
+   "3d881cd29723"
+  ],
   "name": "Mayview Road Townhomes",
   "other_names": [
    "Mayview Road Townhomes"
@@ -35897,6 +38011,9 @@
  },
  {
   "id": "563a6b25ec6a",
+  "keys": [
+   "563a6b25ec6a"
+  ],
   "name": "Stonegate Development",
   "other_names": [
    "Stonegate Development"
@@ -35946,6 +38063,9 @@
  },
  {
   "id": "ba78a305834f",
+  "keys": [
+   "ba78a305834f"
+  ],
   "name": "S-01-2026 Second Revision To The Kosky Plan Of Lots",
   "other_names": [
    "S-01-2026 Second Revision To The Kosky Plan Of Lots"
@@ -35998,6 +38118,9 @@
  },
  {
   "id": "56bebc4840e3",
+  "keys": [
+   "56bebc4840e3"
+  ],
   "name": "McCracken-Popp Minor Subdivision (S-08-2025)",
   "other_names": [
    "McCracken-Popp Minor Subdivision (S-08-2025)"
@@ -36046,7 +38169,11 @@
   ]
  },
  {
-  "id": "c882dfff4777",
+  "id": "b67011fce0df",
+  "keys": [
+   "b67011fce0df",
+   "c882dfff4777"
+  ],
   "name": "Case No. 2026-02 Variance request - Margo and Ethan Fontana (flag lot length)",
   "other_names": [
    "Case No. 2026-02 Variance - Margo and Ethan Fontana (flag lot length)",
@@ -36109,6 +38236,9 @@
  },
  {
   "id": "4009fe8802a4",
+  "keys": [
+   "4009fe8802a4"
+  ],
   "name": "Fontana flag lot variance (ZHB Case No. 2026-02)",
   "other_names": [
    "Fontana flag lot variance (ZHB Case No. 2026-02)"
@@ -36160,6 +38290,9 @@
  },
  {
   "id": "18516e4fe24a",
+  "keys": [
+   "18516e4fe24a"
+  ],
   "name": "VAR26-035 / Matt Wise / 200 Belmar Ave",
   "other_names": [
    "VAR26-035 / Matt Wise / 200 Belmar Ave"
@@ -36213,6 +38346,13 @@
  },
  {
   "id": "b4cedcc55e7c",
+  "keys": [
+   "8151e697107c",
+   "b1c3e9986e15",
+   "b4cedcc55e7c",
+   "c9351f1b8749",
+   "da38d7212520"
+  ],
   "name": "VAR26-033 / Brittany Furbee / 649 Villa Pl",
   "other_names": [
    "VAR26-033 / Brittany Furbee / 649 Villa PL",
@@ -36310,6 +38450,12 @@
  },
  {
   "id": "585be2ec287b",
+  "keys": [
+   "585be2ec287b",
+   "9175dd9947d7",
+   "d546cef9f5f2",
+   "d8c7efc06c1c"
+  ],
   "name": "VAR26-034 / Roberta J Vance / 511 Brian Pl",
   "other_names": [
    "VAR26-034 / Roberta J Vance / 511 Brian Pl"
@@ -36393,6 +38539,10 @@
  },
  {
   "id": "cfc3f6162203",
+  "keys": [
+   "5ec2fea4b40a",
+   "cfc3f6162203"
+  ],
   "name": "VAR26-027 / Mark A Downs / 15 Court St",
   "other_names": [
    "VAR26-027 / Mark A Downs / 15 Court St"
@@ -36457,6 +38607,9 @@
  },
  {
   "id": "408899ea3a83",
+  "keys": [
+   "408899ea3a83"
+  ],
   "name": "Traditions of America Phase 4 land development",
   "other_names": [
    "Traditions of America Phase 4 land development"
@@ -36508,6 +38661,9 @@
  },
  {
   "id": "a45090c0b6c7",
+  "keys": [
+   "a45090c0b6c7"
+  ],
   "name": "Traditions of America Phase 5 land development",
   "other_names": [
    "Traditions of America Phase 5 land development"
@@ -36559,6 +38715,9 @@
  },
  {
   "id": "ffb1701a175d",
+  "keys": [
+   "ffb1701a175d"
+  ],
   "name": "Traditions of America Phase 6 land development",
   "other_names": [
    "Traditions of America Phase 6 land development"
@@ -36610,6 +38769,9 @@
  },
  {
   "id": "e685dbab422d",
+  "keys": [
+   "e685dbab422d"
+  ],
   "name": "Traditions of America Phase 7 land development",
   "other_names": [
    "Traditions of America Phase 7 land development"
@@ -36661,6 +38823,10 @@
  },
  {
   "id": "aeeb770609e4",
+  "keys": [
+   "ab3111d754de",
+   "aeeb770609e4"
+  ],
   "name": "Ordinance #1-2026 \u2013 SD Special Development District text amendment (house of worship, college/university, schools as by-right commercial use)",
   "other_names": [
    "Ordinance #1-2026 SD Special Development District text amendment",
@@ -36724,6 +38890,9 @@
  },
  {
   "id": "c40fb1802d63",
+  "keys": [
+   "c40fb1802d63"
+  ],
   "name": "ARLE grant for signalization at Brownsdale/SR8 intersection",
   "other_names": [
    "ARLE grant for signalization at Brownsdale/SR8 intersection"
@@ -36775,6 +38944,9 @@
  },
  {
   "id": "0ce536504dc7",
+  "keys": [
+   "0ce536504dc7"
+  ],
   "name": "120 Druid Drive Co-located Wireless Communications Facility",
   "other_names": [
    "120 Druid Drive Co-located Wireless Communications Facility"
@@ -36826,6 +38998,13 @@
  },
  {
   "id": "ecf79e69a058",
+  "keys": [
+   "0676192b077e",
+   "18553aa7e76e",
+   "603392a70c54",
+   "cb9eb848cb8a",
+   "ecf79e69a058"
+  ],
   "name": "Bridge Street Bridge Replacement",
   "other_names": [
    "Bridge Street Bridge Replacement",
@@ -36925,6 +39104,10 @@
  },
  {
   "id": "b3c3a265762b",
+  "keys": [
+   "0686a7a7f87c",
+   "b3c3a265762b"
+  ],
   "name": "Alpine Road Bridge Replacement",
   "other_names": [
    "Alpine Road Bridge Replacement",
@@ -36987,6 +39170,10 @@
  },
  {
   "id": "7c7c0adab3c0",
+  "keys": [
+   "7c7c0adab3c0",
+   "f28feb23f5ac"
+  ],
   "name": "Giesler",
   "other_names": [
    "Giesler #26067"
@@ -37049,6 +39236,10 @@
  },
  {
   "id": "a1adea720b2f",
+  "keys": [
+   "3f720908544b",
+   "a1adea720b2f"
+  ],
   "name": "Wegmans Food Market",
   "other_names": [
    "Wegmans Food Market #26059"
@@ -37113,6 +39304,10 @@
  },
  {
   "id": "c759662c8db6",
+  "keys": [
+   "a90239a5f058",
+   "c759662c8db6"
+  ],
   "name": "Barkley, Wiskeman, Bell",
   "other_names": [
    "Barkley, Wiskeman, Bell #26027"
@@ -37176,59 +39371,13 @@
   ]
  },
  {
-  "id": "d7d9010bf5cd",
-  "name": "Morgan Lot Line Revision Plan (Application #2026-0001)",
-  "other_names": [
-   "Morgan Lot Line Revision Plan (Application #2026-0001)"
-  ],
-  "county": "Washington",
-  "state": "PA",
-  "municipality": "Cecil Township",
-  "address": "239 Profio Road, McDonald",
-  "parcel_ids": [],
-  "county_plan_numbers": [],
-  "applicant": "Mark & Sandy Morgan",
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "single_family",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-02-02",
-  "last_seen": "2026-02-02",
-  "next_date": null,
-  "sources": [
-   "Cecil Township"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-02-02",
-    "source": "Cecil Township",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "approved",
-    "next_date": null,
-    "url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Minutes/_02022026-508",
-    "quote": "#39-2026 MOTION AND A SECOND TO APPROVE APPLICATION #2026-0001 FOR THE MORGAN LOT LINE REVISION PLAN. APPLICANTS: MARK & SANDY MORGAN, LOCATION: 239 PROFIO ROAD, McDONALD, R-1 LOW DENSITY RESIDENTIAL ZONING DISTRICT."
-   }
-  ],
-  "score": -3,
-  "fit": "Long shot",
-  "reasons": [
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+5 stage: preliminary",
-   "-5 no news in 10 months"
-  ]
- },
- {
   "id": "c7cd67651dc5",
+  "keys": [
+   "3d49148b7ca4",
+   "7b2fed60613b",
+   "c03fa71bb85a",
+   "c7cd67651dc5"
+  ],
   "name": "SUB25-121 / Amy Skidmore / 1031 Springfield Avenue",
   "other_names": [
    "SUB25-121 / Amy Skidmore / 1031 Springfield Avenue"
@@ -37315,6 +39464,10 @@
  },
  {
   "id": "6adc9cf0149c",
+  "keys": [
+   "6adc9cf0149c",
+   "c15f750e4e39"
+  ],
   "name": "Panhandle Trail Paving Project (2025)",
   "other_names": [
    "2025 Panhandle Trail Paving Project",
@@ -37379,6 +39532,10 @@
  },
  {
   "id": "fed337781e2a",
+  "keys": [
+   "3ec42bba7f9d",
+   "fed337781e2a"
+  ],
   "name": "Amherst Amendment No 13 208R & 213R",
   "other_names": [
    "Amherst Amendment No 13 208R & 213R #26014"
@@ -37444,6 +39601,9 @@
  },
  {
   "id": "69e80035f840",
+  "keys": [
+   "69e80035f840"
+  ],
   "name": "Range Resources transportation staging area agreement, Millers Run Road",
   "other_names": [
    "Range Resources transportation staging area agreement, Millers Run Road"
@@ -37496,6 +39656,9 @@
  },
  {
   "id": "a09f7b164acb",
+  "keys": [
+   "a09f7b164acb"
+  ],
   "name": "Margaret Bell Miller Property",
   "other_names": [
    "Margaret Bell Miller Property"
@@ -37548,6 +39711,12 @@
  },
  {
   "id": "8acf9698152a",
+  "keys": [
+   "17c107b7e277",
+   "33da8b0f88cb",
+   "8acf9698152a",
+   "aa0c20e98ae2"
+  ],
   "name": "Rejuvenation Program",
   "other_names": [
    "2026 Road Maintenance Program - Rejuvenation Project (Pavement Technology, Inc.)",
@@ -37635,6 +39804,10 @@
  },
  {
   "id": "8e90658f3479",
+  "keys": [
+   "0670204c1ee5",
+   "8e90658f3479"
+  ],
   "name": "Fairview Park Ball Fields (3rd and final pay application to FieldTurf USA, Inc)",
   "other_names": [
    "Fairview Park Ball Fields (3rd and final pay app to Fieldturf USA, Inc)",
@@ -37698,6 +39871,9 @@
  },
  {
   "id": "8cce4ce41201",
+  "keys": [
+   "8cce4ce41201"
+  ],
   "name": "102 Campbell Avenue home",
   "other_names": [
    "102 Campbell Avenue home"
@@ -37748,6 +39924,10 @@
  },
  {
   "id": "d7d094fdf5ba",
+  "keys": [
+   "0e5b2690f588",
+   "d7d094fdf5ba"
+  ],
   "name": "Charter Homes at Hastings, Inc Phase 2 subdivision bond reduction",
   "other_names": [
    "Charter Homes at Hastings, Inc Phase 2 subdivision bond reduction",
@@ -37810,6 +39990,10 @@
  },
  {
   "id": "b646c5a2c4fb",
+  "keys": [
+   "0ce3569e22e1",
+   "b646c5a2c4fb"
+  ],
   "name": "Freiters",
   "other_names": [
    "Freiters #25272"
@@ -37874,6 +40058,9 @@
  },
  {
   "id": "70c89c613fb8",
+  "keys": [
+   "70c89c613fb8"
+  ],
   "name": "Wade Trim-Aqua Pennsylvania BFWTP",
   "other_names": [
    "Wade Trim-Aqua Pennsylvania BFWTP"
@@ -37926,6 +40113,10 @@
  },
  {
   "id": "7c4e196321a7",
+  "keys": [
+   "7726ba8565e1",
+   "7c4e196321a7"
+  ],
   "name": "Amherst Amendment No 14 Lot 214",
   "other_names": [
    "Amherst Amendment No 14 Lot 214 #26062"
@@ -37988,6 +40179,10 @@
  },
  {
   "id": "c38ab11e97cf",
+  "keys": [
+   "05fef2446a59",
+   "c38ab11e97cf"
+  ],
   "name": "Park Place Amendment No 78, Lots 8/30",
   "other_names": [
    "Park Place Amendment No 78, Lots 8/30 #26057"
@@ -38050,6 +40245,10 @@
  },
  {
   "id": "a7449ce843e0",
+  "keys": [
+   "03c8db053676",
+   "a7449ce843e0"
+  ],
   "name": "Creekside Amend No 16, Lot 205",
   "other_names": [
    "Creekside Amend No 16, Lot 205 #26058"
@@ -38112,6 +40311,10 @@
  },
  {
   "id": "7eba56472625",
+  "keys": [
+   "7eba56472625",
+   "d5b1502f5133"
+  ],
   "name": "Seneca Trails Amendment No 7, Lot 309",
   "other_names": [
    "Seneca Trails Amendment No 7, Lot 309 #26052"
@@ -38174,6 +40377,9 @@
  },
  {
   "id": "75180a146572",
+  "keys": [
+   "75180a146572"
+  ],
   "name": "Industrial zone residential standards text change (Section 240-32 (C) (15), I-1 district)",
   "other_names": [
    "Industrial zone residential standards text change (Section 240-32 (C) (15), I-1 district)"
@@ -38224,6 +40430,9 @@
  },
  {
   "id": "a1e0df5b4c3d",
+  "keys": [
+   "a1e0df5b4c3d"
+  ],
   "name": "Parks and Recreation Board appointments",
   "other_names": [
    "Parks and Recreation Board appointments"
@@ -38274,6 +40483,9 @@
  },
  {
   "id": "27fe6cfc8b59",
+  "keys": [
+   "27fe6cfc8b59"
+  ],
   "name": "Request for reasonable accommodation for Morgantown Sober Living Inc. regarding 318 Wilson Ave",
   "other_names": [
    "Request for reasonable accommodation for Morgantown Sober Living Inc. regarding 318 Wilson Ave"
@@ -38326,6 +40538,9 @@
  },
  {
   "id": "0f4eed84c95e",
+  "keys": [
+   "0f4eed84c95e"
+  ],
   "name": "Morgantown 2033 ADU Ordinance Amending Articles 367, 1329, 1331, 1358, 1385",
   "other_names": [
    "Morgantown 2033 ADU Ordinance Amending Articles 367, 1329, 1331, 1358, 1385"
@@ -38376,6 +40591,9 @@
  },
  {
   "id": "7c4dcd63292a",
+  "keys": [
+   "7c4dcd63292a"
+  ],
   "name": "Presto-Sygan Road and Newbury Highland Drive / Newbury Market Drive Traffic Signal Installation",
   "other_names": [
    "Presto-Sygan Road and Newbury Highland Drive / Newbury Market Drive Traffic Signal Installation"
@@ -38429,6 +40647,9 @@
  },
  {
   "id": "6cd546b5fc32",
+  "keys": [
+   "6cd546b5fc32"
+  ],
   "name": "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)",
   "other_names": [
    "Cecil-Reising Road Paving (full-depth reclamation / Cape Seal)"
@@ -38481,6 +40702,9 @@
  },
  {
   "id": "8a6c3b70ffad",
+  "keys": [
+   "8a6c3b70ffad"
+  ],
   "name": "Application Z-06-2026 (Margaret O'Reilly, 3315 Fairview Drive)",
   "other_names": [
    "Application Z-06-2026 (Margaret O'Reilly, 3315 Fairview Drive)"
@@ -38536,6 +40760,9 @@
  },
  {
   "id": "73cc3114a2fc",
+  "keys": [
+   "73cc3114a2fc"
+  ],
   "name": "Hunting Ridge sidewalk project",
   "other_names": [
    "Hunting Ridge sidewalk project"
@@ -38589,6 +40816,9 @@
  },
  {
   "id": "ca981862379f",
+  "keys": [
+   "ca981862379f"
+  ],
   "name": "Silver Creek Phase 1 Land Development \u2013 financial security partial release",
   "other_names": [
    "Silver Creek Phase 1 Land Development \u2013 financial security partial release"
@@ -38639,6 +40869,9 @@
  },
  {
   "id": "18dd20e33831",
+  "keys": [
+   "18dd20e33831"
+  ],
   "name": "Traditions of America Phase 4 Land Development \u2013 financial security partial release",
   "other_names": [
    "Traditions of America Phase 4 Land Development \u2013 financial security partial release"
@@ -38689,6 +40922,9 @@
  },
  {
   "id": "d9ba95f56e47",
+  "keys": [
+   "d9ba95f56e47"
+  ],
   "name": "Traditions of America Phase 5 Land Development \u2013 financial security partial release",
   "other_names": [
    "Traditions of America Phase 5 Land Development \u2013 financial security partial release"
@@ -38739,6 +40975,9 @@
  },
  {
   "id": "b2e1e81afe96",
+  "keys": [
+   "b2e1e81afe96"
+  ],
   "name": "Traditions of America Phase 6 Land Development \u2013 financial security partial release",
   "other_names": [
    "Traditions of America Phase 6 Land Development \u2013 financial security partial release"
@@ -38789,6 +41028,9 @@
  },
  {
   "id": "001fc25c6de5",
+  "keys": [
+   "001fc25c6de5"
+  ],
   "name": "Traditions of America Phase 7 Land Development \u2013 financial security partial release",
   "other_names": [
    "Traditions of America Phase 7 Land Development \u2013 financial security partial release"
@@ -38838,7 +41080,11 @@
   ]
  },
  {
-  "id": "25cf2ba16e3b",
+  "id": "dbba47342823",
+  "keys": [
+   "25cf2ba16e3b",
+   "dbba47342823"
+  ],
   "name": "2026 Middlesex Township paving program",
   "other_names": [
    "2026 Middlesex Township paving program"
@@ -38901,7 +41147,11 @@
   ]
  },
  {
-  "id": "268d1f8aca41",
+  "id": "f9c2edaf2501",
+  "keys": [
+   "268d1f8aca41",
+   "f9c2edaf2501"
+  ],
   "name": "2026 Middlesex Township seal coating program",
   "other_names": [
    "2026 Middlesex Township seal coating program"
@@ -38965,6 +41215,10 @@
  },
  {
   "id": "8f4644102bdc",
+  "keys": [
+   "8f4644102bdc",
+   "ab73f02db82d"
+  ],
   "name": "John Michael Kosky Residence Sewage Planning Module",
   "other_names": [
    "John Michael Kosky Residence Sewage Planning Module",
@@ -39028,6 +41282,10 @@
  },
  {
   "id": "57c9ad59ec3a",
+  "keys": [
+   "57c9ad59ec3a",
+   "9cf4e723cf0d"
+  ],
   "name": "McGinnis Residence",
   "other_names": [
    "McGinnis Residence #26168"
@@ -39090,6 +41348,9 @@
  },
  {
   "id": "131a2daa6767",
+  "keys": [
+   "131a2daa6767"
+  ],
   "name": "Presto-Sygan and Newbury Highland intersection traffic signal installation",
   "other_names": [
    "Presto-Sygan and Newbury Highland intersection traffic signal installation"
@@ -39143,6 +41404,9 @@
  },
  {
   "id": "961708e36333",
+  "keys": [
+   "961708e36333"
+  ],
   "name": "Ordinance amending Chapter 240 Zoning (PED District, R-1 District, Data Center supplemental regulations, Sturgeon zoning map change)",
   "other_names": [
    "Ordinance amending Chapter 240 Zoning (PED District, R-1 District, Data Center supplemental regulations, Sturgeon zoning map change)"
@@ -39194,6 +41458,10 @@
  },
  {
   "id": "5d66020beae8",
+  "keys": [
+   "5d66020beae8",
+   "e187c5cdbe98"
+  ],
   "name": "McConnell Trails Residential Land Development Plan Phase 1- Revised",
   "other_names": [
    "McConnell Trails Residential Land Development Plan Phase 1 \u2013 Half of McConnell Road public improvements",
@@ -39257,6 +41525,12 @@
  },
  {
   "id": "15751b908a8c",
+  "keys": [
+   "15751b908a8c",
+   "4a01cfb71fa8",
+   "7df3ad585907",
+   "ad649a4266c4"
+  ],
   "name": "VAR26-024 / Kevin Farrell / 451 Winsley St",
   "other_names": [
    "VAR26-024 / Kevin Farrell / 451 Winsley St",
@@ -39344,6 +41618,10 @@
  },
  {
   "id": "1f50dd6f6fe1",
+  "keys": [
+   "1d04b803b3d8",
+   "1f50dd6f6fe1"
+  ],
   "name": "Washington Pike & Twin Ponds Lane Traffic Signal Upgrade",
   "other_names": [
    "Washington Pike & Twin Ponds Lane Traffic Signal Upgrade"
@@ -39407,6 +41685,10 @@
  },
  {
   "id": "959ce33ec0ad",
+  "keys": [
+   "45998684de46",
+   "959ce33ec0ad"
+  ],
   "name": "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
   "other_names": [
    "Youngblood Paving Contract A 2026 Pavement Maintenance Project",
@@ -39470,6 +41752,9 @@
  },
  {
   "id": "9b03053b3330",
+  "keys": [
+   "9b03053b3330"
+  ],
   "name": "Contract C 2026 Pavement Maintenance Project",
   "other_names": [
    "Contract C 2026 Pavement Maintenance Project"
@@ -39522,6 +41807,10 @@
  },
  {
   "id": "9bbae2e8c7d2",
+  "keys": [
+   "9bbae2e8c7d2",
+   "d48098e198ae"
+  ],
   "name": "Contact A 2026 Pavement Maintenance Project",
   "other_names": [
    "Contact A 2026 Pavement Maintenance Project",
@@ -39585,6 +41874,10 @@
  },
  {
   "id": "fd20cf06fd30",
+  "keys": [
+   "55aaf1e4a155",
+   "fd20cf06fd30"
+  ],
   "name": "Hickory Grade Road Widening",
   "other_names": [
    "Hickory Grade Road Widening",
@@ -39648,6 +41941,9 @@
  },
  {
   "id": "0790d630b600",
+  "keys": [
+   "0790d630b600"
+  ],
   "name": "Cape Seal and Mill and Fill Road Programs",
   "other_names": [
    "Cape Seal and Mill and Fill Road Programs"
@@ -39700,6 +41996,10 @@
  },
  {
   "id": "59e51eb9b929",
+  "keys": [
+   "59e51eb9b929",
+   "81cd78526004"
+  ],
   "name": "51 South Fayette Street Demolition",
   "other_names": [
    "51 South Fayette Street Demolition"
@@ -39763,6 +42063,9 @@
  },
  {
   "id": "6df194e5faf2",
+  "keys": [
+   "6df194e5faf2"
+  ],
   "name": "Western Butler County Auth Subdivision and Consolidation",
   "other_names": [
    "Western Butler County Auth Subdivision and Consolidation #26142"
@@ -39817,6 +42120,9 @@
  },
  {
   "id": "0de0678b8ff7",
+  "keys": [
+   "0de0678b8ff7"
+  ],
   "name": "FirstEnergy-ATSI Transmission Line Rebuild",
   "other_names": [
    "FirstEnergy-ATSI Transmission Line Rebuild"
@@ -39869,6 +42175,10 @@
  },
  {
   "id": "c9b102fdb0bc",
+  "keys": [
+   "77b909dda9ed",
+   "c9b102fdb0bc"
+  ],
   "name": "Washington Pike & Twin Ponds Lane Traffic Signal Update Project",
   "other_names": [
    "Washington Pike & Twin Ponds Lane Traffic Signal Update Project"
@@ -39932,6 +42242,9 @@
  },
  {
   "id": "59d535e32724",
+  "keys": [
+   "59d535e32724"
+  ],
   "name": "Range Resources-Appalachia LLC Oil and Gas Permit",
   "other_names": [
    "Range Resources-Appalachia LLC Oil and Gas Permit"
@@ -39985,6 +42298,14 @@
  },
  {
   "id": "4994c12f0651",
+  "keys": [
+   "033a872684e0",
+   "31748f77d237",
+   "4994c12f0651",
+   "78a94a3c16c1",
+   "7a75e9889a86",
+   "b2e1bbb15098"
+  ],
   "name": "2026 Road Resurfacing Program Contract A",
   "other_names": [
    "2026 Road Resurfacing Program - Contract A",
@@ -40093,6 +42414,9 @@
  },
  {
   "id": "40bc80ccc9d8",
+  "keys": [
+   "40bc80ccc9d8"
+  ],
   "name": "Overbrook Road / Grey Hawk storm sewer installation",
   "other_names": [
    "Overbrook Road / Grey Hawk storm sewer installation"
@@ -40144,7 +42468,13 @@
   ]
  },
  {
-  "id": "5e187497dd8d",
+  "id": "381d20d1739d",
+  "keys": [
+   "381d20d1739d",
+   "5e187497dd8d",
+   "69ee37b919e5",
+   "c8b4a07681eb"
+  ],
   "name": "Mill and Pave 2026 Road Maintenance Program",
   "other_names": [
    "2026 Road Maintenance Program - Mill and Pave project",
@@ -40231,6 +42561,9 @@
  },
  {
   "id": "4b4b38c48ec6",
+  "keys": [
+   "4b4b38c48ec6"
+  ],
   "name": "Mayview site (gas, water, sewer line)",
   "other_names": [
    "Mayview site (gas, water, sewer line)"
@@ -40283,6 +42616,12 @@
  },
  {
   "id": "e017ff9db860",
+  "keys": [
+   "4b8fc04aab62",
+   "5663fb07e5a7",
+   "e017ff9db860",
+   "fef0dfcfbbc2"
+  ],
   "name": "Cape Seal Program",
   "other_names": [
    "Cape Seal Program",
@@ -40367,6 +42706,10 @@
  },
  {
   "id": "304efc86545c",
+  "keys": [
+   "201d6c31b7e6",
+   "304efc86545c"
+  ],
   "name": "Portman Road Pump Station",
   "other_names": [
    "Portman Road Pump Station # 26001"
@@ -40432,7 +42775,11 @@
   ]
  },
  {
-  "id": "6aaa713b4bda",
+  "id": "993f10164149",
+  "keys": [
+   "6aaa713b4bda",
+   "993f10164149"
+  ],
   "name": "Southpointe Boulevard emergency storm sewer repairs",
   "other_names": [
    "Southpointe Boulevard emergency storm sewer repairs",
@@ -40498,6 +42845,9 @@
  },
  {
   "id": "bf74211e6f3d",
+  "keys": [
+   "bf74211e6f3d"
+  ],
   "name": "West View Water Authority NPDES",
   "other_names": [
    "West View Water Authority NPDES"
@@ -40552,6 +42902,9 @@
  },
  {
   "id": "bbcdb9d8cb42",
+  "keys": [
+   "bbcdb9d8cb42"
+  ],
   "name": "Residential sewage facility takeover at 355 Cecil-Henderson Road",
   "other_names": [
    "Residential sewage facility takeover at 355 Cecil-Henderson Road"
@@ -40604,6 +42957,12 @@
  },
  {
   "id": "e8eef4c5b252",
+  "keys": [
+   "3f0c6094eb47",
+   "7350cbdcf434",
+   "a3681f56139b",
+   "e8eef4c5b252"
+  ],
   "name": "2026 Paving Program",
   "other_names": [
    "2026 Paving Program",
@@ -40690,6 +43049,9 @@
  },
  {
   "id": "e3b3344f51e6",
+  "keys": [
+   "e3b3344f51e6"
+  ],
   "name": "Robinson Run Interceptor Act 537 Plan Revision",
   "other_names": [
    "Robinson Run Interceptor Act 537 Plan Revision"

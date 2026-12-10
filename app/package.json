@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "mkdir -p public/data && cp ../data/projects.json public/data/projects.json",
-    "dev": "npm run build && wrangler dev"
+    "build": "mkdir -p public/data && cp ../data/projects.json public/data/projects.json && node scripts/meta.mjs",
+    "dev": "npm run build && wrangler dev",
+    "test": "node --test tests/"
   },
   "dependencies": {
     "jose": "^6.2.12"

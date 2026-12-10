@@ -1,12 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Waller Leads</title>
-<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 16px;color:#222}</style></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waller Leads</title>
+<link rel="stylesheet" href="/app.css">
+</head>
 <body>
-<h1>Waller Leads</h1>
-<p>You're signed in as <b id="me">…</b>. The lead board is being built. <span id="n"></span></p>
-<script>
-fetch('/api/me').then(r=>r.json()).then(d=>{document.getElementById('me').textContent=d.email});
-fetch('/data/projects.json').then(r=>r.json()).then(p=>{const a=Array.isArray(p)?p:(p.projects||[]);document.getElementById('n').textContent=a.length+' projects are loaded.'}).catch(()=>{});
-</script>
-</body></html>
+<header class="top">
+  <a class="brand" href="#/">Waller Leads</a>
+  <nav>
+    <a href="#/" data-nav="today">Today</a>
+    <a href="#/board" data-nav="board">All leads</a>
+    <a href="#/help" data-nav="help">How it works</a>
+  </nav>
+  <span class="who" id="who"></span>
+</header>
+<main id="main"><p class="muted pad">Loading the leads…</p></main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -51,3 +51,19 @@ def test_scoring_reasons_and_hard_cases():
     assert not any("niche" in r for r in sc["reasons"]) and any("chain" in r for r in sc["reasons"])
     houses = build_project([m("Glen Eden Ph 2A", work_type="residential_subdivision", building_use="single_family")])
     assert score(houses)["fit"] == "Skip"
+
+
+def test_town_application_number_joins_two_names():
+    from wl.match import match
+    base = {"county": "Washington", "municipality": "Cecil Township", "source_id": "cecil-twp", "work_type": "addition",
+            "building_use": "recreation"}
+    ms = [
+        {**base, "name": "Southpointe Golf Club Building Expansion Site Plan (Application #2026-0032)", "doc_id": "a",
+         "evidence_quote": "Consider Application #2026-0032, for the Southpointe Golf Club Building Expansion Site Plan"},
+        {**base, "name": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan", "doc_id": "b",
+         "evidence_quote": "Application #2026-0032 Southpointe Golf Club Building Addition Site Plan"},
+        {**base, "name": "Fairfield Loft Garages Site Plan", "doc_id": "c",
+         "evidence_quote": "Application #2026-0004 Fairfield Loft Garages Site Plan"},
+    ]
+    groups = sorted(sorted(g) for g in match(ms))
+    assert groups == [[0, 1], [2]]
