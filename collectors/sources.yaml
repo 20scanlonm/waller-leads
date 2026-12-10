@@ -126,3 +126,22 @@ sources:
     link_href: "meeting/details/"
     boards: ["planning advisory", "supervisors - regular"]
 
+
+  - id: monongalia-county-planning
+    name: Monongalia County Planning Commission
+    county: Monongalia
+    state: WV
+    kind: county_plan_list
+    platform: linked_docs
+    url: https://www.monongaliacounty.gov/moncpc/agendas.php
+    link_href: "document_center/MONCPC/(PlanningCommission|BZA)/Agendas"
+
+  - id: monongalia-county-staff-reports
+    name: Monongalia County Planning (agenda and staff report)
+    county: Monongalia
+    state: WV
+    kind: county_plan_list
+    platform: linked_docs
+    url: https://www.monongaliacounty.gov/moncpc/index.php
+    link_href: "document_center/MONCPC/.*(A_?SR|Ag_SR|Staff)"
+    may_be_empty: true
