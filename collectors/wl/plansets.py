@@ -40,6 +40,8 @@ MAX_BYTES = 80_000_000           # plan sets run 5 to 60 MB; skip anything bigge
 PLAN_LINK = re.compile(r"\b(plan|plans|drawings?|narrative|civil set|site plan)\b", re.I)
 SKIP_LINK = re.compile(r"\b(agenda|minutes|map of|zoning map|comprehensive plan|ordinance|fee schedule)\b", re.I)
 
+LINK_WORDS = {"pdf", "dated", "sealed", "optimized", "set", "sheet", "sheets", "drawings", "architectural", "civil",
+              "narrative", "scope", "work", "final", "red", "rev"}
 ROLES = ["owner", "applicant", "developer", "civil_engineer", "architect", "surveyor", "landscape_architect",
          "traffic_engineer", "builder", "other"]
 TOOL = {
@@ -144,27 +146,55 @@ def read_parties(api_key: str, text: str, link_text: str, post=requests.post) ->
 
 def tie_to_project(found: dict, link: dict, projects: list[dict]) -> str | None:
     """The lead in the same town whose name shares the most words with the plan's project name (two at least)."""
-    want = name_tokens(f"{found.get('project_name') or ''} {link['text']}")
-    muni = norm_muni({"municipality": found.get("municipality"), "source_id": link["source_id"]})
-    best, best_n = None, 1
+    want = name_tokens(f"{found.get('project_name') or ''} {link['text']}") - LINK_WORDS
+    # The town whose website posted the plan wins; the sheet's own town is often a mailing town ("Canonsburg, PA").
+    muni = norm_muni({"municipality": None, "source_id": link["source_id"]}) or \
+        norm_muni({"municipality": (found.get("municipality") or "").split(",")[0], "source_id": ""})
+    best, best_score = None, 0.0
     for p in projects:
         if p.get("county") != link.get("county"):
             continue
         if muni and norm_muni({"municipality": p.get("municipality"), "source_id": ""}) not in ("", muni):
             continue
-        n = len(want & name_tokens(" ".join([p["name"], *(p.get("other_names") or [])])))
-        if n > best_n:
-            best, best_n = p["id"], n
+        have = name_tokens(" ".join([p["name"], *(p.get("other_names") or [])])) - LINK_WORDS
+        shared = want & have
+        if not shared:
+            continue
+        # Two shared words, or one distinctive word ("porsche") that makes up most of one side's name.
+        ratio = len(shared) / max(1, min(len(want), len(have)))
+        if len(shared) >= 2 or (ratio >= 0.5 and max(len(w) for w in shared) >= 5):
+            score = len(shared) + ratio
+            if score > best_score:
+                best, best_score = p["id"], score
     return best
+
+
+def keep_parties(parties: list) -> list:
+    """The people and companies worth contacting: no neighbors or lot owners (role 'other'), at most 12."""
+    out = [x for x in parties or [] if isinstance(x, dict) and x.get("role") != "other" and (x.get("company") or x.get("person"))]
+    return out[:12]
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=40)
+    ap.add_argument("--retie", action="store_true", help="re-match every plan already read to today's leads")
     args = ap.parse_args(argv)
     done: dict = json.loads(OUT.read_text()) if OUT.exists() else {}
     projects = json.loads((DATA / "projects.json").read_text())
+    # Leads get new ids or new names as meetings merge, so plans already read are matched again every run.
+    by_url = {l["url"]: l for l in plan_links()}
+    for url, v in done.items():
+        if "parties" in v:
+            link = by_url.get(url) or {"text": v.get("link_text", ""), "source_id": v.get("source_id", ""), "county": v.get("county")}
+            v["parties"] = keep_parties(v.get("parties"))
+            v["project_id"] = tie_to_project(v, link, projects)
+    if args.retie:
+        OUT.write_text(json.dumps(done, indent=1, sort_keys=True))
+        tied = sum(1 for v in done.values() if v.get("project_id"))
+        print(f"{tied} of {sum(1 for v in done.values() if 'parties' in v)} plans tied to a lead.")
+        return 0
     links = [l for l in plan_links() if l["url"] not in done][: args.limit]
     print(f"{len(links)} plan sets and narratives to read.")
     if args.dry_run:
@@ -203,7 +233,8 @@ def main(argv: list[str] | None = None) -> int:
         spent += cost
         n += 1
         pid = tie_to_project(found, link, projects)
-        done[link["url"]] = {**found, "link_text": link["text"], "page_url": link["page_url"], "project_id": pid,
+        found["parties"] = keep_parties(found.get("parties"))
+        done[link["url"]] = {**found, "link_text": link["text"], "source_id": link["source_id"], "county": link["county"], "page_url": link["page_url"], "project_id": pid,
                              "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cost_usd": round(cost, 4)}
         print(f"  {link['text']}: {len(found.get('parties') or [])} parties, lead {pid or 'not matched'}")
         OUT.write_text(json.dumps(done, indent=1, sort_keys=True))
