@@ -1,3 +1,5 @@
 {"at": "2026-12-09T15:00:00+00:00", "step": "reader", "usd": 0.37, "what": "first full read (266 documents)"}
 {"at": "2026-12-10T19:30:00+00:00", "step": "research", "usd": 0.45, "what": "test run, 5 leads"}
 {"at": "2026-12-10T19:58:00+00:00", "step": "research", "usd": 6.72, "what": "84 leads researched"}
+{"at": "2026-12-10T20:26:22+00:00", "step": "reader", "usd": 0.0283, "what": "23 documents read"}
+{"at": "2026-12-10T20:29:11+00:00", "step": "research", "usd": 1.6787, "what": "22 leads researched"}

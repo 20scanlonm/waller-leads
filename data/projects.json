@@ -561,6 +561,73 @@
   ]
  },
  {
+  "id": "c7d27855e04d",
+  "keys": [
+   "5ec4f40579ea",
+   "c7d27855e04d"
+  ],
+  "name": "PR #LD-26-13 \u2013 800 Commonwealth Loading Docks \u2013 Preliminary/Final Land Development",
+  "other_names": [
+   "800 Commonwealth Loading Docks",
+   "PR #LD-26-13 \u2013 800 Commonwealth Loading Docks \u2013 Preliminary/Final Land Development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "800 Commonwealth Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "industrial",
+  "size_text": "three loading docks",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-28",
+  "last_seen": "2026-11-05",
+  "next_date": "2026-12-26",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "agenda item - consider Preliminary and Final Land Development application",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "Consider a Preliminary and Final Land Development application for the construction of three loading docks at 800 Commonwealth Drive within the Thorn Hill Industrial Park in the SU-1 zoning district."
+   },
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "Preliminary and Final Land Development approval; Resolution No. 2026-67 motion to approve",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "An application for Preliminary and Final Land Development has been submitted for the construction of three loading docks at 800 Commonwealth Drive within the Thorn Hill Industrial Park in the SU-1 zoning district."
+   }
+  ],
+  "score": 72,
+  "fit": "Strong",
+  "reasons": [
+   "+30 industrial building",
+   "+30 new building",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "8f10707b7ea9",
   "keys": [
    "8f10707b7ea9"
@@ -1468,6 +1535,112 @@
    "+30 industrial building",
    "+15 rezoning",
    "+8 stage: rezoning",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "dd971c9bfc5c",
+  "keys": [
+   "443cffd37cb3",
+   "5c6f439ec5ce",
+   "8459cca189a4",
+   "8fd47e0d8631",
+   "dd971c9bfc5c"
+  ],
+  "name": "PR #LD-26-16 \u2013 GNT Landscaping \u2013 Preliminary/Final Land Development",
+  "other_names": [
+   "GNT Landscaping Contractor's Yard \u2013 Conditional Use",
+   "GNT Landscaping Contractor's Yard \u2013 Preliminary/Final Land Development",
+   "PR #COND-26-6 \u2013 GNT Landscaping \u2013 Conditional Use",
+   "PR #LD-26-16 \u2013 GNT Landscaping \u2013 Preliminary/Final Land Development",
+   "PR #LD-26-16/COND-26-6 \u2013 GNT Landscaping \u2013 Preliminary and Final Land Development and Conditional Use"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "behind 2624 Rochester Road",
+  "parcel_ids": [
+   "130.4F108.19E"
+  ],
+  "county_plan_numbers": [],
+  "applicant": "GNT Landscaping",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "other",
+  "size_text": "9.85-acre site",
+  "building_sqft": null,
+  "acres": 10,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-28",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-26",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 5,
+  "timeline": [
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "agenda item; applicant requested tabling with no presentation",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "Consider a Preliminary and Final Land Development application to construct a Contractor\u2019s Yard, located at Parcel 130.4F108.19E behind 2624 Rochester Road, a 9.85-acre site located in the SP-1 zoning district."
+   },
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "agenda item; applicant requested tabling with no presentation; public hearing to open TLD 11/30/26",
+    "next_date": "2026-11-30",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "PR #COND-26-6 \u2013 GNT Landscaping \u2013 Conditional Use (TLD to open public hearing 11/30/26)"
+   },
+   {
+    "date": "2026-10-26",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "Consider a Preliminary and Final Land Development application (TLD 12/26/2026)",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/908",
+    "quote": "PR #LD-26-16 \u2013 GNT Landscaping \u2013 Preliminary/Final Land Development (TLD 12/26/2026) Consider a Preliminary and Final Land Development application to construct a Contractor\u2019s Yard, located at Parcel 130.4F108.19E behind 2624 Rochester Road, a 9.85-acre site located in the SP-1 zoning district."
+   },
+   {
+    "date": "2026-10-26",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "Consider a Conditional Use application; public hearing to be opened (TLD 11/30/26)",
+    "next_date": "2026-11-30",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/908",
+    "quote": "PR #COND-26-6 \u2013 GNT Landscaping \u2013 Conditional Use (TLD to open public hearing 11/30/26) Consider a Conditional Use application to construct a Contractor\u2019s Yard, located at Parcel 130.4F108.19E behind 2624 Rochester Road, a 9.85-acre site located in the SP-1 zoning district."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "submitted; motion to adopt Resolution No. 2026-75 granting preliminary and final land development and conditional use approval",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "An application has been submitted for preliminary and final land development and conditional use approval to construct a contractor\u2019s yard on an approximately 10-acre site located at 2626 Rochester Road (Parcel No. 130.4F108.19E) in the SP-1 zoning district."
+   }
+  ],
+  "score": 61,
+  "fit": "Strong",
+  "reasons": [
+   "+8 other building",
+   "+30 new building",
+   "+5 10 acres",
+   "+8 stage: conditional use",
    "+10 active in the last 4 months"
   ]
  },
@@ -2976,6 +3149,74 @@
   ]
  },
  {
+  "id": "2d15812f9ca9",
+  "keys": [
+   "2d15812f9ca9",
+   "fbe7fda76576"
+  ],
+  "name": "Engagement/Recreation Center",
+  "other_names": [
+   "Engagement/Recreation Center",
+   "Engagement/Recreation Center Consulting Services"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": "DesignStream, LLC",
+  "contractor": "Sports Facilities Companies LLC",
+  "work_type": "new_building",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "concept",
+    "action": "Contract award for architectural and engineering design services to DesignStream, LLC motion",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a contract award for professional services for Architectural and Engineering Design Services for the proposed Engagement/Recreation Center, to DesignStream, LLC. inclusive of the Design Development, Construction Documentation, and Bid Phases."
+   },
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "concept",
+    "action": "Contract award for consulting services during design phases to Sports Facilities Companies motion",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a contract award for professional services for consulting services during design phases related to the Engagement/Recreation Center to Sports Facilities Companies."
+   }
+  ],
+  "score": 53,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+30 new building",
+   "+8 stage: concept",
+   "-15 builder already named: Sports Facilities Companies LLC",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "71c963fd4155",
   "keys": [
    "43cbc303665f",
@@ -3563,6 +3804,128 @@
   ]
  },
  {
+  "id": "3b7f14d174ae",
+  "keys": [
+   "3b7f14d174ae",
+   "79cf9d50c785"
+  ],
+  "name": "PR #COND-26-7 \u2013 Deluxe Auto Detailing \u2013 Conditional Use",
+  "other_names": [
+   "PR #COND-26-7 \u2013 Deluxe Auto Detailing \u2013 Conditional Use"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "9013 Marshall Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "change_of_use",
+  "building_use": "retail",
+  "size_text": "3,500 square foot",
+  "building_sqft": 3500,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-20",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-12-07",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "Conditional Use application considered; public hearing to be opened by TLD 12/20/26",
+    "next_date": "2026-12-20",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+    "quote": "Consider a Conditional Use application for proposed Automobile Detail use in a 3,500 square foot existing commercial tenant space at 9013 Marshall Road."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "public hearing scheduled (TLD to open public hearing 12/20/26); motion to adopt Resolution No. 2026-74 granting conditional use approval",
+    "next_date": "2026-12-20",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Accept public comment on a Conditional Use application for a proposed automobile detailing use in a 3,500 square foot existing commercial tenant space at 9013 Marshall Road."
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 retail building",
+   "+12 change of use",
+   "+8 stage: conditional use",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "2913de3ec482",
+  "keys": [
+   "2913de3ec482"
+  ],
+  "name": "Steelite expansion (Phase II)",
+  "other_names": [
+   "Steelite expansion (Phase II)"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "addition",
+  "building_use": "industrial",
+  "size_text": "350,000 square foot building (Phase II)",
+  "building_sqft": 350000,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "Reported in progress; Phase I to be done by April 1, 2026",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "The Steelite expansion is on schedule. The machinery and robotics will be the next thing to be installed. Phase I will be done by April 1st, 2026. Phase II is a 350,000 square foot building adjacent to the current structure."
+   }
+  ],
+  "score": 50,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 industrial building",
+   "+25 addition",
+   "+15 350,000 sq ft",
+   "-15 stage: under construction",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
   "id": "f1948021bff2",
   "keys": [
    "02439ddcbe43",
@@ -3964,6 +4327,140 @@
    "-5 stage: permit",
    "-10 public owner (usually a public bid)",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "7dd26905ac42",
+  "keys": [
+   "443677779b79",
+   "7dd26905ac42"
+  ],
+  "name": "PR #LD-26-17 \u2013 Costco Addition and Gas Pump Area Expansion \u2013 Preliminary and Final Land Development",
+  "other_names": [
+   "PR #COND-26-8 \u2013 Costco Addition and Gas Pump Area Expansion \u2013 Conditional Use",
+   "PR #LD-26-17 \u2013 Costco Addition and Gas Pump Area Expansion \u2013 Preliminary and Final Land Development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "1050 Cranberry Square Drive",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "addition",
+  "building_use": "retail",
+  "size_text": "17.6 acres; approximately 3 acres of land disturbance",
+  "building_sqft": null,
+  "acres": 17.6,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-07",
+  "last_seen": "2026-12-07",
+  "next_date": "2027-01-29",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-12-07",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Applicant requested tabling with no presentation",
+    "next_date": "2027-03-05",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+    "quote": "Consider a Preliminary and Final Land Development application for proposed improvements to the existing establishment located at 1050 Cranberry Square Drive. The site consists of approximately 17.6 acres within the C-3 zoning district, with approximately 3 acres of proposed land disturbance."
+   },
+   {
+    "date": "2026-12-07",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "Applicant requested tabling with no presentation; public hearing to open by TLD 1/29/27",
+    "next_date": "2027-01-29",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+    "quote": "Consider a Conditional Use application for proposed improvements to the existing establishment located at 1050 Cranberry Square Drive. The site consists of approximately 17.6 acres within the C-3 zoning district, with approximately 3 acres of proposed land disturbance."
+   }
+  ],
+  "score": 48,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 retail building",
+   "+25 addition",
+   "+5 17.6 acres",
+   "+8 stage: conditional use",
+   "-20 national chain (often brings its own builder)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "77560dcfaf97",
+  "keys": [
+   "2082cf97ec8a",
+   "77560dcfaf97"
+  ],
+  "name": "New Life Baptist Church",
+  "other_names": [
+   "New Life Baptist Church"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Wilmington Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "church",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "New Life Baptist Church \u2013 Wilmington Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; motion that Township take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "New Life Baptist Church \u2013 Wilmington Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 48,
+  "fit": "Maybe",
+  "reasons": [
+   "+30 church building",
+   "+8 other",
+   "+10 church, school or nonprofit owner (Waller's niche)"
   ]
  },
  {
@@ -4990,6 +5487,102 @@
   ]
  },
  {
+  "id": "06cf58d2abb0",
+  "keys": [
+   "06cf58d2abb0",
+   "21c5f3038619",
+   "8d8c45a208e5",
+   "d89373be1195"
+  ],
+  "name": "Seven Brew",
+  "other_names": [
+   "PR #COND-26-9 \u2013 Seven Brew \u2013 Conditional Use",
+   "PR #LD-26-18 \u2013 7 Brew \u2013 Preliminary and Final Land Development",
+   "Seven Brew #26055"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "20315 Route 19",
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26055"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "new_building",
+  "building_use": "restaurant",
+  "size_text": "not more than 850 square feet on approximately 1.1 acres",
+  "building_sqft": 850,
+  "acres": 1.1,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-18",
+  "last_seen": "2026-12-07",
+  "next_date": "2027-01-29",
+  "sources": [
+   "Butler County Planning Commission",
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Reviewed; comments issued (HOP note, NPDES permit)",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
+    "quote": "Seven Brew # 26055 Land Development"
+   },
+   {
+    "date": "2026-03-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "major plan comments released",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
+    "quote": "Seven Brew # 26055\nLand Development"
+   },
+   {
+    "date": "2026-12-07",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Preliminary and Final Land Development considered; TLD 3/6/27",
+    "next_date": "2027-03-06",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+    "quote": "Consider a Preliminary and Final Land Development application for a proposed Drive-Thru Establishment of not more than 850 square feet on approximately 1.1 acres located at 20315 Route 19 in the C-3 zoning district."
+   },
+   {
+    "date": "2026-12-07",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "Conditional Use considered; public hearing to open by TLD 1/29/27",
+    "next_date": "2027-01-29",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+    "quote": "Consider a Conditional Use application for a proposed Drive-Thru Establishment of not more than 850 square feet on approximately 1.1 acres located at 20315 Route 19 in the C-3 zoning district."
+   }
+  ],
+  "score": 43,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 restaurant building",
+   "+30 new building",
+   "-10 small: 850 sq ft",
+   "+8 stage: conditional use",
+   "-20 national chain (often brings its own builder)",
+   "+10 active in the last 4 months",
+   "+5 seen in 2 sources"
+  ]
+ },
+ {
   "id": "e5b9e7c19f85",
   "keys": [
    "e5b9e7c19f85",
@@ -5282,6 +5875,77 @@
    "+8 residential subdivision placeholder building",
    "+30 new building",
    "+5 stage: preliminary"
+  ]
+ },
+ {
+  "id": "8ad129e3b652",
+  "keys": [
+   "8ad129e3b652",
+   "c506fae37270"
+  ],
+  "name": "Brookvue Revised Preliminary and Final Land Development Phases 1A & 2A",
+  "other_names": [
+   "Brookvue 1A and 2A #26257",
+   "Brookvue Revised Preliminary and Final Land Development Phases 1A & 2A"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Glen Eden and Unionville Roads",
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26257"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-18",
+  "next_date": "2026-12-16",
+  "sources": [
+   "Butler County Planning Commission",
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "Revised Preliminary and Final Land Development application submitted; Resolution No. 2026-69 motion to approve",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "An application for a Revised Preliminary and Final Land Development has been submitted for Brookvue phases 1A and 2A for the construction of a park and pavilion, road adjustments, and removal of a unit."
+   },
+   {
+    "date": "2026-11-18",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Reviewed as major plan; no comments",
+    "next_date": "2026-12-16",
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_11182026-746",
+    "quote": "Brookvue 1A and 2A #26257"
+   }
+  ],
+  "score": 42,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 recreation building",
+   "+5 site work",
+   "+2 stage: final",
+   "+10 active in the last 4 months",
+   "+5 seen in 2 sources"
   ]
  },
  {
@@ -5735,6 +6399,194 @@
    "+30 mixed use building",
    "+5 site work",
    "+6 stage: variance"
+  ]
+ },
+ {
+  "id": "2cd495efb210",
+  "keys": [
+   "2cd495efb210"
+  ],
+  "name": "Neshannock Properties LLC \u2013 Rezoning",
+  "other_names": [
+   "Neshannock Properties LLC \u2013 Rezoning"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Neshannock Properties LLC",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "rezoning",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-12",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "rezoning",
+    "action": "listed on agenda under Zoning and Municipal Reviews",
+    "next_date": "2026-12-09",
+    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
+    "quote": "Neshannock Township - Neshannock Properties LLC \u2013 Rezoning"
+   }
+  ],
+  "score": 41,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 unknown building",
+   "+15 rezoning",
+   "+8 stage: rezoning",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "0847e4344331",
+  "keys": [
+   "0847e4344331",
+   "d6eb8054085b"
+  ],
+  "name": "Neshannock Township \u2013 C-3 to I-P Rezoning Request",
+  "other_names": [
+   "Neshannock Township \u2013 C-3 to I-P Rezoning Request"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "rezoning",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "rezoning",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Neshannock Township \u2013 C-3 to I-P Rezoning Request"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "rezoning",
+    "action": "Zoning review presented; ordinance amendments reviewed by Allen Miller",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Neshannock Township \u2013 C-3 to I-P Rezoning Request"
+   }
+  ],
+  "score": 41,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 unknown building",
+   "+15 rezoning",
+   "+8 stage: rezoning",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "f3375f86cd74",
+  "keys": [
+   "01727b245371",
+   "f3375f86cd74"
+  ],
+  "name": "Bessemer Borough \u2013 C- to I Rezoning Request",
+  "other_names": [
+   "Bessemer Borough \u2013 C to I Rezoning Request",
+   "Bessemer Borough \u2013 C- to I Rezoning Request"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Bessemer Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "rezoning",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "rezoning",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Bessemer Borough \u2013 C- to I Rezoning Request"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "rezoning",
+    "action": "Zoning review presented; ordinance amendments reviewed by Allen Miller",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Bessemer Borough \u2013 C to I Rezoning Request"
+   }
+  ],
+  "score": 41,
+  "fit": "Maybe",
+  "reasons": [
+   "+8 unknown building",
+   "+15 rezoning",
+   "+8 stage: rezoning",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -6526,6 +7378,60 @@
    "+30 school building",
    "+5 site work",
    "+5 stage: stalled or bond issue"
+  ]
+ },
+ {
+  "id": "0db8cbc5a50e",
+  "keys": [
+   "0db8cbc5a50e"
+  ],
+  "name": "Contract Order #2026-549 - Authorization to Bid \u2013 Police Department Renovations",
+  "other_names": [
+   "Contract Order #2026-549 - Authorization to Bid \u2013 Police Department Renovations"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "public_safety",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "authorization to bid approved (motion to approve)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve the authorization to bid for the Police Department Renovations."
+   }
+  ],
+  "score": 40,
+  "fit": "Maybe",
+  "reasons": [
+   "+20 public safety building",
+   "+10 renovation",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -7353,6 +8259,115 @@
   ]
  },
  {
+  "id": "a0030a4c070d",
+  "keys": [
+   "a0030a4c070d"
+  ],
+  "name": "Distribution Facility \u2013 Mahoning Township",
+  "other_names": [
+   "Distribution Facility \u2013 Mahoning Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Mahoning Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "warehouse",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "rezoning",
+    "action": "County comments reviewed; motion that municipality take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "Distribution Facility \u2013 Mahoning Township"
+   }
+  ],
+  "score": 38,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 warehouse building",
+   "+8 stage: rezoning"
+  ]
+ },
+ {
+  "id": "8c2f0d9b48cb",
+  "keys": [
+   "8c2f0d9b48cb"
+  ],
+  "name": "Sheridan Street parcels acquisition (City Rescue Mission)",
+  "other_names": [
+   "Sheridan Street parcels acquisition (City Rescue Mission)"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Castle",
+  "address": "Sheridan Street",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "City Rescue Mission",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "nonprofit",
+  "size_text": "six parcels",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Working to acquire six parcels; closing expected next week",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "They are working with the City Rescue Mission to acquire  six parcels they own on Sheridan Street in New Castle and are hoping to close next week."
+   }
+  ],
+  "score": 38,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 nonprofit building",
+   "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
+   "+8 other",
+   "+10 church, school or nonprofit owner (Waller's niche)",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
   "id": "a6901f5f0784",
   "keys": [
    "a6901f5f0784"
@@ -7570,6 +8585,61 @@
     "next_date": null,
     "url": "https://beavercountypa.gov/getmedia/ce532d2b-b85c-4c23-906d-897b4542952a/December-Agenda_1.pdf",
     "quote": "Bet Tech Industrial Park-Plan of Lots #5 Hopewell Township"
+   }
+  ],
+  "score": 37,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "028afe1c0444",
+  "keys": [
+   "028afe1c0444"
+  ],
+  "name": "AMG Titanium",
+  "other_names": [
+   "AMG Titanium"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-12",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": "2026-12-09",
+    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
+    "quote": "AMG Titanium \u2013 Neshannock Township"
    }
   ],
   "score": 37,
@@ -8252,74 +9322,6 @@
   ]
  },
  {
-  "id": "06cf58d2abb0",
-  "keys": [
-   "06cf58d2abb0",
-   "8d8c45a208e5"
-  ],
-  "name": "Seven Brew",
-  "other_names": [
-   "Seven Brew #26055"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Cranberry Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26055"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "new_building",
-  "building_use": "restaurant",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-03-18",
-  "last_seen": "2026-03-18",
-  "next_date": null,
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 2,
-  "timeline": [
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "preliminary",
-    "action": "Reviewed; comments issued (HOP note, NPDES permit)",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "quote": "Seven Brew # 26055 Land Development"
-   },
-   {
-    "date": "2026-03-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "major plan comments released",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "quote": "Seven Brew # 26055\nLand Development"
-   }
-  ],
-  "score": 35,
-  "fit": "Long shot",
-  "reasons": [
-   "+20 restaurant building",
-   "+30 new building",
-   "+5 stage: preliminary",
-   "-20 national chain (often brings its own builder)"
-  ]
- },
- {
   "id": "cd22e430a7f0",
   "keys": [
    "49ea90098361",
@@ -8475,6 +9477,305 @@
   "reasons": [
    "+30 new building",
    "+5 56.0 acres",
+   "+5 stage: preliminary",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "40df2c1d43e8",
+  "keys": [
+   "40df2c1d43e8"
+  ],
+  "name": "Forward Lawrence \u2013 Cedar Street office building renovation",
+  "other_names": [
+   "Forward Lawrence \u2013 Cedar Street office building renovation"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "City of New Castle",
+  "address": "Cedar Street",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Forward Lawrence",
+  "owner": "Forward Lawrence",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "renovation",
+  "building_use": "office",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "Renovations being completed; funded by Local Share Account grant",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Renovations are also being completed at the office building they own on Cedar Street, which is currently occupied by United Refractories. Funding for this project is being provided through a Local Share Account grant."
+   }
+  ],
+  "score": 35,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 office building",
+   "+10 renovation",
+   "-15 stage: under construction",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "41f1c6f5f7ca",
+  "keys": [
+   "41f1c6f5f7ca"
+  ],
+  "name": "Former St. Francis Hospital property",
+  "other_names": [
+   "Former St. Francis Hospital property"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": "Lawrence County Industrial Development Authority",
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "medical",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Cooperation agreement nearing completion; mowing, site clearing, exterior lighting upgrade and security cameras underway",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "The cooperation agreement between the Lawrence County Economic Development Corporation and the Lawrence County Industrial Development Authority regarding the former St. Francis Hospital property is nearing completion."
+   }
+  ],
+  "score": 35,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 medical building",
+   "+5 site work",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "4381652f6b7e",
+  "keys": [
+   "4381652f6b7e",
+   "7a07a170a60e"
+  ],
+  "name": "Chills Car Wash",
+  "other_names": [
+   "Chills Car Wash"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Shenango Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "retail",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-12",
+  "last_seen": "2026-08-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/f30df545-5e95-4f74-be01-c4f148b82861/AGENDA-08-12-2026-LCPC.pdf",
+    "quote": "Chills Car Wash \u2013 Shenango Township"
+   },
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "sketch",
+    "action": "County comments presented; Township to take county comments into consideration before approval (motion carried 7-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/40a462e8-5f2a-4dd4-8451-98d239bfba86/MINUTES-08-12-2026-LCPC.pdf",
+    "quote": "Chills Car Wash \u2013 Shenango Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 35,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 retail building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+8 stage: sketch",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "361324e90592",
+  "keys": [
+   "361324e90592",
+   "f9b88716027f"
+  ],
+  "name": "EZEFLOW USA INC \u2013 Shenango Township",
+  "other_names": [
+   "EZEFLOW USA INC \u2013 Shenango Township",
+   "EZEFLOW USA Inc. land development \u2013 Shenango Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Shenango Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "EZEFLOW USA Inc.",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "industrial",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-02-11",
+  "last_seen": "2026-02-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-02-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9c52807c-ae2a-4e91-ac58-eddc094248a8/AGENDA-02-11-2026-LCPC.pdf",
+    "quote": "EZEFLOW USA INC \u2013 Shenango Township"
+   },
+   {
+    "date": "2026-02-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "reviewed; County comments presented, Township to consider before approval (motion carried 5-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/4e5e296e-7924-4f52-8dc7-005d605744a1/MINUTES-02-11-2026-LCPC.pdf",
+    "quote": "EZEFLOW USA Inc. \u2013 Shenango Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 35,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "+5 site work",
+   "+5 stage: preliminary",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "afa279f1856a",
+  "keys": [
+   "afa279f1856a"
+  ],
+  "name": "Varga Cold Storage Facility",
+  "other_names": [
+   "Varga Cold Storage Facility"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Wilmington Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "warehouse",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "County comments presented; Township directed to take county comments into consideration before approval (motion carried 5-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "Varga Cold Storage Facility \u2013 Wilmington Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 35,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 warehouse building",
+   "+5 site work",
    "+5 stage: preliminary",
    "-5 no news in 10 months"
   ]
@@ -9216,6 +10517,179 @@
   ]
  },
  {
+  "id": "a2c224532a93",
+  "keys": [
+   "a2c224532a93"
+  ],
+  "name": "Bond Release Request - October 2026",
+  "other_names": [
+   "Bond Release Request - October 2026"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [
+   "D0408-05-PH 8B",
+   "D0408-11-PH 8A",
+   "D0925-01",
+   "D2125-01-PH 2"
+  ],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "stalled_or_bond_issue",
+    "action": "Partial releases for Crescent (D2125-01-PH 2), Park Place (D0408-11-PH 8A), Henderson Crossing (D0925-01); final release for Park Place (D0408-05-PH 8B)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve the following bond releases:"
+   }
+  ],
+  "score": 31,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+5 stage: stalled or bond issue",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "c7a178d33df8",
+  "keys": [
+   "c7a178d33df8"
+  ],
+  "name": "PR# COND-26-5 - Skill Games - Conditional Use",
+  "other_names": [
+   "PR# COND-26-5 - Skill Games - Conditional Use"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "20455 Route 19, Unit 10A",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "recreation",
+  "size_text": "eight amusement devices within an existing tenant space",
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-01",
+  "last_seen": "2026-10-01",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-01",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "Board to render decision on conditional use application (TLD to render a decision 10/10/26)",
+    "next_date": "2026-10-10",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/874",
+    "quote": "The Board will be asked to render a decision on a Conditional Use Application for an amusement arcade (Skill Games 777) proposing eight amusement devices within an existing tenant space at the Excel Center, located at 20455 Route 19, Unit 10A, in the SU-1 zoning district."
+   }
+  ],
+  "score": 31,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+8 stage: conditional use",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "834ede73499a",
+  "keys": [
+   "834ede73499a"
+  ],
+  "name": "Millennium North",
+  "other_names": [
+   "Millennium North"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "industrial",
+  "size_text": "about 170 usable acres",
+  "building_sqft": null,
+  "acres": 170,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "concept",
+    "action": "Approximately 170 usable acres available for development; drafting marketing flyers and brochures",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "Millennium  North, which is adjacent to the Steelite property, has about 170 usable acre s that can be develop ed."
+   }
+  ],
+  "score": 31,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 industrial building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+5 170 acres",
+   "+8 stage: concept",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
   "id": "5396c43fc48d",
   "keys": [
    "5396c43fc48d",
@@ -9722,6 +11196,85 @@
   "reasons": [
    "+20 recreation building",
    "+10 renovation"
+  ]
+ },
+ {
+  "id": "b1cfad026081",
+  "keys": [
+   "2001683687cb",
+   "27ce652aef15",
+   "b1cfad026081"
+  ],
+  "name": "Caliber Collision \u2013 Neshannock Township",
+  "other_names": [
+   "Caliber Collision \u2013 Neshannock Township",
+   "Neshannock Township \u2013 Caliber Collision Conditional Use Application"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "auto_dealer",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-06-10",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 3,
+  "timeline": [
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "conditional_use",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "Neshannock Township \u2013 Caliber Collision Conditional Use Application"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for subdivision and land development review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Caliber Collision \u2013 Neshannock Township"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "County comments reviewed; motion that Township take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Caliber Collision \u2013 Neshannock Township - Allen Miller reviewed the County Comments on the plan.  John Logue moved that the Township take the County comments presented into consideration before approval."
+   }
+  ],
+  "score": 30,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 auto dealer building",
+   "+5 site work",
+   "+5 stage: preliminary",
+   "-20 national chain (often brings its own builder)",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -11424,6 +12977,180 @@
   ]
  },
  {
+  "id": "efbac0ecddb6",
+  "keys": [
+   "84bb0626bc6f",
+   "efbac0ecddb6"
+  ],
+  "name": "Slippery Rock Township \u2013 Brinker-Reno Addition \u2013 Agricultural Security",
+  "other_names": [
+   "Slippery Rock Township \u2013 Brinker-Reno Addition \u2013 Agricultural Security",
+   "Slippery Rock Township \u2013 Brinker/Reno Addition \u2013 Agricultural Security"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Slippery Rock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Slippery Rock Township \u2013 Brinker-Reno Addition \u2013 Agricultural Security"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Zoning/municipal review presented; ordinance amendments reviewed by Allen Miller",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Slippery Rock Township \u2013 Brinker/Reno Addition \u2013 Agricultural Security"
+   }
+  ],
+  "score": 26,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "fde5ee1f9da1",
+  "keys": [
+   "fde5ee1f9da1"
+  ],
+  "name": "Humphrey Center project",
+  "other_names": [
+   "Humphrey Center project"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Bids were awarded on September 15th (staff assistance)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Assisting with the Humphrey Center project.  Bids were awarded on September 15th."
+   }
+  ],
+  "score": 26,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "088fcf52d692",
+  "keys": [
+   "088fcf52d692"
+  ],
+  "name": "Whitaker project",
+  "other_names": [
+   "Whitaker project"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Forward Lawrence",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 200000,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Phase II underway; received additional $200,000 through Local Share Account grant",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Work has now entered Phase II of the Whitaker project. It was recently announced that the project received an additional $200,000 in funding through another Local Share Account grant."
+   }
+  ],
+  "score": 26,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "8727081200e8",
   "keys": [
    "8727081200e8"
@@ -11824,6 +13551,126 @@
    "+15 rezoning",
    "+8 stage: rezoning",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "a2b10a5db9b4",
+  "keys": [
+   "03f20ab8eac8",
+   "a2b10a5db9b4"
+  ],
+  "name": "Vavoline Instant Oil Change \u2013 Union Township",
+  "other_names": [
+   "Vavoline Instant Oil Change",
+   "Vavoline Instant Oil Change \u2013 Union Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Union Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "retail",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-06-10",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for subdivision and land development review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "Vavoline Instant Oil Change \u2013 Union Township"
+   },
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "sketch",
+    "action": "land development plan presented; County comments to be taken into consideration before approval (motion carried 5-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/957d842d-2969-4752-8d3b-baec75db485e/MINUTES-06-10-2026-LCPC.pdf",
+    "quote": "Vavoline Instant Oil Change \u2013 Union Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 25,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 retail building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+8 stage: sketch"
+  ]
+ },
+ {
+  "id": "df79e5fc8a4d",
+  "keys": [
+   "df79e5fc8a4d"
+  ],
+  "name": "Varga Cold Storage Facility",
+  "other_names": [
+   "Varga Cold Storage Facility"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Wilmington Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "warehouse",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": "2026-02-11",
+    "url": "https://lawrencecountypa.gov/getmedia/97afff12-830d-4c09-9858-8b6d28ec22cd/AGENDA-01-14-2026-LCPC.pdf",
+    "quote": "Varga Cold Storage Facility \u2013 Wilmington Township"
+   }
+  ],
+  "score": 25,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 warehouse building",
+   "-5 no news in 10 months"
   ]
  },
  {
@@ -12286,6 +14133,61 @@
   ]
  },
  {
+  "id": "32af8b7772c0",
+  "keys": [
+   "32af8b7772c0"
+  ],
+  "name": "Data center informational forum (Forward Lawrence)",
+  "other_names": [
+   "Data center informational forum (Forward Lawrence)"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Forward Lawrence",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Informational forum held October 7, 2026 with about 70 attendees",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "On October 7, 2026, they hosted a data center informational forum that attracted approximately 70 attendees"
+   }
+  ],
+  "score": 23,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "7023862accd0",
   "keys": [
    "7023862accd0"
@@ -12529,6 +14431,119 @@
    "+20 retail building",
    "+8 other",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "e295a962509f",
+  "keys": [
+   "e295a962509f"
+  ],
+  "name": "PR #SUB-26-14 \u2013 Sager Subdivision \u2013 Preliminary and Final Subdivision",
+  "other_names": [
+   "PR #SUB-26-14 \u2013 Sager Subdivision \u2013 Preliminary and Final Subdivision"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "4575 Glen Eden Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": "2-acre lot",
+  "building_sqft": null,
+  "acres": 2,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": "2027-02-24",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "submitted; motion to adopt Resolution No. 2026-77 granting preliminary and final subdivision approval",
+    "next_date": "2027-02-24",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "An application has been submitted for preliminary and final subdivision approval to consolidate two lots, resulting in a 2-acre lot located at 4575 Glen Eden Road."
+   }
+  ],
+  "score": 22,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+5 2 acres",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "2d1f039e63f7",
+  "keys": [
+   "2d1f039e63f7"
+  ],
+  "name": "Contract Order #2026-313 - Final Payment - North Boundary Park Soccer Field Turf Improvements",
+  "other_names": [
+   "Contract Order #2026-313 - Final Payment - North Boundary Park Soccer Field Turf Improvements"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Playing Surface Solutions, Inc.",
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 87150.94,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "final payment approved, $87,150.94 to Playing Surface Solutions, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for turf improvements to Playing Surface Solutions, Inc. in the amount of $87,150.94."
+   }
+  ],
+  "score": 22,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "+5 site work",
+   "+2 stage: final",
+   "-15 builder already named: Playing Surface Solutions, Inc.",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -13241,6 +15256,237 @@
    "+12 commercial subdivision",
    "+5 stage: preliminary",
    "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "1104b25350c0",
+  "keys": [
+   "1104b25350c0",
+   "e283ebcade5a"
+  ],
+  "name": "Park Fire Station Sign Update",
+  "other_names": [
+   "Contract Order #2026-534 - Contract Award - Park Fire Station Sign Update",
+   "Park Fire Station Sign Update"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Shamrock Building Services",
+  "work_type": "renovation",
+  "building_use": "public_safety",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 99805,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Authorization to bid approved as motion",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Staff requests authorization to solicit bids for the Park Station Sign Update, which will be a replacement of the existing sign with a new electronic sign fully funded by a SAFER Grant."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "permit",
+    "action": "contract award to Shamrock Building Services, $99,805.00",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a contract award for the Park Fire Station Sign Update to Shamrock Building Services in the amount of $99,805.00."
+   }
+  ],
+  "score": 20,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 public safety building",
+   "+10 renovation",
+   "-5 stage: permit",
+   "-15 builder already named: Shamrock Building Services",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "e3934284880f",
+  "keys": [
+   "0e5c0fd81841",
+   "8147afeebed1",
+   "a6fbfbd10ae8",
+   "e3934284880f"
+  ],
+  "name": "Data Center Use \u2013 Mahoning Township",
+  "other_names": [
+   "Data Center Use \u2013 Mahoning Township",
+   "Mahoning Township \u2013 Data Center Use Zoning Amendment",
+   "Zoning Amendment \u2013 Data Center Use \u2013 Mahoning Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Mahoning Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-11",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-03-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Zoning and Municipal Reviews",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/e0d1e87b-1f4c-4210-a9f4-cf397acfb600/AGENDA-03-11-2026-LCPC.pdf",
+    "quote": "10. Zoning and Municipal Reviews:   \n\u2022 Data Center Use \u2013 Mahoning Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Zoning Amendment \u2013 Data Center Use \u2013 Mahoning Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; motion that municipality take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "Data Center Use \u2013 Mahoning Township"
+   },
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "Mahoning Township \u2013 Data Center Use Zoning Amendment"
+   }
+  ],
+  "score": 20,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building"
+  ]
+ },
+ {
+  "id": "8940a08c99d3",
+  "keys": [
+   "6ab6dd4f2588",
+   "8940a08c99d3",
+   "cb9d0d1b3b4d"
+  ],
+  "name": "Zoning Amendment \u2013 Data Center Use \u2013 North Beaver Township",
+  "other_names": [
+   "Data Center Use \u2013 North Beaver Township",
+   "North Beaver Township \u2013 Data Center Use Zoning Amendment",
+   "Zoning Amendment \u2013 Data Center Use \u2013 North Beaver Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "North Beaver Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 3,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Zoning Amendment \u2013 Data Center Use \u2013 North Beaver Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; motion that municipality take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "Data Center Use \u2013 North Beaver Township"
+   },
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "North Beaver Township \u2013 Data Center Use Zoning Amendment"
+   }
+  ],
+  "score": 20,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building"
   ]
  },
  {
@@ -14027,6 +16273,62 @@
    "+30 new building",
    "-15 stage: under construction",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "203052cff196",
+  "keys": [
+   "203052cff196"
+  ],
+  "name": "Shenango China site RFP",
+  "other_names": [
+   "Shenango China site RFP"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "City",
+  "address": "former Shenango China site",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "concept",
+    "action": "Forward Lawrence assisting City with drafting an RFP",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "The organization is assisting the City with drafting an RFP for the former Shenango China site."
+   }
+  ],
+  "score": 19,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+8 stage: concept",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -15067,6 +17369,172 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+25 addition",
    "+6 stage: variance"
+  ]
+ },
+ {
+  "id": "a84f47431024",
+  "keys": [
+   "a84f47431024"
+  ],
+  "name": "Bond Release Request - D2427-06 - Summerwind",
+  "other_names": [
+   "Bond Release Request - D2427-06 - Summerwind"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "stalled_or_bond_issue",
+    "action": "partial bond release approved (motion to approve)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "PARTIAL RELEASE\nD2427-06 - Summerwind"
+   }
+  ],
+  "score": 16,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+5 stage: stalled or bond issue",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "58c8f460eba1",
+  "keys": [
+   "58c8f460eba1"
+  ],
+  "name": "Zoning Amendment \u2013 HM-1 to R-I-A Rezoning",
+  "other_names": [
+   "Zoning Amendment \u2013 HM-1 to R-I-A Rezoning"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Ellwood City Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "rezoning",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "rezoning",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Zoning Amendment \u2013 HM-1 to R-I-A Rezoning \u2013 Ellwood City Borough"
+   }
+  ],
+  "score": 16,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+15 rezoning",
+   "+8 stage: rezoning"
+  ]
+ },
+ {
+  "id": "0f46bbc7565b",
+  "keys": [
+   "0f46bbc7565b"
+  ],
+  "name": "HM-1 to R-I-A Rezoning \u2013 Ellwood City Borough",
+  "other_names": [
+   "HM-1 to R-I-A Rezoning \u2013 Ellwood City Borough"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Ellwood City Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "rezoning",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "rezoning",
+    "action": "County comments reviewed; motion that municipality take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "HM-1 to R-I-A Rezoning \u2013 Ellwood City Borough"
+   }
+  ],
+  "score": 16,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+15 rezoning",
+   "+8 stage: rezoning"
   ]
  },
  {
@@ -16214,6 +18682,298 @@
   ]
  },
  {
+  "id": "221c965c02f1",
+  "keys": [
+   "221c965c02f1"
+  ],
+  "name": "Neshannock Township \u2013 Data Center Zoning Amendment",
+  "other_names": [
+   "Neshannock Township \u2013 Data Center Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Neshannock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-11-12",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Zoning and Municipal Reviews",
+    "next_date": "2026-12-09",
+    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
+    "quote": "Neshannock Township \u2013 Data Center Zoning Amendment"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "654884f4a8a7",
+  "keys": [
+   "654884f4a8a7"
+  ],
+  "name": "New Beaver Borough \u2013 Data Center Zoning Amendment",
+  "other_names": [
+   "New Beaver Borough \u2013 Data Center Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Beaver Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-11-12",
+  "last_seen": "2026-11-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Zoning and Municipal Reviews",
+    "next_date": "2026-12-09",
+    "url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf",
+    "quote": "New Beaver Borough \u2013 Data Center Zoning Amendment"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "a7ff9a0a5f2f",
+  "keys": [
+   "a7ff9a0a5f2f",
+   "ec51b9f01522"
+  ],
+  "name": "Wilmington Township \u2013 Data Center Use Zoning Amendment",
+  "other_names": [
+   "Wilmington Township \u2013 Data Center Use Zoning Amendment",
+   "Wilmington Township \u2013 Data Center Use \u2013 Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Wilmington Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Wilmington Township \u2013 Data Center Use Zoning Amendment"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Zoning ordinance amendment reviewed by staff",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Wilmington Township \u2013 Data Center Use \u2013 Zoning Amendment"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "46204f0ce010",
+  "keys": [
+   "33bda045e992",
+   "46204f0ce010"
+  ],
+  "name": "Scott Township \u2013 Data Center Use Subdivision & Land Development Amendment",
+  "other_names": [
+   "Scott Township \u2013 Data Center Use Subdivision & Land Development Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Scott Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Scott Township \u2013 Data Center Use Subdivision & Land Development Amendment"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Zoning ordinance amendment reviewed by staff",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Scott Township \u2013 Data Center Use Subdivision & Land Development Amendment"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "3cd9b7d99548",
+  "keys": [
+   "3cd9b7d99548"
+  ],
+  "name": "Zoning Amendment \u2013 Distribution Facility",
+  "other_names": [
+   "Zoning Amendment \u2013 Distribution Facility"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Mahoning Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "warehouse",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Zoning Amendment \u2013 Distribution Facility  \u2013 Mahoning Township"
+   }
+  ],
+  "score": 15,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 warehouse building",
+   "-15 paperwork so far (lots or land changes, no building named yet)"
+  ]
+ },
+ {
   "id": "b85d06ec7384",
   "keys": [
    "b85d06ec7384"
@@ -16839,110 +19599,6 @@
    "+5 stage: preliminary",
    "-15 builder already named: Neiswonger Construction",
    "+10 active in the last 4 months"
-  ]
- },
- {
-  "id": "527ae298e815",
-  "keys": [
-   "359f316a2c3c",
-   "527ae298e815",
-   "8eff66ec1576",
-   "d9920f4a0bb8",
-   "da422c86a1d2",
-   "ee9e53a505c7"
-  ],
-  "name": "Henderson Crossing",
-  "other_names": [
-   "Henderson Crossing #26097",
-   "Henderson Crossing #26098"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Cranberry Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26097",
-   "26098"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "commercial_subdivision",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": true,
-  "first_seen": "2026-05-20",
-  "last_seen": "2026-06-17",
-  "next_date": null,
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 6,
-  "timeline": [
-   {
-    "date": "2026-05-20",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "sketch",
-    "action": "Reviewed; comments issued (land owner authorization forms)",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_05202026-706",
-    "quote": "Henderson Crossing #26097 \u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
-   },
-   {
-    "date": "2026-05-20",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "major plan comments released to municipality",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_05202026-706",
-    "quote": "Cranberry Township \u2022 Henderson Crossing #26097 \u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
-   },
-   {
-    "date": "2026-05-20",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "concept",
-    "action": "major plan comments released to municipality (no comment)",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_05202026-706",
-    "quote": "Cranberry Township \u2022 Henderson Crossing #26098 \u2022 Land Development \u2022 No comment"
-   },
-   {
-    "date": "2026-06-17",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "preliminary",
-    "action": "major plan comments released to municipality",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_06172026-702",
-    "quote": "\u2022 Cranberry Township \n\u2022 Henderson Crossing #26097 \n\u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
-   },
-   {
-    "date": "2026-06-17",
-    "source": "Butler County Planning Commission",
-    "doc_type": "minutes",
-    "stage": "sketch",
-    "action": "major plan reviewed; no comment",
-    "next_date": null,
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_06172026-702",
-    "quote": "\u2022 Cranberry Township \n\u2022 Henderson Crossing #26098 \n\u2022 Land Development \n\u2022 No comment"
-   }
-  ],
-  "score": 13,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+12 commercial subdivision",
-   "+8 stage: sketch"
   ]
  },
  {
@@ -17947,63 +20603,6 @@
   ]
  },
  {
-  "id": "c506fae37270",
-  "keys": [
-   "c506fae37270"
-  ],
-  "name": "Brookvue 1A and 2A",
-  "other_names": [
-   "Brookvue 1A and 2A #26257"
-  ],
-  "county": "Butler",
-  "state": "PA",
-  "municipality": "Cranberry Township",
-  "address": null,
-  "parcel_ids": [],
-  "county_plan_numbers": [
-   "26257"
-  ],
-  "applicant": null,
-  "owner": null,
-  "engineer": null,
-  "architect": null,
-  "contractor": null,
-  "work_type": "other",
-  "building_use": "unknown",
-  "size_text": null,
-  "building_sqft": null,
-  "acres": null,
-  "est_value_usd": null,
-  "gc_relevant": false,
-  "first_seen": "2026-11-18",
-  "last_seen": "2026-11-18",
-  "next_date": "2026-12-16",
-  "sources": [
-   "Butler County Planning Commission"
-  ],
-  "mention_count": 1,
-  "timeline": [
-   {
-    "date": "2026-11-18",
-    "source": "Butler County Planning Commission",
-    "doc_type": "agenda",
-    "stage": "other",
-    "action": "Reviewed as major plan; no comments",
-    "next_date": "2026-12-16",
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_11182026-746",
-    "quote": "Brookvue 1A and 2A #26257"
-   }
-  ],
-  "score": 11,
-  "fit": "Long shot",
-  "reasons": [
-   "+8 unknown building",
-   "-15 paperwork so far (lots or land changes, no building named yet)",
-   "+8 other",
-   "+10 active in the last 4 months"
-  ]
- },
- {
   "id": "63e2d3c04247",
   "keys": [
    "63e2d3c04247"
@@ -18277,6 +20876,72 @@
     "next_date": "2026-12-16",
     "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_11182026-746",
     "quote": "Woodland Reserve #26262"
+   }
+  ],
+  "score": 11,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "bda984cc2088",
+  "keys": [
+   "b0c1ab296a47",
+   "bda984cc2088"
+  ],
+  "name": "Thomas G. Bintrim",
+  "other_names": [
+   "Thomas G. Bintrim"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Slippery Rock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-08-12",
+  "last_seen": "2026-08-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/f30df545-5e95-4f74-be01-c4f148b82861/AGENDA-08-12-2026-LCPC.pdf",
+    "quote": "Thomas G. Bintrim -Slippery Rock Township"
+   },
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments presented; Township to take county comments into consideration before approval (motion carried 7-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/40a462e8-5f2a-4dd4-8451-98d239bfba86/MINUTES-08-12-2026-LCPC.pdf",
+    "quote": "Thomas G. Bintrim \u2013 Slippery Rock Township - Allen Miller reviewed the County Comments on the plan."
    }
   ],
   "score": 11,
@@ -19906,6 +22571,98 @@
   ]
  },
  {
+  "id": "151944a68a74",
+  "keys": [
+   "151944a68a74",
+   "53a906a2a827",
+   "8472288f89e1",
+   "f578c83dd480"
+  ],
+  "name": "Community Park North Improvements",
+  "other_names": [
+   "Community Park North Improvements",
+   "Contract Order #2025-180 - Partial Payment - Community Park North Improvements \u2013 General Contractor",
+   "Contract Order #2025-181 - Final Payment - Community Park North Improvements - Plumbing",
+   "Contract Order #2025-182 \u2013 Partial Payment - Community Park North Improvements - Electrical"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Thomas Construction, Inc.; McCurley Houston Electric, Inc.; Shipley Plumbing, LLC",
+  "work_type": "renovation",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 159988.92,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 4,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Change orders to Thomas Construction, Inc. ($57,382.45), McCurley Houston Electric, Inc. ($7,500.00); partial payments to Thomas Construction ($64,652.03), Shipley Plumbing, LLC ($39,850.59), McCurley Houston Electric ($5,068.20)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a change order for general construction for Community Park North Improvements to Thomas Construction, Inc. in the amount of $57,382.45."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $159,988.92 to Thomas Construction, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for general construction for Community Park North Improvements to Thomas Construction, Inc. in the amount of $159,988.92."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $10,260.00 to McCurley Houston Electric, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for electrical work for Community Park North Improvements to McCurley Houston Electric, Inc. in the amount of $10,260.00."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "final payment approved, $29,074.84 to Shipley Plumbing, LLC",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for plumbing work for Community Park North Improvements to Shipley Plumbing, LLC in the amount of $29,074.84."
+   }
+  ],
+  "score": 10,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "+10 renovation",
+   "-15 stage: under construction",
+   "-15 builder already named: Thomas Construction, Inc.; McCurley Houston Electric, Inc.; Shipley Plumbing, LLC",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "a418d51a0e9c",
   "keys": [
    "a418d51a0e9c"
@@ -21151,6 +23908,226 @@
    "+8 other building",
    "-5 paperwork so far, but at a church, school or nonprofit (often comes before a building)",
    "+10 church, school or nonprofit owner (Waller's niche)",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "19b79cc1190d",
+  "keys": [
+   "19b79cc1190d"
+  ],
+  "name": "Park Place - Bucktail Drive Roundabout, Nolan Circle and Tuscarora Drive Street Acceptance",
+  "other_names": [
+   "Park Place - Bucktail Drive Roundabout, Nolan Circle and Tuscarora Drive Street Acceptance"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Resolution No. 2026-70 motion to accept Deeds of Dedication into public road system",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to adopt Resolution No. 2026-70, accepting the Deeds of Dedication for Bucktail Drive Roundabout, Nolan Circle and a portion of Tuscarora Drive within the Park Place development into the Township public road system."
+   }
+  ],
+  "score": 8,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "202933e013a7",
+  "keys": [
+   "202933e013a7"
+  ],
+  "name": "Heights Drive Deed of Dedication",
+  "other_names": [
+   "Heights Drive Deed of Dedication"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Resolution No. 2026-71 motion to execute Deed of Dedication",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to adopt Resolution No. 2026-71,  executing the Heights Drive Deed of Dedication."
+   }
+  ],
+  "score": 8,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "b298ebc1da0f",
+  "keys": [
+   "b298ebc1da0f"
+  ],
+  "name": "Sale of 2009 KME Wet Heavy Rescue",
+  "other_names": [
+   "Sale of 2009 KME Wet Heavy Rescue"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Rochester Fire Department",
+  "work_type": "other",
+  "building_use": "public_safety",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 199000,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Motion to approve sale to Rochester Fire Department for $199,000",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "The Township received an offer from the Rochester Fire Department, Rochester, Pennsylvania, to purchase the 2009 KME Wet Heavy Rescue vehicle for $199,000."
+   }
+  ],
+  "score": 8,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 public safety building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-15 builder already named: Rochester Fire Department",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "91355453c5cf",
+  "keys": [
+   "91355453c5cf"
+  ],
+  "name": "L.C. Renninger Group land development (unnamed project) \u2013 construction begun before plan filing",
+  "other_names": [
+   "L.C. Renninger Group land development (unnamed project) \u2013 construction begun before plan filing"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Larry Renninger, L.C. Renninger Group",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-02-11",
+  "last_seen": "2026-02-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-02-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "presented by applicant; applicant acknowledged construction began before filing the required land development plan and apologized",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/4e5e296e-7924-4f52-8dc7-005d605744a1/MINUTES-02-11-2026-LCPC.pdf",
+    "quote": "Addressed the board and acknowledged that construction had begun before filing the necessary land development plan."
+   }
+  ],
+  "score": 8,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "+5 site work",
    "-5 no news in 10 months"
   ]
  },
@@ -22610,6 +25587,138 @@
    "+8 unknown building",
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+12 commercial subdivision"
+  ]
+ },
+ {
+  "id": "527ae298e815",
+  "keys": [
+   "359f316a2c3c",
+   "37760cf08946",
+   "527ae298e815",
+   "8eff66ec1576",
+   "c989b35fdef8",
+   "d9920f4a0bb8",
+   "da422c86a1d2",
+   "ee9e53a505c7"
+  ],
+  "name": "Henderson Crossing",
+  "other_names": [
+   "Bond Release Request - D0925-02 - Henderson Crossing",
+   "Henderson Crossing #26097",
+   "Henderson Crossing #26098",
+   "Sewage Planning Module - Henderson Crossing"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [
+   "26097",
+   "26098"
+  ],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-05-20",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Butler County Planning Commission",
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 8,
+  "timeline": [
+   {
+    "date": "2026-05-20",
+    "source": "Butler County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "sketch",
+    "action": "Reviewed; comments issued (land owner authorization forms)",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_05202026-706",
+    "quote": "Henderson Crossing #26097 \u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
+   },
+   {
+    "date": "2026-05-20",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "major plan comments released to municipality",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_05202026-706",
+    "quote": "Cranberry Township \u2022 Henderson Crossing #26097 \u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
+   },
+   {
+    "date": "2026-05-20",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "concept",
+    "action": "major plan comments released to municipality (no comment)",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_05202026-706",
+    "quote": "Cranberry Township \u2022 Henderson Crossing #26098 \u2022 Land Development \u2022 No comment"
+   },
+   {
+    "date": "2026-06-17",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "major plan comments released to municipality",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_06172026-702",
+    "quote": "\u2022 Cranberry Township \n\u2022 Henderson Crossing #26097 \n\u2022 Subdivision (Consolidation and LLR w/ RoW and Easements)"
+   },
+   {
+    "date": "2026-06-17",
+    "source": "Butler County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "sketch",
+    "action": "major plan reviewed; no comment",
+    "next_date": null,
+    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_06172026-702",
+    "quote": "\u2022 Cranberry Township \n\u2022 Henderson Crossing #26098 \n\u2022 Land Development \n\u2022 No comment"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "stalled_or_bond_issue",
+    "action": "partial bond release approved (motion to approve)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "PARTIAL RELEASE\nD0925-02 - Henderson Crossing"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Resolution No. 2026-79 adopted approving Sewage Facilities Planning Module",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to adopt Resolution No. 2026-79, approving the Sewage Facilities Planning Module for the Henderson Crossing Development."
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "+5 stage: stalled or bond issue",
+   "-20 utility work",
+   "+10 active in the last 4 months",
+   "+5 seen in 2 sources"
   ]
  },
  {
@@ -24444,6 +27553,334 @@
   ]
  },
  {
+  "id": "d8c331e5f2af",
+  "keys": [
+   "d8c331e5f2af"
+  ],
+  "name": "Contract Order #2026-313 - Change Order - North Boundary Park Soccer Field Turf Improvements",
+  "other_names": [
+   "Contract Order #2026-313 - Change Order - North Boundary Park Soccer Field Turf Improvements"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Playing Surface Solutions, Inc.",
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 23926.86,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "change order approved, $23,926.86 to Playing Surface Solutions, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a change order for turf improvements to Playing Surface Solutions, Inc. in the amount of $23,926.86."
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-15 builder already named: Playing Surface Solutions, Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "80d90c95858d",
+  "keys": [
+   "80d90c95858d"
+  ],
+  "name": "Emergency Services Authority Ordinance",
+  "other_names": [
+   "Emergency Services Authority Ordinance"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "public hearing held; motion to adopt Ordinance No. 2026-536 incorporating an Emergency Services Authority",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Accept public comment on an ordinance for the incorporation of a proposed emergency services authority."
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "-10 public owner (usually a public bid)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "7502504bddaa",
+  "keys": [
+   "7502504bddaa"
+  ],
+  "name": "Pulaski Township \u2013 Data Center Use Zoning Amendment",
+  "other_names": [
+   "Pulaski Township \u2013 Data Center Use Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Pulaski Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "data_center",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-06-10",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "Pulaski Township \u2013 Data Center Use Zoning Amendment"
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 data center building",
+   "-15 paperwork so far (lots or land changes, no building named yet)"
+  ]
+ },
+ {
+  "id": "7badd4cd3f67",
+  "keys": [
+   "7badd4cd3f67"
+  ],
+  "name": "DOREN INC \u2013 New Beaver Borough",
+  "other_names": [
+   "DOREN INC \u2013 New Beaver Borough"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Beaver Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "DOREN INC",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-11",
+  "last_seen": "2026-03-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-03-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/e0d1e87b-1f4c-4210-a9f4-cf397acfb600/AGENDA-03-11-2026-LCPC.pdf",
+    "quote": "9. Subdivision and Land Developments:   \n\u2022 DOREN INC \u2013 New Beaver Borough"
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision"
+  ]
+ },
+ {
+  "id": "31346a42dd2c",
+  "keys": [
+   "31346a42dd2c"
+  ],
+  "name": "New Wilmington Vine Street Updates",
+  "other_names": [
+   "New Wilmington Vine Street Updates"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Wilmington",
+  "address": "Vine Street",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "government",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 100000,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "Received $100,000 LSA grant",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "They have received a $100,000 LSA grant for New Wilmington, Vine Street Updates."
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 government building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "c16ace04fc17",
+  "keys": [
+   "c16ace04fc17"
+  ],
+  "name": "Shenango Township Park",
+  "other_names": [
+   "Shenango Township Park"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Shenango Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "recreation",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "CDBG work completed December 8th",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "Shenango Township Park - all work was completed on December 8th."
+   }
+  ],
+  "score": 5,
+  "fit": "Long shot",
+  "reasons": [
+   "+20 recreation building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
   "id": "8bbbc92a9f26",
   "keys": [
    "8bbbc92a9f26"
@@ -24774,6 +28211,72 @@
   ]
  },
  {
+  "id": "29a97a49ead1",
+  "keys": [
+   "29a97a49ead1",
+   "6baf64b6b31e"
+  ],
+  "name": "Bill No. 2026-06 - Zoning Ordinance Amendment - Chapter 27, Drive-Thru Establishment",
+  "other_names": [
+   "Bill No. 2026-06 - Zoning Ordinance Amendment - Chapter 27, Drive-Thru Establishment",
+   "Bill No. 2026-06 Drive-Thru Establishment Zoning Amendment"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-09-28",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "agenda item - ordinance amendment",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "Bill No. 2026-06 - Zoning Ordinance Amendment - Chapter 27,  Drive-Thru Establishment"
+   },
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Ordinance No. 2026-535 motion to adopt amendments",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "The proposed zoning amendment would provide changes, clarifications, and amendments to Chapter 27 (\"Zoning\") Part 2 (\"Definitions\"), revising Part 7 (\"Express Standards and Criteria for Each Use Authorized By Conditional Use Procedure\") for Drive-Thru Establishments."
+   }
+  ],
+  "score": 3,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "7671f0d539bf",
   "keys": [
    "7671f0d539bf",
@@ -25025,6 +28528,61 @@
    "+12 commercial subdivision",
    "+5 stage: preliminary",
    "-20 national chain (often brings its own builder)"
+  ]
+ },
+ {
+  "id": "56691eb4d1e9",
+  "keys": [
+   "56691eb4d1e9"
+  ],
+  "name": "Street Acceptance - Forest Edge Development",
+  "other_names": [
+   "Street Acceptance - Forest Edge Development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "single_family",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "Resolution No. 2026-78 adopted to accept deeds of dedication for streets",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to adopt Resolution No. 2026-78, accepting the Deeds of Dedication for the following streets within the Forest Edge development into the Township public road system: Morningside Drive, Timber Ridge Court, Evergreen Terrace, Firefly Drive, and Monarch Circle."
+   }
+  ],
+  "score": 2,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -26755,18 +30313,22 @@
    "121bc535ffd4",
    "1c21b71f0aba",
    "4f6f670f3bb8",
+   "50aeb47219cc",
+   "6c9d50059d46",
    "7bd238ea75f1"
   ],
   "name": "Robin Run",
   "other_names": [
+   "PR #PRD-26-6 \u2013 Robin Run PRD \u2013 Final Planned Residential Development",
    "Preliminary Robin Run #26176",
    "Robin Run #26176",
-   "Robin Run #26244"
+   "Robin Run #26244",
+   "Robin Run PRD"
   ],
   "county": "Butler",
   "state": "PA",
   "municipality": "Cranberry Township",
-  "address": null,
+  "address": "off Freshcorn Road and Glen Rape Road",
   "parcel_ids": [],
   "county_plan_numbers": [
    "26176",
@@ -26781,16 +30343,17 @@
   "building_use": "single_family",
   "size_text": "38 lots",
   "building_sqft": null,
-  "acres": null,
+  "acres": 61.4,
   "est_value_usd": null,
   "gc_relevant": true,
   "first_seen": "2026-07-15",
-  "last_seen": "2026-10-21",
-  "next_date": null,
+  "last_seen": "2026-12-10",
+  "next_date": "2026-12-11",
   "sources": [
-   "Butler County Planning Commission"
+   "Butler County Planning Commission",
+   "Cranberry Township (Butler County)"
   ],
-  "mention_count": 4,
+  "mention_count": 6,
   "timeline": [
    {
     "date": "2026-07-15",
@@ -26831,6 +30394,26 @@
     "next_date": null,
     "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_10212026-739",
     "quote": "Robin Run #26244 \u2022 Subdivision \u2013 38 lots with easement \u2022 Sewage approval not provided"
+   },
+   {
+    "date": "2026-10-26",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "Consider a Final Planned Residential Development (TLD 12/11/26)",
+    "next_date": "2026-12-11",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/908",
+    "quote": "PR# PRD-26-6 \u2013 Robin Run PRD \u2013 Final Planned Residential Development (TLD 12/11/26) Consider a Final Planned Residential Development for a one-phase Planned Residential Development consisting of thirty-seven (37) new single-family units and one (1) existing unit on approximately 61.4 acres located o"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "submitted; motion to adopt Resolution No. 2026-76 granting final planned residential development approval",
+    "next_date": "2026-12-11",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "An application has been submitted for final planned residential development approval for a one-phase Planned Residential Development consisting of thirty-seven (37) new single-family units and one (1) existing unit on approximately 61 acres located off Freshcorn Road and Glen Rape Road in the R-1 zo"
    }
   ],
   "score": 0,
@@ -35563,6 +39146,485 @@
   ]
  },
  {
+  "id": "b6df15e21999",
+  "keys": [
+   "b6df15e21999"
+  ],
+  "name": "Clary Subdivision",
+  "other_names": [
+   "Clary Subdivision"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "590 Callery Road",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "single_family",
+  "size_text": "30-acre tract",
+  "building_sqft": null,
+  "acres": 30,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Preliminary and Final Subdivision application submitted; Resolution No. 2026-66 motion to approve",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "An application for Preliminary and Final Subdivision has been submitted for a one-lot subdivision, resulting in one new lot and one existing lot, on a 30-acre tract located at 590 Callery Road in the R-1 zoning district."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "27deb06fa94a",
+  "keys": [
+   "27deb06fa94a"
+  ],
+  "name": "Brookvue Revised Preliminary Masterplan",
+  "other_names": [
+   "Brookvue Revised Preliminary Masterplan"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Glen Eden and Unionville Roads",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "Revised Preliminary Masterplan application submitted; Resolution No. 2026-68 motion to approve",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "An application for a Revised Preliminary Masterplan has been submitted for the Brookvue masterplan for the construction of a park and pavilion in phase 1A open space, road adjustments, and removal of one unit in phase 2A."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "e758f3802d3a",
+  "keys": [
+   "e758f3802d3a"
+  ],
+  "name": "PR #LD-26-14 \u2013 Brookvue \u2013 Revised Preliminary Land Development",
+  "other_names": [
+   "PR #LD-26-14 \u2013 Brookvue \u2013 Revised Preliminary Land Development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Glen Eden and Unionville Roads",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-28",
+  "last_seen": "2026-09-28",
+  "next_date": "2026-12-26",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "preliminary",
+    "action": "agenda item - consider Revised Preliminary Land Development application",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "Consider a Revised Preliminary Land Development application of the Brookvue masterplan for the construction of a park and pavilion in phase 1A open space, road adjustments, and removal of one unit in phase 2A."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "f662758fbc6d",
+  "keys": [
+   "f662758fbc6d"
+  ],
+  "name": "PR #LD-26-15 \u2013 Brookvue \u2013 Revised Final Phase 1A & 2A Land Development",
+  "other_names": [
+   "PR #LD-26-15 \u2013 Brookvue \u2013 Revised Final Phase 1A & 2A Land Development"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": "Glen Eden and Unionville Roads",
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-09-28",
+  "last_seen": "2026-09-28",
+  "next_date": "2026-12-26",
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-09-28",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "agenda item - consider Revised Final Land Development application",
+    "next_date": "2026-12-26",
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/906",
+    "quote": "Consider a Revised Final Land Development application for Brookvue phases 1A and 2A for the construction of a park and pavilion, road adjustments, and removal of a unit."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "418080d532e7",
+  "keys": [
+   "418080d532e7"
+  ],
+  "name": "Sheridan Lots housing project",
+  "other_names": [
+   "Sheridan Lots housing project"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "City",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "Forward Lawrence",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "concept",
+    "action": "Forward Lawrence working with City on R-1 zoning language to accommodate duplexes, condominiums, and townhomes",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Forward Lawrence is also expanding into the housing market through the Sheridan Lots project. They are working closely with the City to ensure that the R-1 zoning language accommodates duplexes, condominiums, and townhomes."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "38b9790d2f64",
+  "keys": [
+   "38b9790d2f64",
+   "c1eb89728a5d"
+  ],
+  "name": "Thomas McClymonds Single Family Residence",
+  "other_names": [
+   "Thomas McClymonds Single Family Residence"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Slippery Rock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "single_family",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Thomas McClymonds Single Family Residence \u2013 Slippery Rock Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; motion that Township take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "Thomas McClymonds Single Family Residence \u2013 Slippery Rock Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "009173b91977",
+  "keys": [
+   "009173b91977"
+  ],
+  "name": "DOREN Inc. \u2013 New Beaver Borough land development",
+  "other_names": [
+   "DOREN Inc. \u2013 New Beaver Borough land development"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Beaver Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": "DOREN Inc.",
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-03-11",
+  "last_seen": "2026-03-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-03-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; Township directed to take county comments into consideration before approval (motion carried 6-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/32130b66-9735-4588-97b2-1df567f91855/MINUTES-03-11-2026-LCPC.pdf",
+    "quote": "DOREN Inc. \u2013 New Beaver Borough - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "a85aaf132e9e",
+  "keys": [
+   "a85aaf132e9e"
+  ],
+  "name": "GRAHAM/NEWTON/CELLI Subdivision Modification Request (Lot width) \u2013 Perry Township",
+  "other_names": [
+   "GRAHAM/NEWTON/CELLI Subdivision Modification Request (Lot width) \u2013 Perry Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Perry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-02-11",
+  "last_seen": "2026-02-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-02-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9c52807c-ae2a-4e91-ac58-eddc094248a8/AGENDA-02-11-2026-LCPC.pdf",
+    "quote": "GRAHAM/NEWTON/CELLI Subdivision Modification Request (Lot width)"
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
+  "id": "8cb8efc9475b",
+  "keys": [
+   "8cb8efc9475b"
+  ],
+  "name": "Graham-Newton-Celli Sub/Cons. Plan",
+  "other_names": [
+   "Graham-Newton-Celli Sub/Cons. Plan"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "residential_subdivision",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-02-11",
+  "last_seen": "2026-02-11",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-02-11",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "modification request approved (acceptance of lot width less than 100 feet), motion carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/4e5e296e-7924-4f52-8dc7-005d605744a1/MINUTES-02-11-2026-LCPC.pdf",
+    "quote": "Graham-Newton-Celli Sub/Cons. Plan \u2013 Request was made for acceptance of lot width less than 100 feet wide."
+   }
+  ],
+  "score": 0,
+  "fit": "Skip",
+  "reasons": [
+   "House lots, not a job for a commercial builder"
+  ]
+ },
+ {
   "id": "ac6c4867331d",
   "keys": [
    "ac6c4867331d",
@@ -40572,6 +44634,62 @@
   ]
  },
  {
+  "id": "331b194230d6",
+  "keys": [
+   "331b194230d6"
+  ],
+  "name": "Cranberry Township Newsletter Printing Services",
+  "other_names": [
+   "Cranberry Township Newsletter Printing Services"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Triangle Press, Inc.",
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 64164.5,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "Contract award Year 2 (Option A) to Triangle Press, Inc. motion",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve contract award Year 2 (Option A) for the Township newsletter printing services to Triangle Press, Inc. for the base bid amount of $64,164.50."
+   }
+  ],
+  "score": -4,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-15 builder already named: Triangle Press, Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "a09f7b164acb",
   "keys": [
    "a09f7b164acb"
@@ -40624,6 +44742,195 @@
    "-15 paperwork so far (lots or land changes, no building named yet)",
    "+8 other",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "570fad1bbbc8",
+  "keys": [
+   "570fad1bbbc8"
+  ],
+  "name": "Whittaker property assistance",
+  "other_names": [
+   "Whittaker property assistance"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "other",
+  "building_use": "unknown",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 1000000,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "$1 million identified in assistance for project costs; LSA application submitted for additional $500,000",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "They have identified $1 million dollars in assistance in project costs for the Whittaker property. They also have an LSA application submitted for an additional $500,000."
+   }
+  ],
+  "score": -4,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 unknown building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+8 other",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "869c34a5bbe3",
+  "keys": [
+   "0ab65dbcb0e0",
+   "869c34a5bbe3"
+  ],
+  "name": "2026 Paving Program - Superpave Street Resurfacing",
+  "other_names": [
+   "2026 Paving Program - Superpave Street Resurfacing",
+   "Contract Order #2026-354 - Final Payment - 2026 Paving Program - Superpave Street Resurfacing"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Youngblood Paving, Inc.",
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 52639.32,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Partial payment to Youngblood Paving, Inc. ($52,639.32) approved",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a partial payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $52,639.32."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "final payment approved, $1,751.12 to Youngblood Paving, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for Superpave Street Resurfacing to Youngblood Paving, Inc. in the amount of $1,751.12."
+   }
+  ],
+  "score": -5,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "-15 builder already named: Youngblood Paving, Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "86609ca4638e",
+  "keys": [
+   "0985c68e52a3",
+   "86609ca4638e"
+  ],
+  "name": "Zoning Amendment \u2013 Boarding/Rooming House Use \u2013 Union Township",
+  "other_names": [
+   "Boarding/Rooming House Use \u2013 Union Township",
+   "Zoning Amendment \u2013 Boarding/Rooming House Use \u2013 Union Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Union Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "multifamily",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-04-08",
+  "last_seen": "2026-04-08",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9eb37140-8760-488c-8693-4c5fd9367760/AGENDA-04-08-2026-LCPC.pdf",
+    "quote": "Zoning Amendment \u2013 Boarding/Rooming House Use \u2013 Union Township"
+   },
+   {
+    "date": "2026-04-08",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments reviewed; motion that municipality take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/5365e60a-fa5a-4167-8a58-e0364bd0de76/MINUTES-04-08-2026-LCPC.pdf",
+    "quote": "Boarding/Rooming House Use \u2013 Union Township"
+   }
+  ],
+  "score": -5,
+  "fit": "Long shot",
+  "reasons": [
+   "+10 multifamily building",
+   "-15 paperwork so far (lots or land changes, no building named yet)"
   ]
  },
  {
@@ -41399,6 +45706,114 @@
   ]
  },
  {
+  "id": "63adddeb21de",
+  "keys": [
+   "63adddeb21de"
+  ],
+  "name": "New Beaver Borough \u2013 Skill Based Games Use Zoning Amendment",
+  "other_names": [
+   "New Beaver Borough \u2013 Skill Based Games Use Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "New Beaver Borough",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-06-10",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "New Beaver Borough \u2013 Skill Based Games Use Zoning Amendment"
+   }
+  ],
+  "score": -7,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)"
+  ]
+ },
+ {
+  "id": "31abe48b1b21",
+  "keys": [
+   "31abe48b1b21"
+  ],
+  "name": "Stonecrest Business Park site and roadway improvements",
+  "other_names": [
+   "Stonecrest Business Park site and roadway improvements"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": null,
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "Reported in progress; expected to be completed and closed out by May 2026",
+    "next_date": "2026-05-31",
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "Site and roadway improvements are being completed  at Stonecrest Business Park. They are still administering the grants for the project and expect all the work to be done and closed out by Ma y of 2026."
+   }
+  ],
+  "score": -7,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-5 no news in 10 months"
+  ]
+ },
+ {
   "id": "27fe6cfc8b59",
   "keys": [
    "27fe6cfc8b59"
@@ -41997,6 +46412,62 @@
   ]
  },
  {
+  "id": "f7ba9ac575eb",
+  "keys": [
+   "f7ba9ac575eb"
+  ],
+  "name": "Contract Order #2025-250 - Partial Payment - Franklin Acres Pump Station - General Contractor",
+  "other_names": [
+   "Contract Order #2025-250 - Partial Payment - Franklin Acres Pump Station - General Contractor"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "S.E.T., Inc.",
+  "work_type": "new_building",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 534420,
+  "gc_relevant": true,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $534,420.00 to S.E.T., Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for Franklin Acres Pump Station to S.E.T., Inc. in the amount of $534,420.00."
+   }
+  ],
+  "score": -10,
+  "fit": "Long shot",
+  "reasons": [
+   "+30 new building",
+   "-15 stage: under construction",
+   "-20 utility work",
+   "-15 builder already named: S.E.T., Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "dbba47342823",
   "keys": [
    "25cf2ba16e3b",
@@ -42441,6 +46912,138 @@
   ]
  },
  {
+  "id": "0e7ba44917fe",
+  "keys": [
+   "0e7ba44917fe",
+   "a7e3e0929ca8"
+  ],
+  "name": "Gibsondale Nova Solar",
+  "other_names": [
+   "Gibsondale Nova Solar"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Slippery Rock Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-12",
+  "last_seen": "2026-08-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/f30df545-5e95-4f74-be01-c4f148b82861/AGENDA-08-12-2026-LCPC.pdf",
+    "quote": "Gibsondale Nova Solar \u2013 Slippery Rock Township"
+   },
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments presented; Township to take county comments into consideration before approval (motion carried 7-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/40a462e8-5f2a-4dd4-8451-98d239bfba86/MINUTES-08-12-2026-LCPC.pdf",
+    "quote": "Gibsondale Nova Solar \u2013 Slippery Rock Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": -13,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "-20 utility work",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "89742b565f26",
+  "keys": [
+   "89742b565f26",
+   "c47a18b7847f"
+  ],
+  "name": "Green Meadows Solar 2",
+  "other_names": [
+   "Green Meadows Solar 2"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Washington Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "commercial_subdivision",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": true,
+  "first_seen": "2026-08-12",
+  "last_seen": "2026-08-12",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda under Subdivision and Land Developments",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/f30df545-5e95-4f74-be01-c4f148b82861/AGENDA-08-12-2026-LCPC.pdf",
+    "quote": "Green Meadows Solar 2 \u2013 Washington Township"
+   },
+   {
+    "date": "2026-08-12",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "other",
+    "action": "County comments presented; Township to take county comments into consideration before approval (motion carried 7-0)",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/40a462e8-5f2a-4dd4-8451-98d239bfba86/MINUTES-08-12-2026-LCPC.pdf",
+    "quote": "Green Meadows Solar 2 \u2013 Washington Township - Allen Miller reviewed the County Comments on the plan."
+   }
+  ],
+  "score": -13,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+12 commercial subdivision",
+   "-20 utility work",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "15751b908a8c",
   "keys": [
    "15751b908a8c",
@@ -42531,6 +47134,73 @@
    "+10 renovation",
    "+6 stage: variance",
    "-15 builder already named: Great Day Improvements Patio Enclosures"
+  ]
+ },
+ {
+  "id": "9f621970ff5b",
+  "keys": [
+   "9f621970ff5b",
+   "df8a08b7ed6c"
+  ],
+  "name": "Carokann Solar \u2013 Taylor Township",
+  "other_names": [
+   "Carokann Solar \u2013 Taylor Township"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Taylor Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-10-14",
+  "last_seen": "2026-10-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for subdivision and land development review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/b89624ca-8fc4-4f87-99a4-3463d2afceef/AGENDA-10-14-2026-LCPC.pdf",
+    "quote": "Carokann Solar \u2013 Taylor Township"
+   },
+   {
+    "date": "2026-10-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "preliminary",
+    "action": "County comments reviewed; motion that Township take County comments into consideration before approval, carried 5-0",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/7d5e07cc-4eb0-4c90-8b6a-108da4516b13/MINUTES-10-14-2026-LCPC.pdf",
+    "quote": "Carokann Solar \u2013 Taylor Township - Allen Miller reviewed the County Comments on the plan.  Everett Bleakney moved that the Township take the County comments presented into consideration before approval."
+   }
+  ],
+  "score": -15,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+5 stage: preliminary",
+   "-20 utility work",
+   "+10 active in the last 4 months"
   ]
  },
  {
@@ -43091,6 +47761,111 @@
   ]
  },
  {
+  "id": "5485ff4d2064",
+  "keys": [
+   "06fef1bdb464",
+   "1402922ffbdd",
+   "2ff1e8fe93a5",
+   "5485ff4d2064",
+   "e15656a13be4"
+  ],
+  "name": "Solids Handling Upgrade",
+  "other_names": [
+   "Contract Order #2025-48 - Change Order - Solids Handling Upgrade - General Contractor",
+   "Contract Order #2025-48 - Partial Payment - Solids Handling Upgrade - General Contractor",
+   "Contract Order #2025-49 - Partial Payment - Solids Handling Upgrade - HVAC",
+   "Contract Order #2025-51 - Partial Payment - Solids Handling Upgrade - Electrical",
+   "Solids Handling Upgrade"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Kukurin Contracting, Inc.",
+  "work_type": "renovation",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 2241443.04,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 5,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Partial payments to Kukurin Contracting, Inc. ($1,616,710.50) and McCurley Houston Electric Inc. ($143,445.52)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a partial payment for the Solids Handling Upgrade for general contracting work to Kukurin Contracting, Inc. in the amount of $1,616,710.50."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "change order approved, $33,966.42 to Kukurin Contracting, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a change order for the Solids Handling Upgrade for general contracting work to Kukurin Contracting, Inc. in the amount of $33,966.42."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $2,241,443.04 to Kukurin Contracting, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for the Solids Handling Upgrade for general contracting work to Kukurin Contracting, Inc. in the amount of $2,241,443.04."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $332,560.80 to Lugaila Mechanical, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for the Solids Handling Upgrade for HVAC work to Lugaila Mechanical, Inc. in the amount of $332,560.80."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $446,602.50 to McCurley Houston Electric, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for the Solids Handling Upgrade for electrical work to McCurley Houston Electric, Inc. in the amount of $446,602.50."
+   }
+  ],
+  "score": -20,
+  "fit": "Long shot",
+  "reasons": [
+   "+10 renovation",
+   "+10 $2.2M stated",
+   "-15 stage: under construction",
+   "-20 utility work",
+   "-15 builder already named: Kukurin Contracting, Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
   "id": "c9b102fdb0bc",
   "keys": [
    "77b909dda9ed",
@@ -43327,6 +48102,62 @@
    "+5 site work",
    "-5 stage: permit",
    "-15 builder already named: Youngblood Paving, Inc."
+  ]
+ },
+ {
+  "id": "9f6fe81fa5f0",
+  "keys": [
+   "9f6fe81fa5f0"
+  ],
+  "name": "Ellwood City Curb ramp project",
+  "other_names": [
+   "Ellwood City Curb ramp project"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Ellwood City",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "site_work",
+  "building_use": "other",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-01-14",
+  "last_seen": "2026-01-14",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-01-14",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "minutes",
+    "stage": "under_construction",
+    "action": "Partially complete; retaining wall to be completed in the spring",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/72a053fe-cfe9-49f7-b0e4-4926e30bb6e8/MINUTES-01-14-2026-LCPC.pdf",
+    "quote": "Ellwood City Curb ramp project is partially complete with a retaining wall to be completed in the spring."
+   }
+  ],
+  "score": -22,
+  "fit": "Long shot",
+  "reasons": [
+   "+8 other building",
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-5 no news in 10 months"
   ]
  },
  {
@@ -44090,6 +48921,321 @@
   ]
  },
  {
+  "id": "b41016aeff93",
+  "keys": [
+   "243249758016",
+   "6258800cad87",
+   "b41016aeff93"
+  ],
+  "name": "Pin Oak Court Waterline Replacement Project",
+  "other_names": [
+   "Contract Order #2026-373 - Change Order - Pin Oak Court Waterline Replacement Project",
+   "Contract Order #2026-373 - Final Payment - Pin Oak Court Waterline Replacement Project",
+   "Pin Oak Court Waterline Replacement Project"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "W.A. Petrakis Contracting, LLC",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 80922.87,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 3,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Change order $14,851.50 and partial payment $84,471.25 to W.A. Petrakis Contracting, LLC",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a change order for the Pin Oak Court Waterline Replacement Project to W.A. Petrakis Contracting, LLC in the amount of $14,851.50."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "deduction change order approved, ($21,842.78) to W.A. Petrakis Contracting, LLC",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a change order for the Pin Oak Court Waterline Replacement Project to W.A. Petrakis Contracting, LLC for a deduction in the amount of ($21,842.78)."
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "final payment approved, $80,922.87 to W.A. Petrakis Contracting, LLC",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for the Pin Oak Court Waterline Replacement Project to W.A. Petrakis Contracting, LLC in the amount of $80,922.87."
+   }
+  ],
+  "score": -33,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "-20 utility work",
+   "-15 builder already named: W.A. Petrakis Contracting, LLC",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "f8138110ba00",
+  "keys": [
+   "f8138110ba00"
+  ],
+  "name": "Contract Order #2026-458 - Final Payment - Joan Street Storm Sewer Rehabilitation",
+  "other_names": [
+   "Contract Order #2026-458 - Final Payment - Joan Street Storm Sewer Rehabilitation"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Guyer Brothers, Inc.",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 110530,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "final",
+    "action": "final payment approved, base bid amount $110,530.00 to Guyer Brothers, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a final payment for the Joan Street Storm Sewer Rehabilitation to Guyer Brothers, Inc. in the base bid amount of $110,530.00."
+   }
+  ],
+  "score": -33,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "+2 stage: final",
+   "-20 utility work",
+   "-15 builder already named: Guyer Brothers, Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "1e3eab5e0099",
+  "keys": [
+   "1e3eab5e0099"
+  ],
+  "name": "Contract Order #2026-540 - Contract Award - Route 19 Waterline Replacement Inspection Services",
+  "other_names": [
+   "Contract Order #2026-540 - Contract Award - Route 19 Waterline Replacement Inspection Services"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Hatch Associates Consultants Inc.",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 60040,
+  "gc_relevant": false,
+  "first_seen": "2026-12-10",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "contract award to Hatch Associates Consultants Inc., $60,040.00",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a contract award for the Route 19 Waterline Replacement Inspection Services to Hatch Associates Consultants Inc. in the amount of $60,040.00."
+   }
+  ],
+  "score": -35,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-20 utility work",
+   "-15 builder already named: Hatch Associates Consultants Inc.",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "c66371d22e60",
+  "keys": [
+   "c66371d22e60",
+   "df11a3846b21"
+  ],
+  "name": "Franklin Acres Pump Station & Force Main",
+  "other_names": [
+   "Contract Order #2025-54 - Partial Payment - Franklin Acres Pump Station & Force Main - Electrical Contractor",
+   "Franklin Acres Pump Station & Force Main"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "McCurley Houston Electric, Inc.; S.E.T., Inc.; E2 Landscaping and Construction (surety correspondence)",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 115796.7,
+  "gc_relevant": true,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-12-10",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 2,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Partial payments to McCurley Houston Electric, Inc. ($2,847.14), Franklin Acres Force Main ($227,493.00, payee to be directed by Solicitor given surety correspondence), and S.E.T., Inc. ($55,800.00)",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a partial payment in the amount of $227,493.00 for the Franklin Acres Force Main project to be paid at the direction of the Township Solicitor, upon determination of the appropriate payee(s), in light of correspondence from the surety for E2 Landscaping and Construction and other i"
+   },
+   {
+    "date": "2026-12-10",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "partial payment approved, $115,796.70 to McCurley Houston Electric, Inc.",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+    "quote": "Motion to approve a partial payment for electrical work to McCurley Houston Electric, Inc. in the amount of $115,796.70."
+   }
+  ],
+  "score": -35,
+  "fit": "Long shot",
+  "reasons": [
+   "+5 site work",
+   "-15 stage: under construction",
+   "-20 utility work",
+   "-15 builder already named: McCurley Houston Electric, Inc.; S.E.T., Inc.; E2 Landscaping and Construction (surety correspondence)",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "08baf976a5e4",
+  "keys": [
+   "08baf976a5e4"
+  ],
+  "name": "Mahoning Township \u2013 Power Generation Facility Use Zoning Amendment",
+  "other_names": [
+   "Mahoning Township \u2013 Power Generation Facility Use Zoning Amendment"
+  ],
+  "county": "Lawrence",
+  "state": "PA",
+  "municipality": "Mahoning Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": null,
+  "work_type": "ordinance_or_policy",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": null,
+  "gc_relevant": false,
+  "first_seen": "2026-06-10",
+  "last_seen": "2026-06-10",
+  "next_date": null,
+  "sources": [
+   "Lawrence County Planning Commission"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-06-10",
+    "source": "Lawrence County Planning Commission",
+    "doc_type": "agenda",
+    "stage": "other",
+    "action": "listed on agenda for zoning and municipal review",
+    "next_date": null,
+    "url": "https://lawrencecountypa.gov/getmedia/9b31bc5a-e3da-4987-b9a0-eca98f5446f7/AGENDA-06-10-2026-LCPC.pdf",
+    "quote": "Mahoning Township \u2013 Power Generation Facility Use Zoning Amendment"
+   }
+  ],
+  "score": -35,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "-20 utility work"
+  ]
+ },
+ {
   "id": "e3b3344f51e6",
   "keys": [
    "e3b3344f51e6"
@@ -44142,6 +49288,120 @@
    "+5 site work",
    "-20 utility work",
    "-5 no news in 10 months"
+  ]
+ },
+ {
+  "id": "3c982a97b445",
+  "keys": [
+   "3c982a97b445"
+  ],
+  "name": "Sun Valley Waterline Replacement - Phase 3",
+  "other_names": [
+   "Sun Valley Waterline Replacement - Phase 3"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Metarko Excavating, LLC",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 81507.22,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Change order deduction ($-148,303.00) to Metarko Excavating, LLC; final payment $81,507.22 approved",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a change order for the Sun Valley Waterline Replacement - Phase 3 to Metarko Excavating, LLC for a deduction in the amount of ($-148,303.00)."
+   }
+  ],
+  "score": -50,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-20 utility work",
+   "-15 builder already named: Metarko Excavating, LLC",
+   "+10 active in the last 4 months"
+  ]
+ },
+ {
+  "id": "5db24f74f7b3",
+  "keys": [
+   "5db24f74f7b3"
+  ],
+  "name": "Route 19 Emergency Signal Replacement Project",
+  "other_names": [
+   "Route 19 Emergency Signal Replacement Project"
+  ],
+  "county": "Butler",
+  "state": "PA",
+  "municipality": "Cranberry Township",
+  "address": null,
+  "parcel_ids": [],
+  "county_plan_numbers": [],
+  "applicant": null,
+  "owner": null,
+  "engineer": null,
+  "architect": null,
+  "contractor": "Bruce-Merrilee Electric Company",
+  "work_type": "site_work",
+  "building_use": "utility",
+  "size_text": null,
+  "building_sqft": null,
+  "acres": null,
+  "est_value_usd": 49451.11,
+  "gc_relevant": false,
+  "first_seen": "2026-11-05",
+  "last_seen": "2026-11-05",
+  "next_date": null,
+  "sources": [
+   "Cranberry Township (Butler County)"
+  ],
+  "mention_count": 1,
+  "timeline": [
+   {
+    "date": "2026-11-05",
+    "source": "Cranberry Township (Butler County)",
+    "doc_type": "agenda",
+    "stage": "under_construction",
+    "action": "Partial payment to Bruce-Merrilee Electric Company ($49,451.11) approved",
+    "next_date": null,
+    "url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+    "quote": "Motion to approve a partial payment for the Route 19 Emergency Signal Replacement Project to Bruce-Merrilee Electric Company in the amount of $49,451.11."
+   }
+  ],
+  "score": -50,
+  "fit": "Long shot",
+  "reasons": [
+   "-15 paperwork so far (lots or land changes, no building named yet)",
+   "+5 site work",
+   "-15 stage: under construction",
+   "-20 utility work",
+   "-15 builder already named: Bruce-Merrilee Electric Company",
+   "+10 active in the last 4 months"
   ]
  }
 ]

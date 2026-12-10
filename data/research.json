@@ -71,6 +71,88 @@
   "researched_at": "2026-12-10T19:46:50+00:00",
   "summary": "Craig Cozza, a local developer, is the named applicant contact (planning letter addressed to him at 295 Myoma Road, Mars, PA 16046) and is reported as the developer breaking ground on Lafayette 180; the owning entity, website, and phone were not found. To reach him, call or write to him at the Mars address or through South Fayette Township's planning staff, and ask Gibson-Thomas (724-539-8562) who the applicant's civil engineer of record is, since Gibson-Thomas appears on the township's review side of this project."
  },
+ "06cf58d2abb0": {
+  "address": {
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+   "street": "20315 Route 19, Cranberry Township, Butler County, PA"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1028,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Lebanon, PA",
+    "name": "Steckbeck Engineering & Surveying, Inc.",
+    "phone": "(717) 272-7110",
+    "role": "civil_engineer",
+    "source_url": "https://www.dnb.com/business-directory/company-profiles/steckbeck-engineering--surveying-inc.ca63a5cf886b2e77a17e1dfaa1fa297a",
+    "website": "www.steckbeck.net"
+   }
+  ],
+  "keys": [
+   "06cf58d2abb0",
+   "21c5f3038619",
+   "8d8c45a208e5",
+   "d89373be1195"
+  ],
+  "last_seen_at_research": "2026-12-07",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-12-08",
+    "headline": "Cranberry supervisors to hold public hearing on proposed 7 Brew in January",
+    "url": "https://www.butlereagle.com/20261208/cranberry-supervisors-to-hold-public-hearing-on-proposed-7-brew-in-january/",
+    "what_it_says": "Planning advisory commission approved the land development on Dec. 7; 1.1-acre site at 20315 Route 19; Steckbeck's Michael Lusaitis presented; describes a 520-square-foot coffee shop; PennDOT approved driveway setup."
+   },
+   {
+    "date": "2026-03-31",
+    "headline": "New 7 Brew coffee location planned for Cranberry Township",
+    "url": "https://www.butlereagle.com/2026/03/31/new-7-brew-coffee-location-planned-for-cranberry-township/",
+    "what_it_says": "Identifies Who Brew LLC as the Pittsburgh-area franchisee making the application; site described as 1.16 acres; main structure a 535 sq ft modular building."
+   },
+   {
+    "date": "2026-05-07",
+    "headline": "7 Brew conditional use application approved by Cranberry Twp. supervisors",
+    "url": "https://www.cranberryeagle.com/2026/05/07/7-brew-conditional-use-application-approved-by-cranberry-twp-supervisors/",
+    "what_it_says": "Board of supervisors unanimously passed the conditional use for the Route 19 7 Brew; size dispute (770 sq ft) over whether it qualifies as a drive-through establishment."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "100 Powell Place #1230, Nashville, TN 37204 (per Pittsburgh Airport Area Chamber listing)",
+   "name": "Who Brew LLC (7 Brew franchisee, applicant)",
+   "phone": "615-282-5802",
+   "source_url": "https://www.butlereagle.com/2026/03/31/new-7-brew-coffee-location-planned-for-cranberry-township/"
+  },
+  "people": [
+   {
+    "name": "Bob Gage",
+    "organization": "Who Brew LLC (7 Brew franchisee)",
+    "role": "owner",
+    "source_url": "https://www.butlereagle.com/2026/03/31/new-7-brew-coffee-location-planned-for-cranberry-township/",
+    "title": "Representative who presented the application to the Planning Advisory Commission"
+   },
+   {
+    "name": "Laura Shapira Karet",
+    "organization": "Who Brew LLC",
+    "role": "owner",
+    "source_url": "https://www.conference-board.org/bio/laura-karet",
+    "title": "Founder and CEO"
+   },
+   {
+    "name": "Michael Lusaitis",
+    "organization": "Steckbeck Engineering",
+    "role": "civil_engineer",
+    "source_url": "https://www.butlereagle.com/20261208/cranberry-supervisors-to-hold-public-hearing-on-proposed-7-brew-in-january/",
+    "title": "Presented project details for 7 Brew before the township"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "06cf58d2abb0",
+  "project_name": "Seven Brew",
+  "researched_at": "2026-12-10T20:28:34+00:00",
+  "summary": "Who Brew LLC, a Pittsburgh-area 7 Brew franchisee represented by Bob Gage, is the applicant and likely owner; Steckbeck Engineering & Surveying (Lebanon, PA; 717-272-7110) is the civil engineer on the plan. To reach the decision-maker, contact Who Brew LLC (615-282-5802 per a chamber listing, unverified for this site) and ask for Bob Gage or Laura Shapira Karet, and call Steckbeck for the plan contact; no architect, builder, or parcel number was found, and the square footage differs across sources (850 sq ft on the agenda vs. 770/520/535 in news)."
+ },
  "0761d0648b78": {
   "address": {
    "source_url": "https://www.prnewswire.com/news-releases/ahn-announces-plans-to-build-new-canonsburg-hospital-at-southpointe-business-park-302792032.html",
@@ -157,6 +239,36 @@
   "researched_at": "2026-12-10T19:48:24+00:00",
   "summary": "Allegheny Health Network (with Highmark Health) is behind the hospital, and Mark Sevco, AHN's president, is the senior decision-maker named in press coverage; the July 6, 2026 Cecil Township agenda ties the land development application to Gateway Engineers (Dan Deiseroth). To reach them early, contact AHN's corporate development/facilities team via ahn.org (the phone number found is from a third-party directory and should be verified) and ask Gateway Engineers at 1-855-634-9284 for the design team and architect, since no architect or general contractor is named in the sources I found."
  },
+ "0847e4344331": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0394,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "0847e4344331",
+   "d6eb8054085b"
+  ],
+  "last_seen_at_research": "2026-10-14",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [
+   {
+    "name": "Stephen Demofonte",
+    "organization": "Neshannock Township Board of Supervisors",
+    "phone": "(724) 890-4673 ext. 2213",
+    "role": "other",
+    "source_url": "https://www.neshannock.org/board-supervisors",
+    "title": "Chairman"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "0847e4344331",
+  "project_name": "Neshannock Township \u2013 C-3 to I-P Rezoning Request",
+  "researched_at": "2026-12-10T20:28:52+00:00",
+  "summary": "The county documents show the item only as a Lawrence County Planning Commission review of a Neshannock Township C-3 to I-P rezoning; they do not name the applicant, property owner, parcel, address, engineer, architect, or builder. To reach the decision-makers, contact Neshannock Township's Board of Supervisors (Chairman Stephen Demofonte, listed as (724) 890-4673 ext. 2213, or the township main line (724) 658-4972) and ask for the rezoning application and the applicant's name and parcel."
+ },
  "0b04d79f05fb": {
   "address": {
    "parcel": "Tax District 15 (Seventh Ward), Tax Map 55, Parcel 93; case data lists Parcel Number 15-55-93",
@@ -204,6 +316,87 @@
   "project_name": "VAR26-019 / Advantage Health / 699 Burroughs St",
   "researched_at": "2026-12-10T19:51:22+00:00",
   "summary": "The applicant is Advantage Health & Wellness, PLLC, a Morgantown clinic at 699 Burroughs St, reachable at (304) 225-9355 and via the website advantagehealthandwellness.com; the packet does not name the parcel's record owner or the decision-maker. To reach the decision-maker, call the clinic and ask for the owner or practice manager, and ask the Morgantown Development Services office (304.284.7431) who holds parcel 15-55-93 and who prepared the parking lot plans."
+ },
+ "0db8cbc5a50e": {
+  "address": {
+   "source_url": "https://www.cranberrytownship.org/74/Customer-Service",
+   "street": "2525 Rochester Road, Suite 400, Cranberry Township, PA 16066 (Municipal Center; project is the Police Department renovation within it)"
+  },
+  "builder_already_chosen": false,
+  "cost_usd": 0.037,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Designstream, LLC",
+    "phone": "412.325.2100",
+    "role": "architect",
+    "source_url": "http://www.dsstudio.biz/",
+    "website": "http://www.dsstudio.biz/"
+   }
+  ],
+  "keys": [
+   "0db8cbc5a50e"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-04-02",
+    "headline": "Cranberry Awards $2.3M Paving Program, $172K Police Renovation Design, and $202K Fitness Court",
+    "url": "https://cranberrytownship.news/article/board-of-supervisors-2026-04-02",
+    "what_it_says": "A $172,000 contract with Designstream LLC was approved to plan the Police Department renovations, the final phase of Municipal Center work."
+   },
+   {
+    "date": "2026-04-03",
+    "headline": "Cranberry approves road, infrastructure maintenance projects for summer",
+    "url": "https://www.butlereagle.com/2026/04/02/cranberry-approves-road-infrastructure-maintenance-projects-for-summer/",
+    "what_it_says": "Butler Eagle reports the township awarded a $172,000 design services contract to Designstream, LLC for potential police department renovation."
+   },
+   {
+    "date": "2026-04-21",
+    "headline": "Cranberry police looking at future growth, potential building renovation",
+    "url": "https://www.butlereagle.com/20260420/cranberry-police-looking-at-future-growth-potential-building-renovation/",
+    "what_it_says": "Township engineer Michael Malak said a proposal had been received from the architect and was under review; the township manager cited the department not being updated in 25 years."
+   }
+  ],
+  "owner": {
+   "kind": "government",
+   "mailing_address": "2525 Rochester Road, Suite 400, Cranberry Township, PA 16066-6499",
+   "name": "Cranberry Township (Butler County, PA)",
+   "phone": "724-776-4806",
+   "source_url": "https://www.cranberrytownship.org/74/Customer-Service",
+   "website": "https://www.cranberrytownship.org"
+  },
+  "people": [
+   {
+    "name": "Dan Santoro",
+    "organization": "Cranberry Township",
+    "role": "owner",
+    "source_url": "https://www.butlereagle.com/20241108/cranberry-supervisors-pursue-funding-for-police-department-renovations/",
+    "title": "Township Manager"
+   },
+   {
+    "name": "Michael Malak",
+    "organization": "Cranberry Township",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260420/cranberry-police-looking-at-future-growth-potential-building-renovation/",
+    "title": "Township Engineer"
+   },
+   {
+    "name": "Kevin Turkall",
+    "organization": "Designstream, LLC",
+    "phone": "(412) 325-2100",
+    "role": "architect",
+    "source_url": "https://www.thebluebook.com/iProView/247919/designstream-llc/architects/locations-contacts/",
+    "title": "Pres. (per Blue Book listing; another directory lists him as Mng MBR)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "0db8cbc5a50e",
+  "project_name": "Contract Order #2026-549 - Authorization to Bid \u2013 Police Department Renovations",
+  "researched_at": "2026-12-10T20:29:08+00:00",
+  "summary": "The owner is Cranberry Township, which approved the authorization to bid on 12/10/2026, with Township Manager Dan Santoro as the likely decision-maker and the Board of Supervisors voting; the design contract went to Designstream, LLC (Pittsburgh), and no general contractor is named in the sources. To reach them early, call the township at 724-776-4806 and ask for the township manager, and contact Designstream at 412.325.2100 about design status and bid documents; the civil engineer and parcel number were not found."
  },
  "116738cfba18": {
   "address": {
@@ -812,6 +1005,73 @@
   "researched_at": "2026-12-10T19:51:47+00:00",
   "summary": "The only source found is the Butler County Planning Commission's June 17, 2026 agenda, which lists the project as a Lancaster Township land development for parking expansion and underground stormwater, with no owner, engineer, architect, contractor, or street address named. To reach the people behind it, contact Lancaster Township (Butler County) Planning & Zoning or the Butler County Planning Department (724.284.5300) for the applicant and plan preparer on file for plan #26145."
  },
+ "2913de3ec482": {
+  "address": {
+   "source_url": "https://lawrencecountypa.gov/getmedia/192c178c-39c0-4423-b77e-511c592f99d6/Commissioners-Meeting-Minutes-March-11,-2025.pdf",
+   "street": "Millennium Park, Keystone Drive, New Castle, PA 16105 (Neshannock Township, Lawrence County); exact street address for the Phase II building not printed"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0469,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "name": "Olsavsky, Jaminet Architects",
+    "role": "architect",
+    "source_url": "https://finance.yahoo.com/news/locals-celebrate-steelites-expansion-plans-192100284.html"
+   },
+   {
+    "name": "Gateway Engineers",
+    "role": "civil_engineer",
+    "source_url": "https://finance.yahoo.com/news/locals-celebrate-steelites-expansion-plans-192100284.html"
+   }
+  ],
+  "keys": [
+   "2913de3ec482"
+  ],
+  "last_seen_at_research": "2026-01-14",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Commissioners approve $3.5 million RACP agreement for Steelite expansion Phase 2",
+    "url": "https://citizenportal.ai/articles/10978569/pennsylvania/lawrence-county/lawrence-county-commissioners-approve-35-million-racp-agreement-for-steelite-expansion-allocate-15000-for-local-housing-repairs",
+    "what_it_says": "Lawrence County commissioners approved the county agreement tied to a $3.5 million RACP award for Steelite Expansion Phase 2 in Millennium Park, New Castle, on March 11 (2025)."
+   },
+   {
+    "headline": "Grant to assist with Steelite project",
+    "url": "https://www.ncnewsonline.com/news/local_news/grant-to-assist-with-steelite-project/article_8a1bd16e-fea2-11ef-bdf8-2335899dfb2f.html",
+    "what_it_says": "Steelite is building a 325,000 square foot distribution center off Keystone Drive in Millennium Park; this may be the Phase I building rather than Phase II, which is not confirmed."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "154 Keystone Drive, New Castle, PA 16105",
+   "name": "Steelite International America (Steelite International USA Inc.), operator and expanding tenant; land for the site was sold to Keystone Industrial Drive LLC",
+   "phone": "724-856-4900",
+   "source_url": "https://www.ellicottvilleny.com/members/steelite-international/",
+   "website": "https://www.steelite.com"
+  },
+  "people": [
+   {
+    "name": "John Miles",
+    "organization": "Steelite International",
+    "role": "owner",
+    "source_url": "https://www.tribtoday.com/news/business/2024/02/youngstown-based-company-announces-pa-expansion/",
+    "title": "President and CEO"
+   },
+   {
+    "name": "Mike Fagan",
+    "organization": "Olsavsky, Jaminet Architects",
+    "role": "architect",
+    "source_url": "https://finance.yahoo.com/news/locals-celebrate-steelites-expansion-plans-192100284.html",
+    "title": "Architect (named in company release thanks)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "2913de3ec482",
+  "project_name": "Steelite expansion (Phase II)",
+  "researched_at": "2026-12-10T20:27:27+00:00",
+  "summary": "Steelite International (operator, owner-occupant) is behind the project, with John Miles as president and CEO; its listed phone is 724-856-4900 and its website is steelite.com, and the Phase II site is in Millennium Park off Keystone Drive in Neshannock Township. Contact Miles or Steelite's New Castle office at 154 Keystone Drive to confirm the Phase II builder, engineer and architect status, since the search found an architect (Olsavsky, Jaminet Architects) but no confirmed civil engineer for Phase II and no general contractor was named."
+ },
  "2af5e472db0f": {
   "address": {
    "source_url": "https://www.zillow.com/apartments/mcmurray-pa/the-preserve-at-peters-township/CpRF7H/",
@@ -876,6 +1136,118 @@
   "project_name": "The Preserve at Peters Township Multifamily Apartments",
   "researched_at": "2026-12-10T19:47:53+00:00",
   "summary": "Al. Neyer (Cincinnati developer, which says it is both developer and general contractor on this 180-unit, five-building project, and whose Merus page says it was formerly Al. Neyer) is behind the project; its main line is 877-271-6400 at neyer.com, and the Pittsburgh market leader Brandon Snyder (412-716-1190, bsnyder@neyer.com) is the likely contact, though no page ties him to this specific project. The township lists it only as approved under the Waterdam Galley name, so the civil engineer is unconfirmed (a 2022 Observer-Reporter article names Gateway Engineers' Michael Galet on a Neyer apar"
+ },
+ "2cd495efb210": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0497,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "2cd495efb210"
+  ],
+  "last_seen_at_research": "2026-11-12",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "developer",
+   "name": "Neshannock Properties LLC",
+   "source_url": "https://lawrencecountypa.gov/getmedia/9fd697f9-593b-45f5-b227-d38d3cb76473/AGENDA-11-12-2026-LCPC.pdf"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "2cd495efb210",
+  "project_name": "Neshannock Properties LLC \u2013 Rezoning",
+  "researched_at": "2026-12-10T20:28:52+00:00",
+  "summary": "The only confirmed fact is that Neshannock Properties LLC is the applicant on a Neshannock Township rezoning listed on the Lawrence County Planning Commission's November 12, 2026 agenda. No principal, website, phone, engineer, architect, builder, address, or parcel for the rezoning was found; to move forward, ask the Neshannock Township Planning and Zoning office at (724) 890-4711 for the rezoning application and the applicant's contact."
+ },
+ "2d15812f9ca9": {
+  "address": {
+   "source_url": "https://www.butlereagle.com/20261105/supervisors-approve-initial-design-work-for-planned-cranberry-township-recreation-center/",
+   "street": "Intersection of Rochester Road and Thompson Park Drive, Cranberry Township, PA 16066 (no street number found)"
+  },
+  "builder_already_chosen": false,
+  "cost_usd": 0.1094,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "DesignStream, LLC",
+    "phone": "(412) 325-2100",
+    "role": "architect",
+    "source_url": "https://www.dsstudio.biz/slide/town-square/",
+    "website": "http://www.dsstudio.biz/"
+   },
+   {
+    "city": "Cranberry Township, PA",
+    "name": "Herbert, Rowland & Grubic, Inc. (HRG)",
+    "phone": "724.779-4777",
+    "role": "civil_engineer",
+    "source_url": "https://www.hrg-inc.com/hrgtemp/locations/pittsburgh-pa/",
+    "website": "http://www.hrg-inc.com/"
+   },
+   {
+    "city": "Florida",
+    "name": "Sports Facilities Companies LLC",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20261105/supervisors-approve-initial-design-work-for-planned-cranberry-township-recreation-center/"
+   }
+  ],
+  "keys": [
+   "2d15812f9ca9",
+   "fbe7fda76576"
+  ],
+  "last_seen_at_research": "2026-11-05",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-11-05",
+    "headline": "Supervisors approve initial design work for planned Cranberry Township recreation center",
+    "url": "https://www.butlereagle.com/20261105/supervisors-approve-initial-design-work-for-planned-cranberry-township-recreation-center/",
+    "what_it_says": "Supervisors approved a DesignStream LLC design development contract of $1,339,356 and a Sports Facilities Companies consulting contract; Santoro said there has been no commitment to build yet."
+   },
+   {
+    "headline": "Cranberry approves $1.3 million for Community Engagement Center design",
+    "url": "https://www.228times.com/cranberry-approves-1-3-million-for-community-engagement-center-design",
+    "what_it_says": "Designstream will develop the concept to about the 30% design stage, and the township bought the property for about $4.1 million; Designstream evaluated sites with HRG engineers."
+   },
+   {
+    "date": "2026-11-01",
+    "headline": "Next steps coming for proposed Cranberry Township community engagement center",
+    "url": "https://www.cranberryeagle.com/2026/11/01/next-steps-coming-for-proposed-cranberry-township-community-engagement-center/",
+    "what_it_says": "Pre-vote coverage: the board was asked to consider a design development contract with Designstream LLC worth $1,339,356."
+   }
+  ],
+  "owner": {
+   "kind": "government",
+   "mailing_address": "2525 Rochester Road, Suite 400, Cranberry Township, PA 16066-6499",
+   "name": "Cranberry Township (Butler County, PA) - Board of Supervisors",
+   "phone": "724-776-4806",
+   "source_url": "https://www.cranberrytownship.org/m/directory/department?did=25",
+   "website": "https://www.cranberrytownship.org"
+  },
+  "people": [
+   {
+    "name": "Dan Santoro",
+    "organization": "Cranberry Township",
+    "phone": "724-776-4806 x1106",
+    "role": "owner",
+    "source_url": "https://www.cranberrytownship.org/m/directory/department?did=25",
+    "title": "Township Manager"
+   },
+   {
+    "name": "Kevin Turkall",
+    "organization": "DesignStream, LLC",
+    "role": "architect",
+    "source_url": "https://www.thebluebook.com/iProView/247919/designstream-llc/architects/locations-contacts/",
+    "title": "President (per Blue Book listing)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "2d15812f9ca9",
+  "project_name": "Engagement/Recreation Center",
+  "researched_at": "2026-12-10T20:27:11+00:00",
+  "summary": "The owner is Cranberry Township, whose Township Manager Dan Santoro (724-776-4806 x1106) decides on this project, and the architect is DesignStream LLC (Pittsburgh, 412-325-2100, contact Kevin Turkall). Next steps: call Santoro's office to confirm the engineer of record, since HRG (724-779-4777) is only documented as having evaluated sites with DesignStream, and the bid stage has not started; the parcel number and a street number were not found."
  },
  "30419fa979e8": {
   "address": {
@@ -1218,6 +1590,30 @@
   "project_name": "Hastings Masterplan Revisions (PP-01-2026)",
   "researched_at": "2026-12-10T19:50:29+00:00",
   "summary": "Charter Homes at Hastings, Inc. (Lancaster, PA address on the township application) is the applicant and developer, with Anthony Faranda-Diedrich named on township letters and Laura Curran handling the table request; call the Charter office at 412-921-4030 (number printed on a Hastings Phase 4 report) or email the contact printed on a 2022 township letter. The Gateway Engineers, Inc. (Pittsburgh; David M. Heath, P.E. named on related Phase 5 letters) is the listed engineer, though no phone for Gateway was found on the pages reviewed; no architect or general contractor was named, and a June 202"
+ },
+ "3b7f14d174ae": {
+  "address": {
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+   "street": "9013 Marshall Road, Cranberry Township, PA (3,500 sq ft existing commercial tenant space)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0257,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "3b7f14d174ae",
+   "79cf9d50c785"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "3b7f14d174ae",
+  "project_name": "PR #COND-26-7 \u2013 Deluxe Auto Detailing \u2013 Conditional Use",
+  "researched_at": "2026-12-10T20:27:11+00:00",
+  "summary": "The Cranberry Township agenda confirms the project at 9013 Marshall Road (3,500 sq ft tenant space, conditional use for auto detailing), but none of the pages I opened names the owner, applicant, decision-maker, engineer, architect, or contractor. The Deluxe Auto Detailing businesses found online list a different address (8541 Peters Road) and were not tied to this application, so I left them out; to reach the right people, request the application file and applicant contact from Cranberry Township planning staff, and check the 12/20/26 hearing packet."
  },
  "3c3a811c22e2": {
   "address": {
@@ -2439,6 +2835,57 @@
   "researched_at": "2026-12-10T19:50:54+00:00",
   "summary": "The applicant of record is Fairfield Southpointe LP, and the documents do not name its principal, website, or phone; the Cecil Township Board of Supervisors approved the site plan June 1, 2026 contingent on Township Engineer comments. Next steps: call Cecil Township (ceciltownship-pa.gov) for the Fairfield Southpointe LP contact and the applicant's engineer/architect of record, and confirm with Gateway Engineers (412-921-4030) whether it prepared the plans and whether a contractor has been selected."
  },
+ "77560dcfaf97": {
+  "address": {
+   "source_url": "https://www.wilmingtontwp.net/community/churches/",
+   "street": "3414 State Route 208 (PA-208), New Wilmington, PA 16142"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1734,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "2082cf97ec8a",
+   "77560dcfaf97"
+  ],
+  "last_seen_at_research": "2026-04-08",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Growing New Life Baptist Church plans major expansion",
+    "url": "https://www.alliednews.com/community/growing-new-life-baptist-church-plans-major-expansion/article_7ed55b82-bbe0-4635-82b8-c7fc519afb25.html",
+    "what_it_says": "The church's land development plan proposes two additions totaling 8,300 square feet plus a new parking area and reconfigured parking on Route 208; county staff's technical review cites details still lacking before township approval. Lead pastor Warren Sullivan describes the expansion. Exact date not shown; reported as about 243 days before retrieval."
+   },
+   {
+    "date": "2026-06-22",
+    "headline": "Wilmington Township Zoning Hearing Board public hearing notice - New Life Baptist Church",
+    "url": "https://marketplace.alliednews.com/default/public-notices/wilmington-township-zoning-hea/AC1E051D0ee6200460gABO3EF912",
+    "what_it_says": "Notice of a public hearing on the church's variance application for an addition at 3414 S.R. 208, requesting variances from building size, setback and buffer yard requirements, to be held Monday June 22, 2026."
+   }
+  ],
+  "owner": {
+   "kind": "church",
+   "mailing_address": "3414 State Route 208, PO Box 258, New Wilmington, PA 16142",
+   "name": "New Life Baptist Church",
+   "phone": "724-946-2816",
+   "source_url": "https://nlbc.church/ministries/",
+   "website": "https://nlbc.church"
+  },
+  "people": [
+   {
+    "name": "Warren Sullivan",
+    "organization": "New Life Baptist Church",
+    "role": "other",
+    "source_url": "https://www.alliednews.com/community/growing-new-life-baptist-church-plans-major-expansion/article_7ed55b82-bbe0-4635-82b8-c7fc519afb25.html",
+    "title": "Lead pastor"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "77560dcfaf97",
+  "project_name": "New Life Baptist Church",
+  "researched_at": "2026-12-10T20:27:52+00:00",
+  "summary": "New Life Baptist Church (3414 State Route 208, New Wilmington; 724-946-2816; nlbc.church) is the owner, with Warren Sullivan identified as lead pastor in 2026 press coverage, so start with the pastor via the church phone or PO Box 258. The engineer, architect, parcel number and any general contractor were not identified in the pages I could open, so ask the township or county planning office for the land development plan's preparer and parcel before bidding."
+ },
  "7c27dbf628ac": {
   "address": {
    "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
@@ -2561,6 +3008,37 @@
   "project_name": "Gerber Collision Site Plan (Application #2026-0024)",
   "researched_at": "2026-12-10T19:51:47+00:00",
   "summary": "The applicant on the Cecil Township file is Frank Dutkovich, listed with Agree Stores, LLC, which appears to be an Agree Realty subsidiary, and Dutkovich is identified as principal architect at CVG Architects. To reach them, call CVG Architects at 630.357.2023 for Dutkovich and Agree Realty at (248) 737-4190 to confirm the parcel owner and development contact, and check with Cecil Township on whether a general contractor has been picked (the board's approval was contingent on sewage approval). The civil engineer who prepared the plans was not identified in the sources, and the parcel number ca"
+ },
+ "7dd26905ac42": {
+  "address": {
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
+   "street": "1050 Cranberry Square Drive, Cranberry Township, PA 16066"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0275,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "443677779b79",
+   "7dd26905ac42"
+  ],
+  "last_seen_at_research": "2026-12-07",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "1050 Cranberry Square Drive, Cranberry Township, PA 16066-6142",
+   "name": "Costco (warehouse operator named in the project title; owner of record not confirmed in the documents reviewed)",
+   "phone": "(724) 778-6300",
+   "source_url": "https://www.costco.com/warehouse-locations/cranberry-township-pa-328.html",
+   "website": "https://www.costco.com/warehouse-locations/cranberry-township-pa-328.html"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "7dd26905ac42",
+  "project_name": "PR #LD-26-17 \u2013 Costco Addition and Gas Pump Area Expansion \u2013 Preliminary and Final Land Development",
+  "researched_at": "2026-12-10T20:27:52+00:00",
+  "summary": "The Costco addition is named in the township agenda, but the documents I reviewed do not name the applicant, owner of record, engineer, architect, or decision-maker, so the first step is to call the Costco Cranberry warehouse at (724) 778-6300 and ask who handles real estate and construction for the gas pump expansion. Also ask Cranberry Township Planning & Development Services for the applicant's contact and the plan preparers listed in the PR #LD-26-17 file before the March 2027 land development date."
  },
  "803e1a130525": {
   "address": null,
@@ -2705,31 +3183,88 @@
  },
  "859bccbe3d01": {
   "address": {
-   "source_url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-   "street": "Not stated in the documents I could open (Peters Township, Washington County, PA)"
+   "source_url": "https://peterstownship.com/525/Plans-Under-Review",
+   "street": "Porsche dealership site, Peters Township, Washington County, PA (exact street address and parcel not found)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0389,
-  "dropped_unsourced": 0,
-  "firms": [],
+  "cost_usd": 0.0387,
+  "dropped_unsourced": 1,
+  "firms": [
+   {
+    "city": "Bethesda, MD",
+    "name": "Penney Design Group",
+    "phone": "301.979.7600",
+    "role": "architect",
+    "source_url": "https://penneydesigngroup.com/contact/",
+    "website": "penneydesigngroup.com"
+   }
+  ],
   "keys": [
    "859bccbe3d01"
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
-  "news": [
+  "news": [],
+  "owner": null,
+  "people": [
    {
-    "headline": "Plans Under Review: Porsche Dealership Land Development Plan",
-    "url": "https://peterstownship.com/525/Plans-Under-Review#v-62240a890eaf",
-    "what_it_says": "Township listing says the Porsche Dealership Land Development Plan, with civil and architectural PDFs, will be reviewed by the Planning Commission on Thursday, November 12, 2026. The PDFs were not readable in my session, so the engineer, architect and owner are not confirmed."
+    "email": "jack@hananiaautos.com",
+    "name": "Jack Hanania",
+    "organization": "Hanania Automotive Group",
+    "role": "owner",
+    "source_url": "https://www.hananiaautos.com/porsche-pittsburgh-in-pittsburgh-pennsylvania/",
+    "title": "Founder and CEO"
+   },
+   {
+    "name": "Jon Penney, AIA, NCARB",
+    "organization": "Penney Design Group",
+    "phone": "301.979.7600",
+    "role": "architect",
+    "source_url": "https://penneydesigngroup.com/team/jon-penney-aia-ncarb/",
+    "title": "President"
    }
   ],
-  "owner": null,
-  "people": [],
+  "plan_parties_seen": 3,
   "project_id": "859bccbe3d01",
   "project_name": "Porsche Dealership Land Development Plan",
-  "researched_at": "2026-12-10T19:34:50+00:00",
-  "summary": "I could not identify the owner, decision-maker, civil engineer or architect for the Porsche Dealership plan from pages I could open; the only confirmed source is the township's Plans Under Review listing, which links the civil and architectural PDFs but names no party. To reach the people behind it, call the Peters Township Planning Department at 724-942-5005 (the number printed on that page) or open the civil set PDF on the township site, whose title block should name the engineer and owner."
+  "researched_at": "2026-12-10T20:26:44+00:00",
+  "summary": "The owner is Hanania Automotive Corp., led by founder and CEO Jack Hanania, and the architect is Penney Design Group, led by Jon Penney. To reach them early, call the owner at 904.594.1202 or the architect at 301.979.7600, and confirm the civil engineer (the plan sheet's \"Hanania\" entry looks wrong) and the November 12 versus December 10 review date with Peters Township Planning at 724-942-5005."
+ },
+ "8ad129e3b652": {
+  "address": {
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+   "street": "Glen Eden Road and Unionville Road, Cranberry Township, Butler County, PA 16066"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0277,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Cranberry Township, PA",
+    "name": "Charter Homes & Neighborhoods",
+    "role": "builder",
+    "source_url": "https://charterhomes.com/cranberry-township/",
+    "website": "https://charterhomes.com/cranberry-township/"
+   }
+  ],
+  "keys": [
+   "8ad129e3b652",
+   "c506fae37270"
+  ],
+  "last_seen_at_research": "2026-11-18",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "unknown",
+   "name": "Not identified in the pages reviewed",
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "8ad129e3b652",
+  "project_name": "Brookvue Revised Preliminary and Final Land Development Phases 1A & 2A",
+  "researched_at": "2026-12-10T20:28:52+00:00",
+  "summary": "The township agenda and county planning agenda confirm the Brookvue 1A and 2A plan (#26257) at Glen Eden and Unionville Roads, but none of the pages I opened names the landowner, the developer's principal, an engineer, or an architect. Charter Homes & Neighborhoods markets the Brookvue home community, but I did not confirm it owns or develops this land-development plan; to reach the right people, ask Cranberry Township Planning & Development Services (2525 Rochester Road, Suite 400, per a township list) for the applicant and the plan's engineer of record."
  },
  "8e8502651a10": {
   "address": {
@@ -3354,20 +3889,25 @@
  },
  "ae14f12cae9d": {
   "address": {
-   "parcel": "540011000000393 (as printed in plan title block: PID#)",
-   "source_url": "https://www.peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610",
-   "street": "3617 Washington Rd, Canonsburg, PA 15317 (plan title block; Peters Township parcel)"
+   "parcel": "540011000000393 (Peters Twp., Washington Co.)",
+   "source_url": "https://peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610",
+   "street": "3617 Washington Rd., Canonsburg, PA 15317 (as printed on plan sheet; dealership's website lists McMurray, PA 15317)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0408,
+  "cost_usd": 0.1363,
   "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Pittsburgh, PA",
     "name": "Gerhart Engineering Co.",
-    "phone": "724.953.2859",
     "role": "civil_engineer",
-    "source_url": "https://www.peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610"
+    "source_url": "https://peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610"
+   },
+   {
+    "city": "651 Holiday Dr, Pittsburgh, PA 15220",
+    "name": "Foundation Architecture (sheet reads 'FOUNDATION' over 'ARCHITECTURE'; text partly garbled)",
+    "role": "architect",
+    "source_url": "https://peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610"
    }
   ],
   "keys": [
@@ -3375,36 +3915,36 @@
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "headline": "Commission grants Spitzer Acura time extension after variance denial",
-    "url": "https://citizenportal.ai/articles/10811441/Pennsylvania/Washington-County/Peters/Commission-grants-Spitzer-Acura-time-extension-after-variance-denial",
-    "what_it_says": "Planning commission approved a time extension to Dec. 3 for the Spitzer Acura land development plan after the zoning hearing board denied a 25-foot landscape buffer variance; applicant is revising plans."
-   },
-   {
-    "headline": "Neighbors prevail as Peters board denies Spitzer Acura buffer reduction",
-    "url": "https://citizenportal.ai/articles/9660848/pennsylvania/washington-county/peters/neighbors-prevail-as-peters-board-denies-spitzer-acura-buffer-reduction",
-    "what_it_says": "Zoning Hearing Board denied a request to reduce the 25-foot rear landscape buffer to as little as 13.3 feet for expanded parking and service bays."
-   },
-   {
-    "date": "2026-07-09",
-    "headline": "Spitzer Acura seeks rear parking expansion and service bays; planning commission tables plan pending zoning variance",
-    "url": "https://citizenportal.ai/articles/8514951/pennsylvania/washington-county/peters/spitzer-acura-seeks-rear-parking-expansion-and-service-bays-planning-commission-tables-plan-pending-zoning-variance",
-    "what_it_says": "On July 9, 2026 the planning commission heard a proposal for a 3,745 sq ft rear service addition and 24 new parking spaces and tabled it pending a variance."
-   }
-  ],
+  "news": [],
   "owner": {
    "kind": "business",
-   "mailing_address": "150 Bridge St, Elyria, OH 44035",
+   "mailing_address": "150 East Bridge Street, Elyria, OH 44035",
    "name": "Spitzer A Team LP",
-   "source_url": "https://www.peterstownship.com/DocumentCenter/View/7965/Civil-Plans---Acura_2026-0610",
-   "website": "www.spitzeracura.com"
+   "phone": "(440) 323-4671",
+   "source_url": "https://www.manta.com/c/mmcn499/spitzer-a-team-lp"
   },
-  "people": [],
+  "people": [
+   {
+    "name": "Alan Spitzer",
+    "organization": "Spitzer A Team LP",
+    "role": "owner",
+    "source_url": "https://www.manta.com/c/mmcn499/spitzer-a-team-lp",
+    "title": "Partner"
+   },
+   {
+    "name": "Tim Gerhart",
+    "organization": "Gerhart Engineering Co.",
+    "phone": "(412) 928-2057",
+    "role": "civil_engineer",
+    "source_url": "https://www.thebluebook.com/iProView/1780214/gerhart-engineering-co/engineers/locations-contacts/",
+    "title": "Sole Proprietor"
+   }
+  ],
+  "plan_parties_seen": 3,
   "project_id": "ae14f12cae9d",
   "project_name": "Spitzer Acura LDP",
-  "researched_at": "2026-12-10T19:48:13+00:00",
-  "summary": "The project is by Spitzer Acura's ownership entity, Spitzer A Team LP (Elyria, OH), per the civil plan title block, with the dealership's public listing at www.spitzeracura.com and phone (724) 941-9800 from a third-party directory; no named decision-maker was found. The civil plans were prepared by Gerhart Engineering Co. (Pittsburgh, 724.953.2859), and the Peters Township Plans Under Review page shows the plan on hold for a revised submission, so reach the owner's representative or Gerhart directly and check the township planning office at 724-942-5005."
+  "researched_at": "2026-12-10T20:28:34+00:00",
+  "summary": ""
  },
  "ae8d96a6692d": {
   "address": null,
@@ -3431,21 +3971,24 @@
    "street": "231 Justabout Road, Peters Township, Washington County, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0318,
+  "cost_usd": 0.0405,
   "dropped_unsourced": 0,
   "firms": [
-   {
-    "city": "McMurray, PA",
-    "name": "Ted Taylor Builders",
-    "role": "developer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF"
-   },
    {
     "city": "Allison Park, PA",
     "name": "C. Tabon Engineering, LLC",
     "phone": "(412) 213-8348",
     "role": "civil_engineer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF"
+    "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF",
+    "website": "https://tabonengineering.com"
+   },
+   {
+    "city": "McMurray, PA",
+    "name": "Ted Taylor Builders",
+    "phone": "(724) 941-3033",
+    "role": "developer",
+    "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF",
+    "website": "http://www.tedtaylor4.com"
    }
   ],
   "keys": [
@@ -3457,37 +4000,42 @@
    {
     "date": "2026-10-10",
     "headline": "Ridgefield 58-home subdivision tabled after residents raise road, soil and flood concerns",
-    "url": "https://citizenportal.ai/articles/10811445/pennsylvania/washington-county/peters/ridgefield-58home-subdivision-tabled-after-residents-raise-road-soil-and-flood-concerns",
-    "what_it_says": "Citizen Portal reports the Planning Commission tabled the 58-home preliminary plan for the 56-acre Gearhold property on Oct. 8, 2026, citing outstanding technical items and resident concerns."
+    "url": "https://citizenportal.ai/articles/10811445/Pennsylvania/Washington-County/Peters/Ridgefield-58home-subdivision-tabled-after-residents-raise-road-soil-and-flood-concerns",
+    "what_it_says": "Planning Commission tabled the preliminary Ridgefield plan for the 56-acre Gearhold property on Oct. 8, 2026, citing outstanding technical issues and neighbor concerns."
    }
   ],
   "owner": {
-   "kind": "developer",
+   "kind": "business",
    "mailing_address": "608 E. McMurray Road, Suite 101, McMurray, PA 15317",
-   "name": "Ted Taylor Builders (applicant; land owner not identified)",
-   "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF"
+   "name": "Ted Taylor Builders (applicant; principal Theodore Taylor III)",
+   "phone": "(724) 941-3033",
+   "source_url": "https://www.buzzfile.com/business/Taylor,-Ted-IV-724-941-3033",
+   "website": "http://www.tedtaylor4.com"
   },
   "people": [
    {
-    "name": "Ted Taylor",
+    "name": "Theodore Taylor III",
     "organization": "Ted Taylor Builders",
+    "phone": "(724) 941-3033",
     "role": "developer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF"
+    "source_url": "http://www.buzzfile.com/business/Taylor,-Ted-IV-724-941-3033",
+    "title": "Owner"
    },
    {
     "email": "ctabon@tabonengineering.com",
     "name": "Caleb Tabon, P.E.",
-    "organization": "C. Tabon Engineering, LLC",
+    "organization": "C Tabon Engineering, LLC",
     "phone": "(412) 213-8348",
     "role": "civil_engineer",
     "source_url": "https://peterstownship.com/DocumentCenter/View/8169/Ridgefield-Narrative-PDF",
-    "title": "P.E."
+    "title": "Principal (President) and project engineer, C Tabon Engineering, LLC"
    }
   ],
+  "plan_parties_seen": 5,
   "project_id": "b1a899848550",
   "project_name": "Ridgefield Residential Land Development Plan (Preliminary)",
-  "researched_at": "2026-12-10T19:45:52+00:00",
-  "summary": "The project applicant is Ted Taylor Builders of McMurray, which the project narrative names as the applicant for the 58-lot Ridgefield subdivision at 231 Justabout Road; the land owner, official website, and main phone for the developer were not found. The civil engineer is C. Tabon Engineering (Caleb Tabon, P.E., Allison Park, phone (412) 213-8348); to reach the decision-maker, call the Peters Township Planning Department at 724-942-5005 or contact Ted Taylor Builders at 608 E. McMurray Road, Suite 101, McMurray, PA 15317, and note that Council denied the plan on November 23, 2026, so a resub"
+  "researched_at": "2026-12-10T20:26:46+00:00",
+  "summary": "Ted Taylor Builders (owner Theodore Taylor III) is the applicant and C. Tabon Engineering (Caleb Tabon, P.E.) prepared the plans for the Ridgefield plan at 231 Justabout Road. Council denied the plan on November 23, 2026, so the next step is to call Ted Taylor Builders at (724) 941-3033 (the (412) 213-8348 number on the plan set belongs to Tabon Engineering per the township letters) and confirm whether a resubmittal is planned before contacting Caleb Tabon at (412) 213-8348."
  },
  "b51aa761925f": {
   "address": null,
@@ -3664,10 +4212,10 @@
  "c36759410264": {
   "address": {
    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-   "street": "619 East McMurray Road, Peters Township, PA 15317 (mailing city McMurray)"
+   "street": "619 East McMurray Road, Peters Township, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1033,
+  "cost_usd": 0.1162,
   "dropped_unsourced": 0,
   "firms": [
    {
@@ -3675,14 +4223,8 @@
     "name": "KLH Engineers, Inc.",
     "phone": "412.494.0510",
     "role": "civil_engineer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-    "website": "www.klhengineers.com"
-   },
-   {
-    "city": "Pittsburgh, PA (per directory listing; unconfirmed)",
-    "name": "American Terrazzo Corporation",
-    "role": "developer",
-    "source_url": "https://citizenportal.ai/articles/10811443/pennsylvania/washington-county/peters/commission-approves-american-terrazzo-plan-at-619-east-mcmurray-with-conditions"
+    "source_url": "https://klhengineers.com/",
+    "website": "https://www.klhengineers.com"
    }
   ],
   "keys": [
@@ -3692,20 +4234,14 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-10-10",
-    "headline": "Commission approves American Terrazzo plan at 619 East McMurray with conditions",
-    "url": "https://citizenportal.ai/articles/10811443/pennsylvania/washington-county/peters/commission-approves-american-terrazzo-plan-at-619-east-mcmurray-with-conditions",
-    "what_it_says": "Reports Planning Commission approval on Oct. 8 of a 10,000 sq ft multi-tenant building at 619 East McMurray, naming American Terrazzo Corporation as the applicant; this conflicts with the township's 'Delallo' label and should be verified."
-   },
-   {
-    "headline": "Delallo Project Narrative (KLH Engineers)",
+    "headline": "Project narrative, 619 East McMurray Road",
     "url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-    "what_it_says": "KLH narrative describes a 10,000 SF, 5-unit commercial building at 619 East McMurray Road with David Delallo as owner; Unit 1 proposed as a restaurant; tenants not yet determined; no general contractor named."
+    "what_it_says": "Describes a 10,000 SF, 5-unit commercial building with a restaurant planned for Unit #1, a stormwater detention pipe, and David Delallo as owner responsible for upkeep. No general contractor named."
    }
   ],
   "owner": {
    "kind": "person",
-   "name": "David Delallo (individual, per project narrative); a news report names American Terrazzo Corporation as the applicant",
+   "name": "David Delallo (individual property owner)",
    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative"
   },
   "people": [
@@ -3713,15 +4249,7 @@
     "name": "David Delallo",
     "role": "owner",
     "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
-    "title": "Property owner responsible for ownership and upkeep, per project narrative"
-   },
-   {
-    "name": "John F. Delallo",
-    "organization": "American Terrazzo Company",
-    "phone": "(412) 835-4320",
-    "role": "owner",
-    "source_url": "https://www.smallbusinessdb.com/american-terrazzo-company-pittsburgh-pa-15241.htm",
-    "title": "Listed contact for American Terrazzo Company, 91 Fort Couch Road, Pittsburgh (directory listing; NOT confirmed as this project's principal)"
+    "title": "Owner / applicant (responsible for ownership and upkeep of the property)"
    },
    {
     "name": "Michael A. Rizzo, P.E.",
@@ -3732,11 +4260,11 @@
     "title": "Project Manager"
    }
   ],
-  "plan_parties_seen": 2,
+  "plan_parties_seen": 4,
   "project_id": "c36759410264",
   "project_name": "Delallo LDP - 619 E. McMurray Road",
-  "researched_at": "2026-12-10T20:09:10+00:00",
-  "summary": "The township's Delallo LDP narrative names David Delallo as the owner responsible for the property, and KLH Engineers (Michael A. Rizzo, P.E., 412.494.0510, www.klhengineers.com) prepared the plans. An October 2026 news report instead names American Terrazzo Corporation as the applicant for the same 10,000 sq ft building, so call the township planning office at 724-942-5005 and KLH to confirm who the owner/decision-maker is and reach David Delallo or the American Terrazzo principal."
+  "researched_at": "2026-12-10T20:27:11+00:00",
+  "summary": "The owner is David Delallo, an individual who the project narrative says will own and maintain 619 East McMurray Road; no official website or phone for him was found, so ask Peters Township Planning (724-942-5005) or KLH for his contact. The plans were prepared by KLH Engineers, Inc. (412.494.0510, klhengineers.com) with Michael A. Rizzo, P.E. as project manager; no architect or general contractor was identified in the documents, so call KLH to confirm the design team and whether a builder has been selected."
  },
  "c48fe0d84385": {
   "address": null,
@@ -3770,6 +4298,36 @@
   "project_name": "Daycare",
   "researched_at": "2026-12-10T19:34:33+00:00",
   "summary": "The only sources I found are the Butler County Planning Commission agenda and minutes from March 18, 2026, which list \"Daycare # 26056\" as a Zelienople land development with NPDES and HOP comments but do not name the owner, developer, engineer, architect, address, or parcel. To reach the right people, Waller should contact the Butler County Planning Department (724.284.5300, 124 W. Diamond Street, Butler, PA 16003) or the Zelienople Borough office and ask for the land development submittal for #26056 and its applicant and engineer of record."
+ },
+ "c7d27855e04d": {
+  "address": {
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
+   "street": "800 Commonwealth Drive, Cranberry Township, Butler County, PA (within the Thorn Hill Industrial Park, SU-1 zoning district)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0288,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "5ec4f40579ea",
+   "c7d27855e04d"
+  ],
+  "last_seen_at_research": "2026-11-05",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Cranberry planners take 5-0 votes on Brookvue changes, loading docks and drive-thru zoning",
+    "url": "https://cranberrytownship.news/",
+    "what_it_says": "Reports that September 28 Planning Advisory Commission minutes show 5-0 motions on the 800 Commonwealth loading docks, without stating what the motions said. Does not name an owner, engineer, architect, or contractor."
+   }
+  ],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "c7d27855e04d",
+  "project_name": "PR #LD-26-13 \u2013 800 Commonwealth Loading Docks \u2013 Preliminary/Final Land Development",
+  "researched_at": "2026-12-10T20:26:44+00:00",
+  "summary": "The Cranberry Township agendas confirm the application for a Preliminary and Final Land Development to build three loading docks at 800 Commonwealth Drive, but none of the pages I opened names the owner, developer, engineer, architect, or any contractor. A next step is to request the application file and plan set from Cranberry Township's planning and development office, which should list the applicant, engineer, and architect, or to check the Thorn Hill Industrial Park's owner (RIDC) and the Township's Resolution No. 2026-67 packet."
  },
  "c94bf5468f2e": {
   "address": {
@@ -3851,30 +4409,18 @@
   "summary": "The Baglier Bullpen Building (#26069) is a 6,000 sq ft storage/detailing building for Baglier Buick GMC and Baglier Mazda off Comfort Lane in Butler Township, and the Baglier family dealership is the apparent owner; the sources name Dennis Baglier as president of Baglier Buick GMC, but do not confirm who holds title to the lot. Next step: call Baglier Buick GMC at (724) 283-7400 and ask for Dennis Baglier, and contact Gateway Engineers at (724) 287-1055 about project manager Jonathan Garczewski; no general contractor was found in the sources, and the township board granted final approval on Ap"
  },
  "cc53f52606a1": {
-  "address": {
-   "parcel": "540-007-02-00-0021-00",
-   "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-   "street": "801 E. McMurray Road, Venetia (Peters Township), Washington County, PA 15367"
-  },
+  "address": null,
   "builder_already_chosen": null,
-  "cost_usd": 0.3064,
-  "dropped_unsourced": 0,
+  "cost_usd": 0.0411,
+  "dropped_unsourced": 3,
   "firms": [
-   {
-    "city": "Warrendale, PA",
-    "name": "MDM Surveyors & Engineers, LLC",
-    "phone": "(724) 934-2810",
-    "role": "civil_engineer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "website": "www.mdmllc.com"
-   },
    {
     "city": "Canonsburg, PA",
     "name": "Coen Markets, Inc.",
-    "phone": "(724) 207-2413",
+    "phone": "(724) 225-1300",
     "role": "developer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "website": "https://www.coenmarkets.com"
+    "source_url": "https://local.yahoo.com/info-191253349-coen-markets-inc-canonsburg/",
+    "website": "https://coenmarkets.com"
    }
   ],
   "keys": [
@@ -3887,80 +4433,45 @@
     "date": "2026-01-10",
     "headline": "Work underway on Coen Market project",
     "url": "https://www.monvalleyindependent.com/2026/01/10/work-underway-on-coen-market-project/",
-    "what_it_says": "Township supervisors unanimously approved the land development plan in October, contingent on final sign-offs from the township engineer and PennDOT; preliminary and underground site work is underway and the building permit has not yet been issued."
-   },
-   {
-    "headline": "Cumberland Farms to acquire Coen Markets",
-    "url": "https://www.wpxi.com/news/local/cumberland-farms-acquire-coen-markets/KQJ7XPGZ2JCBVA3NCP7U3PGH5M/",
-    "what_it_says": "Cumberland Farms is acquiring Coen Markets, so the ultimate owner of this store may change; confirm the current owner before outreach."
+    "what_it_says": "Reports supervisors unanimously approved the land development plan in October, conditional on township engineer and PennDOT sign-offs, with site and underground work underway and a signed developer's agreement; no general contractor is named. Article does not name the Peters site explicitly in the excerpt I saw."
    },
    {
     "date": "2025-02-13",
-    "headline": "Peters Township Planning Commission minutes, Feb 13, 2025 (Coen Markets Site Plan)",
+    "headline": "Peters Township Planning Commission minutes, February 13, 2025",
     "url": "https://ecode360.com/PE3557/document/753144586.pdf",
-    "what_it_says": "Planning Commission voted unanimously to approve the Coen Markets Site Plan subject to five conditions."
+    "what_it_says": "Planning Commission approved the Coen Markets Site Plan subject to 5 conditions; proposal described as a 4,600 sq ft store/restaurant, five gas pumps with canopy and 25 parking spaces."
    }
   ],
   "owner": {
    "kind": "business",
    "mailing_address": "1000 Philadelphia Street, Canonsburg, PA 15317",
-   "name": "Coen Markets, Inc.",
-   "phone": "(724) 207-2413",
-   "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-   "website": "https://www.coenmarkets.com"
+   "name": "Coen Markets, Inc. (developer and applicant); property owners of record listed on plan: John A. & John M. Snyder",
+   "phone": "(724) 225-1300",
+   "source_url": "https://local.yahoo.com/info-191253349-coen-markets-inc-canonsburg/",
+   "website": "https://coenmarkets.com"
   },
   "people": [
    {
-    "name": "Charlie McIlvaine",
+    "name": "John Eby",
     "organization": "Coen Markets, Inc.",
-    "role": "owner",
-    "source_url": "https://www.coenmarkets.com/about-coen/",
-    "title": "Runs the company (per company About page)"
-   },
-   {
-    "name": "Andy McIlvaine",
-    "organization": "Coen Markets, Inc.",
-    "role": "owner",
-    "source_url": "https://www.coenmarkets.com/about-coen/",
-    "title": "Runs the company (per company About page)"
-   },
-   {
-    "name": "Adam Lazenga",
-    "organization": "Coen Markets, Inc.",
-    "phone": "(724) 207-2413",
-    "role": "developer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "title": "Named as contact on the plan cover/sheet for Coen Markets, Inc. (owner/developer/applicant)"
-   },
-   {
-    "name": "John A. Snyder and John M. Snyder",
-    "organization": "Property owners of record shown on plan",
-    "role": "owner",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "title": "Listed as OWNER on plan cover (158 Orchard Drive, McMurray, PA 15317)"
-   },
-   {
-    "email": "cpeters@mdmllc.com",
-    "name": "Christopher M. Peters, P.E.",
-    "organization": "MDM Surveyors & Engineers, LLC",
-    "phone": "(724) 934-2810",
-    "role": "civil_engineer",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "title": "Engineer of record"
-   },
-   {
-    "name": "Howard G. McIlvried, PLS",
-    "organization": "MDM Surveyors & Engineers, LLC",
-    "phone": "(724) 934-2810",
+    "phone": "(724) 225-1300",
     "role": "other",
-    "source_url": "https://peterstownship.com/DocumentCenter/View/5212",
-    "title": "Registered Land Surveyor"
+    "source_url": "https://www.datanyze.com/companies/coen-markets/465835009",
+    "title": "CEO (per third-party directory; unverified)"
+   },
+   {
+    "name": "Andrew McIlvaine",
+    "organization": "Coen Markets, Inc.",
+    "role": "other",
+    "source_url": "https://www.signalhire.com/companies/coen-markets",
+    "title": "President (listed by third-party directory; conflicts with CEO listing; unverified)"
    }
   ],
+  "plan_parties_seen": 5,
   "project_id": "cc53f52606a1",
   "project_name": "Coen Markets Revised Site Plan",
-  "researched_at": "2026-12-10T19:53:24+00:00",
-  "summary": "The owner is Coen Markets, Inc. (Canonsburg, PA; run by Charlie and Andy McIlvaine per its website, with Adam Lazenga as the plan contact at (724) 207-2413), and the site was reported as sold to Cumberland Farms, so confirm the current owner first. The engineer of record is Christopher M. Peters, P.E. at MDM Surveyors & Engineers, (724) 934-2810, www.mdmllc.com; no general contractor or architect is named in the sources, and the 801 E. McMurray Road parcel is 540-007-02-00-0021-00."
+  "researched_at": "2026-12-10T20:29:11+00:00",
+  "summary": "Coen Markets, Inc. (1000 Philadelphia Street, Canonsburg; (724) 225-1300 per directory listings) is the developer and applicant, with the Snyders listed as property owners of record. The decider is not confirmed: directories name John Eby as CEO and Andrew McIlvaine as President, so call the main line and ask for the project lead or the VP of Fuel & Mobility/facilities."
  },
  "ce337725d5ad": {
   "address": {
@@ -4239,13 +4750,27 @@
  },
  "dc5bc01b05df": {
   "address": {
-   "source_url": "https://ecode360.com/PE3557/document/753184045.pdf",
-   "street": "640 E. McMurray Road, Peters Township, PA"
+   "source_url": "https://www.coldwellbankerhomes.com/pa/peters-township/640-e-mcmurray-rd/pid_50850303/",
+   "street": "640 E. McMurray Road, Peters Township, PA 15317"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0474,
+  "cost_usd": 0.1208,
   "dropped_unsourced": 0,
-  "firms": [],
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Liadis Engineering & Surveying, Inc.",
+    "phone": "(412) 341-6000",
+    "role": "civil_engineer",
+    "source_url": "https://www.yellowpages.com/pittsburgh-pa/mip/liadis-engineering-surveying-inc-14824476",
+    "website": "http://www.liadisengineering.com"
+   },
+   {
+    "name": "Theodore Kartofius",
+    "role": "civil_engineer",
+    "source_url": "https://peterstownship.com/525/Plans-Under-Review"
+   }
+  ],
   "keys": [
    "d6de08926095",
    "dc5bc01b05df"
@@ -4255,23 +4780,83 @@
   "news": [
    {
     "date": "2025-09-08",
-    "headline": "Peters Township Council regular meeting minutes, September 8, 2025 (640 E. McMurray Multifamily Residence Land Development Plan)",
+    "headline": "Regular Council Meeting, September 8, 2025 (Planning Director overview of 640 E. McMurray plan)",
     "url": "https://ecode360.com/PE3557/document/753184045.pdf",
-    "what_it_says": "Council discussed rezoning the East McMurray Road properties after the developer of 640 East McMurray Road proposed converting a single-family home into a two-unit multifamily residence; the developer is not named in the excerpt."
-   },
-   {
-    "date": "2025-12-08",
-    "headline": "Peters Township Council regular meeting minutes, December 8, 2025",
-    "url": "https://ecode360.com/PE3557/document/753207665.pdf",
-    "what_it_says": "Notes the Planning Commission had reviewed the 640 E. McMurray Multifamily Residence Land Development Plan in July 2025 and denied it; the use as a duplex is stated to be prohibited until appropriate zoning applies."
+    "what_it_says": "Council minutes say the rezoning was prompted by discussions with the developer of 640 East McMurray Road, which proposed converting a single-family home into a two-unit multifamily residence. The developer is not named in the excerpt."
    }
   ],
-  "owner": null,
-  "people": [],
+  "owner": {
+   "kind": "developer",
+   "name": "Creehan McMurray Properties, LLC",
+   "source_url": "https://peterstownship.com/525/Plans-Under-Review"
+  },
+  "people": [
+   {
+    "name": "Richard Creehan",
+    "organization": "Creehan McMurray Properties, LLC (linked by officer listing; unverified)",
+    "role": "developer",
+    "source_url": "https://b2bhint.com/en/company/us-pa/creehan-automotive-brokers-llc--6942115",
+    "title": "President (per Creehan Automotive Brokers record; unverified for this LLC)"
+   },
+   {
+    "name": "Steve Liadis",
+    "organization": "Liadis Engineering & Surveying, Inc.",
+    "phone": "(412) 341-6000",
+    "role": "civil_engineer",
+    "source_url": "https://www.allbiz.com/business/liadis-engineering-surveying-412-341-6000",
+    "title": "President; Registered Professional Land Surveyor (per plan sheet, as named in request)"
+   }
+  ],
+  "plan_parties_seen": 5,
   "project_id": "dc5bc01b05df",
   "project_name": "640 E. McMurray Multifamily Residence",
-  "researched_at": "2026-12-10T19:45:52+00:00",
-  "summary": "The owner/developer of 640 E. McMurray Road is not named in any page I reviewed; council minutes refer only to \"the developer\" and \"the owner,\" so no decision-maker, engineer, architect, or GC was identified. The project was denied by the Peters Township Planning Commission (July 10, 2025 for the site plan; October 9, 2025 for the land development plan), and the sources describe a conversion of a single-family home into a two-unit residence rather than new construction. To reach the people behind it, contact Peters Township (municipal building, 610 E. McMurray Road, McMurray, PA 15317; the tow"
+  "researched_at": "2026-12-10T20:27:11+00:00",
+  "summary": "The plan's named owner is Creehan McMurray Properties, LLC, and a Creehan family record links Richard Creehan to that LLC, though no owner phone or website was verified. The surveyor of record is Liadis Engineering & Surveying (Steve Liadis, president), reachable at (412) 341-6000; Theodore Kartofius and any architect were not found, and the township page lists the 2023 floor plans, which conflicts with the plan attribution."
+ },
+ "dd971c9bfc5c": {
+  "address": {
+   "parcel": "130.4F108.19E",
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
+   "street": "2626 Rochester Road (agenda resolution text); listed as 'behind 2624 Rochester Road' on earlier agendas, Cranberry Township, Butler County, PA 16066"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0302,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "443cffd37cb3",
+   "5c6f439ec5ce",
+   "8459cca189a4",
+   "8fd47e0d8631",
+   "dd971c9bfc5c"
+  ],
+  "last_seen_at_research": "2026-12-10",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "106 Kingston Ave, Cranberry Twp, PA 16066",
+   "name": "GNT Landscaping LLC (applicant per township documents; landowner not confirmed)",
+   "phone": "(724) 712-3619",
+   "source_url": "https://www.gntlandscaping.com/contact-us/",
+   "website": "https://www.gntlandscaping.com/contact-us/"
+  },
+  "people": [
+   {
+    "email": "chris@gntlandscaping.com",
+    "name": "Chris Minton",
+    "organization": "GNT Landscaping LLC",
+    "phone": "(724) 712-3619",
+    "role": "owner",
+    "source_url": "https://www.bbb.org/us/pa/cranberry-twp/profile/landscape-contractors/gnt-landscaping-llc-0141-71133309",
+    "title": "Owner"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "dd971c9bfc5c",
+  "project_name": "PR #LD-26-16 \u2013 GNT Landscaping \u2013 Preliminary/Final Land Development",
+  "researched_at": "2026-12-10T20:26:44+00:00",
+  "summary": "The applicant is GNT Landscaping LLC of 106 Kingston Ave, Cranberry Township, whose owner is listed as Chris Minton (phone (724) 712-3619, chris@gntlandscaping.com); the township documents do not name the landowner, so confirm title for 2624/2626 Rochester Road. No civil engineer, surveyor, architect, or general contractor is named in the pages reviewed, so ask Mr. Minton directly or check the township's plan documents for the engineer of record before bidding."
  },
  "dfe049b48944": {
   "address": {
@@ -4476,6 +5061,46 @@
   "project_name": "South Fayette Township School District new bus garage",
   "researched_at": "2026-12-10T19:47:53+00:00",
   "summary": "The South Fayette Township School District is the owner and applicant, reached at 412-221-4542 or 3680 Old Oakdale Rd., McDonald, PA 15057; its superintendent (Michelle Miller, per a 2025 engineer letter) and Director of Transportation Brandon Soubie are the likely decision makers, and the district's transportation office is the natural first call. The site is parcel 405-G-7 at 4434 Battle Ridge Road, and the civil work was prepared by Civil & Environmental Consultants with DRAW Collective as architect; no general contractor was found for the bus garage, so reach out to DRAW Collective and CEC"
+ },
+ "e5b9e7c19f85": {
+  "address": {
+   "source_url": "https://www.umc.org/en/find-a-church/church?id=001Um00000PFNESIA5",
+   "street": "334 Airport Rd, Butler, PA 16002 (church address per UMC listing; not confirmed as the lot-line parcel address in county documents)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1402,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "e5b9e7c19f85",
+   "fb5fe1c84bd3"
+  ],
+  "last_seen_at_research": "2026-02-18",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "church",
+   "mailing_address": "334 Airport Rd, Butler, PA 16002",
+   "name": "Nixon United Methodist Church (Nixon UM Church)",
+   "phone": "(724) 586-7372",
+   "source_url": "https://www.umc.org/en/find-a-church/church/?id=16222",
+   "website": "https://www.nixonumchurch.org"
+  },
+  "people": [
+   {
+    "name": "William (B.T.) Gilligan",
+    "organization": "Nixon United Methodist Church",
+    "phone": "(724) 586-7372",
+    "role": "other",
+    "source_url": "https://www.wpaumc.org/clergydetail/229723",
+    "title": "Lead / Senior Pastor"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "e5b9e7c19f85",
+  "project_name": "Nixon UM Church",
+  "researched_at": "2026-12-10T20:28:34+00:00",
+  "summary": "The Butler County Planning Commission lists Nixon UM Church # 26043 (Penn Township, lot line revision from 5 to 3 lots) with no comments, but the county agenda and minutes name no engineer, surveyor, architect, or contractor, and no parcel number was found. To reach the decision maker, contact Senior Pastor William Gilligan at (724) 586-7372 or the church at nixonumchurch.org, and ask who prepared the plan and whether a builder is involved; the county planning office (724.284.5300) can identify the surveyor from the filed plan."
  },
  "ea3d0d98a3ec": {
   "address": {
@@ -4853,30 +5478,111 @@
   "researched_at": "2026-12-10T19:47:10+00:00",
   "summary": "The applicant is St. Mark the Evangelist Parish (pastor Rev. Charles S. Bober, pastoral center 724-625-1665, saintmark.org), and the parish's own pages show a soccer field but do not tie it to this outparcel. No engineer, architect, contractor, or outparcel street address was found; to reach the decision-maker, call the parish office at 724-625-1665 and ask for Greg Callaghan (Director of Operations) or the pastor, and request the plan engineer's name from the Middlesex Township planning office."
  },
+ "f1d455077993": {
+  "address": {
+   "source_url": "https://northcatholic.org/contact/",
+   "street": "1617 Route 228, Cranberry Township, PA 16066"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1042,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "38b17007322c",
+   "f1d455077993"
+  ],
+  "last_seen_at_research": "2026-03-18",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-02-26",
+    "headline": "Cranberry Approves 114-Home Henry Farm Development, Awards $1.9M in Sports Turf Contracts",
+    "url": "https://cranberrytownship.news/article/board-of-supervisors-2026-02-26",
+    "what_it_says": "Township supervisors approved a two-lot subdivision of 72.66 acres for North Catholic High School along Rebecca Lane."
+   },
+   {
+    "headline": "Meijer grocery store coming to Cranberry Township, Pennsylvania",
+    "url": "https://www.wtae.com/article/meijer-pennsylvania-cranberry-wegmans-giant-eagle/68497890",
+    "what_it_says": "The school sold some of its land to complete the adjacent Henderson Crossing shopping center, per the township planning director."
+   }
+  ],
+  "owner": {
+   "kind": "nonprofit",
+   "mailing_address": "111 Boulevard of the Allies, Pittsburgh, PA 15237",
+   "name": "North Catholic High School, Inc.",
+   "phone": "412.321.4823",
+   "source_url": "https://northcatholic.org/contact/",
+   "website": "https://www.northcatholic.org/"
+  },
+  "people": [
+   {
+    "email": "zjansante@northcatholic.org",
+    "name": "Zeb Jansante",
+    "organization": "North Catholic High School",
+    "role": "other",
+    "source_url": "http://www.piaa.org/schools/directory/details.aspx?ID=12294",
+    "title": "Principal"
+   },
+   {
+    "name": "Michael Arnold",
+    "organization": "Catholic Diocese of Pittsburgh",
+    "role": "owner",
+    "source_url": "https://www.aiambajointcommittee.org/case-studies/",
+    "title": "Chief facilities officer (2012 Patch article; 2025-era case study quote lists him with the Diocese)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "f1d455077993",
+  "project_name": "North Catholic H.S. LLR",
+  "researched_at": "2026-12-10T20:28:34+00:00",
+  "summary": "The school operator is North Catholic High School, Inc. (reachable at 412.321.4823 or through northcatholic.org), and the Diocese of Pittsburgh has been identified as the owner on the earlier school build, so confirm who holds title to the 72.66-acre parcel before contacting them. The decision-maker to start with is principal Zeb Jansante, and the Butler County and Cranberry Township packets did not name the civil engineer, surveyor, or architect for this two-lot subdivision, so ask the township planning office (Ron Henshaw's department) for the applicant's engineer."
+ },
+ "f3375f86cd74": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0794,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "01727b245371",
+   "f3375f86cd74"
+  ],
+  "last_seen_at_research": "2026-10-14",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "f3375f86cd74",
+  "project_name": "Bessemer Borough \u2013 C- to I Rezoning Request",
+  "researched_at": "2026-12-10T20:28:52+00:00",
+  "summary": "I could not identify the owner, applicant, decision-maker, engineer, architect, or parcel for the Bessemer Borough (Lawrence County, PA) C- to I rezoning; the county agenda and minutes only list the item for review, and my searches returned mainly unrelated Bessemer, Alabama data-center stories, which I excluded. To move forward, contact Bessemer Borough's secretary or council directly for the rezoning application and ask who filed it, and contact the Lawrence County Planning Department (Amy McKinney, Director, and Allen Miller, Deputy Director, who reviewed it, per the October 14, 2026 minute"
+ },
  "f76fcbf7331b": {
   "address": {
    "parcel": "540-002-00-00-0067-00",
    "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
-   "street": "Quail Run Road / Sugar Camp Road, Venetia (Peters Township), PA 15367; unit addresses 111-139 Quail Run Road"
+   "street": "Quail Run Road (Units 111-139), off Sugar Camp Road, Venetia / Peters Township, PA 15367"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1258,
+  "cost_usd": 0.1629,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Canonsburg/McMurray, PA",
+    "name": "Benjamin Marcus Homes, LLC",
+    "phone": "(412) 880-1025",
+    "role": "owner",
+    "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
+    "website": "https://www.benjaminmarcushomes.com/"
+   },
    {
     "city": "Greensburg, PA",
     "name": "KDH Consulting Engineers, Inc.",
     "phone": "(724) 493-5041",
     "role": "civil_engineer",
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
-    "website": "https://www.kdhengineers.com"
-   },
-   {
-    "city": "Venetia, PA",
-    "name": "Keystone Surveying & Mapping, Inc.",
-    "phone": "(724) 514-7949",
-    "role": "other",
-    "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594"
+    "website": "www.kdhengineers.com (as printed on sheets)"
    },
    {
     "city": "Sewickley, PA",
@@ -4885,11 +5591,10 @@
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594"
    },
    {
-    "name": "Foxlane Homes At Pittsburgh, LLC",
-    "phone": "412-953-8260",
-    "role": "builder",
-    "source_url": "https://greaterpittsburghnewhome.com/project/camden-village-spec/",
-    "website": "foxlanehomes.com"
+    "city": "Venetia, PA",
+    "name": "Keystone Surveying & Mapping Inc.",
+    "role": "other",
+    "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594"
    }
   ],
   "keys": [
@@ -4897,13 +5602,20 @@
   ],
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "date": "2023-03-17 (latest revision)",
+    "headline": "Camden Village Condominium Plan / Land Development plan set (2022-2023 revisions)",
+    "url": "https://www.peterstownship.com/DocumentCenter/View/2594",
+    "what_it_says": "Plan set for 13 townhouse/condominium units on Quail Run Road, prepared for Benjamin Marcus Homes, LLC; names KDH Consulting Engineers as project engineer, Keystone as surveyor, and Victor Wetzel Associates as landscape architect. No general contractor named."
+   }
+  ],
   "owner": {
    "kind": "business",
-   "mailing_address": "333 Technology Drive, Suite 108, Canonsburg, PA 15317",
+   "mailing_address": "333 Technology Drive, Suite 108, McMurray/Canonsburg, PA 15317 (plan lists McMurray; company website lists Canonsburg)",
    "name": "Benjamin Marcus Homes, LLC",
-   "phone": "(412) 880-1025",
-   "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594"
+   "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
+   "website": "https://www.benjaminmarcushomes.com/"
   },
   "people": [
    {
@@ -4912,29 +5624,35 @@
     "phone": "(412) 880-1025",
     "role": "developer",
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
-    "title": "Contact listed under developer"
+    "title": "Contact listed for developer"
+   },
+   {
+    "name": "Barret Hoskins",
+    "organization": "Benjamin Marcus Homes, LLC",
+    "role": "developer",
+    "source_url": "https://blog.howardhanna.com/press/howard-hanna-real-estate-services-and-benjamin-marcus-homes-break-ground-on-exclusive-single-family-estate-community/",
+    "title": "Vice President (per 2023 press item; not confirmed for this project)"
    },
    {
     "name": "Christopher W. Hamm, P.E.",
     "organization": "KDH Consulting Engineers, Inc.",
-    "phone": "(724) 493-5041",
     "role": "civil_engineer",
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
-    "title": "Project engineer"
+    "title": "Project Engineer contact"
    },
    {
     "name": "Keith H. Higgins",
-    "organization": "Keystone Surveying & Mapping, Inc.",
-    "phone": "(724) 514-7949",
+    "organization": "Keystone Surveying and Mapping Inc.",
     "role": "other",
     "source_url": "https://www.peterstownship.com/DocumentCenter/View/2594",
-    "title": "Professional land surveyor (PA Lic. SU075168)"
+    "title": "Professional Land Surveyor, PA Lic. No. SU075168"
    }
   ],
+  "plan_parties_seen": 6,
   "project_id": "f76fcbf7331b",
   "project_name": "Camden Village",
-  "researched_at": "2026-12-10T19:47:53+00:00",
-  "summary": ""
+  "researched_at": "2026-12-10T20:27:52+00:00",
+  "summary": "Benjamin Marcus Homes, LLC is the owner and developer, with Mark Hoskins listed as the developer contact on the plan set; the plan's civil engineer is KDH Consulting Engineers (contact Christopher W. Hamm, P.E.), not Victor Wetzel Associates, which is the landscape architect. To reach them, call the developer at (412) 880-1025 or the company's listed office line 724-255-0861, and contact KDH at (724) 493-5041 for the engineering side; no general contractor is named in the documents."
  },
  "f82292504131": {
   "address": {
