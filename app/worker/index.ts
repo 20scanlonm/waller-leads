@@ -457,7 +457,62 @@ export class Board extends DurableObject<Env> {
         }
       }
     }
+    // 3. Monday morning: the weekly summary to whoever the owner named (Mr. Waller).
+    if (s.weekly_to && weekday === "Mon" && hour === 7) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (s.weekly_last !== today) {
+        try {
+          await this.sendWeekly(auth, s);
+          this.saveSettings({ weekly_last: today });
+        } catch {
+          // tried again next hour only if still 7 a.m.; otherwise next Monday
+        }
+      }
+    }
     return { replies: found, sent };
+  }
+
+  /** The week in plain words: new leads, what went out, what came back, what's coming up. */
+  async weeklyText(): Promise<{ subject: string; body: string }> {
+    this.ensureOutreach();
+    const res = await this.env.ASSETS.fetch(new Request("https://assets.local/data/projects.json"));
+    const projects = res.ok ? ((await res.json()) as { id: string; name: string; fit: string; score: number; municipality?: string; county?: string; first_seen?: string; next_date?: string }[]) : [];
+    const day = 86_400_000;
+    const weekAgo = new Date(Date.now() - 7 * day).toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    const in14 = new Date(Date.now() + 14 * day).toISOString().slice(0, 10);
+    const good = projects.filter((p) => p.fit === "Strong" || p.fit === "Maybe");
+    const fresh = good.filter((p) => (p.first_seen ?? "") >= weekAgo).sort((a, b) => b.score - a.score);
+    const soon = good.filter((p) => p.next_date && p.next_date >= today && p.next_date <= in14).sort((a, b) => a.next_date!.localeCompare(b.next_date!));
+    const ev = this.sql.exec(`SELECT kind, detail, at FROM events WHERE at >= ?`, new Date(Date.now() - 7 * day).toISOString()).toArray();
+    const n = (k: string) => ev.filter((e) => e.kind === k).length;
+    const where = (p: { municipality?: string; county?: string }) => [p.municipality, p.county && `${p.county} County`].filter(Boolean).join(", ");
+    const lines = [
+      `Here's the week in Waller Leads.`,
+      "",
+      `NEW LEADS (${fresh.length} Strong or Maybe this week)`,
+      ...(fresh.length ? fresh.slice(0, 10).map((p) => `- ${p.name}, ${where(p)} (${p.fit})`) : ["- None new this week."]),
+      "",
+      `OUTREACH THIS WEEK`,
+      `- Plans approved: ${n("approved")}`,
+      `- Emails sent: ${n("email_sent") + n("follow_up_sent")}`,
+      `- Calls where we talked to someone: ${n("talked")}`,
+      `- Letters mailed: ${n("letter_mailed")}`,
+      `- Replies, interested: ${n("replied_interested")}; not now: ${n("replied_not_now")}`,
+      `- Meetings set: ${n("meeting_set")}; invited to bid: ${n("bid_invite")}`,
+      "",
+      `COMING UP (public meetings in the next two weeks)`,
+      ...(soon.length ? soon.slice(0, 10).map((p) => `- ${p.next_date}: ${p.name}, ${where(p)}`) : ["- Nothing on the calendar."]),
+      "",
+      `The full numbers are on the Scorecard page in the app.`,
+    ];
+    return { subject: `Waller Leads: the week of ${today}`, body: lines.join("\n") };
+  }
+
+  async sendWeekly(auth: MicrosoftAuth, s: Record<string, string>) {
+    const { subject, body } = await this.weeklyText();
+    const mime = buildMime({ from: auth.email, fromName: "Waller Leads", to: s.weekly_to, subject, body });
+    await msSendMime(this.env, auth, this.keepAuth, mime);
   }
 
   async answer(reply_id: number, senderName: string, who: Person) {
@@ -646,7 +701,7 @@ export default {
 };
 
 const str = (x: unknown, max = 400) => (typeof x === "string" ? x.trim().slice(0, max) : "");
-const SETTING_KEYS = ["sender_name", "sender_title", "sender_phone", "sender_email", "signature", "letter_return_address", "auto_first_emails"];
+const SETTING_KEYS = ["sender_name", "sender_title", "sender_phone", "sender_email", "signature", "letter_return_address", "auto_first_emails", "weekly_to"];
 
 async function senderOf(board: DurableObjectStub<Board>): Promise<Sender> {
   const s = await board.settings();
@@ -751,6 +806,8 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         return json(await board.stopPlan(Number(b.plan_id), who));
       case "/api/outreach/send":
         return json(await board.sendNow(Number(b.message_id), await senderOf(board), who));
+      case "/api/outreach/weekly-preview":
+        return json(await board.weeklyText());
       case "/api/outreach/sync":
         await board.tick();
         return json(await board.outreach());

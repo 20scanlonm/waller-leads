@@ -817,7 +817,9 @@ function settingsHtml() {
       ${f("sender_name", "Name", "Jane Smith")}${f("sender_title", "Title", "Business Development")}${f("sender_phone", "Phone", "724-555-0100")}${f("sender_email", "Email", "jane@wallercorporation.com")}
       <label class="small">Signature (optional; replaces the lines above)<textarea data-set="signature" rows="4">${esc(s.signature || "")}</textarea></label>
       <label class="small">Return address for letters<textarea data-set="letter_return_address" rows="3" placeholder="Waller Corporation&#10;2051 W. Chestnut St.&#10;Washington, PA 15301">${esc(s.letter_return_address || "")}</textarea></label>
-      <div class="btns"><button class="btn primary" id="saveSettings">Save</button><span class="small muted" id="savedNote"></span></div>
+      ${f("weekly_to", "Weekly summary goes to (Monday 7 a.m., once Outlook is connected)", "name@wallercorporation.com")}
+      <div class="btns"><button class="btn primary" id="saveSettings">Save</button><button class="btn" id="previewWeekly">Preview the weekly email</button><span class="small muted" id="savedNote"></span></div>
+      <pre class="msg" id="weeklyPreview" style="display:none"></pre>
     </div>
     <h2>Waller's mailbox (Outlook)</h2>
     <div class="panel box">
@@ -936,6 +938,12 @@ function renderHelp() {
     ${settingsHtml()}
     <p class="small muted">Signed in as ${esc(state.me.email)} (${esc(state.me.role)}).</p>
   </div>`);
+  document.getElementById("previewWeekly")?.addEventListener("click", async () => {
+    const w = await api("/api/outreach/weekly-preview", {});
+    const el = document.getElementById("weeklyPreview");
+    el.style.display = "block";
+    el.textContent = `Subject: ${w.subject}\n\n${w.body}`;
+  });
   document.getElementById("autoSend")?.addEventListener("change", async (e) => {
     try {
       const { settings } = await api("/api/settings", { auto_first_emails: e.target.checked ? "on" : "off" });
