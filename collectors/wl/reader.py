@@ -129,7 +129,7 @@ def chunks(text: str, size: int = MAX_CHARS_PER_REQUEST) -> list[str]:
 
 def estimate_cost(chars: int) -> float:
     tokens_in = chars / 3.6 + 1500  # rough letters-per-token, plus the instructions
-    tokens_out = min(MAX_OUTPUT_TOKENS, 300 + chars / 40)
+    tokens_out = min(MAX_OUTPUT_TOKENS, 600 + chars / 12)  # tuned to the first full run: $0.17 estimated, $0.37 spent
     return (tokens_in * PRICE_IN + tokens_out * PRICE_OUT) / 1_000_000
 
 
