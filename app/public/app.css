@@ -113,3 +113,17 @@ textarea { width: 100%; min-height: 64px; padding: 8px; border: 1px solid var(--
 ul.who-list { margin: 4px 0 0; padding-left: 18px; }
 ul.who-list li { margin: 4px 0; }
 .btn.small-btn { padding: 2px 8px; font-size: 12px; }
+.plan { margin: 10px 0; padding: 12px; }
+.plan-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.plan details { margin: 6px 0; }
+.plan summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.inp { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; margin: 4px 0; font: inherit; }
+pre.msg { white-space: pre-wrap; font: inherit; font-size: 14px; background: var(--bg); padding: 8px 10px; border-radius: 6px; margin: 6px 0; }
+label.play { margin-right: 10px; }
+.settings label { display: block; margin: 8px 0; }
+.letter { max-width: 680px; margin: 0 auto; background: #fff; padding: 48px; font: 15px/1.6 Georgia, serif; }
+.letter .ret, .letter .to, .letter .body, .letter .sig { white-space: pre-wrap; }
+.letter .ret { margin-bottom: 24px; }
+.letter .to { margin: 24px 0; }
+.letter .body { margin: 16px 0 28px; }
+@media print { .top, .noprint { display: none !important; } body { background: #fff; } main { padding: 0; } .letter { padding: 0; } }

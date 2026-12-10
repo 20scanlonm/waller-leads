@@ -1,0 +1,209 @@
+/**
+ * Outreach writing: for one lead and one contact, Claude writes the first email, a follow-up, a call card and a
+ * letter, from what the public records and the research say and the facts Waller has published about itself.
+ * Nothing here sends anything; the Board decides what waits for a tap and what goes out.
+ */
+
+export type Contact = {
+  name: string;
+  title?: string | null;
+  organization?: string | null;
+  role?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  source_url?: string | null;
+};
+
+export type Draft = {
+  email: { subject: string; body: string };
+  follow_up: { subject: string; body: string };
+  call: { opener: string; points: string[]; questions: string[]; voicemail: string; gatekeeper: string };
+  letter: { body: string };
+  angle: string;
+};
+
+export type Sender = { name: string; title: string; phone: string; email: string; signature: string };
+
+/** What Waller has published about itself (its website and its capability statement). Nothing else may be claimed. */
+export const WALLER_FACTS = `Waller Corporation, 2051 W. Chestnut St., Washington, PA. A general contractor offering design-build, \
+construction management and general construction across western Pennsylvania, northern West Virginia and eastern Ohio.
+Work Waller lists on its own website and capability statement:
+- Schools: Muse Elementary School for the Canon-McMillan School District; additions and renovations at Triadelphia Middle School; Coover Hall at California University of Pennsylvania.
+- Public safety and civic: North Strabane Township fire station; Wheeling Police; Brooke County EMS; Pennsylvania Trolley Museum.
+- Hospitality: Courtyard by Marriott, Morgantown.
+- Childcare: La Petite Academy near Pittsburgh International Airport.
+- Retail, banks and dealers: Huntington Bank branches in Seven Fields and Peters Township; Washington Hyundai; Panera.
+- It has also worked for the University of Pittsburgh, UPMC, the Port Authority and Oglebay, and does interior renovations.`;
+
+/** Which past jobs fit which kind of building, so the draft names the closest match. */
+const NEAREST: Record<string, string> = {
+  church: "Waller's school, childcare and civic buildings (no church is on its published list, so don't claim church work)",
+  school: "Muse Elementary (Canon-McMillan) and the Triadelphia Middle School additions and renovations",
+  college: "Coover Hall at California University of Pennsylvania",
+  nonprofit: "the Pennsylvania Trolley Museum",
+  medical: "work for UPMC",
+  senior_living: "work for UPMC and the Courtyard by Marriott in Morgantown",
+  office: "the Huntington Bank branches in Seven Fields and Peters Township",
+  retail: "Panera and the Huntington Bank branches",
+  restaurant: "Panera",
+  auto_dealer: "Washington Hyundai",
+  hotel: "the Courtyard by Marriott in Morgantown",
+  government: "the North Strabane Township fire station and Wheeling Police",
+  public_safety: "the North Strabane Township fire station, Wheeling Police and Brooke County EMS",
+  recreation: "the Pennsylvania Trolley Museum",
+};
+
+
+export const SYSTEM = `You write first-touch outreach for Waller Corporation, a general contractor. The reader is the owner of a \
+building project, or the person who decides for them, or their engineer or architect. Waller wants a conversation early, \
+before the job goes out to bid, so Waller can help with budget and builder selection.
+
+WHAT YOU MAY SAY ABOUT WALLER: only the facts below, word for word in substance. Never invent a project, a number, a \
+client, an award, a price, a schedule promise or a certification.
+${WALLER_FACTS}
+
+WHAT YOU MAY SAY ABOUT THEM: only what the public record says (the meeting, the board, the date, what was proposed). \
+Say it the way the record does. Never say how you found the person or their email. Never mention research, websites, \
+bulletins, databases or Apollo. Never guess a budget, a size or a timeline the record doesn't give. Never congratulate.
+
+STYLE: plain, warm, short, like a local builder writing to a neighbor. No em dashes or en dashes. No exclamation points. \
+No buzzwords (synergy, solutions, leverage, partner with you, value-add, best-in-class, turnkey). One clear ask: a short \
+call or a site walk. Always give them an easy out ("if you already have a builder, no problem").
+
+THE ANGLE depends on the owner:
+- A private owner (church, nonprofit, business, developer): offer an early budget check and a look at the plans before \
+they pick a builder; mention design-build only as an option.
+- A public owner (school district, township, county, authority): they must bid it publicly. The ask is to be added to the \
+bidders list and to hear when it goes out, plus an offer to answer constructability questions. Never suggest skipping the bid.
+- An engineer or architect: ask who the owner is talking to about construction and offer budget help on the project; \
+never ask them to go around their client.
+
+LENGTHS: email 60 to 110 words before the signature, subject 3 to 7 words, sentence case, no "quick question". Follow-up \
+50 to 80 words, a new angle on the same project, sent a week later. Letter 120 to 200 words, for mailing. Call opener \
+2 sentences. Voicemail 35 words or fewer. Gatekeeper line 25 words or fewer.
+
+Do not write a signature; the app adds it. Call save_outreach once.`;
+
+export const TOOL = {
+  name: "save_outreach",
+  description: "Save the outreach pieces for this contact.",
+  input_schema: {
+    type: "object",
+    properties: {
+      angle: { type: "string", description: "One sentence: why this person, why now, what we ask for." },
+      email: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
+      follow_up: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
+      call: {
+        type: "object",
+        properties: {
+          opener: { type: "string" },
+          points: { type: "array", items: { type: "string" }, description: "2 to 4 things to say if they have a minute." },
+          questions: { type: "array", items: { type: "string" }, description: "2 to 4 questions to ask." },
+          voicemail: { type: "string" },
+          gatekeeper: { type: "string" },
+        },
+        required: ["opener", "points", "questions", "voicemail", "gatekeeper"],
+      },
+      letter: { type: "object", properties: { body: { type: "string" } }, required: ["body"] },
+    },
+    required: ["angle", "email", "follow_up", "call", "letter"],
+  },
+};
+
+type Project = Record<string, unknown> & { name: string; timeline?: Record<string, unknown>[] };
+
+const PRIVATE_KINDS = new Set(["church", "nonprofit", "business", "person", "developer"]);
+
+/** Public or private: the research's owner kind wins; a school or college alone could be either. */
+export function ownerType(use: string, ownerKind: string | null): string {
+  if (ownerKind === "government") return "public (must bid publicly)";
+  if (ownerKind && PRIVATE_KINDS.has(ownerKind)) return `private (${ownerKind})`;
+  if (use === "school" || use === "college") return "not sure: a public district must bid publicly, a private or church school need not. Write so it works either way and ask how they'll pick a builder";
+  if (use === "government" || use === "public_safety" || use === "utility") return "probably public (must bid publicly)";
+  return "probably private";
+}
+
+export function brief(p: Project, c: Contact, sender: Sender, today: string, ownerKind: string | null = null): string {
+  const use = String(p.building_use ?? "unknown");
+  const tl = [...(p.timeline ?? [])].sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? ""))).slice(0, 4);
+  const lines = [
+    `Today: ${today}`,
+    `Project: ${p.name}`,
+    `Where: ${[p.municipality, p.county && `${p.county} County`, p.state].filter(Boolean).join(", ")}`,
+    `What: ${p.work_type ?? ""} ${use !== "unknown" ? `(${use})` : ""} ${p.size_text ? `· ${p.size_text}` : ""}`,
+    `Owner type: ${ownerType(use, ownerKind)}`,
+    p.next_date ? `Next meeting on record: ${p.next_date}` : "",
+    "Public record (newest first):",
+    ...tl.map((t) => `- ${t.date}: ${t.source}, ${t.doc_type}: ${t.action ?? ""}`),
+    "",
+    `Writing to: ${c.name}${c.title ? `, ${c.title}` : ""}${c.organization ? `, ${c.organization}` : ""}${c.role ? ` (role on the project: ${c.role})` : ""}`,
+    `Closest Waller work to mention: ${NEAREST[use] ?? "the schools, civic buildings and commercial work on Waller's list, whichever fits best"}`,
+    `From: ${sender.name || "(the sender)"}${sender.title ? `, ${sender.title}` : ""}, Waller Corporation`,
+  ];
+  return lines.filter((x) => x !== "").join("\n");
+}
+
+const DASHES = /\s*[\u2013\u2014]\s*/g;
+export function tidy(s: unknown, max = 4000): string {
+  return String(s ?? "").replace(DASHES, ", ").replace(/!+/g, ".").replace(/[ \t]+\n/g, "\n").trim().slice(0, max);
+}
+
+export function cleanDraft(raw: Record<string, unknown>): Draft {
+  const e = (raw.email ?? {}) as Record<string, unknown>;
+  const f = (raw.follow_up ?? {}) as Record<string, unknown>;
+  const c = (raw.call ?? {}) as Record<string, unknown>;
+  const l = (raw.letter ?? {}) as Record<string, unknown>;
+  const list = (x: unknown) => (Array.isArray(x) ? x.map((y) => tidy(y, 400)).filter(Boolean).slice(0, 5) : []);
+  return {
+    angle: tidy(raw.angle, 400),
+    email: { subject: tidy(e.subject, 120), body: tidy(e.body) },
+    follow_up: { subject: tidy(f.subject, 120), body: tidy(f.body) },
+    call: { opener: tidy(c.opener, 600), points: list(c.points), questions: list(c.questions), voicemail: tidy(c.voicemail, 600), gatekeeper: tidy(c.gatekeeper, 400) },
+    letter: { body: tidy(l.body) },
+  };
+}
+
+export const WRITER_MODEL = "claude-sonnet-5-5";
+// Sonnet 5.5, dollars per million tokens (Anthropic's price list, Dec 2026).
+const PRICE_IN = 2;
+const PRICE_OUT = 10;
+export const DRAFT_ESTIMATE_USD = 0.03;
+
+export async function writeOutreach(key: string | undefined, p: Project, c: Contact, sender: Sender, today: string, base?: string, ownerKind: string | null = null): Promise<{ draft: Draft; usd: number }> {
+  if (!key) throw new Error("The Claude key isn't in Cloudflare yet (ANTHROPIC_API_KEY).");
+  const body = {
+    model: WRITER_MODEL,
+    max_tokens: 3000,
+    system: SYSTEM,
+    tools: [TOOL],
+    tool_choice: { type: "tool", name: "save_outreach" },
+    messages: [{ role: "user", content: brief(p, c, sender, today, ownerKind) }],
+  };
+  let wait = 3000;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(`${(base ?? "https://api.anthropic.com").replace(/\/$/, "")}/v1/messages`, {
+      method: "POST",
+      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (res.status === 429 || res.status === 529 || res.status >= 500) {
+      await res.text().catch(() => "");
+      await new Promise((r) => setTimeout(r, wait));
+      wait *= 2;
+      continue;
+    }
+    if (!res.ok) throw new Error(`Claude ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const data = (await res.json()) as { content?: { type: string; name?: string; input?: Record<string, unknown> }[]; usage?: { input_tokens?: number; output_tokens?: number } };
+    const usd = ((data.usage?.input_tokens ?? 0) * PRICE_IN + (data.usage?.output_tokens ?? 0) * PRICE_OUT) / 1_000_000;
+    const tool = data.content?.find((b) => b.type === "tool_use" && b.name === "save_outreach");
+    if (!tool?.input) throw new Error("Claude didn't return a draft. Try again.");
+    return { draft: cleanDraft(tool.input), usd };
+  }
+  throw new Error("Claude is busy. Try again in a minute.");
+}
+
+export function signed(body: string, s: Sender): string {
+  const sig = s.signature?.trim() || [s.name, s.title, "Waller Corporation", s.phone, s.email].filter(Boolean).join("\n");
+  return `${body.trim()}\n\n${sig}`;
+}

@@ -7,6 +7,7 @@ const state = {
   meta: null,
   lookups: [], // Apollo lookups already paid for
   apolloReady: false,
+  out: { plans: [], messages: [], events: [], settings: {}, mailbox_connected: false, draft_estimate_usd: 0.03, writer_ready: false },
   parties: {}, // project id -> names printed on its posted plan drawings
   research: {}, // project id (or an older id) -> who's behind it, from the web research step
   marks: new Map(), // project id -> { knew, not_for_us, watching, notes: [] }
@@ -198,6 +199,11 @@ function renderToday() {
       <div class="panel stat"><b>${newOnes.length}</b><span>New in the last 30 days</span></div>
     </div>
 
+    ${(() => {
+      const w = state.out.messages.filter((m) => m.status === "waiting").length;
+      const d = state.out.plans.filter((x) => x.status === "draft").length;
+      return w || d ? `<div class="panel box" style="margin-top:14px"><b>Outreach waiting on you:</b> ${w} email${w === 1 ? "" : "s"} to send, ${d} draft${d === 1 ? "" : "s"} to approve. <a href="#/outreach">Open Outreach</a></div>` : "";
+    })()}
     <h2>Coming up: meetings where these projects are on the agenda</h2>
     <p class="small muted">A good time to call the owner or architect, or to show up and introduce Waller.</p>
     ${list(upcoming, (p) => `<b>${fmtDate(p.next_date)}</b>${p.next_date === today ? " (today)" : ` · in ${daysBetween(today, p.next_date)} days`}`, "No Strong or Maybe projects have a meeting in the next three weeks.")}
@@ -456,6 +462,7 @@ function renderLead(id) {
           <p class="small muted" style="margin:10px 0 0">Strong is 60 or more. Maybe is 40 to 59. Houses are always Skip.</p>
         </div>
 
+        <div style="margin-top:16px">${outreachPanel(p)}</div>
         <div class="actions" style="margin-top:16px">
           <div class="panel act">
             <div class="q">Did Waller already know about this?</div>
@@ -486,6 +493,7 @@ function renderLead(id) {
   `);
 
   const err = document.getElementById("err");
+  wireOutreach(p, () => renderLead(p.id));
   const send = async (path, body) => {
     err.textContent = "";
     try {
@@ -547,6 +555,247 @@ function renderLead(id) {
   );
 }
 
+
+// ---------- Outreach ----------
+
+const OUTCOME_LABEL = {
+  talked: "Talked to them", left_voicemail: "Left a voicemail", no_answer: "No answer", replied_interested: "Replied: interested",
+  replied_not_now: "Replied: not now", wrong_person: "Wrong person", not_interested: "Not interested", meeting_set: "Meeting set",
+  letter_mailed: "Letter mailed", went_to_meeting: "Went to the public meeting", bid_invite: "Invited to bid", bid_submitted: "Bid submitted",
+  won: "Won the job", lost: "Lost the job",
+};
+const EVENT_LABEL = { ...OUTCOME_LABEL, approved: "Plan approved", email_sent: "First email sent", follow_up_sent: "Follow-up sent", skipped: "Skipped", stopped: "Plan stopped" };
+
+async function loadOutreach() {
+  try {
+    state.out = await api("/api/outreach");
+  } catch {}
+}
+function setOut(data) {
+  state.out = { ...state.out, ...data };
+}
+const plansFor = (p) => state.out.plans.filter((x) => x.project_id === p.id || (p.keys || []).includes(x.project_id));
+
+/** Everyone we could write to for a lead: plan drawings, research, Apollo. */
+function contactsFor(p) {
+  const out = [];
+  const add = (c) => {
+    if (!c.name) return;
+    c = { ...c, name: String(c.name).replace(/\s*\(.*$/, "").replace(/\s+-\s+.*$/, "").trim() };
+    if (!c.name) return;
+    const k = c.name.toLowerCase();
+    const prior = out.find((x) => x.name.toLowerCase() === k);
+    if (prior) {
+      for (const f of ["email", "phone", "address", "title", "organization"]) prior[f] ||= c[f];
+    } else out.push(c);
+  };
+  for (const pl of [p.id, ...(p.keys || [])].flatMap((k) => state.parties[k] || [])) {
+    for (const x of pl.parties) add({ name: x.person || x.company, organization: x.person ? x.company : null, role: x.role, email: x.email, phone: x.phone, address: x.address, source_url: pl.url });
+  }
+  const r = researchFor(p);
+  if (r) {
+    for (const x of r.people || []) {
+      const l = lookupFor(x.name);
+      add({ name: x.name, title: x.title, organization: x.organization, role: x.role, email: x.email || l?.found?.email || null, phone: x.phone, source_url: x.source_url });
+    }
+    if (r.owner) add({ name: r.owner.name, organization: null, role: "owner", phone: r.owner.phone, address: r.owner.mailing_address, source_url: r.owner.source_url });
+    for (const x of r.firms || []) add({ name: x.name, role: x.role, phone: x.phone, source_url: x.source_url });
+  }
+  return out;
+}
+
+function planHtml(pl, p) {
+  const c = pl.contact;
+  const d = pl.draft;
+  const editable = pl.status === "draft" && state.me.can_edit;
+  const ta = (id, v, rows = 7) => (editable ? `<textarea id="${id}" rows="${rows}">${esc(v)}</textarea>` : `<pre class="msg">${esc(v)}</pre>`);
+  const inp = (id, v) => (editable ? `<input id="${id}" class="inp" value="${esc(v)}">` : `<b>${esc(v)}</b>`);
+  const plays = ["email", "call", "letter", "meeting"];
+  const can = { email: !!c.email, call: !!c.phone, letter: !!c.address, meeting: !!p.next_date };
+  const playLabel = { email: "Email", call: "Call", letter: "Mailed letter", meeting: `Go to the ${p.next_date ? fmtDate(p.next_date) : "next"} meeting` };
+  const events = state.out.events.filter((e) => e.plan_id === pl.id);
+  const msgs = state.out.messages.filter((m) => m.plan_id === pl.id);
+  return `<div class="panel box plan" data-plan="${pl.id}">
+    <div class="plan-head"><div><b>${esc(c.name)}</b>${c.title ? ", " + esc(c.title) : ""}${c.organization ? ", " + esc(c.organization) : ""}
+      <div class="small muted">${[c.email, c.phone, c.address].filter(Boolean).map(esc).join(" · ") || "No email, phone or address yet"}</div></div>
+      <span class="tag ${pl.status === "active" ? "watch" : pl.status === "draft" ? "" : "no"}">${esc({ draft: "Draft: needs approval", active: "Approved", done: "Done", stopped: "Stopped" }[pl.status] || pl.status)}</span></div>
+    <p class="small" style="margin:8px 0"><b>Why:</b> ${esc(d.angle)}</p>
+    <div class="small muted">Plays</div>
+    <div class="btns" style="margin:4px 0 10px">${plays.map((k) => `<label class="small play"><input type="checkbox" data-play="${k}" ${pl.plays.includes(k) ? "checked" : ""} ${!editable || !can[k] ? "disabled" : ""}> ${esc(playLabel[k])}${can[k] ? "" : " (missing)"}</label>`).join("")}</div>
+    <details ${pl.status === "draft" ? "open" : ""}><summary>First email</summary>${inp("subj-" + pl.id, d.email.subject)}${ta("body-" + pl.id, d.email.body)}</details>
+    <details><summary>Follow-up, a week later if no answer</summary>${inp("fsubj-" + pl.id, d.follow_up.subject)}${ta("fbody-" + pl.id, d.follow_up.body, 5)}</details>
+    <details><summary>Call card</summary>
+      <p><b>Open with:</b> ${esc(d.call.opener)}</p>
+      <p class="small"><b>If they have a minute:</b></p><ul class="who-list">${d.call.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="small"><b>Ask:</b></p><ul class="who-list">${d.call.questions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="small"><b>Voicemail:</b> ${esc(d.call.voicemail)}</p>
+      <p class="small"><b>If someone else answers:</b> ${esc(d.call.gatekeeper)}</p></details>
+    <details><summary>Letter</summary>${ta("letter-" + pl.id, d.letter.body, 9)}${pl.status !== "draft" ? `<p><a href="#/letter/${pl.id}" target="_blank">Open the letter to print</a></p>` : ""}</details>
+    ${editable ? `<div class="btns" style="margin-top:10px"><button class="btn" data-save="${pl.id}">Save edits</button><button class="btn primary" data-approve="${pl.id}">Approve this plan</button><button class="btn" data-stop="${pl.id}">Discard</button></div>
+      <p class="small muted" style="margin:6px 0 0">Approving puts the first email in the Outreach list for one tap, adds the call and letter to the to-do list, and sends the follow-up a week later only if nobody answers.</p>` : ""}
+    ${pl.status === "active" && state.me.can_edit ? `<div class="btns" style="margin-top:10px;align-items:center">
+        <select id="oc-${pl.id}" class="inp" style="width:auto">${Object.entries(OUTCOME_LABEL).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
+        <input id="ocn-${pl.id}" class="inp" style="flex:1;min-width:160px" placeholder="Note (optional)">
+        <button class="btn primary" data-outcome="${pl.id}">Log result</button><button class="btn" data-stop="${pl.id}">Stop plan</button></div>` : ""}
+    ${msgs.length || events.length ? `<ul class="notes">${[...msgs.filter((m) => m.status === "scheduled").map((m) => `<li>Follow-up scheduled for ${esc(fmtDate(m.due_at))}</li>`), ...events.map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`)].join("")}</ul>` : ""}
+  </div>`;
+}
+
+function outreachPanel(p) {
+  const plans = plansFor(p);
+  const contacts = contactsFor(p);
+  const r = researchFor(p);
+  const taken = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
+  const pick = contacts.filter((c) => !taken.has(c.name.toLowerCase()));
+  const warn = r?.builder_already_chosen ? `<p class="err">A page says a builder is already picked. Check before reaching out.</p>` : "";
+  const est = `about ${Math.max(1, Math.round((state.out.draft_estimate_usd || 0.03) * 100))}¢`;
+  return `<div class="panel box">
+    <h3>Reach out</h3>${warn}
+    ${plans.map((pl) => planHtml(pl, p)).join("")}
+    ${state.me.can_edit && pick.length ? `<div class="small muted" style="margin:8px 0 4px">Write outreach to:</div>
+      <div class="btns">${pick.slice(0, 8).map((c, i) => `<button class="btn" data-write="${i}">${esc(c.name)}${c.email ? " ✉" : ""}${c.phone ? " ☎" : ""}</button>`).join("")}</div>
+      <p class="small muted" style="margin:6px 0 0">Claude writes the email, follow-up, call card and letter (${est} each). Nothing is sent until someone approves it.</p>` : ""}
+    ${!pick.length && !plans.length ? `<p class="small muted" style="margin:0">No contacts yet. They'll show up here once research or the plan drawings name someone.</p>` : ""}
+  </div>`;
+}
+
+function wireOutreach(p, rerender) {
+  const err = document.getElementById("err");
+  const run = async (path, body, btn) => {
+    err.textContent = "";
+    if (btn) { btn.disabled = true; btn.textContent = "Working…"; }
+    try {
+      setOut(await api(path, body));
+      rerender();
+    } catch (e) {
+      err.textContent = e.message;
+      if (btn) btn.disabled = false;
+    }
+  };
+  const contacts = contactsFor(p).filter((c) => !new Set(plansFor(p).filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase())).has(c.name.toLowerCase()));
+  document.querySelectorAll("[data-write]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (!b.dataset.sure) {
+        b.dataset.sure = "1";
+        b.classList.add("primary");
+        b.textContent = `Write to ${contacts[Number(b.dataset.write)].name}? (${Math.max(1, Math.round((state.out.draft_estimate_usd || 0.03) * 100))}¢)`;
+        return;
+      }
+      run("/api/outreach/draft", { project_id: p.id, contact: contacts[Number(b.dataset.write)] }, b);
+    }),
+  );
+  const edits = (id) => {
+    const v = (k) => document.getElementById(k + id)?.value;
+    const plays = [...document.querySelectorAll(`[data-plan="${id}"] [data-play]`)].filter((x) => x.checked).map((x) => x.dataset.play);
+    return { plan_id: Number(id), plays, draft: { email: { subject: v("subj-"), body: v("body-") }, follow_up: { subject: v("fsubj-"), body: v("fbody-") }, letter: { body: v("letter-") } } };
+  };
+  document.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/edit", edits(b.dataset.save), b)));
+  document.querySelectorAll("[data-approve]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      err.textContent = "";
+      b.disabled = true;
+      try {
+        await api("/api/outreach/edit", edits(b.dataset.approve));
+        setOut(await api("/api/outreach/approve", { plan_id: Number(b.dataset.approve) }));
+        rerender();
+      } catch (e) {
+        err.textContent = e.message;
+        b.disabled = false;
+      }
+    }),
+  );
+  document.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/stop", { plan_id: Number(b.dataset.stop) }, b)));
+  document.querySelectorAll("[data-outcome]").forEach((b) =>
+    b.addEventListener("click", () => run("/api/outreach/outcome", { plan_id: Number(b.dataset.outcome), kind: document.getElementById("oc-" + b.dataset.outcome).value, note: document.getElementById("ocn-" + b.dataset.outcome).value }, b)),
+  );
+}
+
+function mailto(m) {
+  return `mailto:${encodeURIComponent(m.to_email)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+}
+
+function renderOutreach() {
+  const proj = (id) => state.byId.get(state.keyIndex.get(id) || id);
+  const waiting = state.out.messages.filter((m) => m.status === "waiting");
+  const active = state.out.plans.filter((x) => x.status === "active");
+  const calls = active.filter((x) => x.plays.includes("call") && !state.out.events.some((e) => e.plan_id === x.id && ["talked", "not_interested", "wrong_person", "meeting_set", "replied_interested"].includes(e.kind)));
+  const letters = active.filter((x) => x.plays.includes("letter") && !state.out.events.some((e) => e.plan_id === x.id && e.kind === "letter_mailed"));
+  const meetings = active.filter((x) => x.plays.includes("meeting") && proj(x.project_id)?.next_date >= todayStr() && !state.out.events.some((e) => e.plan_id === x.id && e.kind === "went_to_meeting"));
+  const drafts = state.out.plans.filter((x) => x.status === "draft");
+  const lead = (x) => { const p = proj(x.project_id); return p ? `<a href="#/p/${esc(p.id)}">${esc(p.name)}</a>` : "a lead"; };
+  const empty = (t) => `<div class="empty">${t}</div>`;
+  main(`
+    <h1>Outreach</h1>
+    <p class="small muted">${state.out.mailbox_connected ? "" : "Waller's shared mailbox isn't connected yet, so <b>Send</b> opens the email in your own mail app, ready to go. Press <b>I sent it</b> after, so the follow-up gets scheduled."}</p>
+
+    <h2>Emails waiting for your tap (${waiting.length})</h2>
+    ${waiting.length ? waiting.map((m) => `<div class="panel box" style="margin-bottom:8px">
+        <div class="small muted">${m.kind === "first" ? "First email" : "Follow-up"} for ${lead(m)} · to ${esc(m.to_email)}</div>
+        <b>${esc(m.subject)}</b><pre class="msg">${esc(m.body)}</pre>
+        ${state.me.can_edit ? `<div class="btns"><a class="btn primary" href="${esc(mailto(m))}" data-open="${m.id}">Send</a><button class="btn" data-sent="${m.id}">I sent it</button><button class="btn" data-skipm="${m.id}">Skip</button></div>` : ""}
+      </div>`).join("") : empty("Nothing waiting. Approve a plan on a lead to add one.")}
+
+    <h2>Calls to make (${calls.length})</h2>
+    ${calls.length ? calls.map((x) => `<div class="panel box" style="margin-bottom:8px"><b>${esc(x.contact.name)}</b> · <a href="tel:${esc(String(x.contact.phone).replace(/[^\d+]/g, ""))}">${esc(x.contact.phone)}</a> · ${lead(x)}
+        <p style="margin:6px 0"><b>Open with:</b> ${esc(x.draft.call.opener)}</p><p class="small" style="margin:0"><b>Voicemail:</b> ${esc(x.draft.call.voicemail)}</p>
+        <p class="small muted" style="margin:6px 0 0">Log what happened on the lead's page.</p></div>`).join("") : empty("No calls waiting.")}
+
+    <h2>Letters to mail (${letters.length})</h2>
+    ${letters.length ? letters.map((x) => `<div class="panel box" style="margin-bottom:8px"><b>${esc(x.contact.name)}</b> · ${esc(x.contact.address)} · ${lead(x)} · <a href="#/letter/${x.id}" target="_blank">Print the letter</a></div>`).join("") : empty("No letters waiting.")}
+
+    <h2>Public meetings to attend (${meetings.length})</h2>
+    ${meetings.length ? meetings.map((x) => `<div class="panel box" style="margin-bottom:8px">${lead(x)} · <b>${esc(fmtDate(proj(x.project_id)?.next_date))}</b> · introduce Waller to ${esc(x.contact.name)}</div>`).join("") : empty("No meetings on the list.")}
+
+    <h2>Drafts waiting for approval (${drafts.length})</h2>
+    ${drafts.length ? drafts.map((x) => `<div class="panel box" style="margin-bottom:8px">${lead(x)} · ${esc(x.contact.name)} · by ${esc(x.created_by)}</div>`).join("") : empty("No drafts.")}
+
+    <h2>Recent activity</h2>
+    ${state.out.events.length ? `<ul class="notes">${state.out.events.slice(0, 30).map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${lead(e)} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : empty("Nothing yet.")}
+    <div class="err" id="err"></div>
+  `);
+  const err = document.getElementById("err");
+  const run = async (path, body) => {
+    try {
+      setOut(await api(path, body));
+      renderOutreach();
+    } catch (e) {
+      err.textContent = e.message;
+    }
+  };
+  document.querySelectorAll("[data-sent]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/sent", { message_id: Number(b.dataset.sent) })));
+  document.querySelectorAll("[data-skipm]").forEach((b) => b.addEventListener("click", () => run("/api/outreach/skip", { message_id: Number(b.dataset.skipm) })));
+}
+
+function renderLetter(id) {
+  const x = state.out.plans.find((pl) => pl.id === Number(id));
+  if (!x) return main(`<div class="empty">That letter isn't here.</div>`);
+  const s = state.out.settings || {};
+  const sig = s.signature?.trim() || [s.sender_name, s.sender_title, "Waller Corporation", s.sender_phone, s.sender_email].filter(Boolean).join("\n");
+  document.body.classList.add("print-letter");
+  main(`<div class="letter">
+    <div class="ret">${esc(s.letter_return_address || "Waller Corporation\n2051 W. Chestnut St.\nWashington, PA 15301")}</div>
+    <p>${esc(new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }))}</p>
+    <div class="to">${esc([x.contact.name, x.contact.title, x.contact.organization, x.contact.address].filter(Boolean).join("\n"))}</div>
+    <div class="body">${esc(x.draft.letter.body)}</div>
+    <div class="sig">Sincerely,\n\n\n${esc(sig)}</div>
+    <p class="noprint"><button class="btn primary" onclick="window.print()">Print</button> <a href="#/outreach">Back</a></p>
+  </div>`);
+}
+
+function settingsHtml() {
+  if (state.me.role !== "owner") return "";
+  const s = state.out.settings || {};
+  const f = (k, label, ph = "") => `<label class="small">${esc(label)}<input class="inp" data-set="${k}" value="${esc(s[k] || "")}" placeholder="${esc(ph)}"></label>`;
+  return `<h2>Who emails and letters come from</h2>
+    <div class="panel box settings">
+      ${f("sender_name", "Name", "Jane Smith")}${f("sender_title", "Title", "Business Development")}${f("sender_phone", "Phone", "724-555-0100")}${f("sender_email", "Email", "jane@wallercorporation.com")}
+      <label class="small">Signature (optional; replaces the lines above)<textarea data-set="signature" rows="4">${esc(s.signature || "")}</textarea></label>
+      <label class="small">Return address for letters<textarea data-set="letter_return_address" rows="3" placeholder="Waller Corporation&#10;2051 W. Chestnut St.&#10;Washington, PA 15301">${esc(s.letter_return_address || "")}</textarea></label>
+      <label class="small"><input type="checkbox" disabled> Send first emails without a tap (turns on after the mailbox is connected and two weeks of approved emails)</label>
+      <div class="btns"><button class="btn primary" id="saveSettings">Save</button><span class="small muted" id="savedNote"></span></div>
+    </div>`;
+}
+
 // ---------- How it works ----------
 
 function renderHelp() {
@@ -571,8 +820,20 @@ function renderHelp() {
     </ul>
     <h2>Coming next</h2>
     <p>Finding the owner and architect for each lead, suggested calls, emails and letters, and a weekly summary email.</p>
+    ${settingsHtml()}
     <p class="small muted">Signed in as ${esc(state.me.email)} (${esc(state.me.role)}).</p>
   </div>`);
+  document.getElementById("saveSettings")?.addEventListener("click", async () => {
+    const body = {};
+    document.querySelectorAll("[data-set]").forEach((x) => (body[x.dataset.set] = x.value));
+    try {
+      const { settings } = await api("/api/settings", body);
+      state.out.settings = settings;
+      document.getElementById("savedNote").textContent = "Saved.";
+    } catch (e) {
+      document.getElementById("savedNote").textContent = e.message;
+    }
+  });
 }
 
 // ---------- Shell ----------
@@ -583,9 +844,12 @@ function main(html) {
 
 function route() {
   const h = location.hash || "#/";
-  const tab = h.startsWith("#/board") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/p/") ? "board" : "today";
+  document.body.classList.remove("print-letter");
+  const tab = h.startsWith("#/board") ? "board" : h.startsWith("#/help") ? "help" : h.startsWith("#/p/") ? "board" : h.startsWith("#/outreach") || h.startsWith("#/letter/") ? "outreach" : "today";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
+  else if (h.startsWith("#/letter/")) renderLetter(h.slice(9));
+  else if (tab === "outreach") renderOutreach();
   else if (tab === "board") renderBoard();
   else if (tab === "help") renderHelp();
   else renderToday();
@@ -614,6 +878,7 @@ async function start() {
     for (const p of state.projects) for (const k of [p.id, ...(p.keys || [])]) state.keyIndex.set(k, p.id);
     setMarks(marks.marks);
     document.getElementById("who").textContent = `${me.name} · ${me.role === "owner" ? "Owner" : me.role === "member" ? "Member" : "Viewer"}`;
+    await loadOutreach();
     window.addEventListener("hashchange", route);
     route();
   } catch (e) {
