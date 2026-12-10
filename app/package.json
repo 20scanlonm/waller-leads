@@ -1,0 +1,18 @@
+{
+  "name": "waller-leads-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p public/data && cp ../data/projects.json public/data/projects.json",
+    "dev": "npm run build && wrangler dev"
+  },
+  "dependencies": {
+    "jose": "^6.2.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261016.1",
+    "typescript": "~6.0.2",
+    "wrangler": "^4.151.1"
+  }
+}
