@@ -52,6 +52,13 @@ jobs:
             python -m wl.run
           fi
 
+      - name: Read new documents with AI
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_PER_RUN: "2.00"
+        run: python -m wl.reader
+
       - name: Save what was found
         run: |
           git config user.name "waller-leads-bot"

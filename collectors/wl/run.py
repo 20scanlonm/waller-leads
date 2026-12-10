@@ -111,7 +111,9 @@ def retry_unread(fetcher: Fetcher, source_ids: list[str]) -> int:
         changed = False
         for rec in records:
             doc = rec.get("doc") or {}
+            kind = str(doc.get("kind") or "")
             pending = not rec.get("text_file") and (doc.get("needs_ocr") or doc.get("needs_conversion")
+                                                   or kind.startswith("image/") or "word" in kind
                                                    or str(doc.get("error", "")).startswith(("HTTPError", "ConnectionError", "ReadTimeout")))
             if not pending or budget <= 0 or rec.get("retries", 0) >= 3:
                 continue
@@ -156,7 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         h["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         try:
             result = run_source(src, fetcher, seen, args.list_only)
-            ok = result["found"] > 0
+            # Some pages only list files around meeting time; for those, an empty page is normal.
+            ok = result["found"] > 0 or src.get("may_be_empty", False)
             h.update(result, error=None)
             status = "ok" if ok else "found nothing"
         except Blocked:
