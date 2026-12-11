@@ -45,7 +45,7 @@ app on Cloudflare. They don't move by themselves, so moving while the app is sti
    Secrets on the Worker.
 8. **Outlook:** follow docs/MAILBOX.md, with the redirect address of the new app.
 8b. **Morning text:** follow docs/TEXTS.md (Twilio account, carrier registration, three secrets).
-9. **Settings in the app:** Settings and help (top right) → who emails and letters come from, the signature, the return
+9. **Settings in the app:** Settings and help (top right; "Help" on a phone, then "Go to settings") → who emails and letters come from, the signature, the return
    address, who gets the Monday summary, who gets the morning text, and the monthly writing budget ($40 to start).
 10. **Shut off the old copy:** Marty deletes the old Worker in his Cloudflare account and revokes his Claude and Apollo
     keys. Nothing of Waller's depends on them after step 9.
@@ -71,7 +71,7 @@ people, notes and outreach.
   (Watch → All activity, or at least Issues).
 - **Adding a town or a county:** add the source to `collectors/sources.yaml` (a town's own page takes a `town:` line
   with the town's name) and, for a new county, mark it `leads: true` in `collectors/territory.yaml`. Then open
-  Settings and help → Where we look: the new place should be shaded the next time the app is built. If the name
+  the Map tab (Where we look): the new place should be shaded the next time the app is built. If the name
   didn't match a real town, a yellow note at the bottom of that page says so.
 - **The map's outlines** come from the Census Bureau and rarely change. Once a year: Actions tab, "Refresh map
   boundaries", Run workflow.

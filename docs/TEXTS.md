@@ -36,7 +36,7 @@ In Cloudflare: Workers & Pages → `waller-leads` → Settings → Variables and
 | `TWILIO_AUTH_TOKEN` | Twilio Console home page ("Auth Token") |
 | `TWILIO_FROM` | The number you bought, written like `+17245550100` |
 
-Then in the app: **Settings and help** (top right) → **Morning text** → type the phone numbers → **Save** →
+Then in the app: **Settings and help** (top right; it says "Help" on a phone) → **Morning text** → type the phone numbers → **Save** →
 **Send a test text now**.
 
 ## Good to know

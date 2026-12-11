@@ -77,6 +77,29 @@ function safeUrl(u) {
     return "#";
   }
 }
+/** The app's small line drawings: one weight, one size, drawn on a 24 by 24 grid. Decoration only, so screen readers skip them. */
+const svg = (d, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {
+  back: svg(`<path d="M15 5l-7 7 7 7"/>`),
+  chev: svg(`<path d="M9 5l7 7-7 7"/>`, "ic chev"),
+  check: svg(`<path d="M5 12.5l4.5 4.5L19 7.5"/>`),
+  plus: svg(`<path d="M12 5v14M5 12h14"/>`),
+  x: svg(`<path d="M6 6l12 12M18 6L6 18"/>`),
+  search: svg(`<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>`),
+  phone: svg(`<path d="M6.5 4h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>`),
+  mail: svg(`<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/>`),
+  reply: svg(`<path d="M9.5 7l-5 5 5 5M4.5 12h9a6 6 0 0 1 6 6v.5"/>`),
+  doc: svg(`<path d="M6.5 4.5a1 1 0 0 1 1-1H14l4 4v12a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1zM14 3.5v4h4M9.5 12.5h5M9.5 16h5"/>`),
+  note: svg(`<path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5z"/>`),
+  star: svg(`<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>`),
+  day: svg(`<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>`),
+  site: svg(`<path d="M5 20V6.5A1.5 1.5 0 0 1 6.5 5h7A1.5 1.5 0 0 1 15 6.5V20M15 10h3.5a1.5 1.5 0 0 1 1.5 1.5V20M3 20h18M8.5 9h3M8.5 12.5h3M8.5 16h3"/>`),
+  people: svg(`<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.9c1.9.6 3.1 2.2 3.5 4.6"/>`),
+  next: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`),
+  help: svg(`<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.5-1.2 1-1.2 1.8M12 16.8v.1"/>`),
+  filter: svg(`<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>`),
+};
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function fmtDate(d) {
   if (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) return "";
@@ -241,17 +264,20 @@ function markTags(id) {
 
 // ---------- Rows ----------
 
-function row(p, side) {
+/** One lead in a list: how good a fit, its name, where, and one line on what it is. `note` is an extra line (a role, a meeting date). */
+function row(p, note) {
   const m = marksFor(p.id);
+  const tags = markTags(p.id);
   return `<a class="row${m.not_for_us ? " dim" : ""}" href="#/p/${esc(p.id)}">
-    <div class="fitword ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>
-    <div>
+    <div class="row-main">
+      <div class="fitword ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>
       <div class="name">${esc(p.name)}</div>
       <div class="meta">${esc(place(p))}</div>
       <div class="meta">${esc(whyLine(p))}</div>
-      <div>${markTags(p.id)}</div>
+      ${note ? `<div class="meta">${esc(note)}</div>` : ""}
+      ${tags ? `<div class="row-tags">${tags}</div>` : ""}
     </div>
-    <div class="side">${side ?? ""}</div>
+    ${IC.chev}
   </a>`;
 }
 
@@ -261,14 +287,37 @@ const FIT_WORD = { Strong: "Great fit", Maybe: "Worth a look", Added: "Added by 
 const fitWord = (f) => FIT_WORD[f] || f || "";
 const NEW_LEADS_PER_DAY = 3;
 
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
+/** Join the parts of a description, leaving out any part that's already inside another ("Owner" when the title says "Owner, The Wembley Club"). */
+function joinParts(parts, sep = ", ") {
+  const list = parts.map((x) => String(x || "").trim()).filter(Boolean);
+  const low = list.map((x) => x.toLowerCase());
+  // Whole words only: "Engineer" stays beside "Gibson-Thomas Engineering".
+  const inside = (a, b) => new RegExp(`(^|[^a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(b);
+  return list.filter((x, i) => !low.some((y, j) => j !== i && inside(low[i], y) && (y.length > low[i].length || j < i))).join(sep);
+}
+/** A title with the organization's name taken off the end, for when the organization is shown right after it. */
+function titleOnly(title, org) {
+  const t = String(title || "").trim();
+  const o = String(org || "").trim();
+  if (!o || !t.toLowerCase().endsWith(o.toLowerCase())) return t;
+  return t.slice(0, t.length - o.length).replace(/[\s,;:(–-]+(at|of|for)?[\s,;:(–-]*$/i, "").trim();
+}
+/** What kind of job it is: "New building, church". */
+function kindOf(p) {
+  const use = useLabel(p.building_use);
+  return [workLabel(p.work_type), use !== "Not sure yet" ? use.toLowerCase() : null].filter(Boolean).join(", ");
+}
+/** When the records next (or last) mention it: "on an agenda Dec 21". */
+function whenOf(p) {
+  if (p.manual) return `added ${fmtDate(p.first_seen)}`;
+  if (p.next_date && p.next_date >= todayStr()) return `on an agenda ${fmtDate(p.next_date)}`;
+  return p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : "";
+}
 /** One line on why a lead matters: what it is, how big, and when it's next on an agenda. */
 function whyLine(p) {
-  const use = useLabel(p.building_use);
-  const what = [workLabel(p.work_type), use !== "Not sure yet" ? use.toLowerCase() : null].filter(Boolean).join(", ");
-  const size = sizeShort(p) || null;
-  const today = todayStr();
-  const when = p.manual ? `added ${fmtDate(p.first_seen)}` : p.next_date && p.next_date >= today ? `on an agenda ${fmtDate(p.next_date)}` : p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : null;
-  return [what, size, when].filter(Boolean).join(" · ");
+  const bits = [kindOf(p), sizeShort(p), whenOf(p)].filter(Boolean).map(cap);
+  return bits.length ? bits.join(". ") + "." : "";
 }
 
 /** The newest thing a meeting record actually said about the project. */
@@ -304,10 +353,38 @@ const firstName = (n) => {
   if (ORGISH.test(String(n || ""))) return String(n || "");
   return words[0] || String(n || "");
 };
+/** A person's initials (or a building, for a firm) in a circle. */
+function avatar(name, firm) {
+  const words = String(name || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).filter((w) => /^[A-Za-z]/.test(w) && !/^(pastor|father|fr\.?|rev\.?|reverend|dr\.?|mr\.?|mrs\.?|ms\.?|msgr\.?|deacon)$/i.test(w));
+  const ini = firm || ORGISH.test(String(name || "")) ? "" : ((words[0]?.[0] || "") + (words.length > 1 ? words.at(-1)[0] : "")).toUpperCase();
+  return `<span class="avatar" aria-hidden="true">${ini || IC.site}</span>`;
+}
+/** A lead shows this many people; the rest are one tap away, so History isn't pushed far down the page. */
+const PEOPLE_SHOWN = 4;
+/** Where "back" goes from a lead: the list it was opened from. */
+function leadBack() {
+  const h = state.from || "#/";
+  const label = h.startsWith("#/board") ? "Leads" : h.startsWith("#/people") ? "People" : h.startsWith("#/map") ? "Map" : h.startsWith("#/scorecard") ? "Results" : h.startsWith("#/person/") ? "Back" : "Today";
+  return `<a class="back" href="${esc(h)}">${IC.back}${label}</a>`;
+}
 const projOf = (id) => state.byId.get(state.keyIndex.get(id) || id);
 const leadName = (id) => projOf(id)?.name || "a lead";
 const planById = (id) => state.out.plans.find((x) => x.id === Number(id));
 const isOutlook = () => !!state.out.mailbox_connected;
+
+/** Make these text boxes as tall as their text, now and as it's typed. */
+function autoGrow(...ids) {
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const fit = () => {
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    };
+    el.addEventListener("input", fit);
+    fit();
+  }
+}
 
 // ---------- Toast (with Undo) ----------
 
@@ -319,7 +396,7 @@ function toast(text, undo) {
     el.id = "toast";
     document.body.appendChild(el);
   }
-  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button class="btn" id="toastUndo">Undo</button>` : ""}<button class="x" id="toastX" aria-label="Close">×</button>`;
+  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button class="btn" id="toastUndo">Undo</button>` : ""}<button class="x" id="toastX" aria-label="Close">${IC.x}</button>`;
   el.className = "show";
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (el.className = ""), undo ? 20000 : 6000);
@@ -446,30 +523,54 @@ function wireUndo(after) {
   }));
 }
 
+/** The picture beside each kind of thing on Today. */
+const TYPE_ICON = { Reply: "reply", "Public job update": "doc", Update: "doc", "Public meeting": "day", "Email to look over": "mail", "Plan to look over": "note", "Email to send": "mail", "Follow-up": "mail", Call: "phone", Letter: "doc", "Check in": "check", "Needs a next step": "next", "Public job": "site", "New lead": "site" };
+const queueIcon = (x) => IC[TYPE_ICON[x.type] || "check"];
+
+/** The orange count on the Today tab: how many things are waiting, from any page. */
+function showTodoCount(n = buildQueue().length) {
+  const el = document.getElementById("todo");
+  if (!el) return;
+  el.hidden = !n;
+  el.textContent = n > 99 ? "99+" : String(n);
+  el.setAttribute("aria-label", `${n} to do`);
+}
+
 function renderToday() {
   const items = buildQueue();
+  showTodoCount(items.length);
   const more = untriaged().length - items.filter((x) => x.type === "New lead").length;
   const d = new Date();
   const updated = state.meta?.data_updated ? new Date(state.meta.data_updated) : null;
+  const [first, ...rest] = items;
+  const kind = (x) => `<div class="qtype">${esc(x.type)}${x.fit ? `<span class="fitword ${fitClass(x.fit)}">${esc(fitWord(x.fit))}</span>` : ""}</div>`;
   main(`
-    <div class="today-head">
-      <div><h1>Today</h1><div class="muted">${d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div></div>
-      ${items.length && state.me.can_edit ? `<a class="btn big primary start" href="${esc(items[0].href)}">Start</a>` : ""}
-    </div>
+    <h1>Today</h1>
+    <p class="sub">${d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}${items.length ? `. ${items.length} thing${items.length === 1 ? "" : "s"} to do${items.length > 1 ? ", and each one takes you to the next" : ""}.` : ""}</p>
     ${queuedBanner()}
-    ${items.length
-      ? `<p class="muted">${items.length} thing${items.length === 1 ? "" : "s"} to do. Start at the top; each one takes you to the next.</p>
-        <div class="queue">${items.map((x) => `
-          <a class="qcard" href="${esc(x.href)}">
-            <div class="qtype">${esc(x.type)}${x.fit ? ` · <span class="fitword ${fitClass(x.fit)}">${esc(fitWord(x.fit))}</span>` : ""}</div>
-            <div class="qtitle">${esc(x.title)}</div>
-            ${x.sub ? `<div class="qsub">${esc(x.sub)}</div>` : ""}
-            ${x.why ? `<div class="qwhy">${esc(x.why)}</div>` : ""}
-            <span class="btn big">${esc(x.btn)}</span>
-          </a>`).join("")}</div>`
-      : `<div class="done"><div class="check">✓</div><h2>You're done for today.</h2><p>New leads come in every morning.</p></div>`}
-    ${more > 0 && state.me.can_edit ? `<p class="center"><button class="btn" id="moreLeads">Show ${Math.min(3, more)} more new lead${Math.min(3, more) === 1 ? "" : "s"}</button> <span class="small muted">(${more} not looked at yet)</span></p>` : ""}
-    <p class="small muted center">${updated ? `Leads last updated ${updated.toLocaleDateString(undefined, { month: "short", day: "numeric" })} at ${updated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. ` : ""}<a href="#/board">See all leads</a></p>
+    ${first
+      ? `<a class="nextup" href="${esc(first.href)}">
+          ${kind(first)}
+          <div class="nu-title${first.title.length > 56 ? " long" : ""}">${esc(first.title)}</div>
+          ${first.sub ? `<div class="nu-sub">${esc(first.sub)}</div>` : ""}
+          ${first.why ? `<div class="nu-why">${esc(first.why)}</div>` : ""}
+          <span class="btn big">${esc(first.btn)}</span>
+        </a>
+        ${rest.length ? `<h2>After that</h2>
+          <div class="rows queue">${rest.map((x) => `
+            <a class="qrow" href="${esc(x.href)}">
+              <span class="qico">${queueIcon(x)}</span>
+              <div class="qmain">
+                ${kind(x)}
+                <div class="qtitle">${esc(x.title)}</div>
+                ${x.sub ? `<div class="qsub">${esc(x.sub)}</div>` : ""}
+                ${x.why ? `<div class="qwhy">${esc(x.why)}</div>` : ""}
+              </div>
+              ${IC.chev}
+            </a>`).join("")}</div>` : ""}`
+      : `<div class="done"><div class="check">${IC.check}</div><h2>You're done for today.</h2><p>New leads come in every morning.</p></div>`}
+    ${more > 0 && state.me.can_edit ? `<p class="center foot"><button class="btn" id="moreLeads">Show ${Math.min(3, more)} more new lead${Math.min(3, more) === 1 ? "" : "s"}</button><br><span class="small muted">${more} not looked at yet</span></p>` : ""}
+    <p class="small muted center foot">${updated ? `Leads last updated ${updated.toLocaleDateString(undefined, { month: "short", day: "numeric" })} at ${updated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}. ` : ""}<a href="#/board">See all leads</a></p>
   `);
   document.getElementById("moreLeads")?.addEventListener("click", () => {
     state.extraLeads = (state.extraLeads || 0) + 3;
@@ -486,11 +587,13 @@ async function mark(p, kind, value = "", detail = "", person = "") {
   const mine = new Set([p.id, ...(p.keys || [])]);
   const changed = new Set(marks.map((r) => r.project_id));
   setMarks([...state.marksRaw.filter((r) => !mine.has(r.project_id) && !changed.has(r.project_id)), ...marks]);
+  showTodoCount();
 }
 async function unmark(p, row) {
   const { marks } = await api("/api/marks/remove", { id: row.id });
   const changed = new Set([p.id, ...(p.keys || []), ...marks.map((r) => r.project_id)]);
   setMarks([...state.marksRaw.filter((r) => !changed.has(r.project_id)), ...marks]);
+  showTodoCount();
 }
 
 // ---------- Lead page ----------
@@ -501,6 +604,13 @@ function stageOf(planIds) {
   let best = -1;
   for (const e of state.out.events) if (planIds.includes(e.plan_id)) best = Math.max(best, order.indexOf(e.kind));
   return best >= 0 ? order[best] : null;
+}
+
+/** A set of answers as big buttons, two across. An answer marked "primary" goes full width on top; an odd one out at the end goes full width too. */
+function choiceGrid(list, attr) {
+  const plain = list.filter((x) => !x[2]);
+  const odd = plain.length % 2 ? plain.at(-1)[0] : null;
+  return `<div class="bigbtns grid2">${list.map(([k, v, cls]) => `<button class="btn big${cls ? " " + cls : ""}${!cls && k === odd ? " wide" : ""}" data-${attr}="${esc(k)}">${esc(v)}</button>`).join("")}</div>`;
 }
 
 /** The one thing to do next on a lead someone is chasing. */
@@ -529,7 +639,7 @@ function nextForLead(p) {
 
 function renderLead(id) {
   const p = state.byId.get(id);
-  if (!p) return main(`<a class="back" href="#/">← Today</a><div class="empty">This project isn't in today's list. It may have been joined to another one.</div>`);
+  if (!p) return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">This project isn't in today's list. It may have been joined to another one.</div>`);
   const m = marksFor(p.id);
   const canEdit = state.me?.can_edit;
   const q = latestQuote(p);
@@ -543,11 +653,13 @@ function renderLead(id) {
   if (!canEdit) action = "";
   else if (flow === "knew") {
     action = `<div class="ask"><div class="q">Had Waller already heard about this job?</div>
-      <div class="bigbtns">${state.me.knew_how.map((v) => `<button class="btn big ${v === "New to us" ? "primary" : ""}" data-knew="${esc(v)}">${esc(v === "New to us" ? "No, it's new to us" : v)}</button>`).join("")}</div>
+      ${state.me.knew_how.includes("New to us") ? `<div class="bigbtns"><button class="btn big primary" data-knew="New to us">No, it's new to us</button></div>
+      <p class="heard">Yes, through:</p>` : ""}
+      ${choiceGrid(state.me.knew_how.filter((v) => v !== "New to us").map((v) => [v, v]), "knew")}
       <p class="small muted">This is how Mr. Waller will judge whether the app finds work earlier.</p></div>`;
   } else if (flow === "why_no") {
     action = `<div class="ask"><div class="q">Why isn't it for Waller?</div>
-      <div class="bigbtns">${state.me.not_for_us_why.map((v) => `<button class="btn big" data-no="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+      ${choiceGrid(state.me.not_for_us_why.map((v) => [v, v]), "no")}
       <p><button class="btn" id="cancelNo">Never mind</button></p></div>`;
   } else if (flow === "writing") {
     action = `<div class="ask"><div class="q">Writing an email to ${esc(c?.name || "them")}…</div><p class="muted">About 20 seconds.</p></div>`;
@@ -575,10 +687,17 @@ function renderLead(id) {
     }
   }
 
+  // The facts at a glance. The full detail on each person is under People, so a long title is left out here.
+  const upcoming = p.next_date && p.next_date >= todayStr();
+  const sizeBits = [p.building_sqft && p.size?.how !== "sqft" ? `${Number(p.building_sqft).toLocaleString()} sq ft` : "", p.acres ? `${p.acres} acres` : ""].filter(Boolean);
+  const sizeMain = p.size ? cap(sizeShort(p)) : sizeBits.join(", ") || p.size_text || "Not known yet";
+  const sizeSub = p.size ? [p.size.basis, ...sizeBits].filter(Boolean).join(", ") : "";
+  const cWhere = c ? joinParts([c.title && c.title.length <= 40 ? c.title : "", c.organization]) : "";
   const facts = [
-    ["Size", sizeText(p) || p.size_text || "Not known yet"],
-    ["Next on an agenda", p.next_date && p.next_date >= todayStr() ? fmtDate(p.next_date) : "Nothing scheduled"],
-    ["Best person to reach", c ? `${c.name}${c.title ? ", " + c.title : ""}${c.organization ? ", " + c.organization : ""}` : "Not found yet"],
+    ["What it is", esc(kindOf(p)), "wide"],
+    ["Size", `${esc(sizeMain)}${sizeSub ? `<span>${esc(sizeSub)}</span>` : ""}`],
+    [p.manual ? "Added" : upcoming ? "Next on an agenda" : "Last on an agenda", esc(p.manual ? fmtDate(p.first_seen) : upcoming ? fmtDate(p.next_date) : fmtDate(p.last_seen) || "Not known")],
+    ["Best person to reach", c ? `${esc(c.name)}${cWhere ? `<span>${esc(cWhere)}</span>` : ""}` : "Not found yet", "wide"],
   ];
 
   const people = contactsFor(p);
@@ -586,46 +705,57 @@ function renderLead(id) {
   const keysSet = new Set([p.id, ...(p.keys || [])]);
   const same = canEdit ? maybeSameJob(p) : [];
   const writing = new Set(plans.filter((x) => x.status !== "stopped").map((x) => x.contact.name.toLowerCase()));
-  const personLine = (c, i) => {
+  // People in the order they're useful: whoever Waller is already writing to, anyone added by hand, then the easiest to reach.
+  const reachRank = (c) => (writing.has(c.name.toLowerCase()) ? 0 : c.manual ? 1 : c.email ? 2 : c.phone ? 3 : c.address ? 4 : 5);
+  const inOrder = people.map((c, i) => ({ c, i })).sort((a, b) => reachRank(a.c) - reachRank(b.c) || (ROLE_RANK[a.c.role] ?? 5) - (ROLE_RANK[b.c.role] ?? 5) || a.i - b.i);
+  /** `i` is the person's place in contactsFor(p) (what the Write button sends); `pos` is where they sit on the page. */
+  const personLine = ({ c, i }, pos) => {
     const e = entryFor(dir, c);
     const elsewhere = e ? [...e.leads.keys()].filter((id) => !keysSet.has(id)).length : 0;
     const touched = e ? e.touches.some((t) => !keysSet.has(state.keyIndex.get(t.project_id) || t.project_id)) : false;
     const blocked = dncFor(c);
     const badge = blocked ? `<span class="tag no">Asked not to be contacted</span>` : touched ? `<span class="tag watch">In touch on another lead</span>` : elsewhere ? `<span class="tag">On ${elsewhere} other lead${elsewhere === 1 ? "" : "s"}</span>` : "";
     const canWrite = canEdit && m.pursue && !blocked && !writing.has(c.name.toLowerCase()) && (c.email || c.phone || c.address);
-    const reach = [c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "", c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""].filter(Boolean).join(" · ") || (c.address ? esc(c.address) : `<span class="muted">No phone or email yet</span>`);
-    return `<div class="prow"><div>
+    const reach = [
+      c.phone ? `<a class="btn" href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${IC.phone}<span>${esc(c.phone)}</span></a>` : "",
+      c.email ? `<a class="btn" href="mailto:${esc(c.email)}">${IC.mail}<span>${esc(c.email)}</span></a>` : "",
+      canWrite ? `<button class="btn" data-write="${i}">${IC.note}<span>Write to ${ORGISH.test(c.name) ? "them" : esc(firstName(c.name))}</span></button>` : "",
+    ].filter(Boolean).join("");
+    return `<div class="prow${pos >= PEOPLE_SHOWN ? " p-more" : ""}" ${pos >= PEOPLE_SHOWN ? "hidden" : ""}>${avatar(c.name)}<div class="pmain">
         <div class="name">${e ? `<a href="${personHref(e)}">${esc(c.name)}</a>` : esc(c.name)} ${badge}</div>
-        <div class="meta">${esc([roleWord(c.role), c.title, c.organization].filter(Boolean).join(" · "))}</div>
-        <div class="meta">${reach}</div></div>
-      <div class="side">${canWrite ? `<button class="btn" data-write="${i}">Write</button>` : ""}</div></div>`;
+        <div class="meta">${esc(joinParts([roleWord(c.role) === "Other" ? "" : roleWord(c.role), c.title, c.organization]))}</div>
+        ${!c.phone && !c.email ? `<div class="meta">${c.address ? esc(c.address) : "No phone or email yet"}</div>` : ""}
+        ${reach ? `<div class="reach">${reach}</div>` : ""}</div></div>`;
   };
 
   main(`
-    <a class="back" href="#/">← Today</a>
+    ${leadBack()}
     <div class="lead-top">
       <div class="fitword big ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>${isPublic(p) ? ` <span class="tag pub">Public bid</span>` : ""}
-      <h1>${esc(p.name)}</h1>
+      <h1${p.name.length > 56 ? ` class="long"` : ""}>${esc(p.name)}</h1>
       <div class="where">${esc(place(p))}</div>
-      <div class="why">${esc(whyLine(p))}</div>
     </div>
-    ${p.manual ? `<blockquote class="quote">${p.manual.detail ? `“${esc(p.manual.detail)}”` : "Nothing typed in about it yet."}<cite>Added by hand by ${esc(p.manual.by_name)}, ${esc(fmtDate(String(p.manual.at)))}${p.manual.heard_from ? ` · heard from ${esc(p.manual.heard_from.toLowerCase())}` : ""}${canEdit ? ` · <a href="#/add/${esc(p.manual.id)}">change</a>` : ""}</cite></blockquote>`
-      : q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")} · <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">see the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>` : ""}
     ${same.length ? `<div class="ask quiet join"><div class="q">Might be the same job as ${same.length === 1 ? "this one" : "one of these"}</div>
       ${same.map((x) => `<div class="dupe"><div><a href="#/p/${esc(x.id)}"><b>${esc(x.name)}</b></a><div class="small muted">${esc(place(x))} · ${esc(fitWord(x.fit))}${x.manual ? ` · added by ${esc(x.manual.by_name)}` : ""}</div></div>
         <div class="btns"><button class="btn primary" data-join="${esc(x.id)}">Same job: join them</button><button class="btn" data-notsame="${esc(x.id)}">Different job</button></div></div>`).join("")}
       <p class="small muted">Joining keeps one lead with everything from both. It can be undone under More details.</p></div>` : ""}
-    <dl class="facts big">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <dl class="tb">${facts.map(([k, v, wide]) => `<div${wide ? ` class="wide"` : ""}><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
     ${action}
     <div class="err" id="err"></div>
-    ${canEdit && plans.length && m.pursue ? `<div class="stage"><div class="small muted">Where it stands</div><div class="btns">${STAGES.map(([k, v]) => `<button class="btn ${stage === k ? "on" : ""}" data-stage="${k}">${esc(v)}</button>`).join("")}</div></div>` : ""}
+    ${canEdit && plans.length && m.pursue ? `<div class="stage"><b>How far has it gone?</b> <span class="small muted">Tap when it gets there.</span><div class="btns">${STAGES.map(([k, v]) => `<button class="btn ${stage === k ? "on" : ""}" data-stage="${k}">${esc(v)}</button>`).join("")}</div></div>` : ""}
 
-    <section class="sec"><div class="sec-head"><h2>People</h2>${canEdit ? `<button class="btn" id="pfOpen">+ Add a person</button>` : ""}</div>
-      ${canEdit ? personFormHtml() : ""}
-      ${people.length ? `<div class="rows">${people.map(personLine).join("")}</div>` : `<p class="muted small">No one named yet.${p.manual ? "" : " Research runs every morning."}</p>`}
+    <section class="sec"><h2>${p.manual ? "What was typed in" : "What the record says"}</h2>
+      ${p.manual ? `<blockquote class="quote">${p.manual.detail ? `“${esc(p.manual.detail)}”` : "Nothing typed in about it yet."}<cite>Added by hand by ${esc(p.manual.by_name)}, ${esc(fmtDate(String(p.manual.at)))}${p.manual.heard_from ? `. Heard from: ${esc(p.manual.heard_from.toLowerCase())}` : ""}.${canEdit ? ` <a href="#/add/${esc(p.manual.id)}">Change it</a>` : ""}</cite></blockquote>`
+        : q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")}. <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">See the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>`
+        : `<p class="muted small">Nothing quoted from the records yet.</p>`}
     </section>
 
-    <section class="sec"><div class="sec-head"><h2>History</h2>${canEdit ? `<button class="btn" id="logOpen">+ Add a note or log a call</button>` : ""}</div>
+    <section class="sec"><div class="sec-head"><h2>People</h2>${canEdit ? `<button class="btn" id="pfOpen">${IC.plus}Add a person</button>` : ""}</div>
+      ${canEdit ? personFormHtml() : ""}
+      ${people.length ? `<div class="rows">${inOrder.map(personLine).join("")}</div>${people.length > PEOPLE_SHOWN ? `<button class="more" id="morePeople">Show all ${people.length} people</button>` : ""}` : `<p class="muted small">No one named yet.${p.manual ? "" : " Research runs every morning."}</p>`}
+    </section>
+
+    <section class="sec"><div class="sec-head"><h2>History</h2>${canEdit ? `<button class="btn" id="logOpen">${IC.plus}Add a note or log a call</button>` : ""}</div>
       ${canEdit ? logFormHtml(people.map((c) => c.name)) : ""}
       ${historyHtml(historyFor(p), { limit: 6 })}
     </section>
@@ -650,6 +780,10 @@ function renderLead(id) {
     </details>
   `);
   wireHistory();
+  document.getElementById("morePeople")?.addEventListener("click", (e) => {
+    document.querySelectorAll(".p-more").forEach((el) => (el.hidden = false));
+    e.currentTarget.remove();
+  });
   markSeen(p);
   wireLogForm(() => p, () => renderLead(p.id));
   wirePersonForm(p.id, () => renderLead(p.id));
@@ -858,7 +992,7 @@ function askDidItSend(messageId, key) {
 
 function renderReview(id) {
   const pl = planById(id);
-  if (!pl) return main(`<a class="back" href="#/">← Today</a><div class="empty">That email isn't here anymore.</div>`);
+  if (!pl) return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">That email isn't here anymore.</div>`);
   const p = projOf(pl.project_id);
   if (pl.status !== "draft") return (location.hash = p ? "#/p/" + p.id : "#/");
   const c = pl.contact;
@@ -878,28 +1012,28 @@ function renderReview(id) {
   const recent = recentContact(pl);
   const send = c.email ? (isOutlook() ? "Send" : "Open in my email") : c.phone ? "OK, I'll call instead" : "OK, I'll mail a letter";
   main(`
-    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">${IC.back}${esc(p?.name || "Lead")}</a>
     ${blocked ? `<div class="banner warnbox">${esc(c.name)} asked not to be contacted (${esc(fmtDate(blocked.at))}${blocked.reason ? `: ${esc(blocked.reason)}` : ""}). Nothing will be sent. The owner can take them off the list in Settings.</div>` : ""}
     <h1>${c.email ? "Email to" : c.phone ? "Call" : "Letter to"} ${esc(c.name)}</h1>
-    <div class="muted">${esc([c.title, c.organization].filter(Boolean).join(", "))}</div>
-    <div class="checkbox-panel">
-      <div class="q">Check these before it goes</div>
-      <ul>
-        <li><b>To:</b> ${c.email ? `${esc(c.name)} &lt;${esc(c.email)}&gt;` : `${esc(c.name)} (no email address, so this one is a ${c.phone ? "phone call" : "letter"})`}${unverified ? ` <span class="warn">This address isn't verified.</span>` : ""}</li>
-        ${c.email ? `<li><b>From:</b> ${esc(from)}</li>` : ""}
-        ${c.email ? (d.checks || []).map((x) => `<li>${esc(x)}</li>`).join("") : ""}
-      </ul>
-      ${d.angle ? `<p class="small muted" style="margin:6px 0 0">Why ${esc(firstName(c.name))}: ${esc(d.angle)}</p>` : ""}
-    </div>
+    <div class="muted">${esc(joinParts([c.title, c.organization]))}</div>
     ${recent ? `<div class="banner warnbox"><div>${recent.sent ? `${esc(firstName(c.name))} already heard from Waller about “${esc(recent.lead)}” on ${esc(recent.when)}${recent.replied ? " and wrote back" : ", with no reply yet"}. Two separate cold emails close together can feel like a lot.` : `There's also a draft to ${esc(firstName(c.name))} about “${esc(recent.lead)}” waiting to be looked over.`}</div>
       ${recent.sent && c.email && canEdit ? `<button class="btn" id="both">Mention both jobs in one email</button>` : ""}</div>` : ""}
     ${c.email ? `
-      <label class="lbl">Subject</label><input id="subj" class="inp big" value="${esc(d.email.subject)}" ${canEdit ? "" : "disabled"}>
-      <label class="lbl">Email <span class="small muted">(tap to change anything; your signature is added at the end)</span></label>
-      <textarea id="body" rows="11" ${canEdit ? "" : "disabled"}>${esc(d.email.body)}</textarea>
-      ${canEdit ? `<div class="btns rewrite"><span class="small muted">Make it:</span>${Object.entries({ shorter: "Shorter", friendlier: "Friendlier", direct: "More direct" }).map(([k, v]) => `<button class="btn" data-rw="${k}">${v}</button>`).join("")}</div>` : ""}`
-      : c.phone ? `<div class="panel box"><b>Open with:</b> ${esc(d.call.opener)}<p class="small" style="margin:6px 0 0"><b>Voicemail:</b> ${esc(d.call.voicemail)}</p></div>`
-      : `<div class="panel box"><pre class="msg">${esc(d.letter.body)}</pre></div>`}
+      <div class="mailsheet">
+        <div class="mailrow"><span>To</span><div>${esc(c.name)} &lt;${esc(c.email)}&gt;${unverified ? ` <span class="warn">This address isn't verified.</span>` : ""}</div></div>
+        <div class="mailrow"><span>From</span><div>${esc(from)}</div></div>
+        <label class="mailrow"><span>Subject</span><textarea id="subj" rows="1" maxlength="160" ${canEdit ? "" : "disabled"}>${esc(d.email.subject)}</textarea></label>
+        <textarea id="body" rows="11" aria-label="The email" ${canEdit ? "" : "disabled"}>${esc(d.email.body)}</textarea>
+      </div>
+      ${canEdit ? `<p class="small muted">Tap the subject or the email to change anything. Your signature is added at the end.</p>
+        <div class="small muted" style="margin-top:14px">Or have it rewritten:</div>
+        <div class="rewrite">${Object.entries({ shorter: "Shorter", friendlier: "Friendlier", direct: "More direct" }).map(([k, v]) => `<button class="btn" data-rw="${k}">${v}</button>`).join("")}</div>` : ""}
+      ${(d.checks || []).length || d.angle ? `<div class="checks">
+        ${(d.checks || []).length ? `<div class="q">Check these before it goes</div><p class="small" style="margin:0">The email says these things. Make sure they're right.</p><ul>${d.checks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${d.angle ? `<p class="small muted">Why ${esc(firstName(c.name))}: ${esc(d.angle)}</p>` : ""}</div>` : ""}`
+      : `<p class="why">There's no email address for ${esc(firstName(c.name))}, so this one is a ${c.phone ? "phone call" : "letter"}.${d.angle ? ` Why ${esc(firstName(c.name))}: ${esc(d.angle)}` : ""}</p>
+        ${c.phone ? `<div class="panel box"><div class="q">What to say</div><p style="margin:0">${esc(d.call.opener)}</p><p class="small" style="margin:10px 0 0"><b>If you get voicemail:</b> ${esc(d.call.voicemail)}</p></div>`
+          : `<div class="mailsheet"><pre class="msg">${esc(d.letter.body)}</pre></div>`}`}
     ${canEdit ? `
       <div class="bigbtns sendrow"><button class="btn big primary" id="send">${esc(send)}</button></div>
       ${after.length ? `<p class="small muted">After this: ${after.map(esc).join(" ")}</p>` : ""}
@@ -910,7 +1044,11 @@ function renderReview(id) {
   `);
   const err = document.getElementById("err");
   const key = "plan:" + pl.id;
-  const vals = () => ({ subject: document.getElementById("subj")?.value ?? d.email.subject, body: document.getElementById("body")?.value ?? d.email.body });
+  const vals = () => ({ subject: (document.getElementById("subj")?.value ?? d.email.subject).replace(/\s*\n\s*/g, " ").trim(), body: document.getElementById("body")?.value ?? d.email.body });
+  autoGrow("subj", "body");
+  document.getElementById("subj")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") e.preventDefault();
+  });
   const busy = (b, label) => { b.disabled = true; b.dataset.label = b.textContent; b.textContent = label; };
   const free = (b) => { b.disabled = false; b.textContent = b.dataset.label; };
   document.querySelectorAll("[data-rw]").forEach((b) => b.addEventListener("click", async () => {
@@ -967,9 +1105,14 @@ function renderReview(id) {
       free(b);
     }
   });
-  document.getElementById("later")?.addEventListener("click", () => {
-    toast("Saved. It stays on Today.");
-    next(key);
+  document.getElementById("later")?.addEventListener("click", async () => {
+    try {
+      if (c.email) await api("/api/outreach/edit", { plan_id: pl.id, plays: pl.plays, draft: { email: vals(), follow_up: d.follow_up, letter: d.letter } });
+      toast("Saved. It stays on Today.");
+      next(key);
+    } catch (e) {
+      err.textContent = e.message;
+    }
   });
   document.getElementById("toss")?.addEventListener("click", async (ev) => {
     const b = ev.currentTarget;
@@ -987,16 +1130,19 @@ function renderReview(id) {
 /** A waiting email: a follow-up whose week is up, or a first email approved before Outlook was connected. */
 function renderMsg(id) {
   const m = state.out.messages.find((x) => x.id === Number(id));
-  if (!m || m.status !== "waiting") return main(`<a class="back" href="#/">← Today</a><div class="empty">${m?.status === "queued" ? "That email is on its way." : m?.status === "sent" ? "That email already went out." : "That email isn't waiting anymore."}</div>`);
+  if (!m || m.status !== "waiting") return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">${m?.status === "queued" ? "That email is on its way." : m?.status === "sent" ? "That email already went out." : "That email isn't waiting anymore."}</div>`);
   const pl = planById(m.plan_id);
   const p = projOf(m.project_id);
   const key = "msg:" + m.id;
   main(`
-    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">${IC.back}${esc(p?.name || "Lead")}</a>
     <h1>${m.kind === "first" ? "Email" : "Follow-up"} to ${esc(pl?.contact.name || m.to_email)}</h1>
     <p class="muted">${m.kind === "first" ? "This was approved but hasn't gone out yet." : `No answer to the first email in a week. Here's a short nudge on the same project.`}</p>
-    <div class="checkbox-panel"><ul><li><b>To:</b> ${esc(m.to_email)}</li><li><b>Subject:</b> ${esc(m.subject)}</li></ul></div>
-    <pre class="msg big">${esc(m.body)}</pre>
+    <div class="mailsheet">
+      <div class="mailrow"><span>To</span><div>${esc(m.to_email)}</div></div>
+      <div class="mailrow"><span>Subject</span><div><b>${esc(m.subject)}</b></div></div>
+      <pre class="msg">${esc(m.body)}</pre>
+    </div>
     ${m.error ? `<p class="err">Outlook didn't send it last time: ${esc(m.error)}</p>` : ""}
     ${state.me.can_edit ? `<div class="bigbtns sendrow"><button class="btn big primary" id="send">${isOutlook() ? "Send" : "Open in my email"}</button></div>
       <div class="btns"><button class="btn" id="skip">Don't send this one</button></div>` : ""}
@@ -1030,7 +1176,7 @@ function renderMsg(id) {
 
 // ---------- Calls, letters, meetings, check-ins ----------
 
-const CALL_RESULTS = [["interested", "Talked: they're interested", "primary"], ["meeting", "Meeting set"], ["not_now", "Talked: not right now"], ["voicemail", "Left a voicemail"], ["no_answer", "No answer"], ["no", "Not interested / wrong person"]];
+const CALL_RESULTS = [["interested", "Talked: they're interested"], ["meeting", "Meeting set"], ["not_now", "Talked: not right now"], ["voicemail", "Left a voicemail"], ["no_answer", "No answer"], ["no", "Not interested or wrong person"]];
 function checkInChoices(planId) {
   const st = stageOf([planId]);
   if (st === "bid_submitted") return [["won", "We won it", "primary"], ["lost", "We lost it"], ["still", "Still waiting to hear"]];
@@ -1041,7 +1187,7 @@ function checkInChoices(planId) {
 
 function renderStep(id) {
   const st = (state.out.steps || []).find((x) => x.id === Number(id));
-  if (!st) return main(`<a class="back" href="#/">← Today</a><div class="empty">That step isn't here anymore.</div>`);
+  if (!st) return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">That step isn't here anymore.</div>`);
   const pl = planById(st.plan_id);
   const c = pl?.contact || {};
   const d = pl?.draft || {};
@@ -1049,18 +1195,18 @@ function renderStep(id) {
   const key = "step:" + st.id;
   const done = st.status !== "open";
   const can = state.me.can_edit && !done;
-  const tel = (ph) => `<a class="btn big primary" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">Call ${esc(ph)}</a>`;
-  const choices = (list) => `<div class="bigbtns">${list.map(([k, v, cls]) => `<button class="btn big ${cls || ""}" data-res="${k}">${esc(v)}</button>`).join("")}</div>`;
+  const tel = (ph) => `<a class="btn big primary" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">${IC.phone}Call ${esc(ph)}</a>`;
+  const choices = (list) => choiceGrid(list, "res");
   let body = "";
   if (st.kind === "call") {
-    body = `<h1>Call ${esc(c.name)}</h1><div class="muted">${esc([c.title, c.organization].filter(Boolean).join(", "))}</div>
+    body = `<h1>Call ${esc(c.name)}</h1><div class="muted">${esc(joinParts([c.title, c.organization]))}</div>
       <p class="why">${esc(st.why)}</p>
       ${c.phone ? `<div class="bigbtns">${tel(c.phone)}</div>` : `<p class="warn">There's no phone number for ${esc(firstName(c.name))}.</p>`}
       ${d.call ? `<div class="panel box script"><div class="q">What to say</div><p>${esc(d.call.opener)}</p>
         <details><summary>If they have a minute</summary><ul class="who-list">${d.call.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="small"><b>Ask:</b></div><ul class="who-list">${d.call.questions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>
         <details><summary>If you get voicemail</summary><p>${esc(d.call.voicemail)}</p></details>
         <details><summary>If someone else answers</summary><p>${esc(d.call.gatekeeper)}</p></details></div>` : ""}
-      ${can ? `<div class="q" style="margin-top:18px">How did it go?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(CALL_RESULTS)}` : ""}`;
+      ${can ? `<div class="ask"><div class="q">How did it go?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(CALL_RESULTS)}</div>` : ""}`;
   } else if (st.kind === "letter") {
     body = `<h1>Mail a letter to ${esc(c.name)}</h1><p class="why">${esc(st.why)}</p>
       <div class="panel box"><pre class="msg">${esc([c.name, c.title, c.organization, c.address].filter(Boolean).join("\n"))}</pre></div>
@@ -1073,11 +1219,12 @@ function renderStep(id) {
       ${can ? choices([["went", "I went", "primary"], ["skip", "Not going"]]) : ""}`;
   } else {
     body = `<h1>Check in: ${esc(p?.name || "")}</h1><p class="why">${esc(st.why)}</p>
-      <p>${esc(c.name)}${c.organization ? `, ${esc(c.organization)}` : ""}${c.phone ? ` · <a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : ""}${c.email ? ` · <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}</p>
-      ${can ? `<div class="q">Where does it stand?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(checkInChoices(st.plan_id))}` : ""}`;
+      <p>${esc(c.name)}${c.organization ? `, ${esc(c.organization)}` : ""}</p>
+      ${c.phone || c.email ? `<div class="reach">${c.phone ? `<a class="btn" href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${IC.phone}<span>${esc(c.phone)}</span></a>` : ""}${c.email ? `<a class="btn" href="mailto:${esc(c.email)}">${IC.mail}<span>${esc(c.email)}</span></a>` : ""}</div>` : ""}
+      ${can ? `<div class="ask"><div class="q">Where does it stand?</div><input id="note" class="inp" placeholder="Anything to remember? (optional)">${choices(checkInChoices(st.plan_id))}</div>` : ""}`;
   }
   main(`
-    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">${IC.back}${esc(p?.name || "Today")}</a>
     ${done ? `<p class="banner">This one's done.</p>` : ""}
     ${body}
     ${can ? `<div class="snooze"><span class="small muted">Not today?</span> <button class="btn" data-snooze="1">Tomorrow</button><button class="btn" data-snooze="7">Next week</button><button class="btn" data-snooze="30">Next month</button></div>` : ""}
@@ -1105,13 +1252,13 @@ function renderStep(id) {
 
 function renderStuck(planId) {
   const pl = planById(planId);
-  if (!pl) return main(`<a class="back" href="#/">← Today</a><div class="empty">That isn't here anymore.</div>`);
+  if (!pl) return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">That isn't here anymore.</div>`);
   const p = projOf(pl.project_id);
   const c = pl.contact;
   const key = "stuck:" + pl.id;
   const ev = state.out.events.filter((e) => e.plan_id === pl.id)[0];
   main(`
-    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">${IC.back}${esc(p?.name || "Today")}</a>
     <h1>What's next with ${esc(c.name)}?</h1>
     <p class="why">${esc(p?.name || "")}. Nothing is planned right now.${ev ? ` Last thing that happened: ${esc((EVENT_LABEL[ev.kind] || ev.kind).toLowerCase())}, ${esc(fmtDate(ev.at))}.` : ""}</p>
     ${state.me.can_edit ? `<div class="bigbtns">
@@ -1138,14 +1285,14 @@ function renderStuck(planId) {
 const REPLY_KIND = { interested: "Interested", not_now: "Not now", wrong_person: "Pointed to someone else", not_interested: "Not interested", out_of_office: "Out of office", bounce: "Bounced", other: "Other" };
 function renderReply(id) {
   const r = (state.out.replies || []).find((x) => x.id === Number(id));
-  if (!r) return main(`<a class="back" href="#/">← Today</a><div class="empty">That reply isn't here anymore.</div>`);
+  if (!r) return main(`<a class="back" href="#/">${IC.back}Today</a><div class="empty">That reply isn't here anymore.</div>`);
   const p = projOf(r.project_id);
   const key = "reply:" + r.id;
   const can = state.me.can_edit && r.status === "new";
   main(`
-    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Today")}</a>
+    <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">${IC.back}${esc(p?.name || "Today")}</a>
     <h1>${esc(planById(r.plan_id)?.contact.name || r.from_addr)} wrote back</h1>
-    <div class="muted">${esc(REPLY_KIND[r.kind] || r.kind)} · ${esc(fmtDate(r.date))}</div>
+    <div class="muted">${esc(REPLY_KIND[r.kind] || r.kind)}, ${esc(fmtDate(r.date))}</div>
     <p class="why">${esc(r.summary)}${r.refer_to ? `<br>Talk to: ${esc(r.refer_to)}` : ""}${r.when_text ? `<br>When: ${esc(r.when_text)}` : ""}</p>
     <pre class="msg big">${esc(r.text)}</pre>
     ${can ? (r.answer
@@ -1153,6 +1300,7 @@ function renderReply(id) {
       : `<div class="bigbtns two"><button class="btn big primary" id="draftAns">Write an answer for me</button><button class="btn big" id="handled">I answered another way</button></div>`) : ""}
     <div class="err" id="err"></div>`);
   const err = document.getElementById("err");
+  autoGrow("ans");
   const run = (path, body, after) => async (ev) => {
     const b = ev.currentTarget;
     b.disabled = true;
@@ -1437,14 +1585,14 @@ function historyFor(p) {
   }
   return out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
 }
-const HIST_ICON = { record: "📄", added: "➕", decide: "✔", note: "✎", email: "✉", reply: "↩", call: "☎", result: "★" };
+const HIST_ICON = { record: IC.doc, added: IC.plus, decide: IC.check, note: IC.note, email: IC.mail, reply: IC.reply, call: IC.phone, result: IC.star };
 function historyHtml(items, opts = {}) {
   if (!items.length) return `<p class="muted small">Nothing yet.</p>`;
   const canEdit = state.me?.can_edit;
   return `<ul class="hist-list">${items.map((h, i) => `
     <li class="h-${h.kind}${opts.limit && i >= opts.limit ? " h-more" : ""}" ${opts.limit && i >= opts.limit ? "hidden" : ""}>
-      <div class="h-top"><span class="h-ico">${HIST_ICON[h.kind] || "•"}</span><b>${esc(h.title)}</b></div>
-      <div class="h-meta">${esc(fmtDate(String(h.at)) || "Date unknown")}${h.by ? ` · ${esc(h.by)}` : ""}${h.lead ? ` · <a href="#/p/${esc(h.lead.id)}">${esc(h.lead.name)}</a>` : ""}${h.url ? ` · <a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">see the ${esc(h.doc.toLowerCase())}</a>` : ""}${h.markId && canEdit ? ` · <a href="#" data-del="${h.markId}">remove</a>` : ""}</div>
+      <div class="h-top"><span class="h-ico">${HIST_ICON[h.kind] || IC.check}</span><b>${esc(h.title)}</b></div>
+      <div class="h-meta"><span>${esc(fmtDate(String(h.at)) || "Date unknown")}${h.by ? `, ${esc(h.by)}` : ""}</span>${h.lead ? `<a href="#/p/${esc(h.lead.id)}">${esc(h.lead.name)}</a>` : ""}${h.url ? `<a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">See the ${esc(h.doc.toLowerCase())}</a>` : ""}${h.markId && canEdit ? `<a href="#" data-del="${h.markId}">Remove</a>` : ""}</div>
       ${h.text ? `<div class="h-text">${esc(h.text)}</div>` : ""}
       ${h.quote && h.quote !== h.text ? `<blockquote>${esc(h.quote)}</blockquote>` : ""}
       ${h.body ? `<details class="h-body"><summary>Read it</summary><pre class="msg">${esc(h.body)}</pre></details>` : ""}
@@ -1544,12 +1692,12 @@ function wirePersonForm(projectId, after) {
 // ---------- People pages ----------
 
 function personRow(e, extra = "") {
-  const where = [e.titles.size ? [...e.titles][0] : "", e.org].filter(Boolean).join(", ");
-  return `<a class="prow" href="${personHref(e)}">
-    <div><div class="name">${esc(e.name)}${e.kind === "firm" ? ` <span class="tag">Firm</span>` : ""}</div>
+  const where = joinParts([e.titles.size ? [...e.titles][0] : "", e.org]);
+  return `<a class="prow" href="${personHref(e)}">${avatar(e.name, e.kind === "firm")}
+    <div class="pmain"><div class="name">${esc(e.name)}${e.kind === "firm" ? ` <span class="tag">Firm</span>` : ""}</div>
       ${where ? `<div class="meta">${esc(where)}</div>` : ""}
-      <div class="meta">On ${e.leads.size} lead${e.leads.size === 1 ? "" : "s"}${e.last ? ` · last in touch ${esc(fmtDate(String(e.last)))}` : ""}${extra}</div></div>
-    <div class="side">${e.phones.size ? "☎" : ""}${e.emails.size ? " ✉" : ""}</div></a>`;
+      <div class="meta">On ${e.leads.size} lead${e.leads.size === 1 ? "" : "s"}${e.last ? `, last in touch ${esc(fmtDate(String(e.last)))}` : ""}${extra}</div></div>
+    <div class="side">${e.phones.size ? IC.phone : ""}${e.emails.size ? IC.mail : ""}</div>${IC.chev}</a>`;
 }
 
 function renderPeople() {
@@ -1557,9 +1705,9 @@ function renderPeople() {
   const all = [...dir.byKey.values()];
   const q = (state.peopleQ || "").trim().toLowerCase();
   main(`
-    <div class="today-head"><h1>People</h1>${state.me.can_edit ? `<button class="btn" id="pfOpen">+ Add a person</button>` : ""}</div>
+    <div class="today-head"><h1>People</h1>${state.me.can_edit ? `<button class="btn" id="pfOpen">${IC.plus}Add a person</button>` : ""}</div>
     ${personFormHtml()}
-    <div class="filters"><input type="search" id="pq" placeholder="Search a name, firm, email or phone" value="${esc(state.peopleQ || "")}"></div>
+    <div class="filters"><div class="search">${IC.search}<input type="search" id="pq" placeholder="Search a name, firm, email or phone" value="${esc(state.peopleQ || "")}"></div></div>
     <div id="plist"></div>`);
   const draw = () => {
     const qq = (state.peopleQ || "").trim().toLowerCase();
@@ -1590,7 +1738,7 @@ function renderPeople() {
 function renderPerson(key) {
   const dir = buildPeople();
   const e = dir.byKey.get(dir.resolve(key) || key);
-  if (!e) return main(`<a class="back" href="#/people">← People</a><div class="empty">That person isn't on any current lead.</div>`);
+  if (!e) return main(`<a class="back" href="#/people">${IC.back}People</a><div class="empty">That person isn't on any current lead.</div>`);
   const firm = e.kind === "person" && e.org ? dir.byKey.get(dir.resolve("f:" + normOrg(e.org))) : null;
   const staff = e.kind === "firm" ? [...dir.byKey.values()].filter((o) => o.kind === "person" && normOrg(o.org) === normOrg(e.name)) : [];
   const leads = [...e.leads.keys()].map((id) => state.byId.get(id)).filter(Boolean).sort((a, b) => (marksFor(b.id).pursue ? 1 : 0) - (marksFor(a.id).pursue ? 1 : 0) || b.score - a.score);
@@ -1602,12 +1750,15 @@ function renderPerson(key) {
     return { at: t.at, kind: ["talked", "left_voicemail", "no_answer"].includes(t.ev.kind) ? "call" : "result", title: EVENT_LABEL[t.ev.kind] || t.ev.kind, by: t.ev.by_name, text: t.ev.detail, lead };
   });
   const maybe = e.maybe.map((k) => dir.byKey.get(k)).filter(Boolean);
-  const tel = (ph) => `<a class="btn" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">☎ ${esc(ph)}</a>`;
+  const tel = (ph) => `<a class="btn" href="tel:${esc(String(ph).replace(/[^\d+]/g, ""))}">${IC.phone}<span>${esc(ph)}</span></a>`;
   main(`
-    <a class="back" href="#/people">← People</a>
+    <a class="back" href="#/people">${IC.back}People</a>
     <h1>${esc(e.name)}</h1>
-    <div class="muted">${esc([...e.titles][0] || "")}${e.titles.size && e.org ? ", " : ""}${firm ? `<a href="${personHref(firm)}">${esc(e.org)}</a>` : esc(e.org || "")}${e.kind === "firm" ? "Firm or organization" : ""}</div>
-    <div class="btns" style="margin:12px 0">${[...e.phones].map(tel).join("")}${[...e.emails].map((m) => `<a class="btn" href="mailto:${esc(m)}">✉ ${esc(m)}</a>`).join("")}</div>
+    <div class="muted">${(() => {
+      const t = titleOnly([...e.titles][0], e.org);
+      return `${esc(t)}${t && e.org ? ", " : ""}${firm ? `<a href="${personHref(firm)}">${esc(e.org)}</a>` : esc(e.org || "")}${e.kind === "firm" ? "Firm or organization" : ""}`;
+    })()}</div>
+    ${e.phones.size || e.emails.size ? `<div class="reach" style="margin:14px 0">${[...e.phones].map(tel).join("")}${[...e.emails].map((m) => `<a class="btn" href="mailto:${esc(m)}">${IC.mail}<span>${esc(m)}</span></a>`).join("")}</div>` : ""}
     ${[...e.addresses].length ? `<p class="small">${[...e.addresses].map(esc).join("<br>")}</p>` : ""}
     ${(() => {
       const b = dncFor({ email: [...e.emails][0], name: e.name });
@@ -1620,7 +1771,7 @@ function renderPerson(key) {
     <h2>Leads they're on (${leads.length})</h2>
     ${leads.length ? `<div class="rows">${leads.map((p) => row(p, [...(e.leads.get(p.id) || [])].map(roleWord).filter(Boolean).join(", "))).join("")}</div>` : `<div class="empty">Not on a current lead.</div>`}
     <h2>History with ${esc(e.kind === "firm" ? "them" : firstName(e.name))}</h2>
-    ${state.me.can_edit && leads.length ? `<button class="btn" id="logOpen">+ Add a note or log a call</button>${logFormHtml([e.name], leads)}` : ""}
+    ${state.me.can_edit && leads.length ? `<button class="btn" id="logOpen">${IC.plus}Add a note or log a call</button>${logFormHtml([e.name], leads)}` : ""}
     ${historyHtml(items, { limit: 10 })}
   `);
   wireHistory();
@@ -1658,11 +1809,11 @@ const COUNTIES = ["Allegheny", "Beaver", "Butler", "Greene", "Lawrence", "Washin
 
 function renderAdd(editId) {
   const ed = editId ? state.manual.find((l) => l.id === editId) : null;
-  if (editId && !ed) return main(`<a class="back" href="#/board">← Leads</a><div class="empty">That lead isn't here.</div>`);
+  if (editId && !ed) return main(`<a class="back" href="#/board">${IC.back}Leads</a><div class="empty">That lead isn't here.</div>`);
   const v = (k) => esc(ed?.[k] ?? "");
   const sel = (id, list, cur) => `<select id="${id}" class="inp"><option value="">Choose…</option>${list.map(([k, t]) => `<option value="${k}" ${cur === k ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
   main(`
-    <a class="back" href="${ed ? "#/p/" + esc(ed.id) : "#/board"}">← ${ed ? "Back" : "Leads"}</a>
+    <a class="back" href="${ed ? "#/p/" + esc(ed.id) : "#/board"}">${IC.back}${ed ? "Back" : "Leads"}</a>
     <h1>${ed ? "Change this lead" : "Add a lead"}</h1>
     ${ed ? "" : `<p class="muted">For a job Waller heard about another way: a referral, a past client, a bid site. It goes straight onto your list, and it's kept apart from the leads the app finds so Mr. Waller's numbers stay honest.</p>`}
     <label class="lbl">What's the job?</label><input id="f-name" class="inp big" value="${v("name")}" placeholder="St. Anne's fellowship hall">
@@ -1809,25 +1960,28 @@ function renderBoard() {
   const uses = [...USE_GROUPS.map((g) => g[0]), "Not sure yet"];
   const counts = Object.fromEntries(FITS.map((x) => [x, state.projects.filter((p) => p.fit === x).length]));
   main(`
-    <div class="today-head"><h1>Leads</h1>${state.me.can_edit ? `<a class="btn" href="#/add">+ Add a lead</a>` : ""}</div>
+    <div class="today-head"><h1>Leads</h1>${state.me.can_edit ? `<a class="btn" href="#/add">${IC.plus}Add a lead</a>` : ""}</div>
     <div class="filters">
-      <input type="search" id="q" placeholder="Search leads, people, firms or notes" value="${esc(f.q)}">
-      <button class="btn" id="showFilters">${state.showFilters ? "Hide filters" : "Filters"}</button>
+      <div class="search">${IC.search}<input type="search" id="q" placeholder="Search leads, people, firms or notes" value="${esc(f.q)}"></div>
+      <button class="btn${state.showFilters ? " on" : ""}" id="showFilters" aria-expanded="${state.showFilters ? "true" : "false"}">${IC.filter}Filters</button>
     </div>
-    <div class="filters" ${state.showFilters ? "" : "hidden"}>
-      <select id="county"><option value="">All counties</option>${counties.map((c) => `<option ${c === f.county ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
-      <select id="use"><option value="">All kinds of buildings</option>${uses.map((u) => `<option ${u === f.use ? "selected" : ""}>${esc(u)}</option>`).join("")}</select>
-      <select id="lane"><option value="">Private and public</option><option value="private" ${f.lane === "private" ? "selected" : ""}>Private only</option><option value="public" ${f.lane === "public" ? "selected" : ""}>Public bids only</option></select>
-      <select id="sort">
-        <option value="score" ${f.sort === "score" ? "selected" : ""}>Best fit first</option>
-        <option value="recent" ${f.sort === "recent" ? "selected" : ""}>Most recent activity</option>
-        <option value="newest" ${f.sort === "newest" ? "selected" : ""}>Newest found</option>
-        <option value="next" ${f.sort === "next" ? "selected" : ""}>Next meeting date</option>
-        <option value="size" ${f.sort === "size" ? "selected" : ""}>Biggest first</option>
-      </select>
-    </div>
-    <div class="filters" ${state.showFilters ? "" : "hidden"}>
-      <div class="chips">${FITS.map((x) => `<button class="chip ${f.fits.includes(x) ? "on" : ""}" data-fit="${esc(x)}">${esc(fitWord(x))} (${counts[x]})</button>`).join("")}</div>
+    <div class="panel filterbox" ${state.showFilters ? "" : "hidden"}>
+      <div class="two-col">
+        <div><label class="lbl" for="county">County</label><select id="county"><option value="">All counties</option>${counties.map((c) => `<option ${c === f.county ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+        <div><label class="lbl" for="use">Kind of building</label><select id="use"><option value="">All kinds of buildings</option>${uses.map((u) => `<option ${u === f.use ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div>
+      </div>
+      <div class="two-col">
+        <div><label class="lbl" for="lane">Private or public</label><select id="lane"><option value="">Private and public</option><option value="private" ${f.lane === "private" ? "selected" : ""}>Private only</option><option value="public" ${f.lane === "public" ? "selected" : ""}>Public bids only</option></select></div>
+        <div><label class="lbl" for="sort">Put in order by</label><select id="sort">
+          <option value="score" ${f.sort === "score" ? "selected" : ""}>Best fit first</option>
+          <option value="recent" ${f.sort === "recent" ? "selected" : ""}>Most recent activity</option>
+          <option value="newest" ${f.sort === "newest" ? "selected" : ""}>Newest found</option>
+          <option value="next" ${f.sort === "next" ? "selected" : ""}>Next meeting date</option>
+          <option value="size" ${f.sort === "size" ? "selected" : ""}>Biggest first</option>
+        </select></div>
+      </div>
+      <div class="lbl">Show these</div>
+      <div class="chips">${FITS.map((x) => `<button class="chip ${f.fits.includes(x) ? "on" : ""}" data-fit="${esc(x)}" aria-pressed="${f.fits.includes(x) ? "true" : "false"}">${esc(fitWord(x))} (${counts[x]})</button>`).join("")}</div>
       <label class="small"><input type="checkbox" id="hideNo" ${f.hideNo ? "checked" : ""}> Hide "Not for us"</label>
       <label class="small"><input type="checkbox" id="onlyWatch" ${f.onlyWatch ? "checked" : ""}> Only ones we're going after</label>
     </div>
@@ -1858,7 +2012,7 @@ function renderBoard() {
     b.addEventListener("click", () => {
       const x = b.dataset.fit;
       f.fits = f.fits.includes(x) ? f.fits.filter((y) => y !== x) : [...f.fits, x];
-      b.classList.toggle("on");
+      b.setAttribute("aria-pressed", String(b.classList.toggle("on")));
       change();
     }),
   );
@@ -1970,6 +2124,7 @@ async function loadOutreach() {
 }
 function setOut(data) {
   state.out = { ...state.out, ...data };
+  showTodoCount();
 }
 const plansFor = (p) => state.out.plans.filter((x) => x.project_id === p.id || (p.keys || []).includes(x.project_id));
 
@@ -2031,7 +2186,7 @@ function settingsHtml() {
   if (state.me.role !== "owner") return "";
   const s = state.out.settings || {};
   const f = (k, label, ph = "") => `<label class="small">${esc(label)}<input class="inp" data-set="${k}" value="${esc(s[k] || "")}" placeholder="${esc(ph)}"></label>`;
-  return `<h2>Who emails and letters come from</h2>
+  return `<h2 id="settings">Who emails and letters come from</h2>
     <div class="panel box settings">
       ${f("sender_name", "Name", "Jane Smith")}${f("sender_title", "Title", "Business Development")}${f("sender_phone", "Phone", "724-555-0100")}${f("sender_email", "Email", "jane@wallercorporation.com")}
       <label class="small">Signature (optional; replaces the lines above)<textarea data-set="signature" rows="4">${esc(s.signature || "")}</textarea></label>
@@ -2121,7 +2276,7 @@ async function renderScorecard() {
       <div class="panel stat"><b>${newToUs}</b><span>New to Waller${knew.length ? ` (${Math.round((100 * newToUs) / knew.length)}%)` : ""}</span></div>
       <div class="panel stat"><b>${withContacts}</b><span>Leads with someone to contact</span></div>
     </div>
-    ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>` : `<p class="small muted">Fills in as leads are sorted: each "Go after it" asks whether Waller had heard of the job.</p>`}
+    ${Object.keys(how).length ? `<p class="small">Already known from: ${Object.entries(how).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.</p>` : `<p class="small muted">Fills in as leads are sorted: each "Go after it" asks whether Waller had heard of the job.</p>`}
 
     ${(() => {
       const bySource = new Map();
@@ -2142,7 +2297,7 @@ async function renderScorecard() {
       if (!no.length) return "";
       const counts = {};
       for (const v of no) counts[v] = (counts[v] || 0) + 1;
-      return `<h3>Why leads were marked "Not for us"</h3><p class="small">${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)}: ${v}`).join(" · ")}</p>
+      return `<h3>Why leads were marked "Not for us"</h3><p class="small">${Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} (${v})`).join(", ")}.</p>
         <p class="small muted">If one reason keeps coming up, the scoring can be changed to rank those leads lower.</p>`;
     })()}
 
@@ -2188,7 +2343,7 @@ async function renderScorecard() {
     <p class="small muted">Not counted here: the Cloudflare and GitHub plans, and the Apollo plan itself (lookups use its monthly credits).</p>
 
     <h2>Recent activity</h2>
-    ${state.out.events.length ? `<ul class="notes">${state.out.events.slice(0, 40).map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b> · ${projOf(e.project_id) ? `<a href="#/p/${esc(projOf(e.project_id).id)}">${esc(projOf(e.project_id).name)}</a>` : ""} · ${esc(e.by_name)} · ${esc(fmtDate(e.at))}${e.detail ? `<br><span class="small">${esc(e.detail)}</span>` : ""}</li>`).join("")}</ul>` : `<div class="empty">Nothing yet.</div>`}
+    ${state.out.events.length ? `<ul class="notes">${state.out.events.slice(0, 40).map((e) => `<li><b>${esc(EVENT_LABEL[e.kind] || e.kind)}</b>${projOf(e.project_id) ? `: <a href="#/p/${esc(projOf(e.project_id).id)}">${esc(projOf(e.project_id).name)}</a>` : ""}<br><span class="muted">${esc(fmtDate(e.at))}, ${esc(e.by_name)}</span>${e.detail ? `<br>${esc(e.detail)}` : ""}</li>`).join("")}</ul>` : `<div class="empty">Nothing yet.</div>`}
   `);
 }
 
@@ -2198,23 +2353,23 @@ function renderHelp() {
   main(`<div class="help">
     <h1>How it works</h1>
     <p>Every morning, this app reads the public agendas, minutes and notices from planning commissions, township boards and county offices around Waller's part of Pennsylvania and West Virginia. Projects show up there months before they're put out to bid.</p>
-    <p><a class="btn" href="#/map">Where we look: see the map</a></p>
+    <div class="btns"><a class="btn" href="#/map">See the map of where we look</a>${state.me.role === "owner" ? `<button class="btn" id="toSettings">Go to settings</button>` : ""}</div>
     <p>An AI reads each document and pulls out the projects. When the same project shows up in more than one place, like a township agenda and then a county review, they're joined into one lead with a timeline.</p>
     <h2>Using it day to day</h2>
     <ol>
-      <li><b>Open Today</b> (or tap the link in the morning text). Press <b>Start</b>.</li>
-      <li><b>New lead:</b> read the one line and the quote from the meeting, then tap <b>Go after it</b> or <b>Not for us</b>. Going after it asks whether Waller had already heard of the job, then writes an email for you.</li>
-      <li><b>Email to look over:</b> check the few facts at the top, change anything you like, and tap <b>Send</b>. You get a few minutes to undo.</li>
+      <li><b>Open Today</b> (or tap the link in the morning text). The big block at the top is the next thing to do. Tap its button, and each thing you finish takes you to the next.</li>
+      <li><b>New lead:</b> read what it is, then tap <b>Go after it</b> or <b>Not for us</b>. What the meeting record says is right underneath. Going after it asks whether Waller had already heard of the job, then writes an email for you.</li>
+      <li><b>Email to look over:</b> read it, change anything you like, check the few facts listed under it, and tap <b>Send</b>. You get a few minutes to undo.</li>
       <li><b>Calls, letters and meetings</b> show up on the day they're due. After a call, tap what happened; the app sets up the next step.</li>
       <li>When the list is empty, you're done for the day.</li>
     </ol>
     <h2>Keeping track</h2>
     <ul>
-      <li><b>Each lead's page</b> shows the people on it and its <b>History</b>: every public meeting it came up in, every email and reply (tap "Read it"), every call, and every note. Use <b>+ Add a note or log a call</b> for anything that happened outside the app, like a call from your own phone.</li>
+      <li><b>Each lead's page</b> shows the people on it and its <b>History</b>: every public meeting it came up in, every email and reply (tap "Read it"), every call, and every note. Use <b>Add a note or log a call</b> for anything that happened outside the app, like a call from your own phone.</li>
       <li><b>People</b> lists everyone on the leads. A person's page shows every lead they're on and everything Waller has sent them or heard back. If someone already heard from Waller about another job, the app says so before you email them again.</li>
-      <li><b>+ Add a lead</b> (on Leads) is for jobs Waller heard about another way. They're kept apart from the leads the app finds, so the Results page stays honest.</li>
+      <li><b>Add a lead</b> (on Leads) is for jobs Waller heard about another way. They're kept apart from the leads the app finds, so the Results page stays honest.</li>
       <li><b>Search</b> on Leads finds names, towns, people, firms, phone numbers and notes.</li>
-      <li><b>Where we look</b> (the button above) is a map of every county and town the app reads. Darker means watched more closely; gray means not watched yet. Tap a county, then a town, to see what's read there and the leads it found.</li>
+      <li><b>Map</b> shows every county and town the app reads. Darker means watched more closely; gray means not watched yet. Tap a county, then a town, to see what's read there and the leads it found.</li>
       <li><b>Public bid</b> marks jobs for school districts, towns, counties and authorities. They have to go to the lowest bidder, so the app suggests <b>Watch for the bid</b> instead of an email. Anything new in the meeting records about a job you're watching or going after shows up on Today as an update.</li>
       <li><b>Do not contact:</b> anyone who replies "no thanks" or "not interested" is added on their own, and you can add someone from their page under People. The app won't write to them again, on any lead. The list is in Settings.</li>
       <li><b>Size</b> is a stated dollar figure when the records give one, or a rough range from the building's square feet and a typical cost for that kind of building. Unknown means nobody has said yet.</li>
@@ -2230,6 +2385,7 @@ function renderHelp() {
     ${settingsHtml()}
     <p class="small muted">Signed in as ${esc(state.me.email)} (${esc(state.me.role)}).</p>
   </div>`);
+  document.getElementById("toSettings")?.addEventListener("click", () => document.getElementById("settings")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   document.getElementById("previewWeekly")?.addEventListener("click", async () => {
     const w = await api("/api/outreach/weekly-preview", {});
     const el = document.getElementById("weeklyPreview");
@@ -2311,18 +2467,45 @@ async function openMap(h) {
   try {
     const { renderMap } = await import("/map.js");
     if (!(location.hash || "").startsWith("#/map")) return; // they went somewhere else while it loaded
-    await renderMap({ state, esc, safeUrl, fmtDate, main, row }, county || null, town || null);
+    await renderMap({ state, esc, safeUrl, fmtDate, main, row, IC }, county || null, town || null);
   } catch (e) {
-    main(`<a class="back" href="#/help">← Settings and help</a><div class="empty">The map couldn't be drawn: ${esc(e.message)}. Everything else works as usual.</div>`);
+    main(`<h1>Where we look</h1><div class="empty">The map couldn't be drawn: ${esc(e.message)}. Everything else works as usual.</div>`);
   }
 }
 
+/** Pages a lead can be opened from. Its back link returns to whichever one it was. */
+const LIST_PAGE = /^#\/($|board|people|person\/|map|scorecard)/;
+
+// Keeping your place. The browser's own scroll-restoring is switched off (in start), and the app does it instead,
+// because the app redraws each page: going back should land where you left off, and going somewhere new should start at the top.
+const VISIT = Math.random().toString(36).slice(2, 8); // tells this opening of the app from earlier ones
+let steps = 0;
+const scrollAt = new Map(); // a step in the browser's history -> how far down it was scrolled
+const leftAt = new Map(); // a page's address -> how far down it was the last time it was left
+
 function route() {
   const h = location.hash || "#/";
+  const prev = state.hash ?? null; // the page being left; null when the app has just opened
+  if (state.step) scrollAt.set(state.step, window.scrollY);
+  if (prev) leftAt.set(prev, window.scrollY);
+  // Each step in the browser's history is stamped the first time it's shown. A step that already has a stamp is a return visit (Back or Forward).
+  const stamp = history.state?.wl;
+  const revisit = typeof stamp === "string";
+  state.step = revisit ? stamp : `${VISIT}:${++steps}`;
+  if (!revisit) history.replaceState({ wl: state.step }, "");
+  state.hash = h;
   document.body.classList.remove("print-letter");
   if (h.startsWith("#/outreach")) return (location.hash = "#/");
-  const tab = h.startsWith("#/board") || h.startsWith("#/p/") || h.startsWith("#/add") ? "board" : h.startsWith("#/people") || h.startsWith("#/person/") ? "people" : h.startsWith("#/help") || h.startsWith("#/map") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
-  document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
+  if (h.startsWith("#/p/") && (prev === null || LIST_PAGE.test(prev))) state.from = prev || "#/";
+  // Which tab is lit. A lead belongs to wherever it was opened from, so the tab and its back link agree.
+  const at = h.startsWith("#/p/") ? state.from || "#/" : h;
+  const tab = at.startsWith("#/board") || at.startsWith("#/add") ? "board" : at.startsWith("#/people") || at.startsWith("#/person/") ? "people" : at.startsWith("#/map") ? "map" : at.startsWith("#/help") ? "help" : at.startsWith("#/scorecard") ? "scorecard" : "today";
+  document.querySelectorAll("[data-nav]").forEach((a) => {
+    a.classList.toggle("on", a.dataset.nav === tab);
+    if (a.dataset.nav === tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  showTodoCount();
   if (!h.startsWith("#/p/")) state.openMore = false;
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
   else if (h.startsWith("#/person/")) renderPerson(decodeURIComponent(h.slice(9)));
@@ -2339,7 +2522,9 @@ function route() {
   else if (tab === "board") renderBoard();
   else if (tab === "help") renderHelp();
   else renderToday();
-  if (!h.startsWith("#/board")) window.scrollTo(0, 0);
+  // A back link from a lead to the list it came from, or from a person to People, also returns to where that list was left.
+  const backToList = !!prev && ((prev.startsWith("#/p/") && h === state.from) || (prev.startsWith("#/person/") && h.startsWith("#/people")));
+  window.scrollTo(0, revisit ? scrollAt.get(state.step) || 0 : backToList ? leftAt.get(h) || 0 : 0);
 }
 
 async function start() {
@@ -2368,8 +2553,9 @@ async function start() {
     state.meta = meta;
     for (const p of state.projects) for (const k of [p.id, ...(p.keys || [])]) state.keyIndex.set(k, p.id);
     setMarks(marks.marks);
-    document.getElementById("who").innerHTML = `<a href="#/help"><span class="who-name">${esc(me.name)} · </span>Settings and help</a>`;
+    document.getElementById("who").innerHTML = `<a href="#/help" data-nav="help">${IC.help}<span class="who-short">Help</span><span class="who-long">${me.role === "owner" ? "Settings and help" : "Help"}</span></a>`;
     await loadOutreach();
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // route() keeps your place instead
     window.addEventListener("hashchange", route);
     // Coming back to the tab (after a call, or from the mail app): pick up anything that changed.
     document.addEventListener("visibilitychange", async () => {

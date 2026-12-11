@@ -202,7 +202,7 @@ export async function renderMap(context, countyId, townId) {
     try {
       await load();
     } catch (err) {
-      main(`<a class="back" href="#/help">← Settings and help</a><h1>Where we look</h1>
+      main(`<h1>Where we look</h1>
         <div class="empty">The map couldn't be drawn this time. Everything else in the app works as usual.${state.me.role === "owner" ? `<br><span class="small">${esc(err.message)}</span>` : ""}</div>`);
       return;
     }
@@ -219,7 +219,6 @@ export async function renderMap(context, countyId, townId) {
     const s = cov.summary;
     const anyBroken = cov.sources.some((x) => x.status === "broken");
     main(`
-      <a class="back" href="#/help">← Settings and help</a>
       <h1>Where we look</h1>
       <p class="muted" style="margin-top:0">Every morning the app reads ${plural(s.towns_direct, "town")} directly and ${plural(s.county_lists, "county plan list")}, and once a week it searches the news in ${plural(s.news_counties, "county", "counties")}. <b>${s.not_watched} of the ${s.counties} counties in Waller's range aren't watched yet.</b></p>
       <div class="maplayout" id="maplayout">
@@ -230,7 +229,7 @@ export async function renderMap(context, countyId, townId) {
             ${anyBroken ? `<li><span class="sw-warn">!</span>Stopped working</li>` : ""}
           </ul>
           <div class="panel mapbox" id="mapbox">
-            <a class="btn mapout" id="mapout" href="#/map" hidden>← Zoom out</a>
+            <a class="btn mapout" id="mapout" href="#/map" hidden>${ctx.IC.back}Zoom out</a>
             <svg id="wlmap" role="img" aria-label="Map of the counties and towns the app reads. The same information is in the lists below."></svg>
             <div class="maptip" id="maptip" hidden></div>
           </div>
@@ -485,7 +484,7 @@ function drawCard() {
     list = leads.byTown.get(t.id) || [];
     const also = [...countySources.map((s) => sourceRow(s, "whole county")), ...(info.news ? [newsRow()] : []), ...stateSources.map((s) => sourceRow(s, "statewide list"))];
     card.innerHTML = `
-      <a class="back" href="#/map/${c.id}">← ${esc(countyName(c))}</a>
+      <a class="back" href="#/map/${c.id}">${ctx.IC.back}${esc(countyName(c))}</a>
       <h2 style="margin-top:0">${esc(townName(t))}</h2>
       <p class="maplevel"><span class="sw m-w${w}"></span><b>${esc(w === 3 ? "Read directly: the app reads this town's own planning pages." : w === 2 ? "Not read directly. Plans here show up on the county's plan list." : w === 1 ? "Not read directly. Only what's listed below covers it, so early plans here can be missed." : "Not watched yet. Nothing is read here.")}</b></p>
       ${own.length ? `<ul class="mapsrc">${own.map((s) => sourceRow(s)).join("")}</ul>` : ""}
@@ -535,7 +534,7 @@ function drawList() {
   const line = (c) => {
     const n = (leads.byCounty.get(c.id) || []).length;
     const bits = [levelLabel(c.info.watch), c.info.towns ? `${plural(c.info.towns, "town")} read directly` : "", n ? plural(n, "lead") : ""].filter(Boolean);
-    return `<a class="maprow" href="#/map/${c.id}"><span class="sw m-w${c.info.watch}"></span><span class="grow"><b>${esc(countyName(c))}</b><span class="small muted block">${esc(bits.join(" · "))}</span></span></a>`;
+    return `<a class="maprow" href="#/map/${c.id}"><span class="sw m-w${c.info.watch}"></span><span class="grow"><b>${esc(countyName(c))}</b><span class="small muted block">${esc(bits.join(", "))}</span></span></a>`;
   };
   document.getElementById("maplist").innerHTML = `
     <h2>Counties the app watches</h2>
