@@ -37,6 +37,9 @@ DATA = ROOT / "data"
 STATE = ROOT / "state"
 EARLIEST = "2026-01-01"       # on a source's first run, download documents from this date on
 MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
+# A town's first run downloads and reads up to 60 documents, which can take several minutes.
+# When many towns are added at once, start only this many a night so the run stays inside its time limit.
+NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "6"))
 ALERT_AFTER_FAILURES = 2
 MAX_PAGES = 8                 # for feeds that hand out their list a page at a time (CivicClerk: 15 meetings a page)
 
@@ -225,8 +228,14 @@ def main(argv: list[str] | None = None) -> int:
     lines = ["| Source | Found | New | Saved | Scanned (needs OCR) | Status |", "|---|---|---|---|---|---|"]
     alerts = []
 
+    started_new, waiting = 0, []
     for src in sources:
         sid = src["id"]
+        if sid not in seen_all and not args.only and not args.list_only:
+            if started_new >= NEW_SOURCES_PER_RUN:
+                waiting.append(src["name"])
+                continue
+            started_new += 1
         seen = set(seen_all.get(sid, []))
         h = health.get(sid, {})
         h["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -259,6 +268,9 @@ def main(argv: list[str] | None = None) -> int:
     save_json(STATE / "health.json", health)
     report = [f"## Collector run, {date.today().isoformat()}", "", *lines, "",
               f"Scanned or Word files read on retry this run: {fixed}"]
+    if waiting:
+        report += ["", f"New sources waiting their turn ({len(waiting)}; {NEW_SOURCES_PER_RUN} start each run): "
+                   + ", ".join(waiting)]
     if alerts:
         report += ["", "### Needs a look", *alerts]
     text = "\n".join(report) + "\n"

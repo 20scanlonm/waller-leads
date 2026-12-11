@@ -121,3 +121,26 @@ def test_documents_the_page_no_longer_links_are_listed_too():
            "documents": [{"url": "https://x/old-agenda.pdf", "title": "March 2026 Agenda", "date": "2026-03"}]}
     items = run.list_source(src, DatedFetcher({"https://x/page": '<a href="/now.pdf">December Agenda</a>'}), first_run=True)
     assert [(it.url, it.meeting_date) for it in items] == [("https://x/now.pdf", None), ("https://x/old-agenda.pdf", "2026-03")]
+
+
+def test_only_a_few_new_sources_start_each_run(tmp_path, monkeypatch):
+    import yaml
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run, "DATA", tmp_path / "data")
+    monkeypatch.setattr(run, "STATE", tmp_path / "state")
+    (tmp_path / "state").mkdir()
+    srcs = [{"id": f"t{i}", "name": f"Town {i}", "platform": "linked_docs", "url": "https://x"} for i in range(5)]
+    (tmp_path / "sources.yaml").write_text(yaml.safe_dump({"sources": srcs}))
+    monkeypatch.setattr(run, "SOURCES", tmp_path / "sources.yaml")
+    (tmp_path / "state/seen.json").write_text(json.dumps({"t0": ["old"]}))
+    ran = []
+    monkeypatch.setattr(run, "run_source", lambda src, *a, **k: ran.append(src["id"]) or
+                        {"found": 1, "new": 0, "downloaded": 0, "needs_ocr": 0})
+    monkeypatch.setattr(run, "retry_unread", lambda *a, **k: 0)
+    monkeypatch.setattr(run, "NEW_SOURCES_PER_RUN", 2)
+    run.main([])
+    assert ran == ["t0", "t1", "t2"]          # the known town, then two new ones
+    seen = json.loads((tmp_path / "state/seen.json").read_text())
+    assert "t3" not in seen and "t4" not in seen  # still new next run
+    run.main(["--only", "t4"])
+    assert ran[-1] == "t4"                     # a single-source run is never held back
