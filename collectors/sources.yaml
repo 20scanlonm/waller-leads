@@ -158,17 +158,6 @@ sources:
     link_href: "/planning-commission/.*(agenda|plan-of-lots)[^/]*\\.pdf$"
 
   # Towns found by the roll call (wl/rollcall.py, state/towns.json) that post their agendas online.
-  - id: follansbee-city-broo
-    name: Follansbee, WV
-    county: Brooke
-    state: WV
-    town: Follansbee
-    kind: town_agenda
-    platform: linked_docs
-    url: https://thecityoffollansbee.com/agenda/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: benwood-city-mars
     name: Benwood, WV
     county: Marshall
@@ -176,7 +165,7 @@ sources:
     town: Benwood
     kind: town_agenda
     platform: linked_docs
-    url: https://benwoodwv.gov/agendas-minutes/
+    url: https://benwoodwv.gov/agendas-minutes-{year}/
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
@@ -206,25 +195,645 @@ sources:
     - council
     - supervisors
     - commissioners
-  - id: star-city-town-mono
-    name: Star City, WV
-    county: Monongalia
-    state: WV
-    town: Star City
+
+  - id: beaver-boro-beav
+    name: Beaver Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Beaver Borough
     kind: town_agenda
     platform: linked_docs
-    url: https://www.starcitywv.com/minutes/
+    url: https://beaverpa.us/council-meeting-minutes-archive/
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: hundred-town-wetz
-    name: Hundred, WV
-    county: Wetzel
-    state: WV
-    town: Hundred
+  - id: big-beaver-boro-beav
+    name: Big Beaver Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Big Beaver Borough
     kind: town_agenda
     platform: linked_docs
-    url: https://www.townofhundred.org/town-meeting-minutes
+    url: https://bigbeaverborough.org/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: center-town-beav
+    name: Center Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Center Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://ctbos.com/meeting-calendar/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: chippewa-town-beav
+    name: Chippewa Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Chippewa Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://chippewa-twp.org/meeting-agendas-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: economy-boro-beav
+    name: Economy Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Economy Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.economyborough.org/borough-council-meeting-agenda/council-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: monaca-boro-beav
+    name: Monaca Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Monaca Borough
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.monacapa.net/agendacenter
+    boards:
+    - planning
+    - zoning
+    - council
+    - supervisors
+    - commissioners
+  - id: new-brighton-boro-beav
+    name: New Brighton Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: New Brighton Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.newbrightonpa.org/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: north-sewickley-town-beav
+    name: North Sewickley Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: North Sewickley Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.northsewickleytownship.com/meeting-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: raccoon-town-beav
+    name: Raccoon Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Raccoon Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.raccoontownship.org/township-agendas
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: west-mayfield-boro-beav
+    name: West Mayfield Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: West Mayfield Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.westmayfieldborough.us/meetings/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: cherry-town-butl
+    name: Cherry Township (Butler County)
+    county: Butler
+    state: PA
+    town: Cherry Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://cherrytownship.com/departments/public-meetings/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: clay-town-butl
+    name: Clay Township (Butler County)
+    county: Butler
+    state: PA
+    town: Clay Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://claytwpbutler.com/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: clearfield-town-butl
+    name: Clearfield Township (Butler County)
+    county: Butler
+    state: PA
+    town: Clearfield Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://clearfieldtwpbutlerpa.com/township-meetings
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: connoquenessing-boro-butl
+    name: Connoquenessing Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Connoquenessing Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://connoquenessingboro.com/government/minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: donegal-town-butl
+    name: Donegal Township (Butler County)
+    county: Butler
+    state: PA
+    town: Donegal Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://donegaltwpbutler.com/{year}-meetings-%26-minutes-1
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: franklin-town-butl
+    name: Franklin Township (Butler County)
+    county: Butler
+    state: PA
+    town: Franklin Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://franklintwp.net/township/meeting-schedules/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: harmony-boro-butl
+    name: Harmony Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Harmony Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://harmony-pa.us/approved-council-minutes/{year}-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: harrisville-boro-butl
+    name: Harrisville Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Harrisville Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://harrisvilleboroughpa.gov/documents/meeting-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: jefferson-town-butl
+    name: Jefferson Township (Butler County)
+    county: Butler
+    state: PA
+    town: Jefferson Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://jeffersonbutler.com/{year}
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: marion-town-butl
+    name: Marion Township (Butler County)
+    county: Butler
+    state: PA
+    town: Marion Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://mariontwp.com/{year}
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: muddy-creek-town-butl
+    name: Muddy Creek Township (Butler County)
+    county: Butler
+    state: PA
+    town: Muddy Creek Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://muddycreektwp.com/township-government/bos-minutes-achive/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: penn-town-butl
+    name: Penn Township (Butler County)
+    county: Butler
+    state: PA
+    town: Penn Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://penntownship.org/documents/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: prospect-boro-butl
+    name: Prospect Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Prospect Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://prospectborough.com/meetings-%26-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: saxonburg-boro-butl
+    name: Saxonburg Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Saxonburg Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.saxonburgpa.com/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: slippery-rock-town-butl
+    name: Slippery Rock Township (Butler County)
+    county: Butler
+    state: PA
+    town: Slippery Rock Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://srtwp.com/minutes-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: summit-town-butl
+    name: Summit Township (Butler County)
+    county: Butler
+    state: PA
+    town: Summit Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://summittwp.org/{year}-agenda-%26-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: valencia-boro-butl
+    name: Valencia Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Valencia Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://valenciaboro.org/meeting-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: worth-town-butl
+    name: Worth Township (Butler County)
+    county: Butler
+    state: PA
+    town: Worth Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://worthtownship.com/about/meeting-agendas-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: zelienople-boro-butl
+    name: Zelienople Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Zelienople Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.zelieboro.org/government/agenda.php
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: franklin-town-gree
+    name: Franklin Township (Greene County)
+    county: Greene
+    state: PA
+    town: Franklin Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://franklintownshipgreenecounty.com/agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: freeport-town-gree
+    name: Freeport Township (Greene County)
+    county: Greene
+    state: PA
+    town: Freeport Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://freeporttownship.org/download-category/minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: gilmore-town-gree
+    name: Gilmore Township (Greene County)
+    county: Greene
+    state: PA
+    town: Gilmore Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.gilmoretownship.org/meetings-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: greensboro-boro-gree
+    name: Greensboro Borough (Greene County)
+    county: Greene
+    state: PA
+    town: Greensboro Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://greensboropa.org/agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: monongahela-town-gree
+    name: Monongahela Township (Greene County)
+    county: Greene
+    state: PA
+    town: Monongahela Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://montownship.org/meeting-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: richhill-town-gree
+    name: Richhill Township (Greene County)
+    county: Greene
+    state: PA
+    town: Richhill Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.richhilltwp-pa.gov/minutes-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: waynesburg-boro-gree
+    name: Waynesburg Borough (Greene County)
+    county: Greene
+    state: PA
+    town: Waynesburg Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://waynesburgboro.com/government/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: bessemer-boro-lawr
+    name: Bessemer Borough (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Bessemer Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.bessemerpa.com/government
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: ellport-boro-lawr
+    name: Ellport Borough (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Ellport Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.ellportboro.com/council-agendas
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: mahoning-town-lawr
+    name: Mahoning Township (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Mahoning Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://mahoningtownship.net/documents/meeting-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: scott-town-lawr
+    name: Scott Township (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Scott Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.scott-township.org/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: shenango-town-lawr
+    name: Shenango Township (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Shenango Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.shenangotownship.org/government/agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: wampum-boro-lawr
+    name: Wampum Borough (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Wampum Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://wampumboro.com/minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: wilmington-town-lawr
+    name: Wilmington Township (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Wilmington Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.wilmingtontwp.net/government/meeting-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: bentleyville-boro-wash
+    name: Bentleyville Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Bentleyville Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://bentleyvilleborough.com/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: blaine-town-wash
+    name: Blaine Township (Washington County)
+    county: Washington
+    state: PA
+    town: Blaine Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://blainetownship.com/board-minutes-and-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: charleroi-boro-wash
+    name: Charleroi Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Charleroi Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.charleroiboro.org/news/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: cokeburg-boro-wash
+    name: Cokeburg Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Cokeburg Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://cokeburgboro.com/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: deemston-boro-wash
+    name: Deemston Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Deemston Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://deemstonborough.org/documents/agendas-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: hopewell-town-wash
+    name: Hopewell Township (Washington County)
+    county: Washington
+    state: PA
+    town: Hopewell Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://hopewelltownshippa.com/meeting-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: houston-boro-wash
+    name: Houston Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Houston Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://houstonborough.org/category/minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: marianna-boro-wash
+    name: Marianna Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Marianna Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.mariannapa.org/{year}-meeting-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: midway-boro-wash
+    name: Midway Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Midway Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://midwayborough.org/meetings-and-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: morris-town-wash
+    name: Morris Township (Washington County)
+    county: Washington
+    state: PA
+    town: Morris Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://morristwpwashco.org/meeting-minutes-agendas/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: south-franklin-town-wash
+    name: South Franklin Township (Washington County)
+    county: Washington
+    state: PA
+    town: South Franklin Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://southfranklintwp.org/public-documents/meetings/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: speers-boro-wash
+    name: Speers Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Speers Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://speersborough.org/agenda/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: west-bethlehem-town-wash
+    name: West Bethlehem Township (Washington County)
+    county: Washington
+    state: PA
+    town: West Bethlehem Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://westbethlehemtwp.com/board-minutes/{year}-meeting-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: west-brownsville-boro-wash
+    name: West Brownsville Borough (Washington County)
+    county: Washington
+    state: PA
+    town: West Brownsville Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://westbrownsvillepa.com/information-and-resources/agenda-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: west-middletown-boro-wash
+    name: West Middletown Borough (Washington County)
+    county: Washington
+    state: PA
+    town: West Middletown Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://westmiddletownpa.com/meeting-and-agendas/
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
