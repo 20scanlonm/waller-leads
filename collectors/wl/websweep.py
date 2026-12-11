@@ -29,6 +29,7 @@ import requests
 
 from .reader import BUILDING_USES, STAGES, WORK_TYPES
 from .research import API_URL, collect_seen, norm_url, usage_usd
+from .territory import news_counties
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -36,16 +37,9 @@ STATE = ROOT / "state"
 MODEL = os.environ.get("WL_RESEARCH_MODEL", "claude-haiku-5-5")
 EST_PER_COUNTY = 0.12
 
-COUNTIES = {
-    "Washington": ("PA", "Washington, Canonsburg, Peters Township, Cecil, North Strabane, McMurray"),
-    "Allegheny": ("PA", "Pittsburgh and its suburbs"),
-    "Butler": ("PA", "Butler, Cranberry Township, Zelienople, Mars, Slippery Rock"),
-    "Beaver": ("PA", "Beaver, Aliquippa, Monaca, Center Township, Chippewa"),
-    "Lawrence": ("PA", "New Castle, Neshannock, Ellwood City, New Wilmington"),
-    "Greene": ("PA", "Waynesburg, Carmichaels"),
-    "Ohio": ("WV", "Wheeling, Triadelphia"),
-    "Monongalia": ("WV", "Morgantown, Star City, Cheat Lake"),
-}
+# The counties to search and the towns to name in each search: the "news:" lines in collectors/territory.yaml.
+COUNTIES = news_counties()
+STATE_NAMES = {"PA": "Pennsylvania", "WV": "West Virginia", "OH": "Ohio"}
 
 TOOL = {
     "name": "record_projects",
@@ -105,7 +99,7 @@ finished. If you find nothing worth recording, record an empty list. Call record
 def sweep_county(api_key: str, county: str, state: str, towns: str, post=requests.post) -> tuple[list[dict], float]:
     headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
     tools = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 5,
-              "user_location": {"type": "approximate", "region": "Pennsylvania" if state == "PA" else "West Virginia",
+              "user_location": {"type": "approximate", "region": STATE_NAMES.get(state, "Pennsylvania"),
                                 "country": "US"}},
              {"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": 3, "max_content_tokens": 4000},
              TOOL]

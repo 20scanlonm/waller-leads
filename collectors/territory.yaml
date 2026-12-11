@@ -1,0 +1,78 @@
+# Where Waller works, and how much of it the app watches today.
+#
+# The app's map (Settings and help, "Where we look") is drawn from this file and from sources.yaml, so it stays
+# true without anyone redrawing it.
+#
+#   counties  every county in Waller's range (the 47 on the "Waller territory: county source list" sheet). The map
+#             shows them all; a county with nothing after its state is drawn as "not watched yet".
+#   miles     straight-line miles from Waller's office, from that sheet.
+#   leads     true = projects the app finds in this county become leads (wl/match.py). Statewide lists and the news
+#             name projects everywhere; only these counties are kept.
+#   news      the weekly news sweep (wl/websweep.py) searches this county. The words are the towns it names in its
+#             searches. Counties are swept in the order they appear here, until that run's spending cap.
+#
+# To start watching a county: add "leads: true" (and a "news:" line if the sweep should cover it), then add its
+# sources to sources.yaml.
+#
+# One limit to know about: leads are matched to counties by name alone, without the state. Before turning on two
+# counties with the same name (Washington PA and Washington OH, the two Jeffersons, the two Harrisons),
+# wl/match.py has to learn to tell them apart. The tests stop the daily run if that's missed.
+
+office:
+  name: Waller Corporation
+  place: Washington, PA
+  # 2051 W. Chestnut St. Close enough for a dot on the map.
+  lat: 40.171
+  lon: -80.283
+
+counties:
+  # Watched today. The first eight are also searched by the weekly news sweep, in this order.
+  - {name: Washington, state: PA, miles: 1, leads: true, news: "Washington, Canonsburg, Peters Township, Cecil, North Strabane, McMurray"}
+  - {name: Allegheny, state: PA, miles: 25, leads: true, news: "Pittsburgh and its suburbs"}
+  - {name: Butler, state: PA, miles: 54, leads: true, news: "Butler, Cranberry Township, Zelienople, Mars, Slippery Rock"}
+  - {name: Beaver, state: PA, miles: 36, leads: true, news: "Beaver, Aliquippa, Monaca, Center Township, Chippewa"}
+  - {name: Lawrence, state: PA, miles: 57, leads: true, news: "New Castle, Neshannock, Ellwood City, New Wilmington"}
+  - {name: Greene, state: PA, miles: 22, leads: true, news: "Waynesburg, Carmichaels"}
+  - {name: Ohio, state: WV, miles: 20, leads: true, news: "Wheeling, Triadelphia"}
+  - {name: Monongalia, state: WV, miles: 39, leads: true, news: "Morgantown, Star City, Cheat Lake"}
+  # Kept as leads when a statewide list names a project there, but no source of their own yet.
+  - {name: Brooke, state: WV, miles: 19, leads: true}
+  - {name: Hancock, state: WV, miles: 29, leads: true}
+  - {name: Marshall, state: WV, miles: 31, leads: true}
+  - {name: Wetzel, state: WV, miles: 44, leads: true}
+  # The rest of Waller's range, nearest first. Not watched yet.
+  - {name: Jefferson, state: OH, miles: 31}
+  - {name: Fayette, state: PA, miles: 36}
+  - {name: Belmont, state: OH, miles: 41}
+  - {name: Westmoreland, state: PA, miles: 42}
+  - {name: Harrison, state: OH, miles: 45}
+  - {name: Marion, state: WV, miles: 46}
+  - {name: Columbiana, state: OH, miles: 50}
+  - {name: Carroll, state: OH, miles: 52}
+  - {name: Monroe, state: OH, miles: 54}
+  - {name: Preston, state: WV, miles: 58}
+  - {name: Taylor, state: WV, miles: 59}
+  - {name: Armstrong, state: PA, miles: 60}
+  - {name: Tyler, state: WV, miles: 60}
+  - {name: Harrison, state: WV, miles: 62}
+  - {name: Mahoning, state: OH, miles: 64}
+  - {name: Somerset, state: PA, miles: 66}
+  - {name: Tuscarawas, state: OH, miles: 67}
+  - {name: Indiana, state: PA, miles: 69}
+  - {name: Stark, state: OH, miles: 74}
+  - {name: Mercer, state: PA, miles: 78}
+  - {name: Clarion, state: PA, miles: 83}
+  - {name: Trumbull, state: OH, miles: 83}
+  - {name: Washington, state: OH, miles: 83}
+  - {name: Cambria, state: PA, miles: 84}
+  - {name: Venango, state: PA, miles: 89}
+  - {name: Jefferson, state: PA, miles: 93}
+  - {name: Bedford, state: PA, miles: 94}
+  - {name: Wood, state: WV, miles: 95}
+  - {name: Blair, state: PA, miles: 102}
+  - {name: Crawford, state: PA, miles: 105}
+  - {name: Forest, state: PA, miles: 106}
+  - {name: Clearfield, state: PA, miles: 109}
+  - {name: Ashtabula, state: OH, miles: 109}
+  - {name: Warren, state: PA, miles: 124}
+  - {name: Erie, state: PA, miles: 126}

@@ -1,0 +1,60 @@
+name: Refresh map boundaries
+
+# Rebuilds app/public/geo/territory.json: the county and town outlines for the app's "Where we look" map,
+# from the Census Bureau's boundary files. Runs when the list of counties changes, and on demand
+# (Actions tab, "Refresh map boundaries", Run workflow). Town borders rarely change; once a year is plenty.
+on:
+  push:
+    paths:
+      - collectors/territory.yaml
+      - app/scripts/geo.mjs
+      - .github/workflows/geo.yml
+  workflow_dispatch:
+    inputs:
+      simplify:
+        description: "Share of border detail to keep (blank = 30%)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # to save the rebuilt file back to the repo
+
+concurrency:
+  group: geo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        working-directory: app
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund mapshaper@0.8.21
+
+      - name: Build the boundaries from the Census Bureau's files
+        working-directory: app
+        env:
+          GEO_SIMPLIFY: ${{ inputs.simplify }}
+        run: node scripts/geo.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save them
+        run: |
+          git config user.name "waller-leads-bot"
+          git config user.email "waller-leads-bot@users.noreply.github.com"
+          git add app/public/geo
+          if git diff --cached --quiet; then
+            echo "The boundaries haven't changed."
+          else
+            git commit -m "Map boundaries refreshed"
+            git pull --rebase
+            git push
+          fi

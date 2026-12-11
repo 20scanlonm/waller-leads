@@ -29,6 +29,7 @@ from pathlib import Path
 import yaml
 
 from .size import estimate, lane, size_points
+from .territory import lead_counties
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -99,9 +100,9 @@ class UnionFind:
             self.parent[max(ra, rb)] = min(ra, rb)
 
 
-# Waller's territory. Statewide sources name projects everywhere; only these counties become leads.
-TERRITORY = {"Washington", "Allegheny", "Butler", "Beaver", "Lawrence", "Greene",  # Pennsylvania
-             "Ohio", "Monongalia", "Brooke", "Hancock", "Marshall", "Wetzel"}       # West Virginia
+# Waller's territory. Statewide sources name projects everywhere; only the counties marked "leads: true" in
+# collectors/territory.yaml become leads.
+TERRITORY = lead_counties()
 
 
 def load_mentions() -> list[dict]:
