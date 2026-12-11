@@ -266,6 +266,19 @@ def report(results: dict, all_towns: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def mark_read_directly(results: dict, all_towns: list[dict]) -> int:
+    """Mark every town the app now reads itself, keeping what the roll call found. Returns how many changed."""
+    direct = read_directly()
+    changed = 0
+    for t in all_towns:
+        ids = direct.get((t["county"], name_key(t["name"])))
+        if ids and (results.get(t["key"], {}).get("status") != "read directly"
+                    or results[t["key"]].get("sources") != ids):
+            results[t["key"]] = {**results.get(t["key"], {}), "status": "read directly", "sources": ids}
+            changed += 1
+    return changed
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", action="append", help="only this county (repeat for more)")
@@ -276,22 +289,20 @@ def main(argv: list[str] | None = None) -> int:
 
     all_towns = towns()
     results = load_results()
+    if mark_read_directly(results, all_towns):
+        save_results(results)
     if args.report:
         print(report(results, all_towns))
         return 0
-    direct = read_directly()
     budget = float(os.environ.get("WL_MAX_USD_ROLLCALL", "15"))
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
     fetcher = Fetcher()
     todo = [t for t in all_towns if not args.county or t["county"] in args.county]
     spent, asked = 0.0, 0
     for t in todo:
-        ids = direct.get((t["county"], name_key(t["name"])))
-        if ids:
-            results[t["key"]] = {"status": "read directly", "sources": ids,
-                                 "checked_at": datetime.now(timezone.utc).date().isoformat()}
+        if results.get(t["key"], {}).get("status") == "read directly":
             continue
-        if t["key"] in results and not args.redo and results[t["key"]]["status"] != "read directly":
+        if t["key"] in results and not args.redo:
             continue
         if args.limit and asked >= args.limit:
             break

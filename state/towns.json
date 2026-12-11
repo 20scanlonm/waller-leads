@@ -63,7 +63,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "baldwin-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.baldwinborough.org"
  },
  "Allegheny|PA|Baldwin|township": {
@@ -78,7 +81,10 @@
   "page": {
    "checked": "could not open: HTTPError"
   },
-  "status": "website only",
+  "sources": [
+   "baldwin-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://baldwintownship.com/"
  },
  "Allegheny|PA|Bell Acres|borough": {
@@ -142,7 +148,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "ben-avon-heights-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.benavonheightsborough.com"
  },
  "Allegheny|PA|Ben Avon|borough": {
@@ -217,7 +226,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "brackenridge-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.brackenridgeboro.com/"
  },
  "Allegheny|PA|Braddock Hills|borough": {
@@ -236,7 +248,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "braddock-hills-boro-alle"
+  ],
+  "status": "read directly",
   "website": "http://www.braddockhillspa.com/"
  },
  "Allegheny|PA|Braddock|borough": {
@@ -331,7 +346,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "carnegie-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://carnegieborough.com/index.html"
  },
  "Allegheny|PA|Castle Shannon|borough": {
@@ -364,7 +382,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "chalfant-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://chalfantborough-pa.org/"
  },
  "Allegheny|PA|Cheswick|borough": {
@@ -595,7 +616,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "east-mckeesport-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.eastmckeesportboro.com/"
  },
  "Allegheny|PA|East Pittsburgh|borough": {
@@ -615,7 +639,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "east-pittsburgh-boro-alle"
+  ],
+  "status": "read directly",
   "website": "http://eastpittsburghboro.com/"
  },
  "Allegheny|PA|Edgewood|borough": {
@@ -815,7 +842,10 @@
    "platform": "civicclerk",
    "scripted": true
   },
-  "status": "posts agendas",
+  "sources": [
+   "fox-chapel-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.fox-chapel.pa.us"
  },
  "Allegheny|PA|Franklin Park|borough": {
@@ -867,7 +897,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "glassport-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://glassportborough.net/"
  },
  "Allegheny|PA|Glen Osborne|borough": {
@@ -907,7 +940,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "glenfield-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://glenfieldborough.org/"
  },
  "Allegheny|PA|Green Tree|borough": {
@@ -926,7 +962,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "green-tree-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.greentreeboro.com"
  },
  "Allegheny|PA|Hampton|township": {
@@ -946,7 +985,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "hampton-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.hampton-pa.gov/"
  },
  "Allegheny|PA|Harmar|township": {
@@ -1135,7 +1177,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "kilbuck-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.kilbucktownship.org/"
  },
  "Allegheny|PA|Leetsdale|borough": {
@@ -1243,7 +1288,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "mccandless-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.townofmccandless.org"
  },
  "Allegheny|PA|McDonald|borough": {
@@ -1292,7 +1340,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "mckeesport-city-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.mckeesport-pa.gov"
  },
  "Allegheny|PA|Millvale|borough": {
@@ -1311,7 +1362,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "millvale-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.millvalepa.com"
  },
  "Allegheny|PA|Monroeville|municipality": {
@@ -1333,7 +1387,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "monroeville-muni-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.monroeville.pa.us"
  },
  "Allegheny|PA|Moon|township": {
@@ -1354,7 +1411,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "agendas, old",
+  "sources": [
+   "moon-twp"
+  ],
+  "status": "read directly",
   "website": "https://www.moontwp.us"
  },
  "Allegheny|PA|Mount Lebanon|municipality": {
@@ -1380,7 +1440,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "mt-lebanon"
+  ],
+  "status": "read directly",
   "website": "https://mtlebanon.org"
  },
  "Allegheny|PA|Mount Oliver|borough": {
@@ -1454,7 +1517,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "north-braddock-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://northbraddockborough.com/"
  },
  "Allegheny|PA|North Fayette|township": {
@@ -1479,7 +1545,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "agendas, old",
+  "sources": [
+   "north-fayette-twp"
+  ],
+  "status": "read directly",
   "website": "https://www.northfayettepa.gov"
  },
  "Allegheny|PA|North Versailles|township": {
@@ -1609,7 +1678,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "pennsbury-village-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://pennsburyvillageboro.com/"
  },
  "Allegheny|PA|Pine|township": {
@@ -1653,7 +1725,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "pitcairn-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://pitcairnborough.us/"
  },
  "Allegheny|PA|Pittsburgh|city": {
@@ -1839,7 +1914,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "ross-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.ross.pa.us"
  },
  "Allegheny|PA|Scott|township": {
@@ -1859,7 +1937,11 @@
    "platform": "ecode360_meetings",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "scott-twp",
+   "scott-twp-commissioners"
+  ],
+  "status": "read directly",
   "website": "https://scott-twp.com/"
  },
  "Allegheny|PA|Sewickley Heights|borough": {
@@ -1926,7 +2008,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "sewickley-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.sewickleyborough.org"
  },
  "Allegheny|PA|Shaler|township": {
@@ -1948,7 +2033,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "shaler-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.shaler.org"
  },
  "Allegheny|PA|Sharpsburg|borough": {
@@ -2088,7 +2176,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "swissvale-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.swissvaleborough.com/"
  },
  "Allegheny|PA|Tarentum|borough": {
@@ -2149,7 +2240,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "trafford-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://traffordborough.com/"
  },
  "Allegheny|PA|Turtle Creek|borough": {
@@ -2169,7 +2263,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "turtle-creek-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.turtlecreekborough.us/"
  },
  "Allegheny|PA|Upper St. Clair|township": {
@@ -2189,7 +2286,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "upper-st-clair-twp"
+  ],
+  "status": "read directly",
   "website": "https://www.twpusc.org/"
  },
  "Allegheny|PA|Verona|borough": {
@@ -2230,7 +2330,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "wall-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.wallborough.com/"
  },
  "Allegheny|PA|West Deer|township": {
@@ -2251,7 +2354,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "west-deer-town-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.westdeertownship.com"
  },
  "Allegheny|PA|West Elizabeth|borough": {
@@ -2299,7 +2405,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "west-mifflin-boro-alle"
+  ],
+  "status": "read directly",
   "website": "https://www.westmifflin.gov"
  },
  "Allegheny|PA|West View|borough": {
@@ -2524,7 +2633,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "beaver-boro-beav"
+  ],
+  "status": "read directly",
   "website": "https://beaverpa.us/"
  },
  "Beaver|PA|Big Beaver|borough": {
@@ -2621,7 +2733,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "chippewa-town-beav"
+  ],
+  "status": "read directly",
   "website": "https://chippewa-twp.org/"
  },
  "Beaver|PA|Conway|borough": {
@@ -2970,7 +3085,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "monaca-boro-beav"
+  ],
+  "status": "read directly",
   "website": "https://www.monacapa.net/"
  },
  "Beaver|PA|New Brighton|borough": {
@@ -3032,7 +3150,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "north-sewickley-town-beav"
+  ],
+  "status": "read directly",
   "website": "https://www.northsewickleytownship.com/"
  },
  "Beaver|PA|Ohioville|borough": {
@@ -3141,7 +3262,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "raccoon-town-beav"
+  ],
+  "status": "read directly",
   "website": "https://www.raccoontownship.org/"
  },
  "Beaver|PA|Rochester|borough": {
@@ -3259,7 +3383,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "west-mayfield-boro-beav"
+  ],
+  "status": "read directly",
   "website": "https://www.westmayfieldborough.us/"
  },
  "Beaver|PA|White|township": {
@@ -3554,7 +3681,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "clearfield-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://clearfieldtwpbutlerpa.com"
  },
  "Butler|PA|Clinton|township": {
@@ -3749,7 +3879,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "franklin-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://franklintwp.net"
  },
  "Butler|PA|Harmony|borough": {
@@ -3770,7 +3903,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "harmony-boro-butl"
+  ],
+  "status": "read directly",
   "website": "https://harmony-pa.us/"
  },
  "Butler|PA|Harrisville|borough": {
@@ -3822,7 +3958,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "jefferson-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://jeffersonbutler.com"
  },
  "Butler|PA|Karns City|borough": {
@@ -3871,7 +4010,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "marion-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://mariontwp.com"
  },
  "Butler|PA|Mars|borough": {
@@ -3930,7 +4072,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "muddy-creek-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://muddycreektwp.com/"
  },
  "Butler|PA|Oakland|township": {
@@ -3979,7 +4124,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "penn-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://penntownship.org/"
  },
  "Butler|PA|Petrolia|borough": {
@@ -4018,7 +4166,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "prospect-boro-butl"
+  ],
+  "status": "read directly",
   "website": "https://prospectborough.com"
  },
  "Butler|PA|Saxonburg|borough": {
@@ -4040,7 +4191,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "saxonburg-boro-butl"
+  ],
+  "status": "read directly",
   "website": "https://www.saxonburgpa.com/"
  },
  "Butler|PA|Seven Fields|borough": {
@@ -4117,7 +4271,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "summit-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://summittwp.org"
  },
  "Butler|PA|Valencia|borough": {
@@ -4136,7 +4293,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "valencia-boro-butl"
+  ],
+  "status": "read directly",
   "website": "https://valenciaboro.org/"
  },
  "Butler|PA|Venango|township": {
@@ -4211,7 +4371,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "worth-town-butl"
+  ],
+  "status": "read directly",
   "website": "https://worthtownship.com/"
  },
  "Butler|PA|Zelienople|borough": {
@@ -4230,7 +4393,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "zelienople-boro-butl"
+  ],
+  "status": "read directly",
   "website": "https://www.zelieboro.org/"
  },
  "Greene|PA|Aleppo|township": {
@@ -4321,7 +4487,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "franklin-town-gree"
+  ],
+  "status": "read directly",
   "website": "https://franklintownshipgreenecounty.com/"
  },
  "Greene|PA|Freeport|township": {
@@ -4359,7 +4528,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "gilmore-town-gree"
+  ],
+  "status": "read directly",
   "website": "https://www.gilmoretownship.org"
  },
  "Greene|PA|Gray|township": {
@@ -4396,7 +4568,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "greensboro-boro-gree"
+  ],
+  "status": "read directly",
   "website": "https://greensboropa.org/"
  },
  "Greene|PA|Jackson|township": {
@@ -4442,7 +4617,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "monongahela-town-gree"
+  ],
+  "status": "read directly",
   "website": "https://montownship.org/"
  },
  "Greene|PA|Morgan|township": {
@@ -4600,7 +4778,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "bessemer-boro-lawr"
+  ],
+  "status": "read directly",
   "website": "https://www.bessemerpa.com"
  },
  "Lawrence|PA|Ellport|borough": {
@@ -4619,7 +4800,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "ellport-boro-lawr"
+  ],
+  "status": "read directly",
   "website": "https://www.ellportboro.com/"
  },
  "Lawrence|PA|Ellwood City|borough": {
@@ -4701,7 +4885,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "mahoning-town-lawr"
+  ],
+  "status": "read directly",
   "website": "https://mahoningtownship.net/"
  },
  "Lawrence|PA|Neshannock|township": {
@@ -4980,7 +5167,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "wampum-boro-lawr"
+  ],
+  "status": "read directly",
   "website": "https://wampumboro.com/"
  },
  "Lawrence|PA|Washington|township": {
@@ -5021,7 +5211,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "wilmington-town-lawr"
+  ],
+  "status": "read directly",
   "website": "https://www.wilmingtontwp.net/"
  },
  "Marshall|WV|Benwood|city": {
@@ -5040,7 +5233,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "benwood-city-mars"
+  ],
+  "status": "read directly",
   "website": "https://benwoodwv.gov/"
  },
  "Marshall|WV|Cameron|city": {
@@ -5071,7 +5267,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "glen-dale-city-mars"
+  ],
+  "status": "read directly",
   "website": "https://glendalewv.gov/"
  },
  "Marshall|WV|McMechen|city": {
@@ -5109,7 +5308,10 @@
    "platform": "civicclerk",
    "scripted": true
   },
-  "status": "posts agendas",
+  "sources": [
+   "moundsville-city-mars"
+  ],
+  "status": "read directly",
   "website": "https://www.cityofmoundsville.com"
  },
  "Monongalia|WV|Blacksville|town": {
@@ -5728,7 +5930,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "hopewell-town-wash"
+  ],
+  "status": "read directly",
   "website": "https://hopewelltownshippa.com/"
  },
  "Washington|PA|Houston|borough": {
@@ -5804,7 +6009,10 @@
    "platform": null,
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "marianna-boro-wash"
+  ],
+  "status": "read directly",
   "website": "https://www.mariannapa.org"
  },
  "Washington|PA|McDonald|borough": {
@@ -5868,7 +6076,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "morris-town-wash"
+  ],
+  "status": "read directly",
   "website": "https://morristwpwashco.org/"
  },
  "Washington|PA|Mount Pleasant|township": {
@@ -5933,7 +6144,11 @@
    "platform": "ecode360_meetings",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "north-franklin-twp",
+   "north-franklin-twp-minutes"
+  ],
+  "status": "read directly",
   "website": "https://northfranklin.org/"
  },
  "Washington|PA|North Strabane|township": {
@@ -5953,7 +6168,10 @@
    "platform": "agenda_center",
    "scripted": false
   },
-  "status": "agendas, old",
+  "sources": [
+   "north-strabane-twp"
+  ],
+  "status": "read directly",
   "website": "https://www.northstrabanetwp.com"
  },
  "Washington|PA|Nottingham|township": {
@@ -5994,7 +6212,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "agendas, old",
+  "sources": [
+   "robinson-twp-washington"
+  ],
+  "status": "read directly",
   "website": "https://robinsonpa.gov/"
  },
  "Washington|PA|Roscoe|borough": {
@@ -6069,7 +6290,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "south-franklin-town-wash"
+  ],
+  "status": "read directly",
   "website": "https://southfranklintwp.org/"
  },
  "Washington|PA|South Strabane|township": {
@@ -6166,7 +6390,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "washington-city"
+  ],
+  "status": "read directly",
   "website": "https://washingtonpa.us/"
  },
  "Washington|PA|West Bethlehem|township": {
@@ -6185,7 +6412,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "west-bethlehem-town-wash"
+  ],
+  "status": "read directly",
   "website": "https://westbethlehemtwp.com/"
  },
  "Washington|PA|West Brownsville|borough": {
@@ -6237,7 +6467,10 @@
    "platform": "wordpress_files",
    "scripted": false
   },
-  "status": "posts agendas",
+  "sources": [
+   "west-middletown-boro-wash"
+  ],
+  "status": "read directly",
   "website": "https://westmiddletownpa.com/"
  },
  "Washington|PA|West Pike Run|township": {
