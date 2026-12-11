@@ -95,6 +95,7 @@ jobs:
           LIST_ONLY: ${{ inputs.list_only }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WL_MAX_USD_PER_RUN: ${{ inputs.cap }}
+          PYTHONUNBUFFERED: "1"
         run: |
           if [ "$LIST_ONLY" = "true" ]; then python -m wl.trial --list $TRIAL; else python -m wl.trial $TRIAL; fi
       - name: Town roll call
