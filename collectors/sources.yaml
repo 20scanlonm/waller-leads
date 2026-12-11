@@ -225,6 +225,18 @@ sources:
     link_href: "/media/\\d+/download"
     may_be_empty: true
 
+  # State capital grants (RACP): each round's spreadsheet of submissions and awards, statewide. Big sheets are cut to
+  # the rows naming a watched county before reading (wl/docs.py). Grant winners must take at least three written bids.
+  - id: pa-racp-rounds
+    name: State capital grants (RACP rounds)
+    county: Statewide
+    state: PA
+    kind: state_funding
+    platform: linked_docs
+    url: https://www.pa.gov/agencies/budget/programs-and-services/for-people-doing-business-with-the-commonwealth/for-grantees-and-subrecipients/racp/project-submissions-and-awards
+    link_text: "round"
+    link_href: "round%20(202[5-9]|20[3-9]\\d)%20submissions.*\\.xlsx$"
+
   - id: adams-twp-butler
     name: Adams Township (Butler County) supervisors
     county: Butler
