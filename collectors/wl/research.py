@@ -270,7 +270,17 @@ def clean(found: dict, seen: set[str], own_docs: set[str] | None = None) -> tupl
     else:
         size = None
     return {"owner": owner, "people": people, "firms": firms, "address": addr, "news": news, "size": size,
-            "builder_already_chosen": builder, "summary": str(found.get("summary") or "")[:600]}, dropped
+            "builder_already_chosen": builder, "summary": whole_words(found.get("summary"))}, dropped
+
+
+def whole_words(text, cap: int = 900) -> str:
+    """The summary as written when it fits. A longer one stops at a word, with "…" to show it was cut.
+
+    The lead's page shows this text near the top, so it must never end in the middle of a word."""
+    s = " ".join(str(text or "").split())
+    if len(s) <= cap:
+        return s
+    return s[:cap].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
 def keep_earlier(found: dict, old: dict | None) -> dict:

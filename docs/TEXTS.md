@@ -8,6 +8,14 @@ Example:
 > Waller Leads today: 2 new leads: Mountainview Elementary School safe school entrance... ($7.2M school) + 1 more. 1 call to make.
 > https://waller-leads.example.workers.dev/
 
+## This is the only text the app sends
+
+The morning text goes to Waller's own staff, who asked for it. The app never texts a prospect. When an outreach plan
+calls for a text (right after a call nobody picked up), the app writes it and opens the person's own Messages app, and
+they send it from their own phone. That's on purpose: US carriers and the federal texting law (the TCPA) expect the
+receiver's OK before a business texts them automatically, and this Twilio registration below is for staff reminders only.
+Don't point Twilio at prospects without a lawyer's say-so and a new carrier registration for that use.
+
 ## What Waller sets up once (about 30 minutes, then a wait for approval)
 
 US phone carriers only deliver business texts from numbers that are registered with them. This is called A2P 10DLC.

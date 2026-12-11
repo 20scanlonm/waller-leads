@@ -40,7 +40,7 @@ export async function sendText(env: TwilioEnv, to: string, body: string): Promis
   }
 }
 
-export type MorningCounts = { newLeads: { name: string; what: string }[]; replies: number; emails: number; calls: number; letters: number; meetings: number; other: number };
+export type MorningCounts = { newLeads: { name: string; what: string }[]; replies: number; emails: number; calls: number; texts?: number; letters: number; meetings: number; other: number };
 
 /** The text itself, kept under two text segments (about 300 characters). Null when there's nothing to do. */
 export function morningText(c: MorningCounts, appUrl: string | undefined): string | null {
@@ -55,6 +55,7 @@ export function morningText(c: MorningCounts, appUrl: string | undefined): strin
     n(c.replies, "reply to read", "replies to read"),
     n(c.emails, "email ready to send", "emails ready to send"),
     n(c.calls, "call to make", "calls to make"),
+    n(c.texts ?? 0, "text to send", "texts to send"),
     n(c.letters, "letter to mail", "letters to mail"),
     n(c.meetings, "public meeting this week", "public meetings this week"),
     n(c.other, "lead needs a next step", "leads need a next step"),

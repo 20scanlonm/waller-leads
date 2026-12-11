@@ -15,19 +15,44 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
    Maybe lead on the web (every name with its source). Results are committed to `data/`.
 2. **The app** (`app/`, a Cloudflare Worker behind Cloudflare Access) rebuilds on every commit. It's built for two
    busy people on their phones, so it opens to **Today**: the next thing to do in one big block with one button,
-   then a short list of what comes after it, in this order: replies, public meetings this week, emails to look over
-   or send, calls, letters and check-ins that are due, leads with nothing planned, then at most 3 new leads a day.
+   then a short list of what comes after it, in this order: replies, public meetings this week, plans to look over
+   and emails to send, calls, texts, letters and check-ins that are due, leads with nothing planned, then at most 3
+   new leads a day.
    Finishing one goes straight to the next. The tabs (Today, Leads, People, Results, Map) sit along the bottom on a
    phone and across the top on a wider screen; an orange count on Today says how many things are waiting.
-   - **New lead:** "Go after it" or "Not for us", then "Had Waller heard of this?" (for the Scorecard). Going after it
-     has Claude write an email, follow-up, call card and letter to the best contact it found.
-   - **Email to look over:** laid out like an email (To, From, Subject, the text); the facts to check sit under it,
-     beside Send; Shorter / Friendlier / More direct rewrite it; Send
-     holds it 10 minutes (Undo) and then sends from Outlook, or opens it in the person's own mail app until Outlook is
-     connected. The app then sets the follow-up (a week later), a call (3 days later) and the public meeting.
-   - **Call:** tap-to-call, what to say, then one tap for how it went; the app sets the next step.
-   - **Each lead** shows its people and one **History**: public meetings, decisions, every email and reply with its
-     text, calls, and notes (including calls and meetings logged by hand).
+   - **New lead:** its page starts with the short version, all from what the daily run saved (`app/public/brief.js`):
+     where it stands (the newest record, flagged if it was turned down, withdrawn or put off), why it got its label
+     (the scoring reasons in plain words, good and bad apart), and who's behind it (the research summary, with its
+     phone numbers tappable). Then "Go after it" or "Not for us", and "Had Waller heard of this?" (for the Scorecard).
+     Going after it has Claude write every piece a plan can use for the best contact it found: the first email, a
+     follow-up, a last email, a call card, a short text and a letter.
+   - **Outreach plans** (`app/public/campaigns.js`, one list used by the server and the pages): a plan is a short list
+     of steps with a day on each. **Email first** (email, call in 3 days, a text if nobody picks up, follow-up email,
+     another call, a last email; about three weeks), **Call first**, **Light touch** and **Letter first**. The app
+     suggests one from what it knows about the person; the "look it over" page shows the plan's dated steps and lets
+     the person pick another. A step that can't be done (a call with no number, a text to a line with an extension) is
+     left out. Starting a plan lays out every step (`steps` rows, `planned`), and opens the first; each later step opens
+     when the one before it is finished, that many days on, never on a weekend or a big holiday. Only one step of a
+     plan is open at a time, and it shows on Today on its day.
+     - A plan **stops by itself** when the person answers: a call where someone talked, an email reply (anything but
+       an out-of-office), or a tap on "Meeting set" and the other stage buttons. The steps still to come are dropped and
+       the app asks a person what's next. A bounce drops only the plan's emails. When a plan runs out with no answer,
+       a check-in comes up two weeks later.
+     - **Emails** are laid out like an email, with the facts to check beside Send; Shorter / Friendlier / More direct
+       rewrite the first one. Send holds an email 10 minutes (Undo) and then sends from Outlook, or opens it in the
+       person's own mail app until Outlook is connected. Later emails wait for one tap on their day, or go by
+       themselves once the owner turns on automatic sending.
+     - **Calls:** tap-to-call, what to say, then one tap for how it went.
+     - **Texts are never sent by the app.** A text step comes right after a call nobody picked up; the app writes the
+       text and opens the person's own Messages app (an `sms:` link), and they tap send. US carriers and the federal
+       texting law expect the receiver's OK before a business texts them automatically, so this stays a person's
+       own message. Twilio is used only for the morning text to Waller's own staff.
+     - To change a plan or add one, edit `PLANS` in `app/public/campaigns.js`; `app/tests/campaigns.test.mjs` checks
+       the list (for one, that a text only ever follows a call on the same day).
+   - **Each lead** being chased shows what to do next, then **the plan** (what's been done, by whom and when, what's
+     next, and what's still to come), then one **History**: public meetings, decisions, every email and reply with
+     its text, calls, texts, and notes (including calls and meetings logged by hand), under a one-line count
+     ("2 emails, 1 call and 1 text so far. No answer yet.").
    - **People:** everyone on the leads that matter, from research, plan drawings, meeting documents, outreach and people
      added by hand. The same email is the same person; the same name at two different firms is only flagged "maybe
      the same". Before a second email to someone who already heard from Waller about another job, the app says so and
@@ -45,7 +70,9 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
      news or a state list only, not watched yet. Tap a county, then a town, to see what's read there, when each source
      last worked and the leads it found. Nobody draws it: it comes from `collectors/sources.yaml`,
      `collectors/territory.yaml` and the daily run's health check, so adding a source changes the map.
-   - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings).
+   - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings). Until `ANTHROPIC_API_KEY`
+     is added to the Worker, the app says "Writing is switched off" wherever it would write, and Settings shows what's
+     switched on and how to switch the rest on.
    - **Size and lanes** (`collectors/wl/size.py`): every lead gets a size (a stated dollar figure, a cost a news page
      gives, or square feet x a typical cost per square foot, shown as a range) and a lane: **public** (school districts,
      towns, counties, authorities; they go to the low bidder, so the app says "Watch for the bid") or **private** (go

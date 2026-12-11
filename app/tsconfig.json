@@ -7,7 +7,10 @@
     "types": ["@cloudflare/workers-types"],
     "strict": true,
     "noEmit": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    // The outreach plans (public/campaigns.js) are plain JavaScript shared with the pages; the Worker imports them.
+    "allowJs": true,
+    "checkJs": false
   },
   "include": ["worker/**/*.ts"]
 }

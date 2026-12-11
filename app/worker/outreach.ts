@@ -1,6 +1,7 @@
 /**
- * Outreach writing: for one lead and one contact, Claude writes the first email, a follow-up, a call card and a
- * letter, from what the public records and the research say and the facts Waller has published about itself.
+ * Outreach writing: for one lead and one contact, Claude writes every piece an outreach plan can use: the first
+ * email, a follow-up, a last email, a call card, a short text for after a missed call, and a letter. It writes from
+ * what the public records and the research say and the facts Waller has published about itself.
  * Nothing here sends anything; the Board decides what waits for a tap and what goes out.
  */
 
@@ -23,6 +24,10 @@ export type Draft = {
   angle: string;
   /** Two or three short facts the email states that a person should confirm before it goes out. */
   checks?: string[];
+  /** The last email of a plan: a polite close. Missing on drafts written before plans had one. */
+  closing?: { subject: string; body: string };
+  /** Texts a person sends from their own phone. `after_call` goes out right after a call nobody picked up. */
+  texts?: { after_call: string };
 };
 
 export type Sender = { name: string; title: string; phone: string; email: string; signature: string; postal?: string };
@@ -85,8 +90,13 @@ bidders list and to hear when it goes out, plus an offer to answer constructabil
 never ask them to go around their client.
 
 LENGTHS: email 60 to 110 words before the signature, subject 3 to 7 words, sentence case, no "quick question". Follow-up \
-50 to 80 words, a new angle on the same project, sent a week later. Letter 120 to 200 words, for mailing. Call opener \
-2 sentences. Voicemail 35 words or fewer. Gatekeeper line 25 words or fewer.
+50 to 80 words, a new angle on the same project, sent a week later. Closing email 40 to 70 words, sent last if nobody \
+has answered: say plainly that this is the last note, repeat the one offer, leave the door open, no guilt and no \
+pressure. Letter 120 to 200 words, for mailing. Call opener 2 sentences. Voicemail 35 words or fewer. Gatekeeper line \
+25 words or fewer. Text 30 words or fewer: someone at Waller sends it from their own phone right after a call nobody \
+picked up. It starts "Hi <their first name>, this is {{me}} with Waller Corporation" (write {{me}} exactly like that; \
+the app puts in the name of whoever sends it), then says they just tried calling and what about. No links, no offer, \
+no "reply STOP".
 
 Do not write a signature; the app adds it. Call save_outreach once.`;
 
@@ -116,8 +126,10 @@ export const TOOL = {
         required: ["opener", "points", "questions", "voicemail", "gatekeeper"],
       },
       letter: { type: "object", properties: { body: { type: "string" } }, required: ["body"] },
+      closing: { type: "object", description: "The last email, sent only if nobody has answered.", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
+      text: { type: "string", description: "The text for right after a missed call. 30 words or fewer. The sender's name is written as {{me}}." },
     },
-    required: ["angle", "checks", "email", "follow_up", "call", "letter"],
+    required: ["angle", "checks", "email", "follow_up", "call", "letter", "closing", "text"],
   },
 };
 
@@ -166,8 +178,9 @@ export function cleanDraft(raw: Record<string, unknown>): Draft {
   const f = (raw.follow_up ?? {}) as Record<string, unknown>;
   const c = (raw.call ?? {}) as Record<string, unknown>;
   const l = (raw.letter ?? {}) as Record<string, unknown>;
+  const cl = (raw.closing ?? {}) as Record<string, unknown>;
   const list = (x: unknown) => (Array.isArray(x) ? x.map((y) => tidy(y, 400)).filter(Boolean).slice(0, 5) : []);
-  return {
+  const draft: Draft = {
     angle: tidy(raw.angle, 400),
     email: { subject: tidy(e.subject, 120), body: tidy(e.body) },
     follow_up: { subject: tidy(f.subject, 120), body: tidy(f.body) },
@@ -175,6 +188,10 @@ export function cleanDraft(raw: Record<string, unknown>): Draft {
     letter: { body: tidy(l.body) },
     checks: list(raw.checks).slice(0, 3),
   };
+  // The newer pieces are kept only when the writer supplied them; a plan falls back to plain stand-in words otherwise.
+  if (tidy(cl.body)) draft.closing = { subject: tidy(cl.subject, 120), body: tidy(cl.body) };
+  if (tidy(raw.text, 320)) draft.texts = { after_call: tidy(raw.text, 320) };
+  return draft;
 }
 
 export const WRITER_MODEL = "claude-sonnet-5-5";
@@ -185,7 +202,7 @@ export const DRAFT_ESTIMATE_USD = 0.03;
 
 /** One Claude call that must answer with the named tool. Retries when Claude is busy. */
 async function callTool(key: string | undefined, base: string | undefined, body: Record<string, unknown>, toolName: string): Promise<{ input: Record<string, unknown>; usd: number }> {
-  if (!key) throw new Error("The Claude key isn't in Cloudflare yet (ANTHROPIC_API_KEY).");
+  if (!key) throw new Error("Writing isn't switched on yet. The app's Claude key (ANTHROPIC_API_KEY) hasn't been added to the Worker in Cloudflare. The owner can add it: the steps are under Help, in Settings.");
   let wait = 3000;
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(`${(base ?? "https://api.anthropic.com").replace(/\/$/, "")}/v1/messages`, {

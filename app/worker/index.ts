@@ -9,6 +9,8 @@ import { morningText, phoneList, sendText, textsReady, type MorningCounts, type 
 import { MicrosoftError, microsoftReady, msAuthUrl, msBases, msExchangeCode, msSendMime, msThread, type MicrosoftAuth } from "./microsoft";
 import { buildMime, emailOf, newPart } from "./mime";
 import { ANSWER_ESTIMATE_USD, REPLY_LABEL, draftAnswer, sortReply, type ReplyKind } from "./replies";
+// The outreach plans (which steps, in what order) are one list shared with the pages that show them.
+import { planById as campaignById, plansFor as campaignsFor, suggestPlan, stepsFor, expectedDates, workday, planInWords, fallbackClosing } from "../public/campaigns.js";
 
 interface Env extends TwilioEnv {
   ASSETS: Fetcher;
@@ -137,9 +139,16 @@ export const STEP_RESULTS: Record<string, Record<string, { event: string | null;
     no_answer: { event: "no_answer", next: { kind: "call", days: 2, why: "No answer 2 days ago." } },
     meeting: { event: "meeting_set", next: { kind: "check_in", days: 7, why: "How did the meeting go?" } },
     no: { event: "not_interested" },
+    skip: { event: null },
   },
   letter: {
     mailed: { event: "letter_mailed", next: { kind: "call", days: 7, why: "The letter went out a week ago." } },
+    skip: { event: null },
+  },
+  // A text is sent by the person from their own phone; the app only writes it and remembers that it went.
+  text: {
+    sent: { event: "text_sent" },
+    skip: { event: null },
   },
   meeting: {
     went: { event: "went_to_meeting", next: { kind: "check_in", days: 3, why: "Follow up after the public meeting." } },
@@ -155,6 +164,25 @@ export const STEP_RESULTS: Record<string, Record<string, { event: string | null;
     dead: { event: "not_interested", detail: "Went quiet or said no" },
   },
 };
+
+/** Results that mean "didn't reach them": a plan moves on to its next step. Anything else is a real answer, and a person takes it from there. */
+export const PLAN_GOES_ON = new Set(["call:voicemail", "call:no_answer", "call:skip", "letter:mailed", "letter:skip", "text:sent", "text:skip"]);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-12-11" -> "Dec 11". */
+const shortDate = (d: string) => `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}`;
+/** One line on why a plan's step is next, written when the step opens. */
+export function whyStep(kind: string, prev: { kind: string; piece?: string; on: string } | null): string {
+  if (kind === "call") {
+    if (!prev) return "A call is the first step.";
+    if (prev.kind === "email" && prev.piece === "follow_up") return `The follow-up went out on ${shortDate(prev.on)} with no answer. One more call.`;
+    if (prev.kind === "email") return `The email went out on ${shortDate(prev.on)}. A quick call helps it land.`;
+    if (prev.kind === "letter") return `The letter went out on ${shortDate(prev.on)}. A call is next.`;
+    return "No answer yet. One more call.";
+  }
+  if (kind === "text") return "No answer on the phone. A short text from your own phone says who called.";
+  if (kind === "letter") return prev ? "No answer by phone, so put it in writing." : "A mailed letter is the way in.";
+  return "";
+}
 
 export type Lookup = { key: string; project_id: string; asked_name: string; asked_org: string; found: Found | null; by_name: string; at: string };
 
@@ -240,7 +268,10 @@ export class Board extends DurableObject<Env> {
 
   // ---------- outreach ----------
 
+  outreachReady = false;
   ensureOutreach() {
+    // Once each time the Board starts is enough: the tables don't go anywhere in between.
+    if (this.outreachReady) return;
     // People who asked not to be contacted. Matched by email, or by name when no email was given.
     this.sql.exec(`CREATE TABLE IF NOT EXISTS dnc (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -325,6 +356,17 @@ export class Board extends DurableObject<Env> {
       status TEXT NOT NULL DEFAULT 'new',
       answer TEXT
     )`);
+    // Outreach plans: which plan a pursuit follows, and where each of its steps sits in that plan. A step that
+    // hasn't come up yet is 'planned'; the one to do now is 'open'. Steps outside a plan (a public meeting, a
+    // check-in) have no seq.
+    for (const [table, col] of [["plans", "campaign TEXT"], ["steps", "seq INTEGER"], ["steps", "wait INTEGER"], ["steps", "piece TEXT"], ["steps", "message_id INTEGER"]]) {
+      try {
+        this.sql.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`);
+      } catch {
+        // already there
+      }
+    }
+    this.outreachReady = true;
   }
 
   settings(): Record<string, string> {
@@ -383,7 +425,7 @@ export class Board extends DurableObject<Env> {
     this.ensureOutreach();
     const r = this.sql.exec(`SELECT * FROM plans WHERE id = ?`, id).toArray()[0];
     return r
-      ? { id: Number(r.id), project_id: String(r.project_id), status: String(r.status), contact: JSON.parse(String(r.contact)) as Contact, draft: JSON.parse(String(r.draft)) as Draft, plays: JSON.parse(String(r.plays)) as string[] }
+      ? { id: Number(r.id), project_id: String(r.project_id), status: String(r.status), contact: JSON.parse(String(r.contact)) as Contact, draft: JSON.parse(String(r.draft)) as Draft, plays: JSON.parse(String(r.plays)) as string[], campaign: r.campaign ? String(r.campaign) : null }
       : null;
   }
 
@@ -396,12 +438,13 @@ export class Board extends DurableObject<Env> {
   }
 
   /**
-   * Approve a plan. The app picks the plays from what it knows: email if there's an address, a call 3 days later if
-   * there's a phone (today if there's no email), a letter if there's a mailing address and no email, and the public
-   * meeting if one is coming up. With send=true and Outlook connected, the first email is held a few minutes (SEND_HOLD_MINUTES) so Undo
-   * works, then goes on its own; without Outlook it waits for the person to send it from their own mail app.
+   * Start a plan. Every step of the chosen plan (public/campaigns.js) is laid out at once, so the lead's page can show
+   * what's coming; only the first is opened. With no plan named, the app picks one from what it knows: email first if
+   * there's an address for it, else the phone, else a letter. A public meeting coming up is added beside the plan.
+   * With send=true and Outlook connected, a first email is held a few minutes (SEND_HOLD_MINUTES) so Undo works, then
+   * goes on its own; without Outlook it waits for the person to send it from their own mail app.
    */
-  approve(id: number, sender: Sender, who: Person, opts: { next_date?: string | null; send?: boolean } = {}) {
+  approve(id: number, sender: Sender, who: Person, opts: { next_date?: string | null; send?: boolean; campaign?: string | null } = {}) {
     const p = this.plan(id);
     if (!p) throw new Error("That plan is gone.");
     if (p.status !== "draft") return this.outreach();
@@ -409,21 +452,99 @@ export class Board extends DurableObject<Env> {
     const at = new Date().toISOString();
     const today = etDate();
     const c = p.contact;
+    const offered = campaignsFor(c).map((x) => x.id);
+    if (opts.campaign && !offered.includes(opts.campaign)) throw new Error(`That plan doesn't fit ${c.name}: its first step needs something we don't have (an email address, a phone number or a mailing address). Pick another plan.`);
+    const campaign = opts.campaign || suggestPlan(c);
+    const def = campaign ? campaignById(campaign) : null;
+    const steps = def ? stepsFor(def, c) : [];
     const meeting = opts.next_date && /^\d{4}-\d{2}-\d{2}$/.test(opts.next_date) && opts.next_date >= today && opts.next_date <= addDays(today, 45) ? opts.next_date : null;
-    const plays = [c.email ? "email" : null, c.phone ? "call" : null, c.address && !c.email ? "letter" : null, meeting ? "meeting" : null].filter(Boolean) as string[];
-    this.sql.exec(`UPDATE plans SET status = 'active', approved_by = ?, approved_at = ?, plays = ? WHERE id = ?`, who.name, at, JSON.stringify(plays), id);
-    if (c.email) {
-      const held = opts.send && this.auth();
-      this.sql.exec(`INSERT INTO messages (plan_id, project_id, kind, to_email, subject, body, status, due_at, by_name) VALUES (?, ?, 'first', ?, ?, ?, ?, ?, ?)`,
-        id, p.project_id, c.email, p.draft.email.subject, signed(p.draft.email.body, sender), held ? "queued" : "waiting",
-        held ? new Date(Date.now() + holdMinutes(this.env) * 60_000).toISOString() : at, who.name);
+    const plays = [...new Set(steps.map((x) => x.kind)), meeting ? "meeting" : null].filter(Boolean) as string[];
+    this.sql.exec(`UPDATE plans SET status = 'active', approved_by = ?, approved_at = ?, plays = ?, campaign = ? WHERE id = ?`, who.name, at, JSON.stringify(plays), campaign, id);
+    const dates = expectedDates(steps, today);
+    steps.forEach((x, i) => {
+      this.sql.exec(`INSERT INTO steps (plan_id, project_id, kind, due, why, status, created_at, seq, wait, piece) VALUES (?, ?, ?, ?, '', 'planned', ?, ?, ?, ?)`,
+        id, p.project_id, x.kind, dates[i], at, i, x.wait, x.piece);
+    });
+    if (meeting) this.addStep(id, p.project_id, "meeting", meeting, `The project is on a public meeting agenda. Go and introduce Waller.`);
+    this.event(id, String(p.project_id), "approved", def ? `${def.name}: ${planInWords(steps)}` : `Plan for ${c.name}: nothing to do yet`, who);
+    this.advance(id, who, { send: opts.send, first: true });
+    return this.outreach();
+  }
+
+  /**
+   * Open the next step of a plan: put its day on it and, for an email, write the message that will go out. A plan has
+   * one step open at a time. The day is counted from today (the day the step before it was finished), so a step done
+   * late pushes the rest back instead of piling them up. Returns false when the plan has no steps left.
+   */
+  advance(plan_id: number, who: Person, opts: { send?: boolean; first?: boolean } = {}): boolean {
+    const p = this.plan(plan_id);
+    if (!p || p.status !== "active" || !p.campaign) return false;
+    if (this.sql.exec(`SELECT 1 FROM steps WHERE plan_id = ? AND seq IS NOT NULL AND status = 'open'`, plan_id).toArray().length) return true;
+    const st = this.sql.exec(`SELECT * FROM steps WHERE plan_id = ? AND seq IS NOT NULL AND status = 'planned' ORDER BY seq LIMIT 1`, plan_id).toArray()[0];
+    const today = etDate();
+    if (!st) {
+      // Every step is done and nobody has answered. Give it two weeks, then ask whether anything came back.
+      if (!this.sql.exec(`SELECT 1 FROM events WHERE plan_id = ? AND kind = 'plan_finished'`, plan_id).toArray().length) {
+        this.event(plan_id, p.project_id, "plan_finished", `Every step of the plan with ${p.contact.name} is done. No answer yet.`, who);
+        this.addStep(plan_id, p.project_id, "check_in", workday(addDays(today, 14)), `The plan's last step was on ${shortDate(today)}. Any word back?`);
+      }
+      return false;
+    }
+    const wait = Number(st.wait ?? 0);
+    // The first step, and a text right after a call, are for right now, whatever the day. Anything later lands on a workday.
+    const due = opts.first || wait <= 0 ? today : workday(addDays(today, wait));
+    const last = this.sql.exec(`SELECT kind, piece, done_at FROM steps WHERE plan_id = ? AND seq IS NOT NULL AND status = 'done' ORDER BY seq DESC LIMIT 1`, plan_id).toArray()[0];
+    const why = whyStep(String(st.kind), last ? { kind: String(last.kind), piece: String(last.piece || ""), on: etDate(new Date(String(last.done_at))) } : null);
+    let message_id: number | null = null;
+    if (st.kind === "email") {
+      const d = p.draft;
+      const piece = String(st.piece || "email");
+      const text = piece === "email" ? d.email : piece === "closing" ? (d.closing ?? { subject: d.follow_up.subject, body: fallbackClosing(firstOf(p.contact.name)) }) : d.follow_up;
+      const now = due <= today;
+      const held = now && !!opts.send && !!this.auth();
+      const at = new Date();
+      this.sql.exec(`INSERT INTO messages (plan_id, project_id, kind, to_email, subject, body, status, due_at, by_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        plan_id, p.project_id, piece === "email" ? "first" : "follow_up", p.contact.email, text.subject, signed(text.body, this.senderNow()),
+        held ? "queued" : now ? "waiting" : "scheduled",
+        // An email for a later day comes up before the workday starts (4 or 5 in the morning, Eastern), in time for the morning text.
+        held ? new Date(at.getTime() + holdMinutes(this.env) * 60_000).toISOString() : now ? at.toISOString() : `${due}T09:00:00.000Z`,
+        now ? who.name : null);
+      message_id = Number(this.sql.exec(`SELECT last_insert_rowid() AS id`).one().id);
       if (held) void this.wake();
     }
-    const first = c.name.split(/\s+/)[0];
-    if (c.phone) this.addStep(id, p.project_id, "call", c.email ? addDays(today, 3) : today, c.email ? `Emailed ${first} 3 days ago. A quick call helps it land.` : `No email for ${first}, so a call is the first step.`);
-    if (plays.includes("letter")) this.addStep(id, p.project_id, "letter", today, `No email for ${first}. A mailed letter is the way in.`);
-    if (meeting) this.addStep(id, p.project_id, "meeting", meeting, `The project is on a public meeting agenda. Go and introduce Waller.`);
-    this.event(id, String(p.project_id), "approved", `Plan for ${c.name}: ${plays.join(", ") || "nothing yet"}`, who);
+    this.sql.exec(`UPDATE steps SET status = 'open', due = ?, why = ?, message_id = ? WHERE id = ?`, due, why, message_id, st.id);
+    return true;
+  }
+
+  /** Someone answered (or the pursuit is over): the steps a plan still had to come are dropped. An email already on its way out is left alone. */
+  endCampaign(plan_id: number, result: string, who: Person): boolean {
+    const left = this.sql.exec(`SELECT id, message_id FROM steps WHERE plan_id = ? AND seq IS NOT NULL AND status IN ('planned', 'open')`, plan_id).toArray();
+    if (!left.length) return false;
+    const at = new Date().toISOString();
+    for (const x of left) {
+      if (x.message_id) this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE id = ? AND status IN ('scheduled', 'waiting')`, x.message_id);
+      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = ? WHERE id = ?`, at, who.name, result, x.id);
+    }
+    return true;
+  }
+
+  /** The address bounced: the plan's emails are dropped, and its calls and letters go on. */
+  dropEmails(plan_id: number, who: Person) {
+    const left = this.sql.exec(`SELECT id, status FROM steps WHERE plan_id = ? AND seq IS NOT NULL AND kind = 'email' AND status IN ('planned', 'open')`, plan_id).toArray();
+    if (!left.length) return;
+    const at = new Date().toISOString();
+    for (const x of left) this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'bounced' WHERE id = ?`, at, who.name, x.id);
+    if (left.some((x) => x.status === "open")) this.advance(plan_id, who);
+  }
+
+  /** "Do it now" on a plan's email that's set for a later day: it's ready to look over and send today. */
+  sendEarly(message_id: number) {
+    this.ensureOutreach();
+    const m = this.sql.exec(`SELECT * FROM messages WHERE id = ?`, message_id).toArray()[0];
+    if (!m) throw new Error("That email is gone.");
+    if (m.status !== "scheduled") return this.outreach();
+    this.sql.exec(`UPDATE messages SET status = 'waiting', due_at = ? WHERE id = ?`, new Date().toISOString(), message_id);
+    this.sql.exec(`UPDATE steps SET due = ? WHERE message_id = ? AND status = 'open'`, etDate(), message_id);
     return this.outreach();
   }
 
@@ -433,9 +554,12 @@ export class Board extends DurableObject<Env> {
     const m = this.sql.exec(`SELECT * FROM messages WHERE id = ?`, message_id).toArray()[0];
     if (!m) throw new Error("That email is gone.");
     if (m.status !== "queued") throw new Error(m.status === "sent" ? "Too late: that email already went out." : "That email isn't waiting to go.");
-    if (m.kind === "first") {
+    // The email that starts a plan: nothing else has happened yet, so the whole plan goes back to a draft.
+    // (With "Call first" the first email comes after a call; undoing that one just puts the email back to waiting.)
+    const step = this.sql.exec(`SELECT seq FROM steps WHERE message_id = ?`, message_id).toArray()[0];
+    if (m.kind === "first" && (!step || Number(step.seq) === 0)) {
       this.sql.exec(`DELETE FROM messages WHERE id = ?`, message_id);
-      this.sql.exec(`DELETE FROM steps WHERE plan_id = ? AND status = 'open'`, m.plan_id);
+      this.sql.exec(`DELETE FROM steps WHERE plan_id = ? AND status IN ('open', 'planned')`, m.plan_id);
       this.sql.exec(`DELETE FROM events WHERE plan_id = ? AND kind = 'approved'`, m.plan_id);
       this.sql.exec(`UPDATE plans SET status = 'draft', approved_by = NULL, approved_at = NULL WHERE id = ?`, m.plan_id);
     } else {
@@ -528,7 +652,7 @@ export class Board extends DurableObject<Env> {
       const at = new Date().toISOString();
       this.sql.exec(`UPDATE plans SET status = 'stopped' WHERE id = ?`, r.id);
       this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting', 'queued')`, r.id);
-      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'do_not_contact' WHERE plan_id = ? AND status = 'open'`, at, who.name, r.id);
+      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'do_not_contact' WHERE plan_id = ? AND status IN ('open', 'planned')`, at, who.name, r.id);
       this.event(Number(r.id), String(r.project_id), "do_not_contact", `Asked not to be contacted${x.reason ? `: ${x.reason}` : ""}`, who);
     }
     return this.outreach();
@@ -559,6 +683,11 @@ export class Board extends DurableObject<Env> {
     const p = this.plan(plan_id);
     this.sql.exec(`UPDATE steps SET status = ?, done_at = ?, done_by = ?, result = ? WHERE id = ?`, rule.event ? "done" : "skipped", new Date().toISOString(), who.name, result, step_id);
     if (rule.event) this.outcome(plan_id, rule.event, [rule.detail, note].filter(Boolean).join(": "), who);
+    // A step of a plan that didn't reach anyone: the plan's own next step comes up, on the day the plan says.
+    if (st.seq !== null && st.seq !== undefined && PLAN_GOES_ON.has(`${st.kind}:${result}`)) {
+      this.advance(plan_id, who);
+      return this.outreach();
+    }
     let next = rule.next;
     // Three tries by phone without reaching anyone: stop calling and let the person decide.
     if (next && st.kind === "call" && (result === "voicemail" || result === "no_answer")) {
@@ -569,7 +698,7 @@ export class Board extends DurableObject<Env> {
     if (next && st.kind === "letter" && !p?.contact.phone) next = { kind: "check_in", days: 21, why: "The letter went out three weeks ago. Any word back?" };
     const plan = this.plan(plan_id);
     if (next && plan && plan.status === "active" && !ENDS_PLAN.has(rule.event ?? "")) {
-      this.addStep(plan_id, String(st.project_id), next.kind, addDays(etDate(), next.days), next.why);
+      this.addStep(plan_id, String(st.project_id), next.kind, workday(addDays(etDate(), next.days)), next.why);
     }
     return this.outreach();
   }
@@ -593,7 +722,9 @@ export class Board extends DurableObject<Env> {
       if (!p.contact.phone) throw new Error("There's no phone number for this person.");
       this.addStep(plan_id, p.project_id, "call", etDate(), "Nothing else was planned, so a call is next.");
     } else if (action === "check_in") {
-      this.addStep(plan_id, p.project_id, "check_in", addDays(etDate(), 14), "Two weeks since anything happened. Check in.");
+      this.addStep(plan_id, p.project_id, "check_in", workday(addDays(etDate(), 14)), "Two weeks since anything happened. Check in.");
+    } else if (action === "month") {
+      this.addStep(plan_id, p.project_id, "check_in", workday(addDays(etDate(), 30)), "Nobody answered a month ago. Worth one more try?");
     } else throw new Error("Unknown choice.");
     return this.outreach();
   }
@@ -638,8 +769,14 @@ export class Board extends DurableObject<Env> {
     const at = new Date().toISOString();
     this.sql.exec(`UPDATE messages SET status = 'sent', sent_at = ?, by_name = ? WHERE id = ?`, at, who.name, message_id);
     this.event(Number(m.plan_id), String(m.project_id), m.kind === "first" ? "email_sent" : "follow_up_sent", `To ${m.to_email}: ${m.subject}`, who);
-    if (m.kind === "first") {
-      const p = this.plan(Number(m.plan_id));
+    const p = this.plan(Number(m.plan_id));
+    const step = this.sql.exec(`SELECT id FROM steps WHERE message_id = ? AND status = 'open'`, message_id).toArray()[0];
+    if (step) {
+      // An email that's a step of a plan: the step is done, and the plan's next step comes up.
+      this.sql.exec(`UPDATE steps SET status = 'done', done_at = ?, done_by = ?, result = 'sent' WHERE id = ?`, at, who.name, step.id);
+      this.advance(Number(m.plan_id), who);
+    } else if (m.kind === "first" && !p?.campaign) {
+      // A pursuit from before plans: one follow-up, a week later.
       if (p && p.status === "active") {
         const due = new Date(Date.now() + 7 * 86_400_000).toISOString();
         this.sql.exec(`INSERT INTO messages (plan_id, project_id, kind, to_email, subject, body, status, due_at) VALUES (?, ?, 'follow_up', ?, ?, ?, 'scheduled', ?)`,
@@ -655,6 +792,11 @@ export class Board extends DurableObject<Env> {
     if (!m) throw new Error("That message is gone.");
     this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE id = ?`, message_id);
     this.event(Number(m.plan_id), String(m.project_id), "skipped", `${m.kind === "first" ? "First email" : "Follow-up"} to ${m.to_email} skipped`, who);
+    const step = this.sql.exec(`SELECT id FROM steps WHERE message_id = ? AND status = 'open'`, message_id).toArray()[0];
+    if (step) {
+      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'skip' WHERE id = ?`, new Date().toISOString(), who.name, step.id);
+      this.advance(Number(m.plan_id), who);
+    }
     return this.outreach();
   }
 
@@ -665,10 +807,11 @@ export class Board extends DurableObject<Env> {
     // Any answer from a real person stops the automatic follow-up: a person replies from here on.
     if (STOPS_FOLLOW_UP.has(kind)) {
       this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting') AND kind = 'follow_up'`, plan_id);
+      this.endCampaign(plan_id, "answered", who);
     }
     if (ENDS_PLAN.has(kind)) {
       this.sql.exec(`UPDATE plans SET status = 'done' WHERE id = ?`, plan_id);
-      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = ? WHERE plan_id = ? AND status = 'open'`, new Date().toISOString(), who.name, kind, plan_id);
+      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = ? WHERE plan_id = ? AND status IN ('open', 'planned')`, new Date().toISOString(), who.name, kind, plan_id);
     }
     return this.outreach();
   }
@@ -678,7 +821,7 @@ export class Board extends DurableObject<Env> {
     if (!p) throw new Error("That plan is gone.");
     this.sql.exec(`UPDATE plans SET status = 'stopped' WHERE id = ?`, plan_id);
     this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting', 'queued')`, plan_id);
-    this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'stopped' WHERE plan_id = ? AND status = 'open'`, new Date().toISOString(), who.name, plan_id);
+    this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'stopped' WHERE plan_id = ? AND status IN ('open', 'planned')`, new Date().toISOString(), who.name, plan_id);
     this.event(plan_id, String(p.project_id), "stopped", `Plan for ${p.contact.name} stopped`, who);
     return this.outreach();
   }
@@ -798,8 +941,15 @@ export class Board extends DurableObject<Env> {
         const asOutcome: Partial<Record<ReplyKind, string>> = { interested: "replied_interested", not_now: "replied_not_now", wrong_person: "wrong_person", not_interested: "not_interested" };
         if (asOutcome[kind]) this.outcome(Number(t.plan_id), asOutcome[kind]!, `Email reply: ${summary}`, robot);
         else this.event(Number(t.plan_id), String(t.project_id), kind === "bounce" ? "bounced" : "reply", `${REPLY_LABEL[kind]}: ${summary}`, robot);
-        if (kind === "bounce") this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting')`, t.plan_id);
-        if (kind === "other") this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting') AND kind = 'follow_up'`, t.plan_id);
+        if (kind === "bounce") {
+          this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting')`, t.plan_id);
+          this.dropEmails(Number(t.plan_id), robot);
+        }
+        if (kind === "other") {
+          // They wrote something the app couldn't sort. A person reads it; the plan's canned steps stop.
+          this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting') AND kind = 'follow_up'`, t.plan_id);
+          this.endCampaign(Number(t.plan_id), "answered", robot);
+        }
       }
     }
     // 2. Sending on its own: only when the owner turned it on, never at night or on weekends (Eastern time).
@@ -878,7 +1028,8 @@ export class Board extends DurableObject<Env> {
       .sort((a, b) => (a.lane === "public" ? 1 : 0) - (b.lane === "public" ? 1 : 0) || meetingSoon(a) - meetingSoon(b) || b.score - a.score)
       .slice(0, Math.max(0, 3 - triagedToday));
     const money = (n?: number) => (!n ? "" : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `$${Math.round(n / 1000)}K`);
-    const steps = (o.steps as Record<string, unknown>[]).filter((x) => x.status === "open");
+    // An email step is counted as its email (below), not as a step.
+    const steps = (o.steps as Record<string, unknown>[]).filter((x) => x.status === "open" && x.kind !== "email");
     const dueSteps = steps.filter((x) => String(x.due) <= today);
     const busy = new Set([
       ...steps.map((x) => Number(x.plan_id)),
@@ -889,6 +1040,7 @@ export class Board extends DurableObject<Env> {
       replies: (o.replies as Record<string, unknown>[]).filter((r) => r.status === "new").length,
       emails: (o.messages as Record<string, unknown>[]).filter((m) => m.status === "waiting").length + (o.plans as Record<string, unknown>[]).filter((p) => p.status === "draft").length,
       calls: dueSteps.filter((x) => x.kind === "call").length,
+      texts: dueSteps.filter((x) => x.kind === "text").length,
       letters: dueSteps.filter((x) => x.kind === "letter").length,
       meetings: steps.filter((x) => x.kind === "meeting" && String(x.due) >= today && String(x.due) <= addDays(today, 7)).length,
       other: dueSteps.filter((x) => x.kind === "check_in").length + (o.plans as Record<string, unknown>[]).filter((p) => p.status === "active" && !busy.has(Number(p.id))).length,
@@ -921,9 +1073,10 @@ export class Board extends DurableObject<Env> {
         return added.length ? [`ADDED BY HAND THIS WEEK (${added.length})`, ...added.slice(0, 10).map((l) => `- ${l.name}`), ""] : [];
       })(),
       `OUTREACH THIS WEEK`,
-      `- Plans approved: ${n("approved")}`,
+      `- Outreach plans started: ${n("approved")}`,
       `- Emails sent: ${n("email_sent") + n("follow_up_sent")}`,
-      `- Calls where we talked to someone: ${n("talked")}`,
+      `- Calls made: ${n("talked") + n("left_voicemail") + n("no_answer")}; talked to someone: ${n("talked")}`,
+      `- Texts sent: ${n("text_sent")}`,
       `- Letters mailed: ${n("letter_mailed")}`,
       `- Replies, interested: ${n("replied_interested")}; not now: ${n("replied_not_now")}`,
       `- Meetings set: ${n("meeting_set")}; invited to bid: ${n("bid_invite")}; bids in: ${n("bid_submitted")}`,
@@ -1273,6 +1426,15 @@ async function senderOf(board: DurableObjectStub<Board>): Promise<Sender> {
   return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "", postal: s.letter_return_address ?? "" };
 }
 
+/** "Pastor Jim Hart" -> "Jim", "P. Ronald Sabatino" -> "Ronald", for a note that starts "Hi Jim". Same rule as firstName() in app.js. */
+export function firstOf(name: string): string {
+  const words = name.replace(/\(.*?\)/g, " ").replace(/,.*$/, "").trim().split(/\s+/).filter((w) => !/^(pastor|father|fr\.?|rev\.?|reverend|dr\.?|mr\.?|mrs\.?|ms\.?|msgr\.?|deacon)$/i.test(w));
+  const initial = (w: string | undefined) => !!w && /^[A-Za-z]\.?$/.test(w);
+  // A leading initial ("P. Ronald Sabatino") gives way to the name after it. "J. Smith" has no first name to use.
+  if (initial(words[0])) return words.length >= 3 && !initial(words[1]) ? words[1] : words.join(" ") || name;
+  return words[0] || name;
+}
+
 /** "Pastor Jim Hart (St. Anne)" and "jim  hart" -> "jim hart". */
 function normName(n: unknown): string {
   return String(n ?? "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/\b(pastor|father|fr|rev|reverend|dr|mr|mrs|ms|msgr|deacon)\b\.?/g, " ").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
@@ -1348,6 +1510,9 @@ function cleanEdited(x: unknown, fallback: Draft): Draft {
     call: fallback.call,
     letter: { body: str(d.letter?.body, 8000) || fallback.letter.body },
     checks: fallback.checks,
+    // The pieces used later in a plan are kept as written (and can be edited the same way).
+    ...(fallback.closing ? { closing: { subject: str(d.closing?.subject, 160) || fallback.closing.subject, body: str(d.closing?.body, 6000) || fallback.closing.body } } : {}),
+    ...(fallback.texts ? { texts: { after_call: str(d.texts?.after_call, 320) || fallback.texts.after_call } } : {}),
   };
 }
 
@@ -1370,7 +1535,7 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
   const fail = (e: unknown, status = 400) => json({ error: e instanceof Error ? e.message : String(e) }, status);
   if (req.method === "GET" && url.pathname === "/api/outreach") {
     const o = await board.outreach();
-    return json({ ...o, mailbox_connected: !!o.mailbox, outlook_ready: microsoftReady(env), texts_ready: textsReady(env), draft_estimate_usd: DRAFT_ESTIMATE_USD, answer_estimate_usd: ANSWER_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY, today: etDate() });
+    return json({ ...o, mailbox_connected: !!o.mailbox, outlook_ready: microsoftReady(env), texts_ready: textsReady(env), draft_estimate_usd: DRAFT_ESTIMATE_USD, answer_estimate_usd: ANSWER_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY, owner_name: env.OWNER_NAME, today: etDate() });
   }
   if (req.method !== "POST") return json({ error: "Not found" }, 404);
   if (who.role === "viewer") return json({ error: "Viewers can look but not run outreach." }, 403);
@@ -1414,11 +1579,11 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         const p = await board.plan(id);
         if (!p) return json({ error: "That plan is gone." }, 404);
         const contact = cleanContact(b.contact) ?? p.contact;
-        const plays = Array.isArray(b.plays) ? b.plays.filter((x): x is string => ["email", "call", "letter", "meeting"].includes(String(x))) : p.plays;
+        const plays = Array.isArray(b.plays) ? b.plays.filter((x): x is string => ["email", "call", "text", "letter", "meeting"].includes(String(x))) : p.plays;
         return json(await board.editPlan(id, cleanEdited(b.draft, p.draft), plays, contact));
       }
       case "/api/outreach/approve":
-        return json(await board.approve(Number(b.plan_id), await senderOf(board), who, { next_date: str(b.next_date, 10) || null, send: b.send === true }));
+        return json(await board.approve(Number(b.plan_id), await senderOf(board), who, { next_date: str(b.next_date, 10) || null, send: b.send === true, campaign: str(b.campaign, 20) || null }));
       case "/api/outreach/dnc/add":
         return json(await board.addDnc({ email: str(b.email, 200), name: str(b.name, 160), reason: str(b.reason, 300) }, who));
       case "/api/outreach/dnc/remove":
@@ -1459,6 +1624,8 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         return json(await board.markSent(Number(b.message_id), await senderOf(board), who));
       case "/api/outreach/skip":
         return json(await board.skipMessage(Number(b.message_id), who));
+      case "/api/outreach/message/now":
+        return json(await board.sendEarly(Number(b.message_id)));
       case "/api/outreach/outcome": {
         const kind = str(b.kind, 40);
         if (!OUTCOMES.includes(kind)) return json({ error: "Unknown result." }, 400);

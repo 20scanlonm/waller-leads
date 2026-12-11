@@ -53,6 +53,18 @@ def test_keeps_sourced_items_and_drops_made_up_ones():
     assert calls[0]["tools"][0]["max_uses"] == r.MAX_SEARCHES
 
 
+def test_summary_is_never_cut_mid_word():
+    assert r.whole_words("The owner is St. Anne Parish. Call the office.") == "The owner is St. Anne Parish. Call the office."
+    assert r.whole_words(None) == ""
+    long = "The owner is St. Anne Parish, and " + "the architect is named on the plan sheet, " * 30
+    cut = r.whole_words(long)
+    assert len(cut) <= 901 and cut.endswith("…")
+    assert long.startswith(cut[:-1])
+    assert not cut[:-1].endswith((",", ";", ":", " "))
+    # the cut falls between words, not inside one
+    assert long[len(cut) - 1] in " ,"
+
+
 def test_asks_again_when_it_stops_without_saving():
     replies = [
         {"stop_reason": "end_turn", "usage": {}, "content": [{"type": "text", "text": "I found nothing."}]},
