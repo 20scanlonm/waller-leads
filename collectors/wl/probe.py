@@ -78,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
                 if not f._allowed(url):
                     raise Blocked("robots.txt")
                 resp = f.session.post(url, data=args.post, headers={"content-type": "application/x-www-form-urlencoded"}, timeout=60)
+            elif url.split("?")[0].endswith("/robots.txt"):
+                resp = f.session.get(url, timeout=60)   # a site's rules for robots are always meant to be read
             else:
                 resp = f.get(url)
         except Blocked as e:
