@@ -71,6 +71,64 @@
   "researched_at": "2026-12-10T19:46:50+00:00",
   "summary": "Craig Cozza, a local developer, is the named applicant contact (planning letter addressed to him at 295 Myoma Road, Mars, PA 16046) and is reported as the developer breaking ground on Lafayette 180; the owning entity, website, and phone were not found. To reach him, call or write to him at the Mars address or through South Fayette Township's planning staff, and ask Gibson-Thomas (724-539-8562) who the applicant's civil engineer of record is, since Gibson-Thomas appears on the township's review side of this project."
  },
+ "031adbe1d4e7": {
+  "address": {
+   "source_url": "https://scott-twp.com/wp-content/uploads/2026/03/3-04-2026-PC-Minutes-Stamped.pdf",
+   "street": "1700 Bower Hill Road, Pittsburgh PA 15243 (Scott Township, Allegheny County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1039,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "031adbe1d4e7",
+   "31223bf3731d",
+   "5a961708c643",
+   "5c42bfae7b9c",
+   "98422f424d8a",
+   "bb4956237df9"
+  ],
+  "last_seen_at_research": "2026-12-11",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Chabad of South Hills finds a new home (Jewish Chronicle)",
+    "url": "https://jewishchronicle.timesofisrael.com/chabad-of-south-hills-finds-a-new-home/",
+    "what_it_says": "Reports the group moved to the former Good Shepherd Lutheran Church at Bower Hill Road and Kane Boulevard, with the building to be used 'as is' in an initial phase; no cost or size given."
+   }
+  ],
+  "owner": {
+   "kind": "church",
+   "mailing_address": "1700 Bower Hill Rd, Pittsburgh PA 15243",
+   "name": "Chabad Lubavitch of the South Hills (Chabad of the South Hills)",
+   "phone": "412-344-2424",
+   "source_url": "https://jewishpgh.org/venue/chabad-of-the-south-hills-new-building/",
+   "website": "https://www.chabadsh.com"
+  },
+  "people": [
+   {
+    "name": "Rabbi Mendel (Mendy) Rosenblum",
+    "organization": "Chabad Lubavitch of the South Hills",
+    "role": "owner",
+    "source_url": "https://scott-twp.com/wp-content/uploads/2026/03/3-04-2026-PC-Minutes-Stamped.pdf",
+    "title": "Applicant; Rabbi, director of Chabad of the South Hills"
+   },
+   {
+    "name": "Rabbi Mendy Rosenblum",
+    "organization": "Chabad of the South Hills",
+    "role": "other",
+    "source_url": "https://jewishchronicle.timesofisrael.com/chabad-of-south-hills-finds-a-new-home/",
+    "title": "Director (per 2024-era press coverage; Batya Rosenblum listed as co-director on an older staff page)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "031adbe1d4e7",
+  "project_name": "Chabad Lubavitch of South Hills preschool conditional use",
+  "researched_at": "2026-12-11T21:43:43+00:00",
+  "size": null,
+  "summary": "Chabad Lubavitch of the South Hills (applicant Rabbi Mendel Rosenblum, who also directs the group) is behind the 1700 Bower Hill Road preschool conditional use; the group's website is chabadsh.com and the building phone listed is 412-344-2424. To reach the decision-maker, call the number or contact Rabbi Rosenblum, and ask who the architect and civil engineer are, since no engineer, architect, GC, parcel, square footage, or cost was found in the sources reviewed.",
+  "version": 2
+ },
  "04b444afd976": {
   "address": null,
   "builder_already_chosen": null,
@@ -464,6 +522,109 @@
   "project_name": "Neshannock Township \u2013 C-3 to I-P Rezoning Request",
   "researched_at": "2026-12-10T20:28:52+00:00",
   "summary": "The county documents show the item only as a Lawrence County Planning Commission review of a Neshannock Township C-3 to I-P rezoning; they do not name the applicant, property owner, parcel, address, engineer, architect, or builder. To reach the decision-makers, contact Neshannock Township's Board of Supervisors (Chairman Stephen Demofonte, listed as (724) 890-4673 ext. 2213, or the township main line (724) 658-4972) and ask for the rezoning application and the applicant's name and parcel."
+ },
+ "0a4f8f153846": {
+  "address": {
+   "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf",
+   "street": "180 Brickyard Road, Adams Township, Butler County, PA"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0371,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh (HQ); Valencia, PA office; Mars office in Adams Township",
+    "name": "Hampton Technical Associates, Inc.",
+    "phone": "(412) 781-9660",
+    "role": "civil_engineer",
+    "source_url": "https://www.surveyorsup.com/725/hampton-technical-associates",
+    "website": "hampton-technical.com"
+   },
+   {
+    "city": "Pittsburgh, PA (also Mars/Valencia, PA office)",
+    "name": "Hampton Technical Associates",
+    "phone": "(412) 781-9660",
+    "role": "civil_engineer",
+    "source_url": "https://www.lsrp.com/hamptontech.html",
+    "website": "https://www.hampton-technical.com"
+   }
+  ],
+  "keys": [
+   "0a4f8f153846",
+   "17c29fa99360",
+   "2240a96e8001",
+   "26f5d082d4fa",
+   "2a77e891926c",
+   "451bf1d3e2aa",
+   "4982346475b6",
+   "56bd696bf985",
+   "62c822a41a30",
+   "67238e76289a",
+   "686ee0dec326",
+   "7c27dbf628ac",
+   "88d1a7ca0436",
+   "a5b5c5256a1f",
+   "ad56320da53d",
+   "aef7c552d00c",
+   "b2e12b6e4874",
+   "c0b7d3542941",
+   "eed5f43a0e63",
+   "f0ba99f24c70"
+  ],
+  "last_seen_at_research": "2026-11-04",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "headline": "Brickyard Park sketch plan proposes 90 apartments; owner calls units 'affordable'",
+    "url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
+    "what_it_says": "Hampton Technical Associates presented a sketch plan for four apartment buildings with 90 units; no cost or square footage was stated and no vote was taken."
+   },
+   {
+    "headline": "Brickyard Holdings No. 4 mixed-use proposal at 180 Brickyard Road tabled",
+    "url": "https://citizenportal.ai/articles/12045484/pennsylvania/butler-county/adams/brickyard-holdings-no-4-mixeduse-proposal-at-180-brickyard-road-tabled",
+    "what_it_says": "On Oct. 7, 2026 the commission tabled both the minor subdivision consolidating three parcels and the preliminary/final major land development for a mixed-use project."
+   },
+   {
+    "headline": "Brickyard Park Holdings No.4 proposes parcel consolidation and mixed-use development at 180 Brickyard Road",
+    "url": "https://citizenportal.ai/articles/11729124/pennsylvania/butler-county/adams/brickyard-park-holdings-no4-proposes-parcel-consolidation-and-mixeduse-development-at-180-brickyard-road",
+    "what_it_says": "Agenda for the Nov. 4, 2026 Planning Commission meeting lists both filings; the agenda gave no cost or staff recommendation."
+   }
+  ],
+  "owner": {
+   "kind": "developer",
+   "name": "Brickyard Park Holdings (principal: Charlie Vrabel)",
+   "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf"
+  },
+  "people": [
+   {
+    "name": "Charlie Vrabel",
+    "organization": "Brickyard Park Holdings",
+    "role": "owner",
+    "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf",
+    "title": "Owner, Brickyard Park Holdings"
+   },
+   {
+    "name": "Matthew Schmidt",
+    "organization": "Hampton Technical Associates, Inc.",
+    "role": "civil_engineer",
+    "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf",
+    "title": "Representative (presented sketch plan and tabling requests)"
+   },
+   {
+    "name": "Mark Schmidt",
+    "organization": "Hampton Technical Associates Inc",
+    "role": "other",
+    "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/land-surveyor/hampton-technical-associates-inc-0141-12006692",
+    "title": "President"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "0a4f8f153846",
+  "project_name": "Brickyard Park Holdings No.4 (Preliminary/Final Major Land Development)",
+  "researched_at": "2026-12-11T21:43:20+00:00",
+  "size": null,
+  "summary": "Brickyard Park Holdings (owner Charlie Vrabel, per the July 8, 2026 Adams Township Planning Commission minutes) is the applicant, represented by Matthew Schmidt of Hampton Technical Associates, Inc., which is also the engineer on the file; no owner website or phone was found. To reach the decision-maker, contact Vrabel or Hampton Technical at (412) 781-9660 and ask about the 90-unit, four-building plan at 180 Brickyard Road, which was tabled in July, October, and is back on the Nov. 4, 2026 agenda; no architect, general contractor, parcel number, square footage, or cost was found.",
+  "version": 2
  },
  "0b04d79f05fb": {
   "address": {
@@ -1137,6 +1298,67 @@
   "researched_at": "2026-12-10T19:49:21+00:00",
   "summary": "The owner is South Fayette Township (412-221-8700, 100 Township Drive), and the decision-maker is Township Manager John M. Barrett; the township's own staff directory lists both. The general contractor is already chosen (Stonemile Group LLC, bid award on May 13), so for a GC pitch, the window has closed and the path is to the township manager or the design team (MS Consultants, Claitman Engineering) for scope and future work."
  },
+ "20bfd2f57dd9": {
+  "address": null,
+  "builder_already_chosen": false,
+  "cost_usd": 0.0269,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Moon Township, PA",
+    "name": "Moon Township",
+    "phone": "412-262-1700",
+    "role": "owner",
+    "source_url": "https://www.moontwp.us/",
+    "website": "https://www.moontwp.us/"
+   }
+  ],
+  "keys": [
+   "20bfd2f57dd9",
+   "64d601001a84",
+   "e451a6ad1a8f",
+   "eb890e410120"
+  ],
+  "last_seen_at_research": "2026-10-28",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "government",
+   "mailing_address": "1000 Beaver Grade Road, Moon Township, PA 15108",
+   "name": "Township of Moon (Moon Township, PA)",
+   "phone": "412-262-1700",
+   "source_url": "https://www.moontwp.us/",
+   "website": "https://www.moontwp.us/"
+  },
+  "people": [
+   {
+    "name": "Josh Werner",
+    "organization": "Moon Township Parks & Recreation",
+    "role": "owner",
+    "source_url": "https://moontwppa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8708,plainText=false)",
+    "title": "Director, Parks & Recreation"
+   },
+   {
+    "name": "Dawn Lane",
+    "organization": "Township of Moon",
+    "phone": "412-262-1700",
+    "role": "owner",
+    "source_url": "https://www.moontwp.us/336/STAFF-DIRECTORY",
+    "title": "Township Manager"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "20bfd2f57dd9",
+  "project_name": "Moon Parks Comprehensive Plan / Park Office facility",
+  "researched_at": "2026-12-11T21:44:12+00:00",
+  "size": {
+   "building_sqft": 2500,
+   "est_cost_usd": null,
+   "source_url": "https://moontwppa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8708,plainText=false)"
+  },
+  "summary": "Moon Township owns the project and its Parks & Recreation Director, Josh Werner, presented it to the Board of Supervisors; the township's main line is 412-262-1700 at 1000 Beaver Grade Road. Next step: call Werner or Township Manager Dawn Lane to ask about the design firm, the timing of the December agenda item, and whether the barn option could replace the new office.",
+  "version": 2
+ },
  "217200e8b4ab": {
   "address": {
    "source_url": "https://www.cranberryparkplacehoa.com/home/",
@@ -1182,10 +1404,10 @@
   "address": {
    "parcel": "140-007-00-00-0026-00 and 140-007-00-00-0061-00",
    "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11192026-571",
-   "street": "Reissing Rd., McDonald, PA (no street number given)"
+   "street": "Reissing Rd., McDonald, Cecil Township, Washington County, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0396,
+  "cost_usd": 0.0253,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -1196,24 +1418,20 @@
   ],
   "last_seen_at_research": "2026-11-19",
   "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "date": "2026-09-09",
-    "headline": "Board tables Rising Road rezoning over spot-zoning concerns",
-    "url": "https://citizenportal.ai/articles/9899446/Pennsylvania/Washington-County/Cecil/Board-tables-Rising-Road-rezoning-over-spotzoning-concerns",
-    "what_it_says": "Reports that Cecil Township supervisors tabled rezoning application 20260021 on Sept. 8 pending a written solicitor opinion on spot zoning before any public hearing. The article calls the road Rising Road, not Reissing Road, and does not name the applicant, so the match to this project rests on the application number."
-   }
-  ],
+  "news": [],
   "owner": {
-   "kind": "business",
-   "name": "Independent Enterprises (applicant as listed by Cecil Township; full legal name, address and owner not stated in the township documents)",
+   "kind": "unknown",
+   "name": "Not confirmed in research (documents name only the applicant, Independent Enterprises)",
    "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_11192026-571"
   },
   "people": [],
+  "plan_parties_seen": 0,
   "project_id": "244425b15be5",
   "project_name": "Independent Enterprises Rezoning",
-  "researched_at": "2026-12-10T19:44:20+00:00",
-  "summary": "The township agendas and minutes name only \"Independent Enterprises\" as applicant, with no owner, principal, address, or engineer listed; the one company with that name in Oakdale, PA (5020 Thoms Run Rd, (412) 221-3435, Jack Cargnoni as president) is a possible match but nothing I opened links it to this rezoning, so I did not record it. To move forward, ask Cecil Township (ceciltownship-pa.gov) for the application file to get the applicant's legal name, principal, and any engineer on record, then confirm with the applicant directly."
+  "researched_at": "2026-12-11T21:44:36+00:00",
+  "size": null,
+  "summary": "The township agendas name only the applicant, Independent Enterprises, and do not say who owns the parcels or will build the project, so the owner and decision-maker remain unidentified. Next step: ask Cecil Township Building/Zoning (Jacque King, per the board agendas) for the rezoning application file to get the owner of record and the applicant's contact details.",
+  "version": 2
  },
  "257ed3f392a9": {
   "address": {
@@ -2929,6 +3147,53 @@
   "researched_at": "2026-12-10T21:14:07+00:00",
   "summary": "The owner is Switch, Ltd (Las Vegas; company site switch.com), and its General Counsel & Secretary Scott Hettema signed the county application, while Natalie Stewart Mitchell (SVP, Government Affairs & Campus Development) is the public project lead. To reach them, call the application contact number 702-468-5873 or ask for Scott Hettema, and check the Big Beaver Borough Switch page for the plan set and review letters; no civil engineer, architect, or general contractor was named in the pages I reviewed."
  },
+ "4c510edc7e5a": {
+  "address": {
+   "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf",
+   "street": "447 Route 228, Adams Township (Mars/Valencia area), Butler County, PA"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0257,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "3ae79216b9f6",
+   "4c510edc7e5a",
+   "adaa06fae358"
+  ],
+  "last_seen_at_research": "2026-07-08",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-07-08",
+    "headline": "Commission grants preliminary and final approval to 447 Route 228 office/garage/warehouse",
+    "url": "https://citizenportal.ai/articles/9778100/Pennsylvania/Butler-County/Adams/Commission-grants-preliminary-and-final-approval-to-447-Route-228-officegaragewarehouse",
+    "what_it_says": "Planning Commission granted preliminary and final approval to the 447 Route 228 Development on July 8, 2026, for an office building, garage and warehouse east of Mars Middle School; applicant represented by Shane Kaclik; working with Municipal Water Authority."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "1272 Mars Evans City Rd, Evans City, PA, 16033-3622",
+   "name": "447 Route 228 Development LLC",
+   "source_url": "https://b2bhint.com/en/company/us-pa/447-route-228-development-llc--15226622"
+  },
+  "people": [
+   {
+    "name": "Shane Kaclik",
+    "organization": "447 Route 228 Development",
+    "role": "other",
+    "source_url": "https://adamstwp.org/wp-content/uploads/2026/09/07-08-2026-FINAL-PC-MEEETING-MINUTES.pdf",
+    "title": "Applicant's representative (not identified as owner or principal)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "4c510edc7e5a",
+  "project_name": "Office Building & Storage Garage",
+  "researched_at": "2026-12-11T21:45:30+00:00",
+  "size": null,
+  "summary": "The applicant is 447 Route 228 Development (a Pennsylvania LLC formed Feb 2026, per a registry listing), represented before Adams Township by Shane Kaclik; its principal and the owner's website and phone were not found. To reach the decision-maker, contact Kaclik through Adams Township (690 Valencia Road, Mars, PA 16046) or ask the township for the applicant's contact, and check the Butler County recorder for the deed holder and parcel number.",
+  "version": 2
+ },
  "4d66fff56665": {
   "address": {
    "parcel": "140-006-00-00-0086-00 (parcel from the user's project record; not printed on the pages I opened)",
@@ -3075,6 +3340,74 @@
   "researched_at": "2026-12-10T21:07:28+00:00",
   "summary": ""
  },
+ "5142f6420c65": {
+  "address": {
+   "source_url": "https://www.observer-reporter.com/news/2018/aug/29/north-strabane-township-takes-step-closer-to-new-fire-substation/",
+   "street": "1000 block of Route 519, Eighty Four (near Christy Road) - unconfirmed for the 2026 project"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1315,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Latrobe, PA",
+    "name": "Gibson-Thomas Engineering",
+    "phone": "724-539-8562",
+    "role": "civil_engineer",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4145,plainText=false)",
+    "website": "www.gibson-thomas.com"
+   }
+  ],
+  "keys": [
+   "2b3ecfd50c3b",
+   "5142f6420c65",
+   "699b765afc4a",
+   "f085eacc4970"
+  ],
+  "last_seen_at_research": "2026-05-12",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "government",
+   "mailing_address": "1957 Route 519 South, Canonsburg, PA 15317",
+   "name": "North Strabane Township",
+   "phone": "724-745-8880",
+   "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4145,plainText=false)",
+   "website": "www.northstrabanetwp.com"
+  },
+  "people": [
+   {
+    "email": "nst@northstrabanetwp.com",
+    "name": "Andrew L. Walz",
+    "organization": "North Strabane Township",
+    "phone": "724-745-8880",
+    "role": "owner",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4145,plainText=false)",
+    "title": "Manager-Secretary (Township Manager)"
+   },
+   {
+    "name": "Mark Grimm",
+    "organization": "North Strabane Township",
+    "role": "other",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4145,plainText=false)",
+    "title": "Director of Public Safety"
+   },
+   {
+    "name": "Vince Seyko",
+    "organization": "Gibson-Thomas Engineering",
+    "role": "civil_engineer",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4145,plainText=false)",
+    "title": "Engineer"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "5142f6420c65",
+  "project_name": "84 Fire Substation",
+  "researched_at": "2026-12-11T21:45:30+00:00",
+  "size": null,
+  "summary": "",
+  "version": 2
+ },
  "51702cb94f76": {
   "address": {
    "source_url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections",
@@ -3166,6 +3499,40 @@
    "source_url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections"
   },
   "summary": "Smith/Packett (Roanoke, VA; President Hunter Smith, phone (540) 774-7762) is the developer behind the project, and the posted plan sheet names Canonsburg AL Investors, LLC as an owner, which shares officers with Smith/Packett entities, though no page I opened confirms who will own or pay for the building. Next steps: call Smith/Packett at (540) 774-7762 and ask who holds title and who the civil engineer and architect are, because the plan sheet could not be opened and no engineer, architect, or general contractor was found.",
+  "version": 2
+ },
+ "52a885c01aa4": {
+  "address": {
+   "parcel": "591-P-3",
+   "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Agenda/_04022026-1019",
+   "street": "621 Cliff Mine Road, Coraopolis, PA 15108"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1371,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "52a885c01aa4",
+   "f9aaa012c5fb"
+  ],
+  "last_seen_at_research": "2026-04-02",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "P.O. Box 772, Coraopolis, PA 15108, USA",
+   "name": "Molyneux Industries, Inc.",
+   "phone": "724.695.3406",
+   "source_url": "http://www.molyneuxindustries.com/contact.html",
+   "website": "http://www.molyneuxindustries.com"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "52a885c01aa4",
+  "project_name": "Molyneux Storage Building Land Development",
+  "researched_at": "2026-12-11T21:44:36+00:00",
+  "size": null,
+  "summary": "The township agenda names the project and its plan set as Molyneux Industries, and the company's own site lists 621 Cliff Mine Rd as its address with main phone 724.695.3406, so Molyneux Industries, Inc. is the likely owner, though no page confirms the landowner or who signed the application. The applicant did not attend the April 2, 2026 meeting and asked to table it; to reach the decision-maker, call Molyneux Industries at 724.695.3406 or check the plan set on the North Fayette agenda page for the engineer's name.",
   "version": 2
  },
  "578203b9c66a": {
@@ -3477,6 +3844,56 @@
   "researched_at": "2026-12-10T19:50:29+00:00",
   "summary": "ARJ, LLC (Biafora family development company, with developer Dave Biafora) is behind the 104-townhome Hartman Run project, and the Monongalia County Development Authority owns the land under a sales contract with ARJ. To reach the decision-maker, contact Dave Biafora through ARJ, LLC (no phone or website found), and reach the engineer Scott Copen at Cheat Road Engineering, (304) 212-5480, crewv.com; no architect, builder, or owner phone was found, and no general contractor has been identified."
  },
+ "5d9f440a5681": {
+  "address": {
+   "source_url": "https://hkequipment.com/",
+   "street": "4200 Casteel Drive, Coraopolis, PA 15108 (North Fayette Township, Allegheny County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0267,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Gateway Engineers, Inc.",
+    "phone": "(412) 921-4030",
+    "role": "civil_engineer",
+    "source_url": "https://www.esri.com/partners/gateway-engineers-a2T5x000008Dse6EAC",
+    "website": "https://www.gatewayengineers.com"
+   }
+  ],
+  "keys": [
+   "5d9f440a5681",
+   "6687bde6fccb"
+  ],
+  "last_seen_at_research": "2026-01-22",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "4200 Casteel Drive, Coraopolis, PA 15108",
+   "name": "H&K Equipment, Inc. (applicant named in documents as H&K Equipment Group)",
+   "phone": "412.490.5300",
+   "source_url": "https://hkequipment.com/",
+   "website": "https://hkequipment.com/"
+  },
+  "people": [
+   {
+    "name": "Craig R. Jubic, P.E.",
+    "organization": "Gateway Engineers, Inc.",
+    "role": "civil_engineer",
+    "source_url": "https://www.gatewayengineers.com/team-member/craig-jubic/",
+    "title": "Project Manager"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "5d9f440a5681",
+  "project_name": "Application 2025-4-H&K Equipment Variance Application",
+  "researched_at": "2026-12-11T21:45:30+00:00",
+  "size": null,
+  "summary": "This project is withdrawn: at the January 22, 2026 Zoning Hearing Board meeting, Gateway Engineers (Craig R. Jubic, P.E.) told the township H&K Equipment is not moving forward at this time, so there is no active bid opportunity. If Waller still wants to pursue it, contact H&K Equipment at 412-490-5300 or through hkequipment.com about any future plans for the Casteel Drive site, and reach Jubic through Gateway Engineers at 100 McMorris Road, Pittsburgh.",
+  "version": 2
+ },
  "5e13a07a4041": {
   "address": {
    "parcel": "Tax Map 26, Parcel 168 (City Tax District 13); listed in the application as Parcel Number 13-26-01680000",
@@ -3513,6 +3930,122 @@
   "project_name": "VAR26-035 / Matt Wise / 200 Belmar Ave",
   "researched_at": "2026-12-10T19:48:57+00:00",
   "summary": "The only named person in the public record is Matt Wise, the applicant, and the packet does not name the building owner, the chapter or house contact, a civil engineer, an architect, or a builder, so no owner or firm is reported. To reach the people behind this, call the City of Morgantown Development Services office at 304.284.7431 and ask who owns 200 Belmar Ave and who is the chapter or house contact for the Phi Kappa Sigma sign."
+ },
+ "601cb2c94982": {
+  "address": {
+   "source_url": "https://westhillsgazette.com/trio-of-development-projects-back-before-moon-supervisors/",
+   "street": "Market Place Boulevard (also written Marketplace Boulevard), Moon Township, PA; 24.7 acres"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1158,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Kimley-Horn (Pittsburgh office)",
+    "phone": "1-412-218-2210",
+    "role": "civil_engineer",
+    "source_url": "https://www.kimley-horn.com/location/pittsburgh-pa/",
+    "website": "https://www.kimley-horn.com/location/pittsburgh-pa/"
+   }
+  ],
+  "keys": [
+   "1717f1a40c24",
+   "1cabab499099",
+   "2e062b48bbd2",
+   "34fd69965286",
+   "5a7bff6f7561",
+   "601cb2c94982",
+   "6cf6bfa92144",
+   "7af44fcb19c2",
+   "aa506708efed",
+   "c516147b404b",
+   "c5ba377a6d0f",
+   "dfa284863536",
+   "e307bc8a30c0",
+   "ee45056cdb75"
+  ],
+  "last_seen_at_research": "2026-12-14",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2025-03-04",
+    "headline": "Alpha Residential Unveils Contemporary Multi-Family Community in Moon Township's Diamond Ridge District (March 2025 release)",
+    "url": "https://www.bizwireexpress.com/showstoryGNW.php?storyid=940643",
+    "what_it_says": "Pittsburgh developer Alpha Residential announced Apex Diamond Ridge with 300 apartments and 52 built-to-rent townhomes, with full completion targeted for spring 2027. This is an older plan; the current application is smaller (248 apartments, 51 townhomes)."
+   },
+   {
+    "date": "2026-11",
+    "headline": "Trio of development projects back before Moon supervisors",
+    "url": "https://westhillsgazette.com/trio-of-development-projects-back-before-moon-supervisors/",
+    "what_it_says": "Revised Apex at Diamond Ridge application, filed by Apex Moon Township LLC, covers 51 townhouse units and 248 apartment units on 24.7 acres; hearing resumed at the November 4, 2026 meeting."
+   },
+   {
+    "date": "2026-11",
+    "headline": "Moon supervisors OK 2 housing projects, weigh parking plan for third",
+    "url": "https://westhillsgazette.com/moon-supervisors-ok-2-housing-projects-weigh-parking-plan-for-third/",
+    "what_it_says": "Parking was the main issue; the hearing was closed and the township had 45 days to decide, with a decision possible at the December meeting."
+   }
+  ],
+  "owner": {
+   "kind": "developer",
+   "name": "Apex Moon Twp, LLC",
+   "source_url": "https://moontwppa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8721,plainText=false)"
+  },
+  "people": [
+   {
+    "name": "Jide Famuagun",
+    "organization": "Alpha Residential",
+    "role": "developer",
+    "source_url": "https://www.bizwireexpress.com/showstoryGNW.php?storyid=940643",
+    "title": "CEO, Alpha Residential"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "601cb2c94982",
+  "project_name": "Apex at Diamond Ridge",
+  "researched_at": "2026-12-11T21:44:36+00:00",
+  "size": null,
+  "summary": "Apex Moon Twp, LLC (developer Alpha Residential, CEO Jide Famuagun) is behind the revised Apex at Diamond Ridge application; no owner website or phone was confirmed, so call Alpha Residential's office through its listed site alpharesidential.com (412-212-0665 is a third-party listing) and ask for Famuagun or the development team. Moon Township's Dec. 14, 2026 agenda lists the hearing for a revised application filed by \"Moon Marketplace 2 LLC,\" so confirm the correct applicant name with the township; the Dec. 2 agenda had Resolution R-45-2026 approving the conditional use, which may already have been acted on. Architect Heffner Architects and engineer Kimley-Horn were named in the user's documents but only Kimley-Horn's Pittsburgh office phone was found, and no page I saw ties that office or Heffner's firm to this project; no GC, building square footage, or construction cost was stated\u2026",
+  "version": 2
+ },
+ "61dca495e85c": {
+  "address": {
+   "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4192,plainText=false)",
+   "street": "Not confirmed. Linden Road, North Strabane Township, PA 15317 (no parcel given in the minutes)"
+  },
+  "builder_already_chosen": false,
+  "cost_usd": 0.0958,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Gateway Engineers",
+    "phone": "412.921.4030",
+    "role": "civil_engineer",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4192,plainText=false)",
+    "website": "GatewayEngineers.com"
+   }
+  ],
+  "keys": [
+   "61dca495e85c"
+  ],
+  "last_seen_at_research": "2026-08-18",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "unknown",
+   "name": "Unknown. The August 18, 2026 minutes do not name the church or its owner.",
+   "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4192,plainText=false)"
+  },
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "61dca495e85c",
+  "project_name": "Preliminary church plan along Linden Road",
+  "researched_at": "2026-12-11T21:43:20+00:00",
+  "size": null,
+  "summary": "The only source is the August 18, 2026 North Strabane Township minutes, which say Gateway Engineers (Pittsburgh, 412.921.4030, GatewayEngineers.com) held preliminary talks on August 13 about a potential church on Linden Road; the church and its owner are not named. Next step: call Gateway at 412.921.4030 and ask who the church applicant is; a related lead is a July 2026 zoning special exception for a place of worship at 53 Linden Rd (applicant \"TOV\", owner Andrew Manganas), which the minutes do not tie to this project and is unconfirmed.",
+  "version": 2
  },
  "620d499f4fe1": {
   "address": {
@@ -3740,6 +4273,63 @@
   "project_name": "CON26-026 / Apothecary Ale House / 227 Spruce St",
   "researched_at": "2026-12-10T19:52:27+00:00",
   "summary": "The business is Apothecary Ale House & Cafe LLC at 227 Spruce St, with Grace Hutchens named as owner or co-owner in a 2021 Dominion Post article; the phone (304) 291-2291 is from Yelp, though Apple Maps lists (304) 291-0000. No civil engineer, architect, surveyor, or general contractor is named in any source for this conditional use, so the next step is to call the restaurant and ask Grace Hutchens who prepared the site and interior drawings."
+ },
+ "67740c8c2820": {
+  "address": {
+   "source_url": "https://www.pagolf.org/golf-membership/clubs.asp?cid=304&show=dir",
+   "street": "2300 Old Washington Road, Upper St. Clair, PA 15241"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1211,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "116a5acddafc",
+   "64e02f03954d",
+   "67740c8c2820",
+   "ba8dfb3f675b"
+  ],
+  "last_seen_at_research": "2026-11-19",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2022-08-22",
+    "headline": "2022 Long Range Plan brochure (St. Clair Country Club)",
+    "url": "https://www.stclaircc.org/Files/Library/2022_0822ST.CLAIRBROCHURE-FINALDRAFT.PDF",
+    "what_it_says": "The club's long range plan described a new Paddle Hut to be integrated into the Member Activity Center as a future phase, with no cost or builder named."
+   },
+   {
+    "date": "2026",
+    "headline": "Winter 2026 Upper St. Clair Today: Board actions on PLC26-0001 St. Clair Country Club Paddle Hut",
+    "url": "https://www.yumpu.com/en/document/view/71322068/winter-2026-upper-st-clair-today",
+    "what_it_says": "The Board continued the public hearing on the Paddle Hut conditional use application, then closed it and adopted Bill No. 04-26 and Resolution No. 1804 for the project."
+   }
+  ],
+  "owner": {
+   "kind": "nonprofit",
+   "mailing_address": "2300 Old Washington Road, Pittsburgh (Upper St. Clair), PA 15241",
+   "name": "St. Clair Country Club",
+   "phone": "(412) 833-5550",
+   "source_url": "https://www.pagolf.org/golf-membership/clubs.asp?cid=304&show=dir",
+   "website": "https://www.stclaircc.org"
+  },
+  "people": [
+   {
+    "name": "Richard LaRocca",
+    "organization": "St. Clair Country Club",
+    "phone": "(412) 833-5550",
+    "role": "other",
+    "source_url": "https://www.pagolf.org/golf-membership/clubs.asp?cid=304&show=dir",
+    "title": "General Manager"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "67740c8c2820",
+  "project_name": "St. Clair Country Club Paddle Hut (PLC26-0001)",
+  "researched_at": "2026-12-11T21:44:12+00:00",
+  "size": null,
+  "summary": "St. Clair Country Club (2300 Old Washington Road, phone (412) 833-5550, stclaircc.org) is the owner, and General Manager Richard LaRocca is the likely decision contact. No civil engineer, architect, or chosen general contractor for the paddle hut was found in the pages I could see; the township agenda PDFs (which list applicants and preparers) could not be opened, so check the PLC26-0006 land development plan sheets or call the club and the township Community Development office to get the engineer and architect.",
+  "version": 2
  },
  "68ad3b0b6ac1": {
   "address": {
@@ -4123,6 +4713,79 @@
   "researched_at": "2026-12-10T19:46:31+00:00",
   "summary": "The request is by applicant Frank Salucci to rezone 990 Elmer Prince Drive (Tax Map 6, Parcel 74.1) from O-I to B-2, and the city packet says the building will remain occupied by United Bank; the legal owner, engineer, architect, and any general contractor are not identified in the sources I opened. To reach the decision-maker, contact the City of Morgantown Development Services Department (Planning and Zoning Division) at 304.284.7431, which is printed on the packet, and ask who owns the parcel and who is paying for any work."
  },
+ "73034fb33a0e": {
+  "address": {
+   "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+   "street": "1240 Washington Rd, Mt. Lebanon, PA 15228"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0246,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Sewickley, PA",
+    "name": "PVEDI (PVEDI Engineering, Architecture & Geology, DPC)",
+    "phone": "(724) 444-1100",
+    "role": "civil_engineer",
+    "source_url": "https://www.pve-llc.com/locations",
+    "website": "https://www.pve-llc.com/locations"
+   },
+   {
+    "city": "Sewickley, PA",
+    "name": "PVEDI Pittsburgh office (alternate number)",
+    "phone": "(724) 759-7913",
+    "role": "civil_engineer",
+    "source_url": "https://pvedi-ae.com/contact/",
+    "website": "https://pvedi-ae.com/contact/"
+   }
+  ],
+  "keys": [
+   "73034fb33a0e"
+  ],
+  "last_seen_at_research": "2026-10-15",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "Oct 21, 2026",
+    "headline": "Planning board recommends Mount Lebanon UU Church expansion with conditions after neighbor concerns",
+    "url": "https://citizenportal.ai/articles/11299117/pennsylvania/allegheny-county/mount-lebanon/planning-board-recommends-mount-lebanon-uu-church-expansion-with-conditions-after-neighbor-concerns",
+    "what_it_says": "Planning Board recommended final approval for the expansion at 1240 Washington Road, conditioned on engineer review items and a conditional-use amendment limiting concurrent programming."
+   },
+   {
+    "date": "Nov 25, 2026",
+    "headline": "Mount Lebanon approves amended conditional-use and land-development plan for Unitarian Universalist Church at 1240 Washington Road",
+    "url": "https://citizenportal.ai/articles/12491926/pennsylvania/allegheny-county/mount-lebanon/mount-lebanon-approves-amended-conditionaluse-and-landdevelopment-plan-for-unitarian-universalist-church-at-1240-washington-road",
+    "what_it_says": "The Commission approved the amended conditional-use plan and granted final land-development approval, adding a no-concurrent-programming condition."
+   }
+  ],
+  "owner": {
+   "kind": "church",
+   "name": "Unitarian Universalist Church of the South Hills",
+   "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf"
+  },
+  "people": [
+   {
+    "name": "Dan Rothschild",
+    "role": "architect",
+    "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+    "title": "Project architect (per Planning Board minutes; he is also listed as a neighbor at 25 Sunnyhill Drive)"
+   },
+   {
+    "name": "Greg Gorman",
+    "organization": "PVEDI",
+    "role": "civil_engineer",
+    "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+    "title": "Presented site plan changes for PVEDI at Planning Board"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "73034fb33a0e",
+  "project_name": "Unitarian Universalist Church of the South Hills land development plan",
+  "researched_at": "2026-12-11T21:43:36+00:00",
+  "size": null,
+  "summary": "The Unitarian Universalist Church of the South Hills (1240 Washington Rd, Mt. Lebanon) is the owner, with PVEDI's Greg Gorman as the engineer and Dan Rothschild listed as project architect in the October 20, 2026 Planning Board minutes. The minutes and a November 25, 2026 news item show Final land development approval was granted by the Commission, so bid-stage outreach is late; to reach the church, use the PVEDI Sewickley number for Gorman and contact the church directly, since no church phone, website, or decision-maker was found in these sources.",
+  "version": 2
+ },
  "75b5b7c7c6c0": {
   "address": {
    "parcel": "140-006-00-00-0035-20, 140-006-00-00-0035-26, 140-011-00-00-0043-02 (parcel list from the request; the July 20, 2026 agenda lists 140-006-00-00-0035-20 & -26 under a different address, 103 William St., McDonald)",
@@ -4317,86 +4980,6 @@
   "researched_at": "2026-12-10T21:13:39+00:00",
   "summary": "North Strabane Township (Manager Andrew Walz, reached via the township's main line 724-745-8880) is the owner, and the supervisors decide; Thrive Sports Group, led by Troy Schooley, is only doing a preliminary site analysis under an MOU, not design. No civil engineer, architect, or general contractor was identified for this project, and no parcel number was found, so the next step is to call the township and ask who is preparing the site studies and whether a design firm has been engaged."
  },
- "7c27dbf628ac": {
-  "address": {
-   "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-   "street": "180 Brickyard Road, Adams Township, Butler County, PA"
-  },
-  "builder_already_chosen": null,
-  "cost_usd": 0.0475,
-  "dropped_unsourced": 0,
-  "firms": [
-   {
-    "city": "Pittsburgh, PA (also Mars/Valencia, PA office)",
-    "name": "Hampton Technical Associates",
-    "phone": "(412) 781-9660",
-    "role": "civil_engineer",
-    "source_url": "https://www.lsrp.com/hamptontech.html",
-    "website": "https://www.hampton-technical.com"
-   },
-   {
-    "city": "Valencia, PA",
-    "name": "Hampton Technical Associates, Inc.",
-    "role": "civil_engineer",
-    "source_url": "https://www.hampton-technical.com/contact",
-    "website": "https://www.hampton-technical.com"
-   }
-  ],
-  "keys": [
-   "2a77e891926c",
-   "7c27dbf628ac"
-  ],
-  "last_seen_at_research": "2026-06-17",
-  "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "date": "2026-07-08",
-    "headline": "Brickyard Park sketch plan proposes 90 apartments; owner calls units 'affordable'",
-    "url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "what_it_says": "Hampton Technical Associates presented a sketch plan for Brickyard Park Holdings at 180 Brickyard Road with four apartment buildings and 90 units; owner Charlie Vrabel described the units as affordable. No final vote was taken."
-   },
-   {
-    "date": "2026-10-07",
-    "headline": "Brickyard Holdings No. 4 mixed-use proposal at 180 Brickyard Road tabled",
-    "url": "https://citizenportal.ai/articles/12045484/pennsylvania/butler-county/adams/brickyard-holdings-no-4-mixeduse-proposal-at-180-brickyard-road-tabled",
-    "what_it_says": "The commission tabled a minor subdivision consolidating three parcels and a preliminary/final major land development for a mixed-use project at 180 Brickyard Road on a single motion."
-   },
-   {
-    "date": "2026-11-04",
-    "headline": "Brickyard Park Holdings No.4 proposes parcel consolidation and mixed-use development at 180 Brickyard Road",
-    "url": "https://citizenportal.ai/articles/11729124/pennsylvania/butler-county/adams/brickyard-park-holdings-no4-proposes-parcel-consolidation-and-mixeduse-development-at-180-brickyard-road",
-    "what_it_says": "The township planning commission was scheduled to consider the minor subdivision and the mixed-use major land development at its Nov. 4, 2026 meeting; the agenda listed no cost."
-   }
-  ],
-  "owner": {
-   "kind": "developer",
-   "name": "Brickyard Park Holdings (owner Charlie Vrabel; legal entity not confirmed for this project)",
-   "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable"
-  },
-  "people": [
-   {
-    "name": "Charlie Vrabel",
-    "organization": "Brickyard Park Holdings",
-    "role": "owner",
-    "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "title": "Owner"
-   },
-   {
-    "name": "Matthew Schmidt",
-    "organization": "Hampton Technical Associates",
-    "role": "civil_engineer",
-    "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "title": "Presented the sketch plan for the applicant (engineer)"
-   }
-  ],
-  "plan_parties_seen": 0,
-  "project_id": "7c27dbf628ac",
-  "project_name": "Brickyard Park Holding No 4",
-  "researched_at": "2026-12-11T03:49:57+00:00",
-  "size": null,
-  "summary": "Brickyard Park Holdings (owner Charlie Vrabel, per a July 2026 Adams Township planning article) is behind a 90-unit, four-building mixed-use project at 180 Brickyard Road, and its civil engineer appears to be Hampton Technical Associates (Matthew Schmidt presented the plan). To reach them, call Hampton Technical Associates at (412) 781-9660 or visit hampton-technical.com and ask for the Brickyard Park Holdings No. 4 engineering contact; no owner phone, website, building size, cost, or chosen general contractor was found.",
-  "version": 2
- },
  "7c8cc9e80952": {
   "address": {
    "source_url": "https://ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06152023-318",
@@ -4456,6 +5039,40 @@
   "researched_at": "2026-12-10T19:51:47+00:00",
   "summary": "The applicant on the Cecil Township file is Frank Dutkovich, listed with Agree Stores, LLC, which appears to be an Agree Realty subsidiary, and Dutkovich is identified as principal architect at CVG Architects. To reach them, call CVG Architects at 630.357.2023 for Dutkovich and Agree Realty at (248) 737-4190 to confirm the parcel owner and development contact, and check with Cecil Township on whether a general contractor has been picked (the board's approval was contingent on sewage approval). The civil engineer who prepared the plans was not identified in the sources, and the parcel number ca"
  },
+ "7c97324ebf91": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.1239,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "242a3358398f",
+   "4aaea604a607",
+   "6c497774d2a9",
+   "7c97324ebf91",
+   "fb003b28a9e5"
+  ],
+  "last_seen_at_research": "2026-08-05",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [
+   {
+    "name": "Scott Brilhart",
+    "organization": "Moon Township",
+    "role": "other",
+    "source_url": "https://moontwppa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=8659,plainText=false)",
+    "title": "Assistant Township Manager / Planning Director (reviewing official, not the project owner)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "7c97324ebf91",
+  "project_name": "Genius Kids Daycare Major Land Development",
+  "researched_at": "2026-12-11T21:43:43+00:00",
+  "size": null,
+  "summary": "The Moon Township packets I opened do not name the owner, developer, civil engineer, or architect for Genius Kids Daycare; they show only that the Planning Commission recommended approval and the Board took it up on August 5, 2026. To reach the people behind it, ask Moon Township (1000 Beaver Grade Road, Moon Township, PA 15108; 412.262.1700, the main number on the township newsletter) for the July 31, 2026 Planning Director memo and the plan's application and owner information.",
+  "version": 2
+ },
  "7dd26905ac42": {
   "address": {
    "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
@@ -4486,6 +5103,69 @@
   "project_name": "PR #LD-26-17 \u2013 Costco Addition and Gas Pump Area Expansion \u2013 Preliminary and Final Land Development",
   "researched_at": "2026-12-10T20:27:52+00:00",
   "summary": "The Costco addition is named in the township agenda, but the documents I reviewed do not name the applicant, owner of record, engineer, architect, or decision-maker, so the first step is to call the Costco Cranberry warehouse at (724) 778-6300 and ask who handles real estate and construction for the gas pump expansion. Also ask Cranberry Township Planning & Development Services for the applicant's contact and the plan preparers listed in the PR #LD-26-17 file before the March 2027 land development date."
+ },
+ "7ed6c00d12e8": {
+  "address": {
+   "parcel": "510-002-00-00-0020-00, 510-002-00-00-0021-00",
+   "source_url": "http://northfranklin.org/wp-content/uploads/2026/12/November-18-2026-Public-Zoning-Hearing-Transcript-Lighthouse-Electric-Franklin-Lakes-Overlay.pdf",
+   "street": "1170 West Chestnut Street, North Franklin Township, Washington County, PA"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1805,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "7ed6c00d12e8"
+  ],
+  "last_seen_at_research": "2026-11-18",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-12-01",
+    "headline": "Governor Shapiro Secures $43 Million Investment from Lighthouse Electric Company (PA DCED)",
+    "url": "https://dced.pa.gov/newsroom/governor-shapiro-secures-43-million-investment-from-lighthouse-electric-company-to-expand-operations-create-968-new-jobs/",
+    "what_it_says": "Company purchased a 68-acre parcel at 1170 West Chestnut Street; plans a tool and fabrication shop of up to 200,000 sq ft. No contractor named."
+   },
+   {
+    "headline": "Lighthouse Electric, Shapiro administration announce $43 million investment (WPXI)",
+    "url": "https://www.wpxi.com/news/local/lighthouse-electric-shapiro-administration-announce-43-million-investment-into-local-counties/QWVZIO3EG5AVVMIJGQENTYF36I/",
+    "what_it_says": "Renderings showed a $15 million facility to be built at the former Ramada Inn site; a ceremonial groundbreaking was held. No contractor named."
+   },
+   {
+    "date": "2026-12-01",
+    "headline": "Lighthouse Electric announces $43M multi-site expansion (Observer-Reporter)",
+    "url": "https://www.observer-reporter.com/news/local-news/2026/dec/01/lighthouse-electric-announces-43m-multi-site-expansion/",
+    "what_it_says": "CEO Anton Mikec announced the plans at the former Ramada Inn site, which the company bought to demolish and redevelop into a 200,000 sq ft shop."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "2200 Energy Dr Ste 200, Canonsburg, PA 15317 (per a third-party listing; company's own site not opened)",
+   "name": "Lighthouse Electric Company, Inc.",
+   "phone": "(724) 873-3500",
+   "source_url": "https://members.asaonline.com/directory/Details/lighthouse-electric-company-inc-543636",
+   "website": "http://www.lighthouseelectric.com"
+  },
+  "people": [
+   {
+    "name": "Anton Mikec",
+    "organization": "Lighthouse Electric Company, Inc.",
+    "role": "owner",
+    "source_url": "https://www.wpxi.com/news/local/lighthouse-electric-shapiro-administration-announce-43-million-investment-into-local-counties/QWVZIO3EG5AVVMIJGQENTYF36I/",
+    "title": "Chief Executive Officer"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "7ed6c00d12e8",
+  "project_name": "Lighthouse Electric rezoning, 1170 West Chestnut Street (former Ramada Inn)",
+  "researched_at": "2026-12-11T21:44:12+00:00",
+  "size": {
+   "building_sqft": 200000,
+   "est_cost_usd": 15000000,
+   "source_url": "https://dced.pa.gov/newsroom/governor-shapiro-secures-43-million-investment-from-lighthouse-electric-company-to-expand-operations-create-968-new-jobs/"
+  },
+  "summary": "Lighthouse Electric Company, Inc. (CEO Anton Mikec) is the record owner and applicant; the company's listed number is (724) 873-3500 and its site is lighthouseelectric.com, so call Mikec's office there. The hearing transcript names Desmond Architects as architect, but I could not confirm that firm's website or phone from a page about this project, and no civil engineer or general contractor is named in any source reviewed.",
+  "version": 2
  },
  "803e1a130525": {
   "address": null,
@@ -4792,6 +5472,54 @@
   "researched_at": "2026-12-10T20:28:52+00:00",
   "summary": "The township agenda and county planning agenda confirm the Brookvue 1A and 2A plan (#26257) at Glen Eden and Unionville Roads, but none of the pages I opened names the landowner, the developer's principal, an engineer, or an architect. Charter Homes & Neighborhoods markets the Brookvue home community, but I did not confirm it owns or develops this land-development plan; to reach the right people, ask Cranberry Township Planning & Development Services (2525 Rochester Road, Suite 400, per a township list) for the applicant and the plan's engineer of record."
  },
+ "8c69aa2911a2": {
+  "address": {
+   "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4167,plainText=false)",
+   "street": "53 Linden Road, Canonsburg, PA 15317 (North Strabane Township, Washington County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0496,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "1138be6e9391",
+   "8c69aa2911a2",
+   "aa7fef1c5f08"
+  ],
+  "last_seen_at_research": "2026-08-18",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": {
+   "kind": "church",
+   "mailing_address": "1597 Washington Pike, A38 #129, Bridgeville, PA 15017",
+   "name": "TOV Church Inc",
+   "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4167,plainText=false)",
+   "website": "www.tov.church"
+  },
+  "people": [
+   {
+    "name": "Frank Park",
+    "organization": "TOV Church",
+    "phone": "(206) 304-6425",
+    "role": "owner",
+    "source_url": "https://www.tov.church/about",
+    "title": "Founding & Senior Pastor"
+   },
+   {
+    "name": "Andrew Manganas",
+    "role": "owner",
+    "source_url": "https://www.northstrabanetwp.com/AgendaCenter/ViewFile/Minutes/_04162018-1",
+    "title": "Property owner of record per township documents (2018 rezoning request for 53 Linden Road; current ownership not verified)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "8c69aa2911a2",
+  "project_name": "Zoning Hearing Board A6-2026 \u2013 53 Linden Rd Place of Worship",
+  "researched_at": "2026-12-11T21:43:36+00:00",
+  "size": null,
+  "summary": "TOV Church Inc (Bridgeville, PA; website www.tov.church) is the applicant for a special exception to build a place of worship at 53 Linden Road, with Senior Pastor Frank Park as the decision-maker; the 2018 township record names Andrew Manganas as the property owner, and ownership should be confirmed. To reach them, call the church via its website or Pastor Park's listed number and ask about the building plans, engineer, architect, and whether a general contractor has been selected, since none of these were found in the sources reviewed.",
+  "version": 2
+ },
  "8e8502651a10": {
   "address": {
    "parcel": "1.40-014-00-00-0021-00, 140-008-01-00-0039-00, 140-010-00-00-0009-00, 140-014-00-00-0003-00, 140-014-00-00-0004-00, 140-014-00-00-0005-00, 140-014-00-00-0008-03, 140-014-00-00-0019-01, 140-014-00-00-0021-00, 140-014-00-00-0025-00, 140-014-00-00-0029-00",
@@ -4919,6 +5647,28 @@
    "source_url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/"
   },
   "summary": "The applicant of record is Cool Valley Development Company LLC, and press coverage ties the developer to T&R Properties, Inc.; the principal named on a T&R profile is P. Ronald Sabatino, Owner & President, and the company phone there is (614) 923-4000, though I did not confirm that this Dublin, Ohio company is the same entity as the Cecil project developer. The engineer is GAI Consultants (Keith Vasas quoted; Pittsburgh-area office at 412.476.2000); no architect, general contractor, or email was found, and the project was approved Aug. 3, 2026 but remains under appeal per December 2026 agenda,",
+  "version": 2
+ },
+ "8eaea3664c0c": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0378,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "8eaea3664c0c"
+  ],
+  "last_seen_at_research": "2026-12-17",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "8eaea3664c0c",
+  "project_name": "St. Clair Outdoor Supply - Unified Conditional Use / Preliminary/Final Land Development",
+  "researched_at": "2026-12-11T21:44:12+00:00",
+  "size": null,
+  "summary": "I could not open the Upper St. Clair Township agenda PDF for PLC26-0008 (both attempts were rejected by the fetch tool), so I could not confirm the owner, engineer, architect, address, or any project details from the agenda itself. Searches did not find any page tying PLC26-0008 to a specific owner or address; the only St. Clair Outdoor Supply pages found (stclairoutdoorsupply.com, 1357 McLaughlin Run Road) describe an existing business and do not mention this township application, so they were not saved as the owner. To move forward, request the agenda packet or application for PLC26-0008 from the Upper St. Clair Department of Planning and Community Development through the township's main line (412-831-9000, printed on twpusc.org's contact page), and ask for the applicant, property owner, engineer, and architect of record.",
   "version": 2
  },
  "8f10707b7ea9": {
@@ -5527,6 +6277,37 @@
   "project_name": "CON26-077 / Jose Solis Garcia / 350 High St",
   "researched_at": "2026-12-10T19:47:12+00:00",
   "summary": "The property owner of record is Mark Downs, and the applicant is Jose Solis Garcia, who the minutes tie to the \"Solis group\" operating the proposed restaurant; the Board of Zoning Appeals approved the conditional use on October 5, 2026. No official owner website, main phone, civil engineer, architect, or general contractor was found in the sources; to reach them, contact Jose Solis Garcia through the City of Morgantown Development Services office (304.284.7431) or ask the applicant's representative, Enrique Saldana, for the design team and builder."
+ },
+ "a4a3b3d6ce29": {
+  "address": null,
+  "builder_already_chosen": false,
+  "cost_usd": 0.1014,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Gateway Engineers",
+    "phone": "412.921.4030",
+    "role": "civil_engineer",
+    "source_url": "https://northstrabanetownshippa.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=4215,plainText=false)",
+    "website": "GatewayEngineers.com"
+   }
+  ],
+  "keys": [
+   "a4a3b3d6ce29"
+  ],
+  "last_seen_at_research": "2026-10-20",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "a4a3b3d6ce29",
+  "project_name": "Linden Road new church (preliminary traffic discussions)",
+  "researched_at": "2026-12-11T21:43:20+00:00",
+  "size": null,
+  "summary": "The only source found is the October 20, 2026 North Strabane Township minutes, which say preliminary discussions with Gateway Engineers were held August 13 for a potential new church along Linden Road; that page does not name the church, its owner, or any decision-maker, and Gateway appears there as the township's engineer, not necessarily the church's. To reach the people behind it, ask the township manager (Patrick Karnash, per the same packet) or Gateway Engineers (412.921.4030) who the church congregation or developer is and whether a parcel has been filed for review.",
+  "version": 2
  },
  "aab3f3bd1527": {
   "address": {
@@ -6269,6 +7050,85 @@
   "summary": "The only sources found are the Butler County Planning Commission's March 18, 2026 agenda and minutes, which list Daycare #26056 in Zelienople as a major land development needing an NPDES permit and HOP; neither names the owner, applicant, engineer, architect, address, size, cost, or contractor. To reach the people behind it, call the Butler County Planning Department at 724.284.5300 (the number printed on the agenda) and ask for the #26056 file, then check with Zelienople Borough for the land development submission.",
   "version": 2
  },
+ "c56c324dd9e5": {
+  "address": {
+   "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+   "street": "301 Cochran Road, Mt. Lebanon, PA 15228"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0383,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Bohler Engineering (Pittsburgh office)",
+    "phone": "724-638-8500",
+    "role": "civil_engineer",
+    "source_url": "https://bohlerengineering.com/locations/pittsburgh-pa/",
+    "website": "https://bohlerengineering.com/locations/pittsburgh-pa/"
+   },
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Dunn and Associates Inc, Architects",
+    "phone": "412-422-4622",
+    "role": "architect",
+    "source_url": "https://www.dunn-arch.com/",
+    "website": "https://www.dunn-arch.com/"
+   }
+  ],
+  "keys": [
+   "c56c324dd9e5"
+  ],
+  "last_seen_at_research": "2026-10-15",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-10-21",
+    "headline": "Planning board recommends conditioned approval for proposed veterinary clinic at 301 Cochran Road",
+    "url": "https://citizenportal.ai/articles/11299112/pennsylvania/allegheny-county/mount-lebanon/planning-board-recommends-conditioned-approval-for-proposed-veterinary-clinic-at-301-cochran-road",
+    "what_it_says": "Reports the planning board's recommendation for a veterinary clinic with a 1,091 sq ft addition, contingent on engineer comments, Academy Avenue access and PennDOT permits."
+   },
+   {
+    "date": "2026-11-11",
+    "headline": "Commission conditionally approves veterinary clinic redevelopment on Cochran Road",
+    "url": "https://citizenportal.ai/articles/12098450/Pennsylvania/Allegheny-County/Mount-Lebanon/Commission-conditionally-approves-veterinary-clinic-redevelopment-on-Cochran-Road",
+    "what_it_says": "Reports the commission conditionally approved the plan, subject to financial securities, a development agreement and verified Academy Avenue access."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "name": "301 Cochran Rd LLC",
+   "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf"
+  },
+  "people": [
+   {
+    "name": "Lauren Clark",
+    "organization": "Bohler Engineering",
+    "role": "civil_engineer",
+    "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+    "title": "Engineer presenting the site plans"
+   },
+   {
+    "name": "Alan Dunn",
+    "organization": "Dunn and Associates Inc, Architects",
+    "phone": "412-422-4622",
+    "role": "architect",
+    "source_url": "https://mtlebanon.org/wp-content/uploads/2026/11/PLANNING-10152026M.pdf",
+    "title": "Project architect"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "c56c324dd9e5",
+  "project_name": "301 Cochran Rd veterinarian clinic redevelopment",
+  "researched_at": "2026-12-11T21:44:25+00:00",
+  "size": {
+   "building_sqft": 1091,
+   "est_cost_usd": null,
+   "source_url": "https://citizenportal.ai/articles/11299112/pennsylvania/allegheny-county/mount-lebanon/planning-board-recommends-conditioned-approval-for-proposed-veterinary-clinic-at-301-cochran-road"
+  },
+  "summary": "The applicant is 301 Cochran Rd LLC, and the people on the record are Bohler Engineering's Lauren Clark (engineer) and Alan Dunn of Dunn and Associates (architect); no decision-maker, owner phone or owner website was found in the pages reviewed. To reach them, call Bohler's Pittsburgh office at 724-638-8500 or Dunn and Associates at 412-422-4622, and ask for the 301 Cochran Road project team; the Mt. Lebanon planning staff can confirm the LLC's contact details.",
+  "version": 2
+ },
  "c598f4a8c00a": {
   "address": {
    "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1184951",
@@ -6373,6 +7233,91 @@
   "researched_at": "2026-12-11T03:48:22+00:00",
   "size": null,
   "summary": "The owner is Mars Area School District (545 Route 228, Mars, PA 16046; (724) 625-1518; marsk12.org), and the decision-maker is Superintendent Dr. Mark A. Gross. The architect is Roth Marz Partnership (Erie; 814-860-8366; rothmarz.com), approved by the board in October 2026, and no civil engineer, GC, or street address for Centennial was found, so next step is to call the district business office at (724) 625-1518 and ask for the Centennial project's engineer and bid timeline.",
+  "version": 2
+ },
+ "c6b9a95c7ee0": {
+  "address": {
+   "source_url": "https://citizenportal.ai/articles/12764629/Pennsylvania/Allegheny-County/North-Fayette/North-Fayette-commission-tables-zoning-district-ordinance-for-December",
+   "street": "1111 McKee Road, Oakdale, PA 15071 (North Fayette Township, Allegheny County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.06,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh (Harmar office, 420 William Pitt Way); HQ Coraopolis",
+    "name": "Lennon, Smith, Souleret Engineering (LSSE)",
+    "phone": "412-826-5454",
+    "role": "civil_engineer",
+    "source_url": "https://lsse.com/contact/locations/",
+    "website": "https://lsse.com"
+   },
+   {
+    "city": "Leetsdale, PA",
+    "name": "Chapman Properties",
+    "phone": "724-266-2500",
+    "role": "developer",
+    "source_url": "https://www.chapmanprop.com/",
+    "website": "https://www.chapmanprop.com/"
+   }
+  ],
+  "keys": [
+   "41cb481068c8",
+   "c6b9a95c7ee0"
+  ],
+  "last_seen_at_research": "2026-09-03",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "July 14, 2026",
+    "headline": "Pittsburgh Business Times: Pittsburgh Technical College could have a new owner",
+    "url": "https://www.wpxi.com/news/local/pittsburgh-business-times-pittsburgh-technical-college-could-have-new-owner/RYG7JESITBEVZBP2JLAA2XDSRY/",
+    "what_it_says": "A court approved Chapman Properties to buy the 170-acre PTC campus off McKee Road; the developer said the property will need zoning changes."
+   },
+   {
+    "date": "Sep 3, 2026",
+    "headline": "Engineers present zoning-map amendment for Pittsburgh Technical College property",
+    "url": "https://citizenportal.ai/articles/10562507/pennsylvania/allegheny-county/north-fayette/engineers-present-zoning-map-amendment-for-pittsburgh-technical-college-property",
+    "what_it_says": "LSSE presented a proposed Official Zoning Map amendment for the PTC parcels; no vote or formal action was taken."
+   },
+   {
+    "date": "Nov 4, 2026",
+    "headline": "North Fayette commission tables zoning-district ordinance for December",
+    "url": "https://citizenportal.ai/articles/12764629/Pennsylvania/Allegheny-County/North-Fayette/North-Fayette-commission-tables-zoning-district-ordinance-for-December",
+    "what_it_says": "Planning Commission tabled Ordinance 557, which would change PTC properties at 1111 McKee Road from Civic and Education to Community Business Development; staff expects it back in December."
+   }
+  ],
+  "owner": {
+   "kind": "developer",
+   "mailing_address": "100 Leetsdale Industrial Dr, Leetsdale, PA 15056",
+   "name": "Pittsburgh Technical College campus; buyer approved by court is Chapman Properties (Leetsdale developer)",
+   "phone": "724-266-2500",
+   "source_url": "https://www.chapmanprop.com/",
+   "website": "https://www.chapmanprop.com/"
+  },
+  "people": [
+   {
+    "name": "Tony Rosenberger",
+    "organization": "Chapman Properties",
+    "phone": "724-266-2500",
+    "role": "developer",
+    "source_url": "https://www.chapmanprop.com/",
+    "title": "CEO"
+   },
+   {
+    "name": "Shawn Wingrove, P.E.",
+    "organization": "Township of North Fayette",
+    "role": "other",
+    "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_09032026-1033",
+    "title": "Township Engineer (presented the zoning map amendment at the Sept. 3, 2026 meeting)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "c6b9a95c7ee0",
+  "project_name": "Official Zoning Map Amendment - Pittsburgh Technical College property",
+  "researched_at": "2026-12-11T21:44:59+00:00",
+  "size": null,
+  "summary": "The PTC campus was in receivership and a court approved Chapman Properties (Leetsdale, 724-266-2500, chapmanprop.com) as buyer in July 2026; the link between Chapman and the LSSE rezoning is inferred from news, not stated in the township documents. To reach the decision-makers, contact Chapman's CEO Tony Rosenberger and LSSE (412-826-5454, lsse.com), and follow Ordinance 557 with North Fayette Township's Planning Commission (expected back in December 2026).",
   "version": 2
  },
  "c7d27855e04d": {
@@ -6699,6 +7644,95 @@
   "summary": "The owner is Riverview School District (701 Tenth Street, Oakmont; 412-828-1800), and the decision-maker is Superintendent Dr. Neil English, with Director of Finance & Operations Sheila R. Lubert on the business side. Civil engineering is Gateway Engineers (representative David Heath, Pittsburgh; phone from third-party listings only), and DRAW Collective (412-561-7117, drawcollective.com) is the architect per a TribLive report; no contractor selection, cost, or parcel number was found, so call the district office or Gateway to confirm the next step before the formal application.",
   "version": 2
  },
+ "ce0f88f5afec": {
+  "address": {
+   "parcel": "1040-D-8",
+   "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_02052026-1008",
+   "street": "8200 Steubenville Pike, McDonald, PA 15057"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.1117,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Canonsburg, PA",
+    "name": "PDDM Solutions",
+    "phone": "(724) 788-4048",
+    "role": "civil_engineer",
+    "source_url": "https://www.zoominfo.com/c/pddm-solutions-llc/410748107",
+    "website": "www.pddmsolutions.com"
+   },
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Fukui Architects",
+    "phone": "412-281-6001",
+    "role": "architect",
+    "source_url": "https://farpc.com/",
+    "website": "https://farpc.com/"
+   }
+  ],
+  "keys": [
+   "095eccf20c01",
+   "2e3e16f0ed67",
+   "578358586aa3",
+   "61ea079340f5",
+   "70948aa81c75",
+   "ce0f88f5afec",
+   "cf64d9900b48",
+   "e4d4f5ad25f7"
+  ],
+  "last_seen_at_research": "2026-02-17",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-02-17",
+    "headline": "North Fayette approves Roaming Bean retail site for mobile-coffee vendors at Steubenville Pike",
+    "url": "https://citizenportal.ai/articles/8067981/pennsylvania/allegheny-county/north-fayette/north-fayette-approves-roaming-bean-retail-site-for-mobilecoffee-vendors-at-steubenville-pike",
+    "what_it_says": "Board of Supervisors on Feb. 17, 2026 unanimously approved land-development and conditional-use permits (Resolutions 31-26 and 32-26) for the 3.7-acre site; the article names Kento Ohmori as project engineer."
+   },
+   {
+    "date": "2026-01-08",
+    "headline": "Commission tables Roaming Bean land development; planner advises conditional-use filing",
+    "url": "https://citizenportal.ai/articles/8065454/pennsylvania/allegheny-county/north-fayette/commission-tables-roaming-bean-land-development-planner-advises-conditional-use-filing",
+    "what_it_says": "On Jan. 8, 2026 the Planning Commission tabled the application; Ohmori and Len of PDDM Solutions and property owner Jon Davis were present, and the township advised a conditional use filing for retail under 5,000 sq ft."
+   }
+  ],
+  "owner": {
+   "kind": "person",
+   "name": "Jon Davis (property owner; listed as 'ABS' in the minutes, entity not confirmed)",
+   "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_02052026-1008"
+  },
+  "people": [
+   {
+    "name": "Jon Davis",
+    "organization": "ABS (as listed in minutes)",
+    "role": "owner",
+    "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_02052026-1008",
+    "title": "Property owner"
+   },
+   {
+    "name": "Michael Len, P.E.",
+    "organization": "PDDM Solutions",
+    "role": "civil_engineer",
+    "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_02052026-1008",
+    "title": "Manager, Engineering Department (per ZoomInfo); presented Roaming Bean as applicant's representative"
+   },
+   {
+    "name": "Kento Ohmori",
+    "organization": "Fukui Architects",
+    "role": "architect",
+    "source_url": "https://www.north-fayette.com/AgendaCenter/ViewFile/Minutes/_02052026-1008",
+    "title": "Principal (per Fukui Architects site listing)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "ce0f88f5afec",
+  "project_name": "Roaming Bean Land Development",
+  "researched_at": "2026-12-11T21:44:59+00:00",
+  "size": null,
+  "summary": "Jon Davis is the property owner, and PDDM Solutions (Michael Len, P.E.) is the applicant/engineering side with Fukui Architects (Kento Ohmori) as architect; the township approved the project on Feb. 17, 2026 and no general contractor is named on any page reviewed. To reach them, call Fukui Architects at 412-281-6001 or PDDM Solutions at (724) 788-4048 and ask for Michael Len or Kento Ohmori, then contact Jon Davis through them or the township.",
+  "version": 2
+ },
  "ce337725d5ad": {
   "address": {
    "parcel": "Tax Map 26, Parcel 31 (per City of Morgantown notice; user-supplied parcel 11-26-00310000 not verified)",
@@ -6818,12 +7852,12 @@
  },
  "cfd6706853e9": {
   "address": {
-   "parcel": "140-009-02-05-0001-00 and 140-009-02-05-0002-00",
-   "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_06182026-538",
-   "street": "\"0\" Beech St., Muse, PA 15350 (Cecil Township, Washington County; C-3 Village Commercial district per the township agendas)"
+   "parcel": "140-009-02-05-0001-00, 140-009-02-05-0002-00 (per input documents; not verified on a page I opened)",
+   "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07062026-541",
+   "street": "\"0\" Beech St., Muse, PA 15350 (Cecil Township; C-3 Village Commercial zoning)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1235,
+  "cost_usd": 0.1,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -6839,36 +7873,33 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-06-18",
-    "headline": "Commission approves church parking plan after debate over large stormwater outlet",
-    "url": "https://citizenportal.ai/articles/8242945/Pennsylvania/Washington-County/Cecil/Commission-approves-church-parking-plan-after-debate-over-large-stormwater-outlet",
-    "what_it_says": "Planning Commission approved the Silo Grace Christian parking plan (application 2026-0010) contingent on Gateway Engineers' June 16 review and third-party permits such as a PennDOT highway occupancy permit; it says 'project engineers' discussed the stormwater design but does not name them."
-   },
-   {
     "date": "2026-07-07",
     "headline": "Board approves Sala Grace Christian Arts Center site plan contingent on engineering comments",
-    "url": "https://citizenportal.ai/articles/9334457/Pennsylvania/Washington-County/Cecil-Bishop/Board-approves-Sala-Grace-Christian-Arts-Center-site-plan-contingent-on-engineering-comments",
-    "what_it_says": "Supervisors approved application 20260010 to pave an existing gravel lot with stormwater management, lighting and landscaping, subject to engineering comments; no builder is mentioned."
+    "url": "https://citizenportal.ai/articles/9334457/pennsylvania/washington-county/cecil-bishop/board-approves-sala-grace-christian-arts-center-site-plan-contingent-on-engineering-comments",
+    "what_it_says": "Describes the July 6, 2026 approval of application 20260010 as a plan to pave an existing gravel lot with stormwater management, lighting and landscaping; no building size or cost given."
    }
   ],
   "owner": {
    "kind": "unknown",
-   "name": "Selah Christian Arts Center (named as applicant with Danielle Black; no official website or phone found in the pages reviewed)",
+   "name": "Selah Christian Arts Center (applicant, with Danielle Black)",
    "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07062026-541"
   },
   "people": [
    {
     "name": "Danielle Black",
     "organization": "Selah Christian Arts Center",
-    "role": "owner",
+    "role": "developer",
     "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_07062026-541",
-    "title": "Applicant listed on Cecil Township agendas (Application #2026-0010 and earlier #2026-0002)"
+    "title": "Applicant (title not stated)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "cfd6706853e9",
   "project_name": "Holy Rosary Church Consolidation Plan",
-  "researched_at": "2026-12-10T19:49:13+00:00",
-  "summary": "The project is run by Danielle Black, listed as applicant for Selah Christian Arts Center on Cecil Township's Application #2026-0010 (and the earlier Holy Rosary consolidation #2026-0002). I did not find an official website, phone, project civil engineer, architect, or builder in the pages I reviewed; to reach them, call the Cecil Township office for the application file and ask who prepared the site plan and whether a contractor has been selected."
+  "researched_at": "2026-12-11T21:43:20+00:00",
+  "size": null,
+  "summary": "The applicant is Danielle Black with Selah Christian Arts Center, per Cecil Township's July 6, 2026 agenda; no website, phone, or organization type was found for that group, and the Board approved the site plan contingent on township engineer comments. Next step: call Cecil Township (Jacque King, Assistant Township Manager/Director of Planning, is named in the minutes) to get the applicant's contact and the plan preparer; the township engineer Dan Deiseroth of Gateway Engineers reviews plans but was not confirmed as the preparer, and the Holy Rosary diocesan parish (1 Orchard St., Muse, diopitt.org) is a different property and not the applicant.",
+  "version": 2
  },
  "d06ce4ed884c": {
   "address": {
@@ -7162,10 +8193,10 @@
   "address": {
    "parcel": "130.4F108.19E",
    "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
-   "street": "2626 Rochester Road (agenda resolution text); listed as 'behind 2624 Rochester Road' on earlier agendas, Cranberry Township, Butler County, PA 16066"
+   "street": "2626 Rochester Road, Cranberry Township, PA 16066 (agenda for 10/26/2026 lists the site as behind 2624 Rochester Road)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0302,
+  "cost_usd": 0.0402,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -7181,9 +8212,9 @@
   "owner": {
    "kind": "business",
    "mailing_address": "106 Kingston Ave, Cranberry Twp, PA 16066",
-   "name": "GNT Landscaping LLC (applicant per township documents; landowner not confirmed)",
+   "name": "GNT Landscaping LLC (listed as applicant; parcel owner of record not found)",
    "phone": "(724) 712-3619",
-   "source_url": "https://www.gntlandscaping.com/contact-us/",
+   "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/879",
    "website": "https://www.gntlandscaping.com/contact-us/"
   },
   "people": [
@@ -7193,15 +8224,17 @@
     "organization": "GNT Landscaping LLC",
     "phone": "(724) 712-3619",
     "role": "owner",
-    "source_url": "https://www.bbb.org/us/pa/cranberry-twp/profile/landscape-contractors/gnt-landscaping-llc-0141-71133309",
-    "title": "Owner"
+    "source_url": "https://www.gntlandscaping.com/contact-us/",
+    "title": "Owner (per BBB and BrokerSnapshot business records)"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "dd971c9bfc5c",
   "project_name": "PR #LD-26-16 \u2013 GNT Landscaping \u2013 Preliminary/Final Land Development",
-  "researched_at": "2026-12-10T20:26:44+00:00",
-  "summary": "The applicant is GNT Landscaping LLC of 106 Kingston Ave, Cranberry Township, whose owner is listed as Chris Minton (phone (724) 712-3619, chris@gntlandscaping.com); the township documents do not name the landowner, so confirm title for 2624/2626 Rochester Road. No civil engineer, surveyor, architect, or general contractor is named in the pages reviewed, so ask Mr. Minton directly or check the township's plan documents for the engineer of record before bidding."
+  "researched_at": "2026-12-11T21:45:30+00:00",
+  "size": null,
+  "summary": "The applicant is GNT Landscaping LLC, a Cranberry Township landscaper whose owner is listed as Chris Minton (phone (724) 712-3619, chris@gntlandscaping.com), though the parcel's owner of record and the project's design team were not found. Next step: call Chris Minton at the listed number to confirm the project owner, ask for the engineer and architect, and check whether a general contractor has been chosen; the township's Planning and Development office can supply the plan preparer from the land development file.",
+  "version": 2
  },
  "dfe049b48944": {
   "address": {
@@ -7407,6 +8440,84 @@
   "researched_at": "2026-12-10T19:47:53+00:00",
   "summary": "The South Fayette Township School District is the owner and applicant, reached at 412-221-4542 or 3680 Old Oakdale Rd., McDonald, PA 15057; its superintendent (Michelle Miller, per a 2025 engineer letter) and Director of Transportation Brandon Soubie are the likely decision makers, and the district's transportation office is the natural first call. The site is parcel 405-G-7 at 4434 Battle Ridge Road, and the civil work was prepared by Civil & Environmental Consultants with DRAW Collective as architect; no general contractor was found for the bus garage, so reach out to DRAW Collective and CEC"
  },
+ "e3ff15ce4f88": {
+  "address": {
+   "source_url": "https://www.showcase.com/1111-mckee-rd-oakdale-pa-15071/34507669/",
+   "street": "1111 McKee Road, Oakdale, PA 15071 (North Fayette Township, Allegheny County)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.037,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Leetsdale, PA",
+    "name": "Chapman Properties",
+    "phone": "724-266-2500",
+    "role": "developer",
+    "source_url": "https://www.chapmanprop.com/contact/",
+    "website": "https://www.chapmanprop.com/"
+   },
+   {
+    "city": "Pittsburgh area",
+    "name": "NAI Burns Scalo",
+    "role": "other",
+    "source_url": "https://www.wpxi.com/news/local/nai-burns-scalo-wins-contract-broker-former-pittsburgh-technical-college-campus/OIZS3PO7KFGQFOKJEOFUPBEKCY/"
+   }
+  ],
+  "keys": [
+   "07b501f37553",
+   "8663c5c6c08c",
+   "e3ff15ce4f88"
+  ],
+  "last_seen_at_research": "2026-11-05",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-11-04",
+    "headline": "North Fayette commission tables zoning-district ordinance for December",
+    "url": "https://citizenportal.ai/articles/12764629/Pennsylvania/Allegheny-County/North-Fayette/North-Fayette-commission-tables-zoning-district-ordinance-for-December",
+    "what_it_says": "Planning Commission tabled Ordinance 557, which would rezone the PTC properties at 1111 McKee Road from Civic and Education to Community Business Development; staff expected to bring it back in December."
+   },
+   {
+    "headline": "Pittsburgh Business Times: Pittsburgh Technical College could have a new owner",
+    "url": "https://www.wpxi.com/news/local/pittsburgh-business-times-pittsburgh-technical-college-could-have-new-owner/RYG7JESITBEVZBP2JLAA2XDSRY/",
+    "what_it_says": "A court approved Chapman Properties of Leetsdale to buy the 170-acre PTC campus off McKee Road; the developer said the property will need zoning changes."
+   }
+  ],
+  "owner": {
+   "kind": "college",
+   "name": "Pittsburgh Technical College (current record owner; sale to Chapman Properties reported as court-approved, closing not confirmed)",
+   "source_url": "https://www.wpxi.com/news/local/pittsburgh-business-times-pittsburgh-technical-college-could-have-new-owner/RYG7JESITBEVZBP2JLAA2XDSRY/"
+  },
+  "people": [
+   {
+    "name": "Tony Rosenberger",
+    "organization": "Chapman Properties",
+    "phone": "724-266-2500",
+    "role": "developer",
+    "source_url": "https://www.chapmanprop.com/",
+    "title": "CEO, Chapman Properties (listed on company site; link to this parcel not confirmed by a page)"
+   },
+   {
+    "name": "Shawn Wingrove",
+    "organization": "North Fayette Township",
+    "role": "other",
+    "source_url": "https://citizenportal.ai/articles/12764629/Pennsylvania/Allegheny-County/North-Fayette/North-Fayette-commission-tables-zoning-district-ordinance-for-December",
+    "title": "Township Engineer, North Fayette Township (said the ordinance was being finalized)"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "e3ff15ce4f88",
+  "project_name": "Ordinance No. 557 \u2013 Creation of New Zoning and Overlay Districts (Pittsburgh Technical College properties, a/k/a 1111 McKee Road)",
+  "researched_at": "2026-12-11T21:44:52+00:00",
+  "size": {
+   "building_sqft": 165000,
+   "est_cost_usd": null,
+   "source_url": "https://www.showcase.com/1111-mckee-rd-oakdale-pa-15071/34507669/"
+  },
+  "summary": "Ordinance 557 (rezoning 1111 McKee Road from Civic and Education to Community Business Development) was tabled at the Planning Commission on Nov. 4, 2026 and is expected back in December. The current record owner is Pittsburgh Technical College, but a court has reportedly approved Chapman Properties (Leetsdale, 724-266-2500, chapmanprop.com) to buy the campus, which is not confirmed as closed; to reach the decision-maker, call Chapman and ask for its CEO, and call North Fayette Township about the ordinance.",
+  "version": 2
+ },
  "e5b9e7c19f85": {
   "address": {
    "source_url": "https://www.umc.org/en/find-a-church/church?id=001Um00000PFNESIA5",
@@ -7493,6 +8604,28 @@
   "project_name": "Ashes to Life Building rehabilitation, Beaver Falls Youth Center",
   "researched_at": "2026-12-10T21:14:07+00:00",
   "summary": "The building is tied to Beaver Falls Youth Center, a 2025 Pennsylvania nonprofit at 831 4th Ave whose listed officer is Pastor Luke Whipple of Ashes to Life Ministries, but the county action plan names the City of Beaver Falls as sponsor and a 2023-era county tax record lists Otterbein United Methodist as owner, so ownership needs confirming. Next step: call Pastor Whipple at (724) 944-1616 (or the church line 724-384-8381 printed on ashestolife.org) and ask the City of Beaver Falls and Beaver County CDP (Thomas Kaminsky, 724-770-2040) who holds title and who is managing the CDBG-funded rehab;"
+ },
+ "e9f7a3813990": {
+  "address": null,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0251,
+  "dropped_unsourced": 0,
+  "firms": [],
+  "keys": [
+   "e9f7a3813990"
+  ],
+  "last_seen_at_research": "2026-11-18",
+  "model": "claude-haiku-5-5",
+  "news": [],
+  "owner": null,
+  "people": [],
+  "plan_parties_seen": 0,
+  "project_id": "e9f7a3813990",
+  "project_name": "Airport Office Park Rezoning for Mixed Use Development",
+  "researched_at": "2026-12-11T21:44:44+00:00",
+  "size": null,
+  "summary": "The only confirmed source is the Moon Township Planning Commission agenda for November 18, 2026, which lists the Airport Office Park rezoning as an item but names no applicant, owner, engineer, architect, address, parcel, size, or budget. To reach the people behind it, request the rezoning application file and the staff report from Moon Township (Municipal Building, 1000 Beaver Grade Road, Moon Township, PA 15108) and ask who the applicant and landowner are.",
+  "version": 2
  },
  "ea3d0d98a3ec": {
   "address": {
