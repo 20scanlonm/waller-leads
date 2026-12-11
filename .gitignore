@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 .dev.vars
 .env
+trial_out/

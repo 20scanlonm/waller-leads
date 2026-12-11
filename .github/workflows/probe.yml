@@ -1,16 +1,40 @@
 name: Probe a new source
 
-# By hand only: Actions tab, "Probe a new source", Run workflow. Prints what the collectors would see at each address.
+# By hand only: Actions tab, "Probe a new source", Run workflow.
+#   Addresses    prints what the collectors would see at each address.
+#   Try sources  runs the daily job's steps for sources already written into sources.yaml on the chosen branch and says
+#                what they would add. Nothing is saved back to the repo: the results are attached to the run.
 on:
   workflow_dispatch:
     inputs:
       urls:
         description: "Addresses, separated by spaces"
-        required: true
+        required: false
+        default: ""
       post:
         description: "Form to POST instead of GET (blank = GET)"
         required: false
         default: ""
+      find:
+        description: "Only show links matching this pattern (blank = all)"
+        required: false
+        default: ""
+      chars:
+        description: "How much of each page's words to print"
+        required: false
+        default: "1500"
+      trial:
+        description: "Try sources: ids from sources.yaml, separated by spaces"
+        required: false
+        default: ""
+      list_only:
+        description: "Try sources: only list their documents, read nothing"
+        type: boolean
+        default: false
+      cap:
+        description: "Try sources: most to spend on AI reading, in dollars"
+        required: false
+        default: "0.50"
 
 permissions:
   contents: read
@@ -18,7 +42,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,11 +50,44 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: collectors/requirements.txt
-      - run: pip install -r collectors/requirements.txt
+      - name: Install
+        env:
+          TRIAL: ${{ inputs.trial }}
+        run: |
+          # The tools for scanned and Word files are only needed when documents are downloaded.
+          if [ -n "$TRIAL" ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ocrmypdf tesseract-ocr antiword poppler-utils > /dev/null
+          fi
+          pip install -r collectors/requirements.txt
       - name: Probe
+        if: ${{ inputs.urls != '' }}
         working-directory: collectors
         env:
           URLS: ${{ inputs.urls }}
           POST: ${{ inputs.post }}
+          FIND: ${{ inputs.find }}
+          CHARS: ${{ inputs.chars }}
         run: |
-          if [ -n "$POST" ]; then python -m wl.probe --post "$POST" $URLS; else python -m wl.probe $URLS; fi
+          set -- --chars "${CHARS:-1500}"
+          if [ -n "$FIND" ]; then set -- "$@" --find "$FIND"; fi
+          if [ -n "$POST" ]; then set -- "$@" --post "$POST"; fi
+          python -m wl.probe "$@" $URLS
+      - name: Try the sources
+        if: ${{ inputs.trial != '' }}
+        working-directory: collectors
+        env:
+          TRIAL: ${{ inputs.trial }}
+          LIST_ONLY: ${{ inputs.list_only }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_PER_RUN: ${{ inputs.cap }}
+        run: |
+          if [ "$LIST_ONLY" = "true" ]; then python -m wl.trial --list $TRIAL; else python -m wl.trial $TRIAL; fi
+      - name: Attach the results
+        if: ${{ always() && inputs.trial != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: trial
+          path: trial_out/
+          retention-days: 7
+          if-no-files-found: ignore

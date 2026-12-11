@@ -2,6 +2,8 @@
 
     python -m wl.probe URL [URL ...]          # GET each: status, type, size, the links on it, the start of its text
     python -m wl.probe --post 'a=1&b=2' URL   # POST a form instead
+    python -m wl.probe --find 'agenda|minutes' URL   # only show links whose words or address match
+    python -m wl.probe --chars 6000 URL       # print more of the page's words (or of a data feed)
 
 Respects robots.txt like every collector, and pauses between requests.
 """
@@ -9,17 +11,46 @@ Respects robots.txt like every collector, and pauses between requests.
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
 
 from bs4 import BeautifulSoup
 
 from .fetch import Blocked, Fetcher
 
+MAIN = ["#moduleContent", ".fr-view", "main", "[role=main]", "article", "#content", "body"]
+
+
+def describe(html: str, find: str | None = None, chars: int = 1500, max_links: int = 400) -> str:
+    """What a page holds, in the order that helps pick a reader for it: frames, links, then its own words."""
+    soup = BeautifulSoup(html, "html.parser")
+    out = []
+    frames = [f.get("src") or f.get("data-src") for f in soup.find_all(["iframe", "embed", "frame"])]
+    for src in [f for f in frames if f]:
+        out.append(f"  frame: {src}")
+    links = [(" ".join(a.get_text(" ").split())[:90], a["href"]) for a in soup.find_all("a", href=True)]
+    if find:
+        want = re.compile(find, re.I)
+        shown = [(t, h) for t, h in links if want.search(t) or want.search(h)]
+        out.append(f"{len(links)} links, {len(shown)} matching /{find}/; first {max_links}:")
+    else:
+        shown = links
+        out.append(f"{len(links)} links; first {max_links}:")
+    out += [f"  [{t}] {h}" for t, h in shown[:max_links]]
+    for t in soup(["script", "style", "nav", "header", "footer", "noscript"]):
+        t.decompose()
+    area = next((a for a in (soup.select_one(sel) for sel in MAIN) if a is not None), soup)
+    text = "\n".join(l.strip() for l in area.get_text("\n").splitlines() if l.strip())
+    out += ["--- text ---", text[:chars]]
+    return "\n".join(out)
+
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="+")
     ap.add_argument("--post", default=None)
+    ap.add_argument("--find", default=None)
     ap.add_argument("--chars", type=int, default=1500)
     args = ap.parse_args(argv)
     f = Fetcher()
@@ -42,16 +73,24 @@ def main(argv: list[str] | None = None) -> int:
         ctype = resp.headers.get("content-type", "")
         print(f"status {resp.status_code} · {ctype} · {len(resp.content)} bytes · final {resp.url}")
         if "html" in ctype:
-            soup = BeautifulSoup(resp.text, "html.parser")
-            links = [(" ".join(a.get_text(" ").split())[:70], a["href"]) for a in soup.find_all("a", href=True)]
-            print(f"{len(links)} links; first 400:")
-            for t, h in links[:400]:
-                print(f"  [{t}] {h}")
-            for t in soup(["script", "style"]):
-                t.decompose()
-            text = "\n".join(l.strip() for l in soup.get_text("\n").splitlines() if l.strip())
-            print("--- text ---")
-            print(text[: args.chars])
+            print(describe(resp.text, args.find, args.chars))
+        elif "json" in ctype or resp.text.lstrip()[:1] in ("{", "["):
+            try:
+                print(json.dumps(resp.json(), indent=1)[: args.chars])
+            except ValueError:
+                print(resp.text[: args.chars])
+        elif resp.content[:5] == b"%PDF-" or "pdf" in ctype:
+            from .docs import extract
+            text, facts = extract(resp.content, ctype.lower())
+            print(facts)
+            if args.find:
+                want = re.compile(args.find, re.I)
+                hits = [m.start() for m in want.finditer(text)]
+                print(f"{len(text)} letters of text, {len(hits)} places matching /{args.find}/")
+                for at in hits[:40]:
+                    print("  ..." + " ".join(text[max(0, at - 200): at + 500].split()) + "...")
+            else:
+                print(text[: args.chars])
         else:
             print(resp.text[: args.chars])
     return 0

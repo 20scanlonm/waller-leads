@@ -3,6 +3,7 @@
     python -m wl.reader              # read every saved document not read yet
     python -m wl.reader --limit 20   # read at most 20 documents
     python -m wl.reader --dry-run    # show what would be read and what it would cost, spend nothing
+    python -m wl.reader --only cecil-twp   # read one source's documents (used when trying a source out)
 
 Each development item in an agenda, set of minutes, packet or notice becomes one "mention":
 what the project is, where, who is behind it, its size, what happened at this meeting, the
@@ -198,12 +199,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", action="append", default=[], help="read only this source's documents (can be repeated)")
     args = ap.parse_args(argv)
 
     budget = float(os.environ.get("WL_MAX_USD_PER_RUN", "2.00"))
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
     read: dict = load_json(STATE / "read.json", {})
     docs = pending_docs(read)
+    if args.only:
+        docs = [d for d in docs if d.get("source_id") in args.only]
     if args.limit:
         docs = docs[: args.limit]
     texts = {d["id"]: (ROOT / d["text_file"]).read_text() for d in docs}
