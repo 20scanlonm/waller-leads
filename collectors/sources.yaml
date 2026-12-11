@@ -148,7 +148,6 @@ sources:
     link_href: "meeting/details/"
     boards: ["planning advisory", "supervisors - regular"]
 
-
   - id: monongalia-county-planning
     name: Monongalia County Planning Commission
     county: Monongalia
@@ -330,36 +329,10 @@ sources:
     link_text: "view (agenda|minutes)"
     link_href: "wp-content/uploads/.*\\.pdf"
 
-  - id: bridgeville-boro
-    name: Bridgeville Borough planning commission
-    county: Allegheny
-    state: PA
-    town: Bridgeville
-    kind: town_agenda
-    platform: linked_docs
-    url: https://bridgevilleboro.com/planning-commission/
-    link_href: "wp-content/uploads/20\\d\\d/.*Planning-(Commission-)?(Agenda|Minutes)"
-
-  - id: south-park-twp
-    name: South Park Township planning commission minutes
-    county: Allegheny
-    state: PA
-    town: South Park Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://www.southparktwp.com/officials_planningcommissionminutes.php
-    link_text: "meeting minutes"
-    link_href: "Documents/.*\\.pdf"
-
-  - id: south-park-twp-agendas
-    name: South Park Township agendas
-    county: Allegheny
-    state: PA
-    town: South Park Township
-    kind: town_agenda
-    platform: linked_docs
-    # The home page links the coming planning and zoning agendas.
-    url: https://www.southparktwp.com/
-    link_text: "(planning commission|zoning hearing board) meeting agenda"
-    link_href: "Documents/.*\\.pdf"
-    may_be_empty: true
+# Tried Dec 11, 2026 and left out:
+#   Bridgeville Borough (planning commission) - 19 projects in 2026, all the borough's own streets, trails and parks.
+#   South Park Township                       - 4 projects in 2026, none for a commercial builder.
+# These towns' websites turn automated readers away, so the app can't read them (it doesn't disguise itself):
+#   South Strabane, Canonsburg, Carroll, Mount Pleasant, Monongahela (Washington County);
+#   Collier, Robinson, Bethel Park's meeting portal (Allegheny County).
+# No readable agenda list was found for Chartiers, Canton, Hanover, Smith (Washington County) or Findlay (Allegheny).
