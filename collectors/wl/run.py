@@ -48,8 +48,12 @@ def save_json(path: Path, data) -> None:
 
 
 def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
-    page = fetcher.get(src["url"])
-    items = PLATFORMS[src["platform"]](src, page.text)
+    lister = PLATFORMS[src["platform"]]
+    # Most readers load the source's own page; a few (CivicClerk portals) load a feed that sits behind it.
+    # A few towns start a new page every year; "{year}" in the address follows along.
+    src = src | {"url": src["url"].replace("{year}", str(date.today().year))}
+    page = fetcher.get(getattr(lister, "page_url", lambda s: s["url"])(src))
+    items = lister(src, page.text)
     new = [it for it in items if it.id not in seen]
     first_run = not seen
     if first_run:
@@ -74,7 +78,7 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
                 record["doc"] = {"kind": "page", "pages": None, "needs_ocr": False}
             elif not list_only:
                 try:
-                    text, facts = download(fetcher, it.url)
+                    text, facts = download(fetcher, it.url, src.get("follow"))
                     record["doc"] = facts
                     if text:
                         path = DATA / "text" / src["id"] / f"{it.id}.txt"
@@ -99,10 +103,11 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
 RETRY_PER_RUN = 40
 
 
-def retry_unread(fetcher: Fetcher, source_ids: list[str]) -> int:
+def retry_unread(fetcher: Fetcher, source_ids: list[str], follow: dict[str, str] | None = None) -> int:
     """Try again on documents saved without text: scans waiting for OCR, Word files, failed downloads."""
     fixed = 0
     budget = RETRY_PER_RUN
+    follow = follow or {}
     for sid in source_ids:
         path = DATA / "items" / f"{sid}.jsonl"
         if not path.exists() or budget <= 0:
@@ -121,7 +126,7 @@ def retry_unread(fetcher: Fetcher, source_ids: list[str]) -> int:
             rec["retries"] = rec.get("retries", 0) + 1
             changed = True
             try:
-                text, facts = download(fetcher, rec["url"])
+                text, facts = download(fetcher, rec["url"], follow.get(sid))
             except Exception as err:
                 rec["doc"] = doc | {"error": f"{type(err).__name__}: {err}"}
                 continue
@@ -179,7 +184,8 @@ def main(argv: list[str] | None = None) -> int:
         lines.append(f"| {src['name']} | {h.get('found', 0)} | {h.get('new', 0)} | {h.get('downloaded', 0)} "
                      f"| {h.get('needs_ocr', 0)} | {status} |")
 
-    fixed = 0 if args.list_only else retry_unread(fetcher, [s["id"] for s in sources])
+    fixed = 0 if args.list_only else retry_unread(fetcher, [s["id"] for s in sources],
+                                                  {s["id"]: s["follow"] for s in sources if s.get("follow")})
     save_json(STATE / "seen.json", seen_all)
     save_json(STATE / "health.json", health)
     report = [f"## Collector run, {date.today().isoformat()}", "", *lines, "",

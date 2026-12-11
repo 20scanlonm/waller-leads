@@ -34,7 +34,7 @@ export function buildCoverage({ sources, territory, health = {}, newsLast = null
     const h = health[src.id];
     const active = src.active !== false;
     const row = {
-      id: src.id, name: src.name, kind: src.kind || "", url: src.url,
+      id: src.id, name: src.name, kind: src.kind || "", url: String(src.url || "").replace("{year}", String(new Date().getFullYear())),
       status: !active ? "paused" : !h ? "new" : (h.failures_in_row || 0) >= ALERT_AFTER ? "broken" : "ok",
       last_ok: h?.last_ok || null, last_run: h?.last_run || null, error: h?.error || null,
       scope: null,
