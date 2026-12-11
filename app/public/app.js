@@ -372,19 +372,21 @@ const leadName = (id) => projOf(id)?.name || "a lead";
 const planById = (id) => state.out.plans.find((x) => x.id === Number(id));
 const isOutlook = () => !!state.out.mailbox_connected;
 
-/** Make these text boxes as tall as their text, now and as it's typed. */
+/** Make these text boxes as tall as their text: now, as it's typed, and when the screen is turned or resized. */
+function fitBox(el) {
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + "px";
+}
 function autoGrow(...ids) {
   for (const id of ids) {
     const el = document.getElementById(id);
     if (!el) continue;
-    const fit = () => {
-      el.style.height = "auto";
-      el.style.height = el.scrollHeight + "px";
-    };
-    el.addEventListener("input", fit);
-    fit();
+    el.dataset.grow = "1";
+    el.addEventListener("input", () => fitBox(el));
+    fitBox(el);
   }
 }
+window.addEventListener("resize", () => document.querySelectorAll("textarea[data-grow]").forEach(fitBox));
 
 // ---------- Toast (with Undo) ----------
 
