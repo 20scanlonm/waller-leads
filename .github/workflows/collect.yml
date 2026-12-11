@@ -55,6 +55,7 @@ jobs:
           pip install -r collectors/requirements.txt
 
       - name: Test the parsers
+        id: tests
         working-directory: collectors
         run: python -m pytest -q tests
 
@@ -130,6 +131,7 @@ jobs:
         working-directory: collectors
         env:
           GH_TOKEN: ${{ github.token }}
+          STEP_TESTS: ${{ steps.tests.outcome }}
           STEP_COLLECT: ${{ steps.collect.outcome }}
           STEP_READER: ${{ steps.reader.outcome }}
           STEP_SWEEP: ${{ steps.sweep.outcome }}

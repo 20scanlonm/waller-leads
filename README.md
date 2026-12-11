@@ -36,6 +36,11 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
      them), get ids starting with `m`, and are counted apart on Results so they never count as found by the app. Adding
      one checks for close matches first, and a found lead that looks like one added by hand offers "Same job: join
      them".
+   - **Where we look** (Settings and help, with links on Leads and Results): a map of every county in Waller's range
+     and every town the app reads, shaded by how closely each is watched: a town read directly, a county plan list,
+     news or a state list only, not watched yet. Tap a county, then a town, to see what's read there, when each source
+     last worked and the leads it found. Nobody draws it: it comes from `collectors/sources.yaml`,
+     `collectors/territory.yaml` and the daily run's health check, so adding a source changes the map.
    - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings).
    - **Size and lanes** (`collectors/wl/size.py`): every lead gets a size (a stated dollar figure, a cost a news page
      gives, or square feet x a typical cost per square foot, shown as a range) and a lane: **public** (school districts,
@@ -66,7 +71,10 @@ adds `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (docs/TEXTS.md)
 - `collectors/` checks county and town websites and saves every new agenda, set of minutes
   and notice, with its text.
   - `collectors/sources.yaml` lists every source. Adding a town is a copy-and-edit there,
-    not new code, when the town uses a website type we already handle.
+    not new code, when the town uses a website type we already handle. A town's own page
+    takes a `town:` line with the town's name, which is how the map knows which town to shade.
+  - `collectors/territory.yaml` lists the counties in Waller's range, which of them become
+    leads, and which the weekly news sweep searches. The matcher, the sweep and the map all read it.
   - `collectors/wl/platforms/` has one reader per type of website: `agenda_center`
     (any site whose agenda page ends in /AgendaCenter), `linked_docs` (any page that
     links to agenda files) and `page_watch` (pages that describe projects in their own
@@ -85,6 +93,14 @@ Each run's summary (Actions tab, click the run) shows a table: for each source, 
 documents it found, how many were new, and whether anything is wrong. `state/alerts.md`
 lists any source that failed two runs in a row. A source that suddenly finds nothing
 usually means the town changed its website; the fix is usually one line in `sources.yaml`.
+
+## The map's outlines
+
+`app/public/geo/territory.json` holds the county and town outlines for the "Where we look" map. `app/scripts/geo.mjs`
+builds it from the Census Bureau's boundary files, and GitHub runs that whenever `collectors/territory.yaml` changes.
+Town borders rarely move; to refresh them by hand (once a year is plenty): Actions tab, "Refresh map boundaries",
+Run workflow. If a source's `town:` line doesn't match a real town in its county, the map page tells the owner and
+leaves that source off. `cd app && npm test` checks the same thing before a change goes out.
 
 ## Run it on a computer
 

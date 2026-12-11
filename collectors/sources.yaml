@@ -7,6 +7,13 @@
 #                    which links count; "skip_text" drops links such as meeting-date lists.
 #
 # Set "active: false" to pause a source without deleting it.
+#
+# The app's map ("Where we look") is drawn from this file:
+#   town: the town's name   - on a town's own page (kind: town_...), so the map can shade that town. Write it the
+#                             way the Census Bureau does: "Cecil Township", "Pittsburgh", "City of Butler".
+#   no town: line           - a county-wide source shades its whole county; "county: Statewide" covers every
+#                             county marked "leads: true" in territory.yaml.
+# If a town: line doesn't match a real town in that county, the map page says so (to the owner) and leaves it off.
 
 sources:
   - id: butler-county-planning
@@ -22,6 +29,7 @@ sources:
     name: Middlesex Township (Butler County)
     county: Butler
     state: PA
+    town: Middlesex Township
     kind: town_agenda
     platform: agenda_center
     url: https://www.middlesextownship.org/AgendaCenter
@@ -31,6 +39,7 @@ sources:
     name: Cecil Township
     county: Washington
     state: PA
+    town: Cecil Township
     kind: town_agenda
     platform: agenda_center
     url: https://www.ceciltownship-pa.gov/AgendaCenter
@@ -40,6 +49,7 @@ sources:
     name: City of Morgantown Planning Commission
     county: Monongalia
     state: WV
+    town: Morgantown
     kind: town_agenda
     platform: agenda_center
     url: https://www.morgantownwv.gov/AgendaCenter
@@ -70,6 +80,7 @@ sources:
     name: South Fayette Township
     county: Allegheny
     state: PA
+    town: South Fayette Township
     kind: town_agenda
     platform: agenda_center
     url: https://www.southfayettepa.com/AgendaCenter
@@ -79,6 +90,7 @@ sources:
     name: Peters Township Plans Under Review
     county: Washington
     state: PA
+    town: Peters Township
     kind: town_plan_list
     platform: page_watch
     url: https://peterstownship.com/525/Plans-Under-Review
@@ -88,6 +100,7 @@ sources:
     name: Pittsburgh City Planning Public Notices
     county: Allegheny
     state: PA
+    town: Pittsburgh
     kind: town_notices
     platform: page_watch
     url: https://www.pittsburghpa.gov/Business-Development/City-Planning/Public-Notices
@@ -99,6 +112,7 @@ sources:
     name: Wheeling Planning Commission
     county: Ohio
     state: WV
+    town: Wheeling
     kind: town_agenda
     platform: linked_docs
     url: https://www.wheelingwv.gov/meetings/582/
@@ -120,6 +134,7 @@ sources:
     name: Cranberry Township (Butler County)
     county: Butler
     state: PA
+    town: Cranberry Township
     kind: town_agenda
     platform: table_links
     url: https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/list
@@ -161,6 +176,7 @@ sources:
     name: Adams Township (Butler County) supervisors
     county: Butler
     state: PA
+    town: Adams Township
     kind: town_agenda
     platform: linked_docs
     url: https://adamstwp.org/township-meeting-minutes-and-agendas/
@@ -171,6 +187,7 @@ sources:
     name: Adams Township (Butler County) planning commission
     county: Butler
     state: PA
+    town: Adams Township
     kind: town_agenda
     platform: linked_docs
     url: https://adamstwp.org/planning-commissions/

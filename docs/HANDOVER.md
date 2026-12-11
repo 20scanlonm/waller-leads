@@ -69,5 +69,11 @@ people, notes and outreach.
 - **Broken sources:** GitHub opens an issue labeled `lead-sources` when part of the daily run breaks, and emails
   whoever watches the repository. After the move, make sure the person who looks after the app watches the new repo
   (Watch → All activity, or at least Issues).
+- **Adding a town or a county:** add the source to `collectors/sources.yaml` (a town's own page takes a `town:` line
+  with the town's name) and, for a new county, mark it `leads: true` in `collectors/territory.yaml`. Then open
+  Settings and help → Where we look: the new place should be shaded the next time the app is built. If the name
+  didn't match a real town, a yellow note at the bottom of that page says so.
+- **The map's outlines** come from the Census Bureau and rarely change. Once a year: Actions tab, "Refresh map
+  boundaries", Run workflow.
 - **Backups:** the owner can download everything the team has entered (Settings and help → Download a backup). Worth
   doing once a month, and always before any change to the Cloudflare account.

@@ -38,3 +38,15 @@ if (existsSync("../state/problems.json")) {
 }
 writeFileSync("public/data/meta.json", JSON.stringify({ data_updated: updated, built: new Date().toISOString(), problems, problems_checked: problemsChecked }));
 console.log("data updated", updated);
+// The "Where we look" map: which sources cover which county and town (scripts/coverage.mjs). The map is extra, so a
+// problem here must never stop the app from being built; the page says the map couldn't be drawn.
+try {
+  const { coverageFromRepo } = await import("./coverage.mjs");
+  const coverage = coverageFromRepo("..");
+  writeFileSync("public/data/coverage.json", JSON.stringify(coverage));
+  console.log("map:", JSON.stringify(coverage.summary));
+  for (const note of coverage.notes) console.warn("map note:", note);
+} catch (err) {
+  writeFileSync("public/data/coverage.json", JSON.stringify({ error: String(err?.message || err) }));
+  console.warn("map: couldn't be built:", err?.message || err);
+}

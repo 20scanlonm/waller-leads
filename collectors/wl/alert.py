@@ -43,6 +43,10 @@ def problems(env: dict | None = None) -> list[str]:
             line = line.strip().lstrip("-").strip().replace("**", "")
             if line and line != "No alerts.":
                 out.append(line)
+    # The checks run first; when they fail, every later step is skipped, so without this nobody would hear about it.
+    if env.get("STEP_TESTS") == "failure":
+        out.append("The checks that run before collecting failed, so nothing was collected today. The usual cause "
+                   "is a mistake in collectors/sources.yaml or collectors/territory.yaml.")
     for key, name in STEP_NAMES.items():
         if env.get(f"STEP_{key}") == "failure":
             out.append(f"{name} failed in today's run.")

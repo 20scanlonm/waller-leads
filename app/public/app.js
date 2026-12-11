@@ -1839,7 +1839,8 @@ function renderBoard() {
     document.getElementById("list").innerHTML = `
       <div class="count">${arr.length} project${arr.length === 1 ? "" : "s"}</div>
       ${arr.length ? `<div class="rows">${shown.map((p) => row(p, f.sort === "next" && p.next_date ? "Next meeting " + fmtDate(p.next_date) : null)).join("")}</div>` : `<div class="empty">Nothing matches. Open Filters and turn on more kinds of leads.</div>`}
-      ${arr.length > shown.length ? `<button class="more" id="more">Show more (${arr.length - shown.length} left)</button>` : ""}`;
+      ${arr.length > shown.length ? `<button class="more" id="more">Show more (${arr.length - shown.length} left)</button>` : ""}
+      <p class="small muted center"><a href="#/map">Where these leads come from: see the map</a></p>`;
     document.getElementById("more")?.addEventListener("click", () => {
       state.shown += 50;
       draw();
@@ -2110,7 +2111,7 @@ async function renderScorecard() {
   const table = (rows) => `<table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 7 days</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
   main(`
     <h1>Results</h1>
-    ${state.meta?.problems?.length ? `<div class="banner warnbox"><b>Part of the daily lead run needs a look.</b><ul>${state.meta.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><span class="small">Whoever looks after the app gets an email about this from GitHub, and it's in the Monday summary.</span></div>` : state.meta?.problems_checked ? `<p class="small muted">Every lead source worked in the last daily run (${esc(fmtDate(state.meta.problems_checked))}).</p>` : ""}
+    ${state.meta?.problems?.length ? `<div class="banner warnbox"><b>Part of the daily lead run needs a look.</b><ul>${state.meta.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><span class="small">Whoever looks after the app gets an email about this from GitHub, and it's in the Monday summary. <a href="#/map">See it on the map</a></span></div>` : state.meta?.problems_checked ? `<p class="small muted">Every lead source worked in the last daily run (${esc(fmtDate(state.meta.problems_checked))}). <a href="#/map">See where we look</a></p>` : ""}
     <p class="muted">${week ? `Week ${week} of Mr. Waller's 13-week test (${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}).` : `Mr. Waller's 13-week test runs ${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}. Until then these numbers are a warm-up.`} At the end he decides, with these numbers, whether it works better alongside ConstructConnect and the Builders Exchange.</p>
 
     <h2>1. Does it find jobs Waller wouldn't have heard about?</h2>
@@ -2196,7 +2197,8 @@ async function renderScorecard() {
 function renderHelp() {
   main(`<div class="help">
     <h1>How it works</h1>
-    <p>Every morning, this app reads the public agendas, minutes and notices from planning commissions, township boards and county offices in Washington, Allegheny, Butler, Beaver, Lawrence and Greene counties in Pennsylvania, and Ohio and Monongalia counties in West Virginia. Projects show up there months before they're put out to bid.</p>
+    <p>Every morning, this app reads the public agendas, minutes and notices from planning commissions, township boards and county offices around Waller's part of Pennsylvania and West Virginia. Projects show up there months before they're put out to bid.</p>
+    <p><a class="btn" href="#/map">Where we look: see the map</a></p>
     <p>An AI reads each document and pulls out the projects. When the same project shows up in more than one place, like a township agenda and then a county review, they're joined into one lead with a timeline.</p>
     <h2>Using it day to day</h2>
     <ol>
@@ -2212,6 +2214,7 @@ function renderHelp() {
       <li><b>People</b> lists everyone on the leads. A person's page shows every lead they're on and everything Waller has sent them or heard back. If someone already heard from Waller about another job, the app says so before you email them again.</li>
       <li><b>+ Add a lead</b> (on Leads) is for jobs Waller heard about another way. They're kept apart from the leads the app finds, so the Results page stays honest.</li>
       <li><b>Search</b> on Leads finds names, towns, people, firms, phone numbers and notes.</li>
+      <li><b>Where we look</b> (the button above) is a map of every county and town the app reads. Darker means watched more closely; gray means not watched yet. Tap a county, then a town, to see what's read there and the leads it found.</li>
       <li><b>Public bid</b> marks jobs for school districts, towns, counties and authorities. They have to go to the lowest bidder, so the app suggests <b>Watch for the bid</b> instead of an email. Anything new in the meeting records about a job you're watching or going after shows up on Today as an update.</li>
       <li><b>Do not contact:</b> anyone who replies "no thanks" or "not interested" is added on their own, and you can add someone from their page under People. The app won't write to them again, on any lead. The list is in Settings.</li>
       <li><b>Size</b> is a stated dollar figure when the records give one, or a rough range from the building's square feet and a typical cost for that kind of building. Unknown means nobody has said yet.</li>
@@ -2294,11 +2297,31 @@ function main(html) {
   document.getElementById("main").innerHTML = html;
 }
 
+/**
+ * "Where we look": the map of what the app reads (public/map.js, loaded only when it's opened).
+ * The address says what's picked: #/map, #/map/<county>, #/map/<county>/<town>, so Back steps out one level.
+ */
+async function openMap(h) {
+  const [county, town] = h.slice(6).split("/");
+  const onMap = !!document.getElementById("wlmap");
+  if (!onMap) {
+    main(`<p class="muted pad">Drawing the map…</p>`);
+    window.scrollTo(0, 0);
+  }
+  try {
+    const { renderMap } = await import("/map.js");
+    if (!(location.hash || "").startsWith("#/map")) return; // they went somewhere else while it loaded
+    await renderMap({ state, esc, safeUrl, fmtDate, main, row }, county || null, town || null);
+  } catch (e) {
+    main(`<a class="back" href="#/help">← Settings and help</a><div class="empty">The map couldn't be drawn: ${esc(e.message)}. Everything else works as usual.</div>`);
+  }
+}
+
 function route() {
   const h = location.hash || "#/";
   document.body.classList.remove("print-letter");
   if (h.startsWith("#/outreach")) return (location.hash = "#/");
-  const tab = h.startsWith("#/board") || h.startsWith("#/p/") || h.startsWith("#/add") ? "board" : h.startsWith("#/people") || h.startsWith("#/person/") ? "people" : h.startsWith("#/help") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
+  const tab = h.startsWith("#/board") || h.startsWith("#/p/") || h.startsWith("#/add") ? "board" : h.startsWith("#/people") || h.startsWith("#/person/") ? "people" : h.startsWith("#/help") || h.startsWith("#/map") ? "help" : h.startsWith("#/scorecard") ? "scorecard" : "today";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === tab));
   if (!h.startsWith("#/p/")) state.openMore = false;
   if (h.startsWith("#/p/")) renderLead(decodeURIComponent(h.slice(4)));
@@ -2311,6 +2334,7 @@ function route() {
   else if (h.startsWith("#/stuck/")) renderStuck(h.slice(8));
   else if (h.startsWith("#/reply/")) renderReply(h.slice(8));
   else if (h.startsWith("#/letter/")) renderLetter(h.slice(9));
+  else if (h.startsWith("#/map")) return openMap(h);
   else if (tab === "scorecard") renderScorecard();
   else if (tab === "board") renderBoard();
   else if (tab === "help") renderHelp();
@@ -2344,7 +2368,7 @@ async function start() {
     state.meta = meta;
     for (const p of state.projects) for (const k of [p.id, ...(p.keys || [])]) state.keyIndex.set(k, p.id);
     setMarks(marks.marks);
-    document.getElementById("who").innerHTML = `<a href="#/help">${esc(me.name)} · Settings and help</a>`;
+    document.getElementById("who").innerHTML = `<a href="#/help"><span class="who-name">${esc(me.name)} · </span>Settings and help</a>`;
     await loadOutreach();
     window.addEventListener("hashchange", route);
     // Coming back to the tab (after a call, or from the mail app): pick up anything that changed.
