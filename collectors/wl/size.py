@@ -89,6 +89,20 @@ PRIVATE_SCHOOL = re.compile(r"\b(catholic|christian|parish|diocese|lutheran|bapt
                             r"montessori|private|prep|yeshiva|holy|saint)\b|\bst\.\s", re.I)
 
 
+# Words that mean the town itself is paying: its capital budget, a state grant only towns apply for, or a public bid.
+TOWN_SPENDING = re.compile(r"\b(capital budget|cip\b|budget (requests?|review|meetings?)|budgeted|lsa\b|local share "
+                           r"(account|assessment)|statewide lsa|c2p2|cdbg|community development block grant|cd year \d+|"
+                           r"arle|multimodal|greenways,? trails|national fitness campaign|bid (documents|opening|schedule)|"
+                           r"bids? (are |were )?(scheduled|opened|due)|for bidding|rebid|sealed bids|shacog)", re.I)
+# A town as the owner or applicant: "Scott Township", "City of Washington", "Mt. Lebanon Municipality".
+TOWN_OWNER = re.compile(r"^(the )?((township|borough|city|county|municipality) of\b|[\w .'-]+ (township|borough|municipality)$)",
+                        re.I)
+# A town park, named by the town: "Pavilion at Olson Park", "Mooncrest Playlot".
+TOWN_PARK = re.compile(r"\b(park|playlot|playground|amphitheater|ball ?fields?|pool|trails?|courts?|pickle ?ball)\b", re.I)
+PRIVATE_REC = re.compile(r"\b(golf|country club|club|ymca|ywca|association|league|church|parish|farm|barn|wedding|"
+                         r"academy|fitness center|business park|industrial park|office park|mobile home park)\b", re.I)
+
+
 def lane(p: dict, research: dict | None = None) -> tuple[str, str]:
     """("public" | "private", why)."""
     owner = (research or {}).get("owner") or {}
@@ -103,6 +117,16 @@ def lane(p: dict, research: dict | None = None) -> tuple[str, str]:
         return "public", f"public school ({owner.get('name') or 'a school district'})"
     if kind in ("church", "nonprofit", "business", "developer", "person"):
         return "private", ""
+    for who in (p.get("owner"), p.get("applicant")):
+        if who and TOWN_OWNER.search(who.strip()) and "authority" not in who.lower():
+            return "public", f"the town is the owner ({who.strip()})"
+    history = " ".join([text, *(t.get("action") or "" for t in p.get("timeline") or [])])
+    spent = TOWN_SPENDING.search(history)
+    if spent and not PRIVATE_SCHOOL.search(text) and not (p.get("applicant") and not TOWN_OWNER.search(p["applicant"])):
+        return "public", f"the town is paying for it ({spent.group(0)})"
+    if p.get("building_use") in ("recreation", "government") and not p.get("applicant") and TOWN_PARK.search(text) \
+            and not PRIVATE_REC.search(text):
+        return "public", "a town park or building"
     if PUBLIC_TEXT.search(text) and not PRIVATE_SCHOOL.search(text):
         return "public", "the name says a public body owns it"
     return "private", ""

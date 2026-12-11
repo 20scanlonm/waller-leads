@@ -23,6 +23,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from datetime import date
 from pathlib import Path
 
@@ -81,7 +82,21 @@ def norm_address(a: str) -> str:
 
 
 def is_house(m: dict) -> bool:
+    if NICHE.search(m.get("name") or ""):
+        return False   # a daycare, church or school filed as a "subdivision" is still that daycare, church or school
     return m.get("work_type") in HOUSE_WORK or m.get("building_use") in HOUSE_USE
+
+
+def one_letter_apart(a: frozenset, b: frozenset) -> bool:
+    """Two names that are the same but for a typo in one long word: "Sahrista Townhomes" and "Sahrista Townshomes"."""
+    if len(a) != len(b) or len(a) < 2:
+        return False
+    only_a, only_b = a - b, b - a
+    if len(only_a) != 1 or len(only_b) != 1:
+        return False
+    x, y = next(iter(only_a)), next(iter(only_b))
+    return min(len(x), len(y)) >= 5 and not (x.isdigit() or y.isdigit()) \
+        and SequenceMatcher(None, x, y).ratio() >= 0.85
 
 
 class UnionFind:
@@ -158,7 +173,7 @@ def match(mentions: list[dict], corrections: dict | None = None) -> list[list[in
         for a_pos, i in enumerate(idx):
             for j in idx[a_pos + 1:]:
                 small, big = sorted((toks[i], toks[j]), key=len)
-                if len(small) >= 2 and small <= big and not keep_apart(i, j):
+                if ((len(small) >= 2 and small <= big) or one_letter_apart(toks[i], toks[j])) and not keep_apart(i, j):
                     uf.union(i, j)
     # Same names across towns, when one mention didn't say its town.
     by_tokens: dict[frozenset, list[int]] = defaultdict(list)
@@ -184,6 +199,20 @@ def match(mentions: list[dict], corrections: dict | None = None) -> list[list[in
 def most_common(values, skip=("unknown", "other", None, "")):
     vals = [v for v in values if v not in skip]
     return Counter(vals).most_common(1)[0][0] if vals else next((v for v in values if v), None)
+
+
+BUILDING_WORK = ("new_building", "addition")
+
+
+def work_type(values: list) -> str | None:
+    """The most common kind of work, except that a building plan outranks lot changes on the same site: a lot split filed
+    next to a land development plan is paperwork for that building, not the job itself."""
+    kind = most_common(values)
+    if kind in PAPERWORK:
+        building = [v for v in values if v in BUILDING_WORK]
+        if building:
+            return Counter(building).most_common(1)[0][0]
+    return kind
 
 
 def build_project(ms: list[dict]) -> dict:
@@ -225,7 +254,7 @@ def build_project(ms: list[dict]) -> dict:
         "engineer": most_common([m.get("engineer") for m in ms]),
         "architect": most_common([m.get("architect") for m in ms]),
         "contractor": most_common([m.get("contractor") for m in ms]),
-        "work_type": most_common([m.get("work_type") for m in ms]),
+        "work_type": work_type([m.get("work_type") for m in ms]),
         "building_use": most_common([m.get("building_use") for m in ms]),
         "size_text": most_common([m.get("size_text") for m in ms]),
         "building_sqft": max(nums("building_sqft"), default=None),
@@ -251,7 +280,14 @@ WORK_POINTS = {"new_building": 30, "addition": 25, "rezoning": 15, "change_of_us
                "renovation": 10, "other": 8, "site_work": 5, "lot_line_revision": 3, "ordinance_or_policy": 0,
                "residential_subdivision": 0}
 STAGE_POINTS = {"concept": 8, "sketch": 8, "conditional_use": 8, "special_exception": 8, "variance": 6, "rezoning": 8,
-                "preliminary": 5, "final": 2, "permit": -5, "under_construction": -15, "stalled_or_bond_issue": 5}
+                "preliminary": 5, "final": 2, "permit": -5, "under_construction": -40, "stalled_or_bond_issue": 5}
+# Words in a project's history that mean the builder is already on site: the town is shrinking the site bond, its
+# engineer is inspecting erosion controls, permits are issued or the contract is awarded. Too late for Waller.
+BUILT = re.compile(r"\b((bond|security) (reduction|release)|release of (the )?(financial )?(security|bond)|maintenance bond|"
+                   r"close ?out|filter sock|concrete washout|construction entrance|"
+                   r"pre-?construction meeting|grading permit termination|construction (is )?(ongoing|underway)|"
+                   r"(building|construction) permits? (were |was )?issued|permits issued|contract awarded|awarded (the )?contract|"
+                   r"certificate of occupancy|punch ?list)", re.I)
 NICHE = re.compile(r"\b(church|parish|ministr|chapel|cathedral|catholic|baptist|methodist|lutheran|presbyterian|"
                    r"school(?!\s+(road|rd|street|st)\b)|academy|ymca|ywca|foundation|haven|mission|daycare|day care|"
                    r"child care|childcare|preschool)\w*", re.I)
@@ -260,10 +296,13 @@ PAPERWORK = {"lot_line_revision", "commercial_subdivision"}
 CHAINS = re.compile(r"\b(sheetz|wawa|getgo|costco|wegmans|meijer|walmart|target|aldi|giant eagle|kroger|starbucks|"
                     r"dunkin|seven brew|7 brew|scooter'?s|dutch bros|mcdonald'?s|chick-fil-a|taco bell|wendy'?s|"
                     r"burger king|chipotle|valvoline|caliber collision|dollar general|family dollar|tractor supply|"
-                    r"cvs|walgreens|take 5|tidal wave|autozone|o'reilly|harbor freight|home depot|lowe'?s)\b", re.I)
+                    r"cvs|walgreens|take 5|tidal wave|autozone|o'reilly|harbor freight|home depot|lowe'?s|dairy queen|tgdq)\b", re.I)
 # One trade's work (a roof, a chiller, paving) usually goes straight to a specialty contractor, not a GC.
-SINGLE_TRADE = re.compile(r"\b(roof(ing)? (replacement|repairs?)|re-?roof|hvac|chillers?|boilers?|paving|parking lot|"
-                          r"sprinklers?|elevators?|window replacement|lighting upgrades?|fire alarm|generator)\b", re.I)
+SINGLE_TRADE = re.compile(r"\b(roof(ing)? (replacement|repairs?|sealing|coating)|re-?roof|hvac|chillers?|boilers?|paving|"
+                          r"parking lot|sprinklers?|elevators?|window replacement|window film|lighting upgrades?|fire alarm|"
+                          r"generator|painting|siding|seal ?coat(ing)?|resurfac\w*|rtu|rooftop units?|fan install|fans|"
+                          r"doors|carpet(ing)?|flooring|brine tank|bleachers?|scoreboards?|playground (replacement|equipment)|"
+                          r"signs?|signage|message (sign|board))\b", re.I)
 GENERAL_WORK = re.compile(r"\b(addition|new (building|school|wing|facility)|entrance|classrooms?|wing|expansion|"
                           r"renovations? (and|to the)|building renovation|reconfigur|land development|site plan|\bLDP\b)", re.I)
 PUBLIC_UTILITY = re.compile(r"\b(sewage|sewer|water authority|pump station|treatment plant|american water)\b", re.I)
@@ -303,10 +342,13 @@ def score(p: dict, today: date | None = None) -> dict:
     if (p.get("acres") or 0) >= 2:
         add(5, f"{p['acres']} acres")
     last_stage = next((t["stage"] for t in reversed(p["timeline"]) if t.get("stage") and t["stage"] != "other"), None)
-    if last_stage in STAGE_POINTS:
+    built = BUILT.search(" ".join(t.get("action") or "" for t in p["timeline"]))
+    if built and last_stage != "under_construction":
+        add(STAGE_POINTS["under_construction"], f"already being built ({built.group(0).lower()})")
+    elif last_stage in STAGE_POINTS:
         add(STAGE_POINTS[last_stage], f"stage: {last_stage.replace('_', ' ')}")
     if SINGLE_TRADE.search(p["name"]) and not GENERAL_WORK.search(p["name"]):
-        add(-20, "one trade's work (roof, HVAC, paving): usually goes to a specialty contractor")
+        add(-20, "one trade's work or upkeep (roof, HVAC, paint, a sign): not a job for a general contractor")
     if CHAINS.search(text):
         add(-20, "national chain (often brings its own builder)")
     if PUBLIC_UTILITY.search(text) or p["building_use"] == "utility":
