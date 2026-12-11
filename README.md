@@ -74,11 +74,11 @@ adds `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (docs/TEXTS.md)
 
 Everything about the look is in three places, with no build step:
 
-- `app/public/app.css` starts with a short list of names (`--deep`, `--blue`, `--flag`, `--display` and so on) for
+- `app/public/app.css` starts with a short list of names (`--deep`, `--yellow`, `--flag`, `--display` and so on) for
   every color, typeface and corner size. Change a name's value there and the whole app follows; nothing else in the
-  file uses a color directly except the map's shades and the fit words. The idea is a jobsite on paper: blueprint
-  blue and white, headings and buttons in a narrow sign-lettering face, and orange in one place only (the count of
-  things to do).
+  file uses a color directly except the map's shades and the fit words. The idea is a jobsite on paper: graphite and
+  hard-hat yellow, headings and buttons in a narrow sign-lettering face. Yellow means "press this"; anything picked
+  (a filter, a stage) is solid graphite; orange is in one place only (the count of things to do).
 - `app/public/fonts/` holds that face, Barlow Semi Condensed (two weights, about 46 KB, with its license). It's
   served by the app itself, so nothing is fetched from another company's servers. Body text uses the phone's or
   computer's own typeface.
@@ -88,8 +88,11 @@ Everything about the look is in three places, with no build step:
 
 The rules the screens follow (from the Dec 2026 redesign): one loud button per screen; anything tappable is at least
 44px tall and the main buttons 56px; body text 17px; fit and status are always a word, never a color alone; the
-layout doesn't move between updates. If the map's blues change, re-check them as a light-to-dark scale (the three
-shades are in `app.css` under "Where we look").
+layout doesn't move between updates. Text is at least 4.5 to 1 against what's behind it, and the outline of a
+yellow button or a box to type in is at least 3 to 1, so check again if a color changes. The map keeps its own
+blues (darker = watched more closely); if they change, re-check them as a light-to-dark scale (the three shades are
+in `app.css` under "Where we look"). The blue set of colors that was considered instead is written down in the
+project notes ("Waller Leads new look").
 
 ## The collectors in detail
 
