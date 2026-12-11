@@ -80,6 +80,11 @@ function safeUrl(u) {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function fmtDate(d) {
   if (!d || !/^\d{4}-\d{2}-\d{2}/.test(d)) return "";
+  // A full timestamp ("2026-12-11T00:30:00Z") is shown as the local day it happened, not the UTC day.
+  if (d.length > 10 && d[10] === "T") {
+    const t = new Date(d);
+    if (!isNaN(t)) d = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  }
   const [y, m, day] = d.slice(0, 10).split("-").map(Number);
   const thisYear = new Date().getFullYear();
   return `${MONTHS[m - 1]} ${day}${y !== thisYear ? ", " + y : ""}`;
@@ -100,13 +105,20 @@ function money(n) {
   if (!n) return "";
   return n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `$${Math.round(n / 1000)}K`;
 }
+/** "about $4.2M" or "probably $2.5M–4.0M" (collectors/wl/size.py works it out); "" when unknown. */
+function sizeShort(p) {
+  const s = p.size;
+  if (!s) return "";
+  return s.low === s.high ? `about ${money(s.low)}` : `probably ${money(s.low)}–${money(s.high).replace("$", "")}`;
+}
 function sizeText(p) {
   const bits = [];
-  if (p.building_sqft) bits.push(`${Number(p.building_sqft).toLocaleString()} sq ft`);
+  if (p.size) bits.push(`${sizeShort(p)} (${p.size.basis})`);
+  if (p.building_sqft && p.size?.how !== "sqft") bits.push(`${Number(p.building_sqft).toLocaleString()} sq ft`);
   if (p.acres) bits.push(`${p.acres} acres`);
-  if (p.est_value_usd) bits.push(`about ${money(p.est_value_usd)}`);
   return bits.join(" · ");
 }
+const isPublic = (p) => p.lane === "public";
 function place(p) {
   return [p.municipality, p.county && `${p.county} County`, p.state].filter(Boolean).join(", ");
 }
@@ -213,8 +225,10 @@ const marksFor = (id) => state.marks.get(id) || { notes: [] };
 function markTags(id) {
   const m = marksFor(id);
   const t = [];
+  const lp = state.byId.get(id);
+  if (lp && isPublic(lp)) t.push(`<span class="tag pub">Public bid</span>`);
   if (m.pursue) t.push(`<span class="tag watch">Going after it</span>`);
-  if (m.watching) t.push(`<span class="tag watch">Watching</span>`);
+  if (m.watching) t.push(`<span class="tag watch">${lp && isPublic(lp) ? "Watching for the bid" : "Watching"}</span>`);
   if (m.knew) t.push(m.knew.value === "New to us" ? `<span class="tag knew">New to Waller</span>` : `<span class="tag knew">Knew via ${esc(m.knew.value || "other")}</span>`);
   if (m.not_for_us) t.push(`<span class="tag no">Not for us${m.not_for_us.value ? ": " + esc(m.not_for_us.value) : ""}</span>`);
   const p = state.byId.get(id);
@@ -251,7 +265,7 @@ const NEW_LEADS_PER_DAY = 3;
 function whyLine(p) {
   const use = useLabel(p.building_use);
   const what = [workLabel(p.work_type), use !== "Not sure yet" ? use.toLowerCase() : null].filter(Boolean).join(", ");
-  const size = p.est_value_usd ? `about ${money(p.est_value_usd)}` : p.building_sqft ? `${Number(p.building_sqft).toLocaleString()} sq ft` : null;
+  const size = sizeShort(p) || null;
   const today = todayStr();
   const when = p.manual ? `added ${fmtDate(p.first_seen)}` : p.next_date && p.next_date >= today ? `on an agenda ${fmtDate(p.next_date)}` : p.last_seen ? `last on an agenda ${fmtDate(p.last_seen)}` : null;
   return [what, size, when].filter(Boolean).join(" · ");
@@ -273,12 +287,18 @@ const ROLE_RANK = { owner: 0, developer: 1, applicant: 1, architect: 2, civil_en
 /** Who to write to first: someone on the owner's side with an email, then the architect or engineer, then anyone we can call or mail. */
 function bestContact(p) {
   // Only someone we can actually reach: an email, a phone or a mailing address.
-  const cs = contactsFor(p).filter((c) => c.role !== "builder" && (c.email || c.phone || c.address));
+  const cs = contactsFor(p).filter((c) => c.role !== "builder" && (c.email || c.phone || c.address) && !dncFor(c));
   const reach = (c) => (c.email ? 0 : c.phone ? 1 : c.address ? 2 : 3);
   // Someone the team added by hand comes first: they know who to talk to better than research does.
   return [...cs].sort((a, b) => reach(a) - reach(b) || (b.manual ? 1 : 0) - (a.manual ? 1 : 0) || (ROLE_RANK[a.role] ?? 5) - (ROLE_RANK[b.role] ?? 5))[0] || null;
 }
 /** "Pastor Jim Hart" -> "Jim"; "Monongalia County Board of Education" -> the whole name. */
+/** The do-not-contact entry covering this person, if any (the server checks again before anything is written or sent). */
+function dncFor(c) {
+  const email = String(c?.email || "").trim().toLowerCase();
+  const n = normPerson(c?.name);
+  return (state.out.dnc || []).find((r) => (r.email && email && r.email === email) || (!r.email && n && normPerson(r.name) === n)) || null;
+}
 const firstName = (n) => {
   const words = String(n || "").replace(/\(.*?\)/g, "").trim().split(/\s+/).filter((w) => !/^(pastor|father|fr\.?|rev\.?|reverend|dr\.?|mr\.?|mrs\.?|ms\.?|msgr\.?|deacon)$/i.test(w));
   if (ORGISH.test(String(n || ""))) return String(n || "");
@@ -318,17 +338,18 @@ function toast(text, undo) {
 
 function triagedToday() {
   const since = new Date(Date.now() - 86400000).toISOString();
-  return state.marksRaw.filter((r) => (r.kind === "pursue" || r.kind === "not_for_us") && r.at >= since).length;
+  return state.marksRaw.filter((r) => ["pursue", "not_for_us", "watching"].includes(r.kind) && r.at >= since).length;
 }
 function untriaged() {
   const today = todayStr();
   const soon = addDays(today, 21);
   return state.projects
-    .filter((p) => (p.fit === "Strong" || p.fit === "Maybe") && !marksFor(p.id).pursue && !marksFor(p.id).not_for_us)
+    .filter((p) => (p.fit === "Strong" || p.fit === "Maybe") && !marksFor(p.id).pursue && !marksFor(p.id).not_for_us && !marksFor(p.id).watching)
     .sort((a, b) => {
+      // Private work first (Waller can win it early); public jobs go to the low bidder, so they come after.
       const sa = a.next_date && a.next_date >= today && a.next_date <= soon ? 0 : 1;
       const sb = b.next_date && b.next_date >= today && b.next_date <= soon ? 0 : 1;
-      return sa - sb || b.score - a.score;
+      return (isPublic(a) ? 1 : 0) - (isPublic(b) ? 1 : 0) || sa - sb || b.score - a.score;
     });
 }
 const openSteps = () => (state.out.steps || []).filter((s) => s.status === "open");
@@ -342,6 +363,28 @@ function stuckPlans() {
   return state.out.plans.filter((x) => x.status === "active" && !busy.has(x.id));
 }
 
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const latestRecord = (p) => (p.timeline || []).map((t) => t.date).filter((d) => ISO.test(d || "")).sort().at(-1) || null;
+/** New public records on a lead someone is watching or going after, since they last opened it. */
+function updateFor(p) {
+  const m = marksFor(p.id);
+  if (p.manual || m.not_for_us || !(m.pursue || m.watching)) return null;
+  const latest = latestRecord(p);
+  if (!latest) return null;
+  const n = (p.timeline || []).length;
+  const seenDate = m.seen?.value || [m.pursue?.at, m.watching?.at].filter(Boolean).map((x) => x.slice(0, 10)).sort().at(-1) || "";
+  const seenCount = m.seen ? Number(m.seen.detail) || 0 : n;
+  if (latest <= seenDate && n <= seenCount) return null;
+  const t = [...p.timeline].sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+  return { latest, n, text: `${fmtDate(t.date)}, ${t.source}: ${t.action || STAGE_LABEL[t.stage] || "mentioned again"}` };
+}
+/** Opening a lead counts as seeing its records: Today stops showing them as new. */
+function markSeen(p) {
+  const u = updateFor(p);
+  if (!u || !state.me?.can_edit) return;
+  mark(p, "seen", u.latest, String(u.n)).catch(() => null);
+}
+
 /** Everything to do, in one list: replies, this week's meetings, emails, due steps, stuck leads, then a few new leads. */
 function buildQueue() {
   const today = state.out.today || todayStr();
@@ -349,6 +392,10 @@ function buildQueue() {
   const contactName = (planId, fallback) => planById(planId)?.contact.name || fallback || "them";
   for (const r of (state.out.replies || []).filter((x) => x.status === "new"))
     items.push({ key: "reply:" + r.id, type: "Reply", href: "#/reply/" + r.id, title: `${contactName(r.plan_id, r.from_addr)} wrote back`, sub: leadName(r.project_id), why: r.summary, btn: "Read it", order: 0 });
+  for (const p of state.projects) {
+    const u = updateFor(p);
+    if (u) items.push({ key: "upd:" + p.id, type: isPublic(p) ? "Public job update" : "Update", href: "#/p/" + p.id, title: p.name, sub: place(p), why: u.text, btn: "Open", order: 0.5 });
+  }
   for (const st of openSteps().filter((s) => s.kind === "meeting" && s.due >= today && s.due <= addDays(today, 7)))
     items.push({ key: "step:" + st.id, type: "Public meeting", href: "#/step/" + st.id, title: leadName(st.project_id), why: `On the agenda ${fmtDate(st.due)}${st.due === today ? " (today)" : ""}. Go and introduce Waller.`, btn: "Open", order: 1 });
   for (const pl of state.out.plans.filter((x) => x.status === "draft"))
@@ -365,7 +412,7 @@ function buildQueue() {
     items.push({ key: "stuck:" + pl.id, type: "Needs a next step", href: "#/stuck/" + pl.id, title: leadName(pl.project_id), sub: pl.contact.name, why: `Nothing is planned with ${firstName(pl.contact.name)} right now.`, btn: "Decide", order: 4 });
   const room = Math.max(0, NEW_LEADS_PER_DAY + (state.extraLeads || 0) - triagedToday());
   for (const p of untriaged().slice(0, room))
-    items.push({ key: "lead:" + p.id, type: "New lead", href: "#/p/" + p.id, title: p.name, sub: place(p), why: (maybeSameJob(p).length ? "Might be a job you already added by hand. " : "") + whyLine(p), btn: "Look at it", order: 5, fit: p.fit });
+    items.push({ key: "lead:" + p.id, type: isPublic(p) ? "Public job" : "New lead", href: "#/p/" + p.id, title: p.name, sub: place(p), why: (maybeSameJob(p).length ? "Might be a job you already added by hand. " : "") + (isPublic(p) ? "Goes to public bid. " : "") + whyLine(p), btn: "Look at it", order: 5, fit: p.fit });
   return items.sort((a, b) => a.order - b.order);
 }
 
@@ -504,6 +551,14 @@ function renderLead(id) {
       <p><button class="btn" id="cancelNo">Never mind</button></p></div>`;
   } else if (flow === "writing") {
     action = `<div class="ask"><div class="q">Writing an email to ${esc(c?.name || "them")}…</div><p class="muted">About 20 seconds.</p></div>`;
+  } else if (isPublic(p) && !m.pursue && !m.not_for_us && !m.watching) {
+    action = `<div class="ask"><div class="q">Public job: watch for the bid?</div>
+      <p class="small" style="margin-top:0">${esc(p.lane_why ? p.lane_why[0].toUpperCase() + p.lane_why.slice(1) : "A public owner")}. Public owners have to take the lowest bid${p.state === "PA" ? " (in Pennsylvania, as separate contracts for each trade)" : ""}, so an early email won't win it. Watch it, and bid it when it's advertised.</p>
+      <div class="bigbtns two"><button class="btn big primary" id="watch">Watch for the bid</button><button class="btn big" id="nope">Not for us</button></div>
+      <p class="small muted">Any new meeting record about it shows up on Today. <a href="#" id="goAnyway">Reach out anyway</a> (for example, if they're using design-build).</p></div>`;
+  } else if (isPublic(p) && m.watching && !m.pursue && !m.not_for_us) {
+    action = `<div class="ask quiet">Watching for the bid since ${esc(fmtDate(m.watching.at))}. New meeting records about it show up on Today.
+      <div class="btns" style="margin-top:8px"><button class="btn" id="unwatch">Stop watching</button><button class="btn" id="goAnyway">Reach out anyway</button></div></div>`;
   } else if (!m.pursue && !m.not_for_us) {
     action = `<div class="ask"><div class="q">Worth going after?</div>
       <div class="bigbtns two"><button class="btn big primary" id="go">Go after it</button><button class="btn big" id="nope">Not for us</button></div>
@@ -535,8 +590,9 @@ function renderLead(id) {
     const e = entryFor(dir, c);
     const elsewhere = e ? [...e.leads.keys()].filter((id) => !keysSet.has(id)).length : 0;
     const touched = e ? e.touches.some((t) => !keysSet.has(state.keyIndex.get(t.project_id) || t.project_id)) : false;
-    const badge = touched ? `<span class="tag watch">In touch on another lead</span>` : elsewhere ? `<span class="tag">On ${elsewhere} other lead${elsewhere === 1 ? "" : "s"}</span>` : "";
-    const canWrite = canEdit && m.pursue && !writing.has(c.name.toLowerCase()) && (c.email || c.phone || c.address);
+    const blocked = dncFor(c);
+    const badge = blocked ? `<span class="tag no">Asked not to be contacted</span>` : touched ? `<span class="tag watch">In touch on another lead</span>` : elsewhere ? `<span class="tag">On ${elsewhere} other lead${elsewhere === 1 ? "" : "s"}</span>` : "";
+    const canWrite = canEdit && m.pursue && !blocked && !writing.has(c.name.toLowerCase()) && (c.email || c.phone || c.address);
     const reach = [c.phone ? `<a href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ""))}">${esc(c.phone)}</a>` : "", c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""].filter(Boolean).join(" · ") || (c.address ? esc(c.address) : `<span class="muted">No phone or email yet</span>`);
     return `<div class="prow"><div>
         <div class="name">${e ? `<a href="${personHref(e)}">${esc(c.name)}</a>` : esc(c.name)} ${badge}</div>
@@ -548,12 +604,12 @@ function renderLead(id) {
   main(`
     <a class="back" href="#/">← Today</a>
     <div class="lead-top">
-      <div class="fitword big ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>
+      <div class="fitword big ${fitClass(p.fit)}">${esc(fitWord(p.fit))}</div>${isPublic(p) ? ` <span class="tag pub">Public bid</span>` : ""}
       <h1>${esc(p.name)}</h1>
       <div class="where">${esc(place(p))}</div>
       <div class="why">${esc(whyLine(p))}</div>
     </div>
-    ${p.manual ? `<blockquote class="quote">${p.manual.detail ? `“${esc(p.manual.detail)}”` : "Nothing typed in about it yet."}<cite>Added by hand by ${esc(p.manual.by_name)}, ${esc(fmtDate(String(p.manual.at).slice(0, 10)))}${p.manual.heard_from ? ` · heard from ${esc(p.manual.heard_from.toLowerCase())}` : ""}${canEdit ? ` · <a href="#/add/${esc(p.manual.id)}">change</a>` : ""}</cite></blockquote>`
+    ${p.manual ? `<blockquote class="quote">${p.manual.detail ? `“${esc(p.manual.detail)}”` : "Nothing typed in about it yet."}<cite>Added by hand by ${esc(p.manual.by_name)}, ${esc(fmtDate(String(p.manual.at)))}${p.manual.heard_from ? ` · heard from ${esc(p.manual.heard_from.toLowerCase())}` : ""}${canEdit ? ` · <a href="#/add/${esc(p.manual.id)}">change</a>` : ""}</cite></blockquote>`
       : q ? `<blockquote class="quote">“${esc(q.quote)}”<cite>${esc(q.source)}, ${esc(fmtDate(q.date) || "date unknown")} · <a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener">see the ${esc(q.doc.toLowerCase())}</a></cite></blockquote>` : ""}
     ${same.length ? `<div class="ask quiet join"><div class="q">Might be the same job as ${same.length === 1 ? "this one" : "one of these"}</div>
       ${same.map((x) => `<div class="dupe"><div><a href="#/p/${esc(x.id)}"><b>${esc(x.name)}</b></a><div class="small muted">${esc(place(x))} · ${esc(fitWord(x.fit))}${x.manual ? ` · added by ${esc(x.manual.by_name)}` : ""}</div></div>
@@ -594,6 +650,7 @@ function renderLead(id) {
     </details>
   `);
   wireHistory();
+  markSeen(p);
   wireLogForm(() => p, () => renderLead(p.id));
   wirePersonForm(p.id, () => renderLead(p.id));
   document.querySelectorAll("[data-join]").forEach((b) => b.addEventListener("click", async () => {
@@ -659,12 +716,39 @@ function renderLead(id) {
   }));
   document.querySelectorAll("[data-knew]").forEach((b) => b.addEventListener("click", guard(async () => {
     await mark(p, "knew", b.dataset.knew);
+    if (state.triage?.then === "watch") {
+      state.triage = null;
+      toast("Watching. New meeting records about it will show up on Today.");
+      return next("lead:" + p.id);
+    }
     await startWriting().catch((e) => {
       renderLead(p.id);
       document.getElementById("err").textContent = e.message;
     });
   })));
   document.getElementById("write")?.addEventListener("click", guard(startWriting));
+  document.getElementById("watch")?.addEventListener("click", guard(async () => {
+    await mark(p, "watching");
+    const u = updateFor(p);
+    if (u) await mark(p, "seen", u.latest, String(u.n));
+    if (marksFor(p.id).knew) {
+      toast("Watching. New meeting records about it will show up on Today.");
+      return next("lead:" + p.id);
+    }
+    state.triage = { id: p.id, step: "knew", then: "watch" };
+    renderLead(p.id);
+  }));
+  document.getElementById("unwatch")?.addEventListener("click", guard(async () => {
+    await unmark(p, m.watching);
+    renderLead(p.id);
+  }));
+  document.getElementById("goAnyway")?.addEventListener("click", guard(async (e) => {
+    e.preventDefault();
+    await mark(p, "pursue");
+    if (m.knew) return startWriting();
+    state.triage = { id: p.id, step: "knew", then: "write" };
+    renderLead(p.id);
+  }));
   document.getElementById("nope")?.addEventListener("click", () => {
     state.triage = { id: p.id, step: "why_no" };
     renderLead(p.id);
@@ -789,11 +873,13 @@ function renderReview(id) {
     c.address && !c.email ? "A letter to print and mail." : null,
     p?.next_date && p.next_date >= todayStr() && p.next_date <= addDays(todayStr(), 45) ? `A reminder about the public meeting on ${fmtDate(p.next_date)}.` : null,
   ].filter(Boolean);
-  const canEdit = state.me.can_edit;
+  const blocked = dncFor(c);
+  const canEdit = state.me.can_edit && !blocked;
   const recent = recentContact(pl);
   const send = c.email ? (isOutlook() ? "Send" : "Open in my email") : c.phone ? "OK, I'll call instead" : "OK, I'll mail a letter";
   main(`
     <a class="back" href="${p ? "#/p/" + esc(p.id) : "#/"}">← ${esc(p?.name || "Lead")}</a>
+    ${blocked ? `<div class="banner warnbox">${esc(c.name)} asked not to be contacted (${esc(fmtDate(blocked.at))}${blocked.reason ? `: ${esc(blocked.reason)}` : ""}). Nothing will be sent. The owner can take them off the list in Settings.</div>` : ""}
     <h1>${c.email ? "Email to" : c.phone ? "Call" : "Letter to"} ${esc(c.name)}</h1>
     <div class="muted">${esc([c.title, c.organization].filter(Boolean).join(", "))}</div>
     <div class="checkbox-panel">
@@ -1093,6 +1179,7 @@ function manualAsProject(l) {
     id: l.id, keys: [l.id], name: l.name, municipality: l.municipality || null, county: l.county || null, state: l.state || null,
     address: null, building_use: l.building_use || null, work_type: l.work_type || null, size_text: l.size_text || null,
     est_value_usd: l.est_value_usd || null, building_sqft: null, acres: null, first_seen: day, last_seen: day, next_date: null,
+    size: l.est_value_usd ? { low: l.est_value_usd, high: l.est_value_usd, how: "stated", basis: "typed in by hand" } : null, lane: "private",
     sources: ["Added by hand"], timeline: [], score: 0, fit: "Added", reasons: [], other_names: [], manual: l,
   };
 }
@@ -1357,7 +1444,7 @@ function historyHtml(items, opts = {}) {
   return `<ul class="hist-list">${items.map((h, i) => `
     <li class="h-${h.kind}${opts.limit && i >= opts.limit ? " h-more" : ""}" ${opts.limit && i >= opts.limit ? "hidden" : ""}>
       <div class="h-top"><span class="h-ico">${HIST_ICON[h.kind] || "•"}</span><b>${esc(h.title)}</b></div>
-      <div class="h-meta">${esc(fmtDate(String(h.at).slice(0, 10)) || "Date unknown")}${h.by ? ` · ${esc(h.by)}` : ""}${h.lead ? ` · <a href="#/p/${esc(h.lead.id)}">${esc(h.lead.name)}</a>` : ""}${h.url ? ` · <a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">see the ${esc(h.doc.toLowerCase())}</a>` : ""}${h.markId && canEdit ? ` · <a href="#" data-del="${h.markId}">remove</a>` : ""}</div>
+      <div class="h-meta">${esc(fmtDate(String(h.at)) || "Date unknown")}${h.by ? ` · ${esc(h.by)}` : ""}${h.lead ? ` · <a href="#/p/${esc(h.lead.id)}">${esc(h.lead.name)}</a>` : ""}${h.url ? ` · <a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">see the ${esc(h.doc.toLowerCase())}</a>` : ""}${h.markId && canEdit ? ` · <a href="#" data-del="${h.markId}">remove</a>` : ""}</div>
       ${h.text ? `<div class="h-text">${esc(h.text)}</div>` : ""}
       ${h.quote && h.quote !== h.text ? `<blockquote>${esc(h.quote)}</blockquote>` : ""}
       ${h.body ? `<details class="h-body"><summary>Read it</summary><pre class="msg">${esc(h.body)}</pre></details>` : ""}
@@ -1461,7 +1548,7 @@ function personRow(e, extra = "") {
   return `<a class="prow" href="${personHref(e)}">
     <div><div class="name">${esc(e.name)}${e.kind === "firm" ? ` <span class="tag">Firm</span>` : ""}</div>
       ${where ? `<div class="meta">${esc(where)}</div>` : ""}
-      <div class="meta">On ${e.leads.size} lead${e.leads.size === 1 ? "" : "s"}${e.last ? ` · last in touch ${esc(fmtDate(String(e.last).slice(0, 10)))}` : ""}${extra}</div></div>
+      <div class="meta">On ${e.leads.size} lead${e.leads.size === 1 ? "" : "s"}${e.last ? ` · last in touch ${esc(fmtDate(String(e.last)))}` : ""}${extra}</div></div>
     <div class="side">${e.phones.size ? "☎" : ""}${e.emails.size ? " ✉" : ""}</div></a>`;
 }
 
@@ -1522,6 +1609,11 @@ function renderPerson(key) {
     <div class="muted">${esc([...e.titles][0] || "")}${e.titles.size && e.org ? ", " : ""}${firm ? `<a href="${personHref(firm)}">${esc(e.org)}</a>` : esc(e.org || "")}${e.kind === "firm" ? "Firm or organization" : ""}</div>
     <div class="btns" style="margin:12px 0">${[...e.phones].map(tel).join("")}${[...e.emails].map((m) => `<a class="btn" href="mailto:${esc(m)}">✉ ${esc(m)}</a>`).join("")}</div>
     ${[...e.addresses].length ? `<p class="small">${[...e.addresses].map(esc).join("<br>")}</p>` : ""}
+    ${(() => {
+      const b = dncFor({ email: [...e.emails][0], name: e.name });
+      if (b) return `<p class="warn">Asked not to be contacted (${esc(fmtDate(b.at))}${b.reason ? `: ${esc(b.reason)}` : ""}). The app won't write to them.</p>`;
+      return state.me.can_edit && e.kind === "person" ? `<p><button class="btn" id="dncAdd">They asked not to be contacted</button></p>` : "";
+    })()}
     ${maybe.length ? `<p class="warn">Maybe the same person as ${maybe.map((o) => `<a href="${personHref(o)}">${esc(o.name)}${o.org ? ` (${esc(o.org)})` : ""}</a>`).join(", ")}. The app keeps them apart because the firms differ.</p>` : ""}
     <p class="small muted">Found in: ${esc([...e.sources].join(", "))}.</p>
     ${staff.length ? `<h2>People there</h2><div class="rows">${staff.map((o) => personRow(o)).join("")}</div>` : ""}
@@ -1532,6 +1624,21 @@ function renderPerson(key) {
     ${historyHtml(items, { limit: 10 })}
   `);
   wireHistory();
+  document.getElementById("dncAdd")?.addEventListener("click", async (ev) => {
+    const b = ev.currentTarget;
+    if (!b.dataset.sure) {
+      b.dataset.sure = "1";
+      b.textContent = "Stop all outreach to them? Tap again";
+      return;
+    }
+    try {
+      setOut(await api("/api/outreach/dnc/add", { email: [...e.emails][0] || "", name: e.name, reason: "Added by hand" }));
+      toast(`${e.name} is on the do-not-contact list. Anything planned with them is stopped.`);
+      renderPerson(e.key);
+    } catch (err) {
+      toast(err.message);
+    }
+  });
   wireLogForm(() => state.byId.get(document.getElementById("logLead").value), () => renderPerson(e.key));
   document.querySelectorAll("[data-del]").forEach((a) => a.addEventListener("click", async (ev) => {
     ev.preventDefault();
@@ -1676,6 +1783,7 @@ function filtered() {
     if (!f.fits.includes(p.fit)) return false;
     if (f.county && p.county !== f.county) return false;
     if (f.use && useLabel(p.building_use) !== f.use) return false;
+    if (f.lane && (p.lane || "private") !== f.lane) return false;
     const m = marksFor(p.id);
     if (f.hideNo && m.not_for_us) return false;
     if (f.onlyWatch && !m.pursue && !m.watching) return false;
@@ -1687,6 +1795,8 @@ function filtered() {
   const by = {
     score: (a, b) => b.score - a.score || (b.last_seen || "").localeCompare(a.last_seen || ""),
     recent: (a, b) => (b.last_seen || "").localeCompare(a.last_seen || "") || b.score - a.score,
+    // Biggest first; leads with no size go to the end.
+    size: (a, b) => (b.size ? b.size.low + b.size.high : -1) - (a.size ? a.size.low + a.size.high : -1) || b.score - a.score,
     newest: (a, b) => (b.first_seen || "").localeCompare(a.first_seen || "") || b.score - a.score,
     next: (a, b) => (a.next_date || "9999").localeCompare(b.next_date || "9999") || b.score - a.score,
   }[f.sort] || ((a, b) => b.score - a.score);
@@ -1707,11 +1817,13 @@ function renderBoard() {
     <div class="filters" ${state.showFilters ? "" : "hidden"}>
       <select id="county"><option value="">All counties</option>${counties.map((c) => `<option ${c === f.county ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
       <select id="use"><option value="">All kinds of buildings</option>${uses.map((u) => `<option ${u === f.use ? "selected" : ""}>${esc(u)}</option>`).join("")}</select>
+      <select id="lane"><option value="">Private and public</option><option value="private" ${f.lane === "private" ? "selected" : ""}>Private only</option><option value="public" ${f.lane === "public" ? "selected" : ""}>Public bids only</option></select>
       <select id="sort">
         <option value="score" ${f.sort === "score" ? "selected" : ""}>Best fit first</option>
         <option value="recent" ${f.sort === "recent" ? "selected" : ""}>Most recent activity</option>
         <option value="newest" ${f.sort === "newest" ? "selected" : ""}>Newest found</option>
         <option value="next" ${f.sort === "next" ? "selected" : ""}>Next meeting date</option>
+        <option value="size" ${f.sort === "size" ? "selected" : ""}>Biggest first</option>
       </select>
     </div>
     <div class="filters" ${state.showFilters ? "" : "hidden"}>
@@ -1739,7 +1851,7 @@ function renderBoard() {
     draw();
   };
   document.getElementById("q").addEventListener("input", (e) => { f.q = e.target.value; change(); });
-  for (const id of ["county", "use", "sort"]) document.getElementById(id).addEventListener("change", (e) => { f[id] = e.target.value; change(); });
+  for (const id of ["county", "use", "lane", "sort"]) document.getElementById(id).addEventListener("change", (e) => { f[id] = e.target.value; change(); });
   for (const id of ["hideNo", "onlyWatch"]) document.getElementById(id).addEventListener("change", (e) => { f[id] = e.target.checked; change(); });
   document.querySelectorAll("[data-fit]").forEach((b) =>
     b.addEventListener("click", () => {
@@ -1951,6 +2063,11 @@ function settingsHtml() {
           : `<p class="small muted" style="margin:0">Not set up yet. Waller's IT person registers the app in Microsoft 365 once (about 15 minutes, steps in docs/MAILBOX.md), then a Connect button shows up here. Until then, Send opens each email in your own mail app.</p>`}
       <p class="small muted" id="msNote">${esc(new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") === "connected" ? "Outlook is connected." : new URLSearchParams(location.hash.split("?")[1] || "").get("mailbox") || "")}</p>
     </div>
+    <h2>Do not contact</h2>
+    <div class="panel box">
+      <p class="small" style="margin-top:0">People who asked not to hear from Waller. Replies like "no thanks" or "not interested" are added on their own; anyone can add someone from their page under People. The app won't write to anyone here, on any lead.</p>
+      ${(state.out.dnc || []).length ? `<ul class="notes">${state.out.dnc.map((r) => `<li><b>${esc(r.name || r.email)}</b>${r.name && r.email ? ` · ${esc(r.email)}` : ""} · ${esc(fmtDate(r.at))}${r.reason ? `<br><span class="small">${esc(r.reason)}</span>` : ""}${state.me.role === "owner" ? ` <a href="#" data-undnc="${r.id}" class="small">take off the list</a>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nobody yet.</p>`}
+    </div>
     <h2>Backup</h2>
     <div class="panel box"><p class="small" style="margin-top:0">One file with everything the team has entered: leads and people added by hand, notes, emails, replies and results. Download one before any move, and now and then. (The leads the app finds are kept in the code repository.)</p>
       <a class="btn" href="/api/export" download>Download a backup</a></div>`;
@@ -1993,6 +2110,7 @@ async function renderScorecard() {
   const table = (rows) => `<table class="score-table"><thead><tr><th></th><th class="num">So far</th><th class="num">Last 7 days</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
   main(`
     <h1>Results</h1>
+    ${state.meta?.problems?.length ? `<div class="banner warnbox"><b>Part of the daily lead run needs a look.</b><ul>${state.meta.problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><span class="small">Whoever looks after the app gets an email about this from GitHub, and it's in the Monday summary.</span></div>` : state.meta?.problems_checked ? `<p class="small muted">Every lead source worked in the last daily run (${esc(fmtDate(state.meta.problems_checked))}).</p>` : ""}
     <p class="muted">${week ? `Week ${week} of Mr. Waller's 13-week test (${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}).` : `Mr. Waller's 13-week test runs ${fmtDate(TEST_START)} to ${fmtDate(TEST_END)}. Until then these numbers are a warm-up.`} At the end he decides, with these numbers, whether it works better alongside ConstructConnect and the Builders Exchange.</p>
 
     <h2>1. Does it find jobs Waller wouldn't have heard about?</h2>
@@ -2094,6 +2212,9 @@ function renderHelp() {
       <li><b>People</b> lists everyone on the leads. A person's page shows every lead they're on and everything Waller has sent them or heard back. If someone already heard from Waller about another job, the app says so before you email them again.</li>
       <li><b>+ Add a lead</b> (on Leads) is for jobs Waller heard about another way. They're kept apart from the leads the app finds, so the Results page stays honest.</li>
       <li><b>Search</b> on Leads finds names, towns, people, firms, phone numbers and notes.</li>
+      <li><b>Public bid</b> marks jobs for school districts, towns, counties and authorities. They have to go to the lowest bidder, so the app suggests <b>Watch for the bid</b> instead of an email. Anything new in the meeting records about a job you're watching or going after shows up on Today as an update.</li>
+      <li><b>Do not contact:</b> anyone who replies "no thanks" or "not interested" is added on their own, and you can add someone from their page under People. The app won't write to them again, on any lead. The list is in Settings.</li>
+      <li><b>Size</b> is a stated dollar figure when the records give one, or a rough range from the building's square feet and a typical cost for that kind of building. Unknown means nobody has said yet.</li>
     </ul>
     <h2>The labels</h2>
     <ul>
@@ -2125,6 +2246,20 @@ function renderHelp() {
     setOut(await api("/api/microsoft/disconnect", {}));
     renderHelp();
   });
+  document.querySelectorAll("[data-undnc]").forEach((a) => a.addEventListener("click", async (ev) => {
+    ev.preventDefault();
+    if (!a.dataset.sure) {
+      a.dataset.sure = "1";
+      a.textContent = "they said it's OK to write again? tap again";
+      return;
+    }
+    try {
+      setOut(await api("/api/outreach/dnc/remove", { id: Number(a.dataset.undnc) }));
+      renderHelp();
+    } catch (err) {
+      toast(err.message);
+    }
+  }));
   document.getElementById("testText")?.addEventListener("click", async (e) => {
     const note = document.getElementById("textNote");
     e.target.disabled = true;

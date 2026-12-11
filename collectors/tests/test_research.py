@@ -75,8 +75,9 @@ def test_due_rules():
     today = date(2026, 12, 10)
     assert r.due(PROJECT, None, today)
     assert not r.due({**PROJECT, "fit": "Long shot"}, None, today)
-    done = {"researched_at": "2026-12-01T00:00:00+00:00", "last_seen_at_research": "2026-03-18"}
+    done = {"researched_at": "2026-12-01T00:00:00+00:00", "last_seen_at_research": "2026-03-18", "version": r.VERSION}
     assert not r.due(PROJECT, done, today)
+    assert r.due(PROJECT, {**done, "version": 1}, today)  # research from before it asked for size
     assert r.due({**PROJECT, "last_seen": "2026-12-05"}, done, today)
     assert r.due(PROJECT, {**done, "researched_at": "2026-10-01T00:00:00+00:00"}, today)
 
@@ -87,3 +88,12 @@ def test_drops_placeholder_address_and_repeat_of_own_documents():
                               "news": [{"headline": "Agenda", "what_it_says": "x", "url": url}],
                               "people": [], "firms": [], "summary": "s"}, {r.norm_url(url)}, {r.norm_url(url)})
     assert found["address"] is None and found["news"] == [] and dropped == 0
+
+
+def test_research_again_keeps_names_found_before():
+    old = {"people": [{"name": "Pat Doe", "email": "pat@x.org"}], "firms": [{"name": "Gateway Engineers"}],
+           "owner": {"name": "St. Anne"}, "size": None}
+    new = {"people": [{"name": "Jim Hart"}], "firms": [{"name": "gateway engineers", "phone": "412"}], "owner": None}
+    out = r.keep_earlier(new, old)
+    assert [x["name"] for x in out["people"]] == ["Jim Hart", "Pat Doe"]
+    assert len(out["firms"]) == 1 and out["owner"]["name"] == "St. Anne"

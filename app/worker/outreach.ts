@@ -25,7 +25,9 @@ export type Draft = {
   checks?: string[];
 };
 
-export type Sender = { name: string; title: string; phone: string; email: string; signature: string };
+export type Sender = { name: string; title: string; phone: string; email: string; signature: string; postal?: string };
+
+export const WALLER_POSTAL = "Waller Corporation, 2051 W. Chestnut St., Washington, PA 15301";
 
 /** What Waller has published about itself (its website and its capability statement). Nothing else may be claimed. */
 export const WALLER_FACTS = `Waller Corporation, 2051 W. Chestnut St., Washington, PA. A general contractor offering design-build, \
@@ -254,7 +256,17 @@ export async function rewriteEmail(key: string | undefined, instruction: string,
   return { subject: tidy(input.subject, 120) || email.subject, body: tidy(input.body) || email.body, checks: list, usd };
 }
 
-export function signed(body: string, s: Sender): string {
+/**
+ * The email body with the signature, and (for outreach, not for answers to someone's reply) a short footer with
+ * Waller's postal address and a plain way to opt out, which the federal email law (CAN-SPAM) asks for. A reply that
+ * says "no thanks" puts the sender on the do-not-contact list automatically.
+ */
+export function signed(body: string, s: Sender, footer = true): string {
   const sig = s.signature?.trim() || [s.name, s.title, "Waller Corporation", s.phone, s.email].filter(Boolean).join("\n");
-  return `${body.trim()}\n\n${sig}`;
+  const postal = (s.postal || "").split(/\n+/).map((x) => x.trim()).filter(Boolean).join(", ") || WALLER_POSTAL;
+  const foot = footer ? `\n\n--\n${postal}\nIf you'd rather not hear from us, reply "no thanks" and we won't email you again.` : "";
+  return `${body.trim()}\n\n${sig}${foot}`;
 }
+
+/** A reply that asks not to be contacted again. */
+export const OPT_OUT = /\b(unsubscribe|remove me|take me off|stop (emailing|contacting|sending|writing)|do not (email|contact)|don'?t (email|contact)|no thanks|no thank you|not interested)\b/i;

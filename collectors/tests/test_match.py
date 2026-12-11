@@ -67,3 +67,24 @@ def test_town_application_number_joins_two_names():
     ]
     groups = sorted(sorted(g) for g in match(ms))
     assert groups == [[0, 1], [2]]
+
+
+def test_size_estimate_and_lanes():
+    from wl.size import estimate, lane, size_points
+    church = build_project([m("Grace Church fellowship hall", building_use="church", work_type="new_building", building_sqft=12000)])
+    est = estimate(church)
+    assert est["how"] == "sqft" and 2_500_000 <= est["low"] < est["high"] <= 5_000_000
+    assert size_points(est)[0] == 10
+    stated = estimate({**church, "est_value_usd": 7_200_000})
+    assert stated["low"] == stated["high"] == 7_200_000
+    assert estimate({**church, "building_sqft": None}) is None
+    assert estimate({**church, "building_sqft": None}, {"size": {"est_cost_usd": 3_000_000, "source_url": "u"}})["how"] == "research"
+    reno = estimate({**church, "work_type": "renovation"})
+    assert reno["high"] < est["high"]
+    assert lane(church, {"owner": {"kind": "church"}})[0] == "private"
+    assert lane(build_project([m("Mars Area school district new building")]))[0] == "public"
+    assert lane(build_project([m("North Catholic High School addition")]), {"owner": {"kind": "school"}})[0] == "private"
+    assert lane(build_project([m("Hazel's House day center")]), {"owner": {"kind": "government", "name": "City"}})[0] == "public"
+    assert lane(build_project([m("St. Anne School addition")]))[0] == "private"
+    s = score({**church, "size": est, "lane": "public", "lane_why": "x"})
+    assert any("low bidder" in x for x in s["reasons"])

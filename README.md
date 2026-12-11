@@ -37,8 +37,19 @@ Review"), and every source is tracked in the Waller Data Source Map sheet.
      one checks for close matches first, and a found lead that looks like one added by hand offers "Same job: join
      them".
    - Writing that people ask for stops at a monthly cap ($40 to start, set in Settings).
+   - **Size and lanes** (`collectors/wl/size.py`): every lead gets a size (a stated dollar figure, a cost a news page
+     gives, or square feet x a typical cost per square foot, shown as a range) and a lane: **public** (school districts,
+     towns, counties, authorities; they go to the low bidder, so the app says "Watch for the bid") or **private** (go
+     after it). The cost-per-square-foot table is a rough rule of thumb for Waller's estimator to check.
+   - **Updates:** a new meeting record on a lead someone is watching or going after shows up on Today.
+   - **Do not contact:** "no thanks" / "not interested" replies, or a tap on a person's page, stop all outreach to
+     that person on every lead; the server refuses to write or send to them. Outreach emails end with Waller's postal
+     address and a plain opt-out line.
 3. **Prompts:** a morning text on weekdays (Twilio, `docs/TEXTS.md`) and the Monday summary email (Outlook).
-4. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/TEXTS.md` (the morning text), `docs/HANDOVER.md`
+4. **When something breaks:** the daily run keeps one GitHub issue (label `lead-sources`) up to date: opened when a
+   source fails several runs in a row or a step fails, closed when it works again. GitHub emails the repo's watchers.
+   The same list shows on the Results page and at the bottom of the Monday summary.
+5. **Guides:** `docs/MAILBOX.md` (connect Waller's Outlook), `docs/TEXTS.md` (the morning text), `docs/HANDOVER.md`
    (move it to Waller's own accounts).
 
 ## The app on Cloudflare

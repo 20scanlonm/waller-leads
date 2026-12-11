@@ -28,6 +28,8 @@ from pathlib import Path
 
 import yaml
 
+from .size import estimate, lane, size_points
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 STATE = ROOT / "state"
@@ -204,7 +206,8 @@ def build_project(ms: list[dict]) -> dict:
                          "quote": (m.get("evidence_quote") or "")[:300]})
     nums = lambda f: [m.get(f) for m in ms if isinstance(m.get(f), (int, float))]
     dates = [m["meeting_date"] for m in ms if m.get("meeting_date")]
-    nexts = sorted(m["next_date"] for m in ms if m.get("next_date"))
+    # Only real dates: the reader sometimes puts words here ("Construction expected to begin in 2027").
+    nexts = sorted(m["next_date"] for m in ms if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(m.get("next_date") or "")))
     return {
         "id": mkey(first),
         "keys": sorted({mkey(m) for m in ms}),
@@ -252,9 +255,6 @@ NICHE = re.compile(r"\b(church|parish|ministr|chapel|cathedral|catholic|baptist|
                    r"school(?!\s+(road|rd|street|st)\b)|academy|ymca|ywca|foundation|haven|mission|daycare|day care|"
                    r"child care|childcare|preschool)\w*", re.I)
 CHILDCARE = re.compile(r"\b(daycare|day care|child ?care|preschool|early learning)\b", re.I)
-PUBLIC_OWNER = re.compile(r"\b(area high school|area school district|school district|jr-sr high|junior-senior high|"
-                          r"county 911|housing authority|county authority|municipal authority|\bauthority\b|"
-                          r"county (garage|courthouse|jail|prison)|township building|borough building)", re.I)
 PAPERWORK = {"lot_line_revision", "commercial_subdivision"}
 CHAINS = re.compile(r"\b(sheetz|wawa|getgo|costco|wegmans|meijer|walmart|target|aldi|giant eagle|kroger|starbucks|"
                     r"dunkin|seven brew|7 brew|scooter'?s|dutch bros|mcdonald'?s|chick-fil-a|taco bell|wendy'?s|"
@@ -295,18 +295,12 @@ def score(p: dict, today: date | None = None) -> dict:
     add(WORK_POINTS.get(p["work_type"] or "other", 8), (p["work_type"] or "other").replace("_", " "))
     if NICHE.search(text):
         add(10, "church, school or nonprofit owner (Waller's niche)")
-    sqft = p.get("building_sqft") or 0
-    if sqft >= 20000:
-        add(15, f"{int(sqft):,} sq ft")
-    elif sqft >= 8000:
-        add(8, f"{int(sqft):,} sq ft")
-    elif 0 < sqft < 3000:
-        add(-10, f"small: {int(sqft):,} sq ft")
+    # Size: a stated dollar figure, or square feet times a typical cost (wl/size.py). Unknown size scores nothing.
+    size = p.get("size") if "size" in p else estimate(p)
+    n, why = size_points(size)
+    add(n, why)
     if (p.get("acres") or 0) >= 2:
         add(5, f"{p['acres']} acres")
-    val = p.get("est_value_usd") or 0
-    if 2_000_000 <= val <= 40_000_000:
-        add(10, f"${val/1e6:.1f}M stated")
     last_stage = next((t["stage"] for t in reversed(p["timeline"]) if t.get("stage") and t["stage"] != "other"), None)
     if last_stage in STAGE_POINTS:
         add(STAGE_POINTS[last_stage], f"stage: {last_stage.replace('_', ' ')}")
@@ -316,8 +310,9 @@ def score(p: dict, today: date | None = None) -> dict:
         add(-20, "national chain (often brings its own builder)")
     if PUBLIC_UTILITY.search(text) or p["building_use"] == "utility":
         add(-20, "utility work")
-    if PUBLIC_OWNER.search(text):
-        add(-10, "public owner (usually a public bid)")
+    public, why = (p["lane"], p.get("lane_why") or "") if "lane" in p else lane(p)
+    if public == "public":
+        add(-10, f"public job, goes to the low bidder ({why})")
     if p.get("contractor"):
         add(-15, f"builder already named: {p['contractor']}")
     if p["last_seen"]:
@@ -336,9 +331,19 @@ def main() -> int:
     corrections = yaml.safe_load((STATE / "corrections.yaml").read_text()) if (STATE / "corrections.yaml").exists() else {}
     mentions = load_mentions()
     clusters = match(mentions, corrections)
+    # Yesterday's research (owner kind, size from a news page) feeds today's size, lane and score.
+    research = json.loads((DATA / "research.json").read_text()) if (DATA / "research.json").exists() else {}
+    by_key = {}
+    for k, r in research.items():
+        for kk in [k, *(r or {}).get("keys", [])]:
+            if r:
+                by_key.setdefault(kk, r)
     projects = []
     for c in clusters:
         p = build_project([mentions[i] for i in c])
+        r = next((by_key[k] for k in [p["id"], *p["keys"]] if k in by_key), None)
+        p["size"] = estimate(p, r)
+        p["lane"], p["lane_why"] = lane(p, r)
         p.update(score(p))
         projects.append(p)
     projects.sort(key=lambda p: -p["score"])

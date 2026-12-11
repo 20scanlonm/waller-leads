@@ -4,7 +4,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { ApolloError, bareDomain, findEmail, splitName, type Found } from "./apollo";
-import { DRAFT_ESTIMATE_USD, REWRITES, rewriteEmail, signed, writeOutreach, type Contact, type Draft, type RewriteHow, type Sender } from "./outreach";
+import { DRAFT_ESTIMATE_USD, OPT_OUT, REWRITES, rewriteEmail, signed, writeOutreach, type Contact, type Draft, type RewriteHow, type Sender } from "./outreach";
 import { morningText, phoneList, sendText, textsReady, type MorningCounts, type TwilioEnv } from "./texts";
 import { MicrosoftError, microsoftReady, msAuthUrl, msBases, msExchangeCode, msSendMime, msThread, type MicrosoftAuth } from "./microsoft";
 import { buildMime, emailOf, newPart } from "./mime";
@@ -70,7 +70,9 @@ export function whoIs(email: string, env: Pick<Env, "OWNER_EMAIL" | "OWNER_NAME"
   return null;
 }
 
-const MARK_KINDS = ["knew", "not_for_us", "watching", "pursue", "note", "same_as"] as const;
+// "seen": the newest public-record date someone has seen on a lead they're watching or going after (Today shows
+// newer records as updates).
+const MARK_KINDS = ["knew", "not_for_us", "watching", "pursue", "note", "same_as", "seen"] as const;
 type MarkKind = (typeof MARK_KINDS)[number];
 // Where Waller already heard about a job. Dodge was dropped (Waller stopped using it); older "Dodge" answers still count.
 const KNEW_HOW = ["New to us", "ConstructConnect", "PlanHub", "Builders Exchange", "Word of mouth", "Past client", "Already bidding", "Other"];
@@ -97,6 +99,7 @@ export function cleanMark(body: unknown): { project_id: string; kind: MarkKind; 
   } else if (kind === "knew" && value && !KNEW_HOW.includes(value)) return `How Waller knew must be one of ${KNEW_HOW.join(", ")}.`;
   if (kind === "not_for_us" && value && !NOT_FOR_US_WHY.includes(value)) return `Why must be one of ${NOT_FOR_US_WHY.join(", ")}.`;
   if (kind === "note" && !detail) return "A note needs some text.";
+  if (kind === "seen" && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return "seen needs a date.";
   if (kind === "note" && value && !NOTE_KINDS.includes(value)) return `A log entry must be one of ${NOTE_KINDS.join(", ")}.`;
   if (kind === "same_as" && (!/^[a-z0-9]{6,40}$/i.test(value) || value === project_id)) return "Pick the other lead this is the same job as.";
   const also_ids = Array.isArray(b.also_ids)
@@ -238,6 +241,16 @@ export class Board extends DurableObject<Env> {
   // ---------- outreach ----------
 
   ensureOutreach() {
+    // People who asked not to be contacted. Matched by email, or by name when no email was given.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS dnc (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT NOT NULL DEFAULT '',
+      name TEXT NOT NULL DEFAULT '',
+      reason TEXT NOT NULL DEFAULT '',
+      by_name TEXT NOT NULL,
+      at TEXT NOT NULL,
+      removed INTEGER NOT NULL DEFAULT 0
+    )`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS plans (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       project_id TEXT NOT NULL,
@@ -338,12 +351,13 @@ export class Board extends DurableObject<Env> {
     const events = this.sql.exec(`SELECT * FROM events ORDER BY id DESC LIMIT 2000`).toArray();
     const replies = this.sql.exec(`SELECT * FROM replies ORDER BY date DESC LIMIT 300`).toArray();
     const steps = this.sql.exec(`SELECT * FROM steps ORDER BY due, id`).toArray();
+    const dnc = this.sql.exec(`SELECT id, email, name, reason, by_name, at FROM dnc WHERE removed = 0 ORDER BY at DESC`).toArray();
     const settings = this.settings();
     const auth = this.auth();
     const { ms_auth: _a, ms_state: _s, ...shown } = settings;
     const firstSent = this.sql.exec(`SELECT MIN(sent_at) AS d FROM messages WHERE status = 'sent'`).toArray()[0]?.d as string | null;
     return {
-      plans, messages, events, replies, steps, settings: shown, hold_minutes: holdMinutes(this.env),
+      plans, messages, events, replies, steps, dnc, settings: shown, hold_minutes: holdMinutes(this.env),
       month_spend_usd: this.monthSpend(), monthly_cap_usd: this.cap(),
       mailbox: auth ? { email: auth.email, name: auth.name, connected_at: auth.connected_at } : null,
       auto_allowed_from: firstSent ? new Date(Date.parse(firstSent) + 14 * 86_400_000).toISOString() : null,
@@ -391,6 +405,7 @@ export class Board extends DurableObject<Env> {
     const p = this.plan(id);
     if (!p) throw new Error("That plan is gone.");
     if (p.status !== "draft") return this.outreach();
+    this.checkBlocked(p.contact);
     const at = new Date().toISOString();
     const today = etDate();
     const c = p.contact;
@@ -437,6 +452,7 @@ export class Board extends DurableObject<Env> {
     const m = this.sql.exec(`SELECT * FROM messages WHERE id = ?`, message_id).toArray()[0];
     if (!m) throw new Error("That email is gone.");
     if (m.status !== "waiting") return this.outreach();
+    this.checkBlocked({ email: String(m.to_email) });
     this.sql.exec(`UPDATE messages SET status = 'queued', due_at = ?, by_name = ? WHERE id = ?`, new Date(Date.now() + holdMinutes(this.env) * 60_000).toISOString(), who.name, message_id);
     void this.wake();
     return this.outreach();
@@ -476,7 +492,52 @@ export class Board extends DurableObject<Env> {
 
   senderNow(): Sender {
     const s = this.settings();
-    return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "" };
+    return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "", postal: s.letter_return_address ?? "" };
+  }
+
+  // ---------- do not contact ----------
+
+  /** The do-not-contact entry that covers this person, if any. */
+  blocked(c: { email?: string | null; name?: string | null }) {
+    this.ensureOutreach();
+    const email = String(c.email ?? "").trim().toLowerCase();
+    const name = normName(c.name);
+    for (const r of this.sql.exec(`SELECT * FROM dnc WHERE removed = 0`).toArray()) {
+      const re = String(r.email).toLowerCase();
+      if (re && email && re === email) return r;
+      if (!re && name && normName(String(r.name)) === name) return r;
+    }
+    return null;
+  }
+
+  checkBlocked(c: { email?: string | null; name?: string | null }) {
+    const r = this.blocked(c);
+    if (r) throw new Error(`${c.name || c.email} asked not to be contacted (${etDate(new Date(String(r.at)))}). If that's changed, the owner can take them off the list in Settings.`);
+  }
+
+  /** Put someone on the list and stop everything planned with them, on every lead. */
+  addDnc(x: { email: string; name: string; reason: string }, who: Person) {
+    this.ensureOutreach();
+    const email = x.email.trim().toLowerCase();
+    if (!email && !x.name.trim()) throw new Error("Give a name or an email.");
+    if (!this.blocked({ email, name: x.name })) {
+      this.sql.exec(`INSERT INTO dnc (email, name, reason, by_name, at) VALUES (?, ?, ?, ?, ?)`, email, x.name.trim(), x.reason.slice(0, 300), who.name, new Date().toISOString());
+    }
+    for (const r of this.sql.exec(`SELECT id, project_id, contact FROM plans WHERE status IN ('draft', 'active')`).toArray()) {
+      if (!this.blocked(JSON.parse(String(r.contact)))) continue;
+      const at = new Date().toISOString();
+      this.sql.exec(`UPDATE plans SET status = 'stopped' WHERE id = ?`, r.id);
+      this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE plan_id = ? AND status IN ('scheduled', 'waiting', 'queued')`, r.id);
+      this.sql.exec(`UPDATE steps SET status = 'skipped', done_at = ?, done_by = ?, result = 'do_not_contact' WHERE plan_id = ? AND status = 'open'`, at, who.name, r.id);
+      this.event(Number(r.id), String(r.project_id), "do_not_contact", `Asked not to be contacted${x.reason ? `: ${x.reason}` : ""}`, who);
+    }
+    return this.outreach();
+  }
+
+  removeDnc(id: number) {
+    this.ensureOutreach();
+    this.sql.exec(`UPDATE dnc SET removed = 1 WHERE id = ?`, id);
+    return this.outreach();
   }
 
   // ---------- next steps ----------
@@ -664,6 +725,10 @@ export class Board extends DurableObject<Env> {
     if (!m) throw new Error("That message is gone.");
     if (m.status === "sent") return this.outreach();
     if (m.status !== "waiting" && m.status !== "queued") throw new Error("That message isn't waiting to go.");
+    if (this.blocked({ email: String(m.to_email) })) {
+      this.sql.exec(`UPDATE messages SET status = 'skipped' WHERE id = ?`, message_id);
+      throw new Error(`${m.to_email} asked not to be contacted, so this email won't go out.`);
+    }
     // A follow-up goes in the same conversation as the first email.
     const first = m.kind === "follow_up"
       ? this.sql.exec(`SELECT rfc822 FROM messages WHERE plan_id = ? AND kind = 'first' AND status = 'sent'`, m.plan_id).toArray()[0]
@@ -725,6 +790,11 @@ export class Board extends DurableObject<Env> {
           kind === "out_of_office" || kind === "bounce" ? "done" : "new",
         );
         found++;
+        // "No thanks", "remove me", "not interested": no more email to them, on any lead.
+        if (kind === "not_interested" || OPT_OUT.test(text)) {
+          const pl = this.plan(Number(t.plan_id));
+          this.addDnc({ email: from, name: pl?.contact.name ?? "", reason: `Replied: ${summary || text.slice(0, 120)}` }, robot);
+        }
         const asOutcome: Partial<Record<ReplyKind, string>> = { interested: "replied_interested", not_now: "replied_not_now", wrong_person: "wrong_person", not_interested: "not_interested" };
         if (asOutcome[kind]) this.outcome(Number(t.plan_id), asOutcome[kind]!, `Email reply: ${summary}`, robot);
         else this.event(Number(t.plan_id), String(t.project_id), kind === "bounce" ? "bounced" : "reply", `${REPLY_LABEL[kind]}: ${summary}`, robot);
@@ -797,12 +867,15 @@ export class Board extends DurableObject<Env> {
     const o = this.outreach();
     const today = etDate();
     const res = await this.env.ASSETS.fetch(new Request("https://assets.local/data/projects.json"));
-    const projects = res.ok ? ((await res.json()) as { id: string; keys?: string[]; name: string; fit: string; score: number; building_use?: string; work_type?: string; est_value_usd?: number; next_date?: string }[]) : [];
-    const marked = new Set(this.list().filter((r) => r.kind === "pursue" || r.kind === "not_for_us").map((r) => String(r.project_id)));
+    const projects = res.ok ? ((await res.json()) as { id: string; keys?: string[]; name: string; fit: string; score: number; building_use?: string; work_type?: string; next_date?: string; lane?: string; size?: { low: number; high: number } | null }[]) : [];
+    const marked = new Set(this.list().filter((r) => ["pursue", "not_for_us", "watching"].includes(String(r.kind))).map((r) => String(r.project_id)));
     const triagedToday = this.list().filter((r) => (r.kind === "pursue" || r.kind === "not_for_us") && String(r.at) >= new Date(Date.now() - DAY).toISOString()).length;
+    // Same order as Today in app.js (untriaged()): private work first, then a public meeting soon, then score.
+    const soon = addDays(today, 21);
+    const meetingSoon = (p: { next_date?: string }) => (p.next_date && p.next_date >= today && p.next_date <= soon ? 0 : 1);
     const open = projects
       .filter((p) => (p.fit === "Strong" || p.fit === "Maybe") && ![p.id, ...(p.keys ?? [])].some((k) => marked.has(k)))
-      .sort((a, b) => b.score - a.score)
+      .sort((a, b) => (a.lane === "public" ? 1 : 0) - (b.lane === "public" ? 1 : 0) || meetingSoon(a) - meetingSoon(b) || b.score - a.score)
       .slice(0, Math.max(0, 3 - triagedToday));
     const money = (n?: number) => (!n ? "" : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : `$${Math.round(n / 1000)}K`);
     const steps = (o.steps as Record<string, unknown>[]).filter((x) => x.status === "open");
@@ -812,7 +885,7 @@ export class Board extends DurableObject<Env> {
       ...(o.messages as Record<string, unknown>[]).filter((m) => ["scheduled", "waiting", "queued"].includes(String(m.status))).map((m) => Number(m.plan_id)),
     ]);
     return {
-      newLeads: open.map((p) => ({ name: p.name.length > 60 ? p.name.slice(0, 57) + "..." : p.name, what: [money(p.est_value_usd), p.building_use && p.building_use !== "unknown" ? p.building_use.replace(/_/g, " ") : ""].filter(Boolean).join(" ") })),
+      newLeads: open.map((p) => ({ name: p.name.length > 60 ? p.name.slice(0, 57) + "..." : p.name, what: [p.size ? money((p.size.low + p.size.high) / 2) : "", p.building_use && p.building_use !== "unknown" ? p.building_use.replace(/_/g, " ") : "", p.lane === "public" ? "public bid" : ""].filter(Boolean).join(" ") })),
       replies: (o.replies as Record<string, unknown>[]).filter((r) => r.status === "new").length,
       emails: (o.messages as Record<string, unknown>[]).filter((m) => m.status === "waiting").length + (o.plans as Record<string, unknown>[]).filter((p) => p.status === "draft").length,
       calls: dueSteps.filter((x) => x.kind === "call").length,
@@ -859,8 +932,11 @@ export class Board extends DurableObject<Env> {
       `COMING UP (public meetings in the next two weeks)`,
       ...(soon.length ? soon.slice(0, 10).map((p) => `- ${p.next_date}: ${p.name}, ${where(p)}`) : ["- Nothing on the calendar."]),
       "",
-      `The full numbers are on the Scorecard page in the app.`,
+      `The full numbers are on the Results page in the app.`,
     ];
+    // Anything broken in the daily run (wl/alert.py), so it doesn't go unnoticed for weeks.
+    const meta = await this.env.ASSETS.fetch(new Request("https://assets.local/data/meta.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null) as { problems?: string[] } | null;
+    if (meta?.problems?.length) lines.push("", "NEEDS A LOOK (for whoever looks after the app)", ...meta.problems.map((x) => `- ${x}`));
     return { subject: `Waller Leads: the week of ${today}`, body: lines.join("\n") };
   }
 
@@ -894,7 +970,7 @@ export class Board extends DurableObject<Env> {
     if (!r) throw new Error("That reply is gone.");
     const ours = this.sql.exec(`SELECT subject FROM messages WHERE id = ?`, r.message_id).toArray()[0];
     const subject = String(ours?.subject ?? "");
-    const mime = buildMime({ from: auth.email, fromName: sender.name || auth.name, to: emailOf(String(r.from_addr)) ?? String(r.from_addr), subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`, body: signed(body, sender), inReplyTo: (r.rfc822 as string) || null });
+    const mime = buildMime({ from: auth.email, fromName: sender.name || auth.name, to: emailOf(String(r.from_addr)) ?? String(r.from_addr), subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`, body: signed(body, sender, false), inReplyTo: (r.rfc822 as string) || null });
     await msSendMime(this.env, auth, this.keepAuth, mime);
     this.sql.exec(`UPDATE replies SET status = 'answered', answer = ? WHERE id = ?`, body, reply_id);
     this.event(Number(r.plan_id), String(r.project_id), "answered", `Answered ${r.from_addr}`, who);
@@ -1194,7 +1270,12 @@ const SETTING_KEYS = ["sender_name", "sender_title", "sender_phone", "sender_ema
 
 async function senderOf(board: DurableObjectStub<Board>): Promise<Sender> {
   const s = await board.settings();
-  return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "" };
+  return { name: s.sender_name ?? "", title: s.sender_title ?? "", phone: s.sender_phone ?? "", email: s.sender_email ?? "", signature: s.signature ?? "", postal: s.letter_return_address ?? "" };
+}
+
+/** "Pastor Jim Hart (St. Anne)" and "jim  hart" -> "jim hart". */
+function normName(n: unknown): string {
+  return String(n ?? "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/\b(pastor|father|fr|rev|reverend|dr|mr|mrs|ms|msgr|deacon)\b\.?/g, " ").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 type LeadInput = { name: string; municipality: string; county: string; state: string; building_use: string; work_type: string; size_text: string; est_value_usd: number | null; heard_from: string; detail: string };
@@ -1321,6 +1402,7 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
         if (!contact) return json({ error: "Pick who to write to." }, 400);
         const p = (await loadProject(req, env, project_id)) ?? (await board.leadAsProject(project_id));
         if (!p) return json({ error: "That lead isn't in today's list." }, 404);
+        await board.checkBlocked(contact);
         await board.checkCap();
         const sender = await senderOf(board);
         const kind = await ownerKindOf(req, env, p as { id: string; keys?: string[] });
@@ -1337,6 +1419,11 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
       }
       case "/api/outreach/approve":
         return json(await board.approve(Number(b.plan_id), await senderOf(board), who, { next_date: str(b.next_date, 10) || null, send: b.send === true }));
+      case "/api/outreach/dnc/add":
+        return json(await board.addDnc({ email: str(b.email, 200), name: str(b.name, 160), reason: str(b.reason, 300) }, who));
+      case "/api/outreach/dnc/remove":
+        if (who.role !== "owner") return json({ error: "Only the owner takes someone off the do-not-contact list." }, 403);
+        return json(await board.removeDnc(Number(b.id)));
       case "/api/outreach/undo":
         return json(await board.undo(Number(b.message_id), who));
       case "/api/outreach/queue":

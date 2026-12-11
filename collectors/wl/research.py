@@ -45,6 +45,9 @@ EST_PER_LEAD = 0.10          # first 5 leads averaged $0.09; the real cost is re
 MAX_SEARCHES = 5
 MAX_FETCHES = 3
 REFRESH_DAYS = 45
+# Bumped when research starts asking for something new; older entries are researched again (best leads first,
+# within the daily cap). 2: building size and construction cost.
+VERSION = 2
 
 ROLES = ["owner", "developer", "civil_engineer", "architect", "builder", "attorney", "other"]
 OWNER_KINDS = ["church", "school", "college", "nonprofit", "government", "business", "person", "developer", "unknown"]
@@ -116,6 +119,17 @@ SAVE = {
                                          "date": {"type": ["string", "null"]}, "url": {"type": "string"}},
                           "required": ["headline", "what_it_says", "url"]},
             },
+            "size": {
+                "type": ["object", "null"],
+                "description": "How big the building is, only if a page states it.",
+                "properties": {
+                    "building_sqft": {"type": ["number", "null"], "description": "Square feet of the building or addition."},
+                    "est_cost_usd": {"type": ["number", "null"],
+                                     "description": "Construction cost or project budget in dollars, as the page states it."},
+                    "source_url": {"type": "string"},
+                },
+                "required": ["source_url"],
+            },
             "builder_already_chosen": {"type": ["boolean", "null"],
                                        "description": "True only if a page says a general contractor was picked."},
             "summary": {"type": "string",
@@ -138,6 +152,7 @@ or business manager; for a business, its owner; for a development, the developer
 project manager's name if a page gives it.
 4. Whether a general contractor has already been chosen.
 5. The street address and parcel if the documents didn't give them.
+6. The building's size in square feet and its construction cost or budget, if a page states them.
 
 Rules:
 - Use web search (at most 5 searches) and open at most 3 pages. Good places: the owner's own website, the township \
@@ -245,8 +260,30 @@ def clean(found: dict, seen: set[str], own_docs: set[str] | None = None) -> tupl
     else:
         addr = None
     builder = found.get("builder_already_chosen") if isinstance(found.get("builder_already_chosen"), bool) else None
-    return {"owner": owner, "people": people, "firms": firms, "address": addr, "news": news,
+    size = found.get("size")
+    if isinstance(size, dict) and ok(size.get("source_url")):
+        num = lambda v, lo, hi: v if isinstance(v, (int, float)) and lo <= v <= hi else None
+        size = {"building_sqft": num(size.get("building_sqft"), 500, 2_000_000),
+                "est_cost_usd": num(size.get("est_cost_usd"), 100_000, 2_000_000_000), "source_url": size["source_url"]}
+        if not size["building_sqft"] and not size["est_cost_usd"]:
+            size = None
+    else:
+        size = None
+    return {"owner": owner, "people": people, "firms": firms, "address": addr, "news": news, "size": size,
             "builder_already_chosen": builder, "summary": str(found.get("summary") or "")[:600]}, dropped
+
+
+def keep_earlier(found: dict, old: dict | None) -> dict:
+    """Research again shouldn't lose a name, phone or email found last time: add back anyone it didn't find now."""
+    if not old:
+        return found
+    for field in ("people", "firms"):
+        have = {str(x.get("name", "")).strip().lower() for x in found.get(field) or []}
+        found[field] = [*(found.get(field) or []), *[x for x in old.get(field) or [] if str(x.get("name", "")).strip().lower() not in have]]
+    for field in ("owner", "address", "size"):
+        if not found.get(field) and old.get(field):
+            found[field] = old[field]
+    return found
 
 
 def plan_parties(p: dict) -> list[str]:
@@ -337,6 +374,8 @@ def due(p: dict, done: dict | None, today: date) -> bool:
         return False
     if not done:
         return True
+    if done.get("version", 1) < VERSION:
+        return True
     if (p.get("last_seen") or "") > (done.get("last_seen_at_research") or ""):
         return True
     if len(plan_parties(p)) > done.get("plan_parties_seen", 0):  # new names from the posted drawings
@@ -398,6 +437,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"  ! {p['name']}: {err}")
                     continue
                 old = find_done(p, research)
+                found = keep_earlier(found, old)
                 if old:  # drop the entry filed under an older id
                     for k in [p["id"], *(p.get("keys") or [])]:
                         research.pop(k, None)
@@ -405,7 +445,7 @@ def main(argv: list[str] | None = None) -> int:
                     **found, "project_id": p["id"], "keys": p.get("keys") or [p["id"]], "project_name": p["name"],
                     "researched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": MODEL,
                     "cost_usd": round(cost, 4), "dropped_unsourced": dropped, "last_seen_at_research": p.get("last_seen"),
-                    "plan_parties_seen": len(plan_parties(p)),
+                    "plan_parties_seen": len(plan_parties(p)), "version": VERSION,
                 }
                 names = len(found["people"]) + len(found["firms"]) + (1 if found["owner"] else 0)
                 n_names += names

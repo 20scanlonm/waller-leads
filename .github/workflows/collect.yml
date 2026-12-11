@@ -29,6 +29,7 @@ on:
 
 permissions:
   contents: write   # to save what was found back to the repo
+  issues: write     # to open an issue (which GitHub emails) when something breaks
 
 concurrency:
   group: collect
@@ -58,6 +59,7 @@ jobs:
         run: python -m pytest -q tests
 
       - name: Run the collectors
+        id: collect
         if: ${{ !inputs.research_only }}
         working-directory: collectors
         env:
@@ -70,6 +72,7 @@ jobs:
           fi
 
       - name: Read new documents with AI
+        id: reader
         if: ${{ !inputs.research_only }}
         continue-on-error: true   # a reader problem must never stop the collector results from saving
         working-directory: collectors
@@ -79,6 +82,7 @@ jobs:
         run: python -m wl.reader
 
       - name: News sweep (Mondays)
+        id: sweep
         if: ${{ !inputs.research_only }}
         continue-on-error: true
         working-directory: collectors
@@ -98,6 +102,7 @@ jobs:
           python -m wl.evaluate | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Read names off posted plan drawings
+        id: plansets
         if: ${{ !inputs.research_only }}
         continue-on-error: true
         working-directory: collectors
@@ -106,6 +111,7 @@ jobs:
         run: python -m wl.plansets
 
       - name: Research who's behind the Strong and Maybe leads
+        id: research
         continue-on-error: true   # a research problem must never stop the results from saving
         working-directory: collectors
         env:
@@ -118,6 +124,18 @@ jobs:
           else
             python -m wl.research
           fi
+
+      - name: Tell someone if anything broke
+        if: always()
+        working-directory: collectors
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP_COLLECT: ${{ steps.collect.outcome }}
+          STEP_READER: ${{ steps.reader.outcome }}
+          STEP_SWEEP: ${{ steps.sweep.outcome }}
+          STEP_PLANSETS: ${{ steps.plansets.outcome }}
+          STEP_RESEARCH: ${{ steps.research.outcome }}
+        run: python -m wl.alert
 
       - name: Save what was found
         if: always()

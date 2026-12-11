@@ -26,5 +26,15 @@ try {
   updated = execSync("git log -1 --format=%cI -- ../data/projects.json", { encoding: "utf8" }).trim() || null;
 } catch {}
 if (!updated) updated = statSync("../data/projects.json").mtime.toISOString();
-writeFileSync("public/data/meta.json", JSON.stringify({ data_updated: updated, built: new Date().toISOString() }));
+// What broke in the last daily run (wl/alert.py): shown on Results and in the Monday summary.
+let problems = [];
+let problemsChecked = null;
+if (existsSync("../state/problems.json")) {
+  try {
+    const p = JSON.parse(readFileSync("../state/problems.json", "utf8"));
+    problems = p.problems || [];
+    problemsChecked = p.checked_at || null;
+  } catch {}
+}
+writeFileSync("public/data/meta.json", JSON.stringify({ data_updated: updated, built: new Date().toISOString(), problems, problems_checked: problemsChecked }));
 console.log("data updated", updated);

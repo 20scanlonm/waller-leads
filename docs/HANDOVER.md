@@ -66,5 +66,8 @@ people, notes and outreach.
 - **Every two years** the Outlook client secret expires. Put a new one into Cloudflare before it does (docs/MAILBOX.md).
 - **Adding a person:** add them to `MEMBERS` in Cloudflare (and to the Access policy if they aren't `@wallercorporation.com`).
 - **Removing a person:** take them out of `MEMBERS`. They can't get in from that moment.
+- **Broken sources:** GitHub opens an issue labeled `lead-sources` when part of the daily run breaks, and emails
+  whoever watches the repository. After the move, make sure the person who looks after the app watches the new repo
+  (Watch → All activity, or at least Issues).
 - **Backups:** the owner can download everything the team has entered (Settings and help → Download a backup). Worth
   doing once a month, and always before any change to the Cloudflare account.
