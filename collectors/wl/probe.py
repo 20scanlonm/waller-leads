@@ -4,6 +4,7 @@
     python -m wl.probe --post 'a=1&b=2' URL   # POST a form instead
     python -m wl.probe --find 'agenda|minutes' URL   # only show links whose words or address match
     python -m wl.probe --chars 6000 URL       # print more of the page's words (or of a data feed)
+    python -m wl.probe --raw 'civicclerk|boarddocs' URL   # show the page's own code around a pattern (for pages a script fills in)
 
 Respects robots.txt like every collector, and pauses between requests.
 """
@@ -46,9 +47,24 @@ def describe(html: str, find: str | None = None, chars: int = 1500, max_links: i
     return "\n".join(out)
 
 
+def raw_hits(html: str, pattern: str, limit: int = 25) -> list[str]:
+    """Pieces of the page's own code around each place the pattern shows up, without repeats."""
+    out, seen = [], set()
+    for m in re.finditer(pattern, html, re.I):
+        piece = " ".join(html[max(0, m.start() - 160): m.end() + 260].split())
+        key = piece[120:260]
+        if key not in seen:
+            seen.add(key)
+            out.append(piece)
+        if len(out) >= limit:
+            break
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="+")
+    ap.add_argument("--raw", default=None)
     ap.add_argument("--post", default=None)
     ap.add_argument("--find", default=None)
     ap.add_argument("--chars", type=int, default=1500)
@@ -74,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"status {resp.status_code} · {ctype} · {len(resp.content)} bytes · final {resp.url}")
         if "html" in ctype:
             print(describe(resp.text, args.find, args.chars))
+            if args.raw:
+                hits = raw_hits(resp.text, args.raw)
+                print(f"--- code around /{args.raw}/: {len(hits)} places ---")
+                for h in hits:
+                    print("  ..." + h + "...")
         elif "json" in ctype or resp.text.lstrip()[:1] in ("{", "["):
             try:
                 print(json.dumps(resp.json(), indent=1)[: args.chars])
