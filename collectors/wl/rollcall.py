@@ -214,9 +214,10 @@ def inspect(fetcher: Fetcher, url: str) -> dict:
             if 2015 <= y <= datetime.now().year + 1:
                 years[y] += 1
     scripted = bool(re.search(r"civicclerk|municode|boarddocs|granicus|legistar", html, re.I)) and docs < 3
+    tenant = re.search(r'"tenant"\s*:\s*"([A-Za-z0-9-]+)"', html) or re.search(r"([a-z0-9-]+)\.(?:api\.)?civicclerk\.com", html)
     return {"checked": "ok", "final_url": final, "platform": platform, "doc_links": docs,
             "newest_year": max(years) if years else None, "links_2026": years.get(2026, 0),
-            "scripted": scripted}
+            "scripted": scripted, "tenant": tenant.group(1) if tenant and platform == "civicclerk" else None}
 
 
 def status_of(found: dict, page: dict | None) -> str:
