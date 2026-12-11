@@ -65,6 +65,14 @@ sources:
     link_text: "(meeting|agenda)"
     link_href: "\\.pdf"
     skip_text: "(dates|schedule|notice|template|application|map|plan$|presentation|dictionary|distribution|ordinance)"
+    # The page shows only this month's agenda. Earlier 2026 agendas, from saved copies of the page (Wayback Machine)
+    # and links found elsewhere; read once.
+    documents:
+      - {url: "https://beavercountypa.gov/getmedia/3f59a162-ee77-484e-9773-2fb355044f6f/Agenda-January.pdf", title: "January 2026 Agenda", date: "2026-01"}
+      - {url: "https://beavercountypa.gov/getmedia/e2de5f69-6325-4cc2-b90e-ed517b9f0869/March-Agenda_1.pdf", title: "March 2026 Agenda", date: "2026-03"}
+      - {url: "https://beavercountypa.gov/getmedia/61bbb29a-0701-483c-a6a2-c0578f6af0df/May-Agenda.pdf", title: "May 2026 Agenda", date: "2026-05"}
+      - {url: "https://beavercountypa.gov/getmedia/e33da0bf-dd3d-4fe4-8ede-e91c69a65395/July-2026-Agenda-Online.pdf", title: "July 2026 Agenda", date: "2026-07"}
+      - {url: "https://beavercountypa.gov/getmedia/2d63759f-c7f1-454a-a06d-fba7a7544937/260715_Agenda_Items.pdf", title: "July 15, 2026 agenda items", date: "2026-07-15"}
 
   - id: greene-county-planning
     name: Greene County Planning Commission

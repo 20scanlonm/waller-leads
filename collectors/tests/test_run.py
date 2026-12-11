@@ -114,3 +114,10 @@ def test_dated_pages_with_no_page_at_all_is_an_error(monkeypatch):
         assert "no meeting pages" in str(err)
     else:
         raise AssertionError("expected an error")
+
+
+def test_documents_the_page_no_longer_links_are_listed_too():
+    src = {"id": "beaver", "url": "https://x/page", "platform": "linked_docs", "name": "Beaver",
+           "documents": [{"url": "https://x/old-agenda.pdf", "title": "March 2026 Agenda", "date": "2026-03"}]}
+    items = run.list_source(src, DatedFetcher({"https://x/page": '<a href="/now.pdf">December Agenda</a>'}), first_run=True)
+    assert [(it.url, it.meeting_date) for it in items] == [("https://x/now.pdf", None), ("https://x/old-agenda.pdf", "2026-03")]

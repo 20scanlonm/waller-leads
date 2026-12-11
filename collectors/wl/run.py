@@ -28,6 +28,7 @@ import yaml
 
 from .docs import download
 from .fetch import Blocked, Fetcher
+from .item import Item
 from .platforms import PLATFORMS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,8 +77,11 @@ def dated_urls(dp: dict, first_run: bool, today: date | None = None) -> list[tup
 def list_source(src: dict, fetcher: Fetcher, first_run: bool) -> list:
     """The documents a source lists today. A source with dated_pages reads one page per meeting day."""
     parse = PLATFORMS[src["platform"]]
+    # documents: files the page no longer links to (a county that shows only this month's agenda), read once.
+    extra = [Item(src["id"], d["url"], d.get("title", ""), src.get("name", ""), d.get("date"), d.get("type", "agenda"))
+             for d in src.get("documents") or []]
     if not src.get("dated_pages"):
-        return parse(src, fetcher.get(src["url"]).text)
+        return parse(src, fetcher.get(src["url"]).text) + extra
     items, pages = [], 0
     for day, url in dated_urls(src["dated_pages"], first_run):
         try:
@@ -93,7 +97,7 @@ def list_source(src: dict, fetcher: Fetcher, first_run: bool) -> list:
     if not pages:
         # Not one meeting page in the window: the address pattern has probably changed.
         raise RuntimeError(f"no meeting pages found from {src['dated_pages']['url']}")
-    return items
+    return items + extra
 
 
 def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
