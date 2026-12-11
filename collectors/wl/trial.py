@@ -148,6 +148,14 @@ def main(argv: list[str] | None = None) -> int:
                 (OUT / kind).mkdir(exist_ok=True)
                 shutil.copy(src, OUT / kind / src.name)
     print(text)
+    # The same results as data, in the job's own log, in short lines that can be glued back together.
+    data["items"] = {s["id"]: [{k: it.get(k) for k in ("meeting_date", "doc_type", "board", "title", "url")}
+                               | {"doc": {k: v for k, v in (it.get("doc") or {}).items() if k in ("kind", "pages", "needs_ocr", "error", "ocr")},
+                                  "has_text": bool(it.get("text_file"))}
+                               for it in jsonl(DATA / "items" / f"{s['id']}.jsonl")] for s in sources}
+    blob = json.dumps(data, separators=(",", ":"))
+    for at in range(0, len(blob), 1500):
+        print("TRIAL-DATA " + blob[at: at + 1500])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
             fh.write(text)

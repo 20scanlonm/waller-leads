@@ -5,6 +5,13 @@
 #                    "boards" picks which boards to keep, by words in the board's name.
 #   linked_docs    - any page that links to agenda files. "link_text" and "link_href" pick
 #                    which links count; "skip_text" drops links such as meeting-date lists.
+#                    "follow" is for sites with a web page per meeting: it picks the file link on that page.
+#                    "strip_query: true" drops the ?t=... some sites add to a file's address.
+#                    "{year}" in the url becomes the current year, for towns that start a new page each January.
+#   civic_clerk    - towns whose "Agendas & Minutes" page is blank until a script fills it (CivicClerk). "tenant"
+#                    is the portal's name, from the page's code: clerkEmbedProps = {"tenant": "..."}.
+#
+# Try a new source before adding it: put it here on a branch, then Actions, "Probe a new source", "Try sources".
 #
 # Set "active: false" to pause a source without deleting it.
 #
@@ -194,7 +201,6 @@ sources:
     link_href: "meeting/details/"
     boards: ["planning advisory", "supervisors - regular"]
 
-
   - id: monongalia-county-planning
     name: Monongalia County Planning Commission
     county: Monongalia
@@ -258,3 +264,140 @@ sources:
     url: https://adamstwp.org/planning-commissions/
     link_href: "wp-content/uploads/20\\d\\d/.*\\.pdf"
     may_be_empty: true
+
+  # --- Towns near the office. Tried out Dec 11, 2026 with "Probe a new source" before being added. ---
+
+  - id: north-strabane-twp
+    name: North Strabane Township
+    county: Washington
+    state: PA
+    town: North Strabane Township
+    kind: town_agenda
+    platform: civic_clerk
+    url: https://www.northstrabanetwp.com/158/Agendas-Minutes
+    tenant: northstrabanetownshippa
+    boards: [planning, supervisors, zoning]
+
+  - id: washington-city
+    name: City of Washington council
+    county: Washington
+    state: PA
+    town: City of Washington
+    kind: town_agenda
+    platform: linked_docs
+    # One web page per meeting, each linking to the agenda file; "follow" reads that file.
+    url: https://washingtonpa.us/category/agenda/
+    link_href: "washingtonpa\\.us/[a-z0-9-]*(agenda|meeting)[a-z0-9-]*/$"
+    link_text: "20\\d\\d"
+    skip_text: "cancel"
+    follow: "wp-content/uploads/.*agenda.*\\.pdf"
+
+  - id: north-franklin-twp
+    name: North Franklin Township
+    county: Washington
+    state: PA
+    town: North Franklin Township
+    kind: town_agenda
+    platform: linked_docs
+    # The meetings page shows only the coming meeting's agenda.
+    url: https://northfranklin.org/contact-north-franklin/meetings/
+    link_href: "wp-content/uploads/20\\d\\d/.*agenda.*\\.pdf"
+    skip_text: "request|form"
+    may_be_empty: true
+
+  - id: north-franklin-twp-minutes
+    name: North Franklin Township minutes
+    county: Washington
+    state: PA
+    town: North Franklin Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://northfranklin.org/{year}-meeting-minutes/
+    link_href: "wp-content/uploads/20\\d\\d/.*\\.pdf"
+    link_text: "\\d{2}/\\d{2}/20\\d\\d"
+    may_be_empty: true
+
+  - id: robinson-twp-washington
+    name: Robinson Township (Washington County) supervisors
+    county: Washington
+    state: PA
+    town: Robinson Township
+    kind: town_agenda
+    platform: linked_docs
+    # Minutes only, posted a month or two after each meeting.
+    url: https://robinsonpa.gov/board-of-supervisors-meeting-minutes/
+    link_href: "wp-content/uploads/202[6-9]/.*\\.(pdf|docx?)"
+    link_text: "minutes"
+
+  - id: north-fayette-twp
+    name: North Fayette Township
+    county: Allegheny
+    state: PA
+    town: North Fayette Township
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.north-fayette.com/AgendaCenter
+    boards: [planning, supervisors, zoning]
+
+  - id: moon-twp
+    name: Moon Township
+    county: Allegheny
+    state: PA
+    town: Moon Township
+    kind: town_agenda
+    platform: civic_clerk
+    url: https://www.moontwp.us/129/Agendas-Minutes
+    tenant: moontwppa
+    boards: [planning, supervisors, zoning]
+
+  - id: upper-st-clair-twp
+    name: Upper St. Clair Township planning commission
+    county: Allegheny
+    state: PA
+    town: Upper St. Clair Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.twpusc.org/government/boards_commissions/planning_commission/index.php
+    link_href: "(Agenda and Minutes|Agendas PLC)/.*\\.pdf"
+    strip_query: true
+
+  - id: mt-lebanon
+    name: Mt. Lebanon planning board, zoning board and commission
+    county: Allegheny
+    state: PA
+    town: Mount Lebanon
+    kind: town_agenda
+    platform: linked_docs
+    # The page lists only each board's newest agenda and minutes.
+    url: https://mtlebanon.org/about/agendas-minutes/
+    link_href: "wp-content/uploads/.*/(planning|zhb|cm|ds)-\\d{6,8}[am]"
+
+  - id: scott-twp
+    name: Scott Township planning commission
+    county: Allegheny
+    state: PA
+    town: Scott Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://scott-twp.com/government/planning-commission/
+    link_text: "view (agenda|minutes)"
+    link_href: "wp-content/uploads/.*\\.pdf"
+
+  - id: scott-twp-commissioners
+    name: Scott Township commissioners
+    county: Allegheny
+    state: PA
+    town: Scott Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://scott-twp.com/government/agendas-and-minutes/
+    link_text: "view (agenda|minutes)"
+    link_href: "wp-content/uploads/.*\\.pdf"
+
+# Tried Dec 11, 2026 and left out:
+#   Bridgeville Borough (planning commission) - 19 projects in 2026, all the borough's own streets, trails and parks.
+#   South Park Township                       - 4 projects in 2026, none for a commercial builder.
+# These towns' websites turn automated readers away, so the app can't read them (it doesn't disguise itself):
+#   South Strabane, Canonsburg, Carroll, Mount Pleasant, Monongahela (Washington County);
+#   Collier, Robinson, Bethel Park's meeting portal (Allegheny County).
+# No readable agenda list was found for Chartiers, Canton, Hanover, Smith (Washington County) or Findlay (Allegheny).

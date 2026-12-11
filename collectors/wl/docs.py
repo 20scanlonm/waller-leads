@@ -15,6 +15,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
@@ -163,9 +164,31 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
     return "", {"kind": content_type or "unknown", "pages": None, "needs_ocr": False, "error": "not a PDF or web page"}
 
 
-def download(fetcher: Fetcher, url: str) -> tuple[str, dict]:
+def first_link(html: str, base: str, pattern: str) -> str | None:
+    """The first link on a page whose address or words match the pattern."""
+    want = re.compile(pattern, re.I)
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        if want.search(a["href"]) or want.search(" ".join(a.get_text(" ").split())):
+            return urljoin(base, a["href"])
+    return None
+
+
+def download(fetcher: Fetcher, url: str, follow: str | None = None) -> tuple[str, dict]:
+    """Fetch a document and return (text, facts).
+
+    Some towns post a web page per meeting that only links to the real file. With `follow` (a pattern for that file's
+    link), the file is read in place of the page, and facts["via"] remembers the page."""
     resp = fetcher.get(url)
-    text, facts = extract(resp.content, resp.headers.get("Content-Type", "").lower())
+    ctype = resp.headers.get("Content-Type", "").lower()
+    via = None
+    if follow and ("html" in ctype or resp.content[:200].lstrip().lower().startswith((b"<!doctype", b"<html"))):
+        target = first_link(resp.text, resp.url, follow)
+        if target:
+            via, resp = resp.url, fetcher.get(target)
+            ctype = resp.headers.get("Content-Type", "").lower()
+    text, facts = extract(resp.content, ctype)
     facts["bytes"] = len(resp.content)
     facts["final_url"] = resp.url
+    if via:
+        facts["via"] = via
     return text, facts
