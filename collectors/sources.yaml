@@ -726,8 +726,11 @@ sources:
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  # McCandless: its Agenda Center lists 89 documents from 2026, but downloading them hung
+  # the trial twice (over 40 minutes for this one town). Off until someone looks at why.
   - id: mccandless-town-alle
     name: McCandless Township (Allegheny County)
+    active: false
     county: Allegheny
     state: PA
     town: McCandless Township
