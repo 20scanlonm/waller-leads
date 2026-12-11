@@ -36,6 +36,7 @@ STATE = ROOT / "state"
 EARLIEST = "2026-01-01"       # on a source's first run, download documents from this date on
 MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
 ALERT_AFTER_FAILURES = 2
+MAX_PAGES = 8                 # for feeds that hand out their list a page at a time (CivicClerk: 15 meetings a page)
 
 
 def load_json(path: Path, default):
@@ -54,6 +55,19 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
     src = src | {"url": src["url"].replace("{year}", str(date.today().year))}
     page = fetcher.get(getattr(lister, "page_url", lambda s: s["url"])(src))
     items = lister(src, page.text)
+    # A feed that comes a page at a time says where its next page is. Keep going until a page holds nothing new
+    # (every later page is older still), or MAX_PAGES.
+    next_page = getattr(lister, "next_page", None)
+    for _ in range(MAX_PAGES - 1 if next_page else 0):
+        more = next_page(page.text)
+        if not more:
+            break
+        page = fetcher.get(more)
+        batch = lister(src, page.text)
+        items += batch
+        if seen and all(it.id in seen for it in batch):
+            break
+    items = list({it.id: it for it in items}.values())
     new = [it for it in items if it.id not in seen]
     first_run = not seen
     if first_run:

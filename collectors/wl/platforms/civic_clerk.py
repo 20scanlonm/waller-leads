@@ -4,6 +4,8 @@ On these towns' websites the "Agendas & Minutes" page is empty until a script fi
 collector asks the portal's own public feed instead: https://<tenant>.api.civicclerk.com/v1/Events. Each meeting in
 the feed carries the files published for it: Agenda, Agenda Packet, Minutes.
 
+The feed comes 15 meetings at a time, each page naming the next, so the collector follows along (run.py).
+
 The source names the portal with "tenant" (it's in the town page's code: clerkEmbedProps = {"tenant": "..."}), and
 keeps "url" as the page a person would open. "boards" keeps meetings whose board name matches. Packets are skipped
 unless the source says "packets: true": they repeat the agenda and can run to hundreds of scanned pages.
@@ -29,7 +31,7 @@ def page_url(source: dict, today: date | None = None) -> str:
     end = (today + timedelta(days=LOOK_AHEAD_DAYS)).isoformat()
     return (API.format(tenant=source["tenant"].lower())
             + f"/Events?$filter=startDateTime ge {start}T00:00:00Z and startDateTime le {end}T00:00:00Z"
-            + "&$orderby=startDateTime desc&$top=200")
+            + "&$orderby=startDateTime desc")
 
 
 def list_items(source: dict, text: str) -> list[Item]:
@@ -58,4 +60,13 @@ def list_items(source: dict, text: str) -> list[Item]:
     return items
 
 
+def next_page(text: str) -> str | None:
+    """The portal hands out 15 meetings at a time and says where the next 15 are."""
+    try:
+        return json.loads(text).get("@odata.nextLink") or None
+    except ValueError:
+        return None
+
+
 list_items.page_url = page_url
+list_items.next_page = next_page

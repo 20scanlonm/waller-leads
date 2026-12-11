@@ -51,7 +51,7 @@ def test_civic_clerk_asks_the_portal_for_the_past_year_and_the_coming_month():
     url = page_url(CLERK, today=date(2026, 12, 11))
     assert url.startswith("https://northstrabanetownshippa.api.civicclerk.com/v1/Events?$filter=")
     assert "startDateTime ge 2025-11-06T00:00:00Z and startDateTime le 2027-01-10T00:00:00Z" in url
-    assert url.endswith("&$orderby=startDateTime desc&$top=200")
+    assert url.endswith("&$orderby=startDateTime desc")
 
 
 class Resp:
@@ -75,6 +75,29 @@ def test_the_collector_loads_the_feed_not_the_blank_town_page(tmp_path, monkeypa
     fetcher = FakeFetcher({feed: json.dumps(FEED)})
     result = run.run_source(CLERK, fetcher, set(), list_only=True)
     assert fetcher.asked == [feed] and result["found"] == 3
+
+
+def test_a_feed_that_comes_in_pages_is_followed_until_nothing_is_new(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run, "DATA", tmp_path / "data")
+    first, second, third = page_url(CLERK), "https://portal.example/page2", "https://portal.example/page3"
+
+    def page(file_id, nxt=None):
+        body = {"value": [{"eventName": "Planning Commission Meeting", "categoryName": "Planning Commission",
+                           "startDateTime": "2026-09-14T17:30:00Z",
+                           "publishedFiles": [{"fileId": file_id, "type": "Agenda", "name": f"Agenda {file_id}"}]}]}
+        return json.dumps(body | ({"@odata.nextLink": nxt} if nxt else {}))
+
+    pages = {first: page(1, second), second: page(2, third), third: page(3)}
+    # First run: every page, since everything is new.
+    fetcher = FakeFetcher(pages)
+    seen: set[str] = set()
+    result = run.run_source(CLERK, fetcher, seen, list_only=True)
+    assert fetcher.asked == [first, second, third] and result["found"] == 3 and len(seen) == 3
+    # Later runs stop at the first page that holds nothing new.
+    fetcher = FakeFetcher(pages)
+    result = run.run_source(CLERK, fetcher, seen, list_only=True)
+    assert fetcher.asked == [first, second] and result["new"] == 0
 
 
 def test_year_in_an_address_follows_the_calendar(tmp_path, monkeypatch):

@@ -1,7 +1,8 @@
 """One module per kind of website. Each has list_items(source, html) -> list[Item] and needs no network.
 
 A reader whose documents sit behind a feed, not on the page a person opens, can also give page_url(source): the
-address the collector should load in place of the source's "url" (see civic_clerk)."""
+address the collector should load in place of the source's "url", and next_page(text): where the feed's next page
+is, if it has one (see civic_clerk)."""
 
 from .agenda_center import list_items as agenda_center
 from .civic_clerk import list_items as civic_clerk
