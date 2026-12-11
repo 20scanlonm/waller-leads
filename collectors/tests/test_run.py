@@ -63,3 +63,54 @@ def test_page_watch_text_is_saved_without_downloading(tmp_path, monkeypatch):
     assert r["new"] == 1 and f.calls == ["https://peterstownship.com/525"]
     rec = json.loads((tmp_path / "data/items/peters.jsonl").read_text())
     assert "text" not in rec["extra"] and "Porsche" in (tmp_path / rec["text_file"]).read_text()
+
+
+# Dated meeting pages: boards that give each meeting its own page, named by date (Pittsburgh's zoning board).
+from datetime import date
+
+import requests
+
+
+def test_dated_urls_walks_one_weekday_through_the_window():
+    dp = {"url": "https://x/ZBA-{Month}-{day}-{year}", "weekday": "thursday", "weeks_back": 2, "weeks_ahead": 1,
+          "first_weeks_back": 4}
+    today = date(2026, 12, 11)  # a Friday
+    later = run.dated_urls(dp, first_run=False, today=today)
+    assert [u for _, u in later] == ["https://x/ZBA-December-3-2026", "https://x/ZBA-December-10-2026",
+                                     "https://x/ZBA-December-17-2026"]
+    first = run.dated_urls(dp, first_run=True, today=today)
+    assert first[0][1] == "https://x/ZBA-November-19-2026" and len(first) == 5
+
+
+class DatedFetcher:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def get(self, url):
+        if url not in self.pages:
+            resp = requests.Response()
+            resp.status_code = 404
+            raise requests.HTTPError("404", response=resp)
+        return FakeResp(self.pages[url], url=url)
+
+
+def test_dated_pages_skip_missing_days_and_date_each_document(monkeypatch):
+    monkeypatch.setattr(run, "dated_urls", lambda dp, first_run, today=None: [
+        (date(2026, 12, 3), "https://x/pc/ZBA-December-3-2026"), (date(2026, 12, 10), "https://x/pc/ZBA-December-10-2026")])
+    src = {"id": "zba", "url": "https://x/ZBA-Agendas", "platform": "linked_docs", "link_href": r"agenda\.pdf",
+           "dated_pages": {"url": "https://x/pc/ZBA-{Month}-{day}-{year}", "weekday": "thursday"}}
+    page = '<a href="/files/hearing-agenda.pdf">Download PDF</a><a href="/files/big-request.pdf">Download PDF</a>'
+    items = run.list_source(src, DatedFetcher({"https://x/pc/ZBA-December-3-2026": page}), first_run=False)
+    assert [(it.url, it.meeting_date) for it in items] == [("https://x/files/hearing-agenda.pdf", "2026-12-03")]
+
+
+def test_dated_pages_with_no_page_at_all_is_an_error(monkeypatch):
+    monkeypatch.setattr(run, "dated_urls", lambda dp, first_run, today=None: [(date(2026, 12, 3), "https://x/a")])
+    src = {"id": "zba", "url": "https://x", "platform": "linked_docs",
+           "dated_pages": {"url": "https://x/{Month}", "weekday": "thursday"}}
+    try:
+        run.list_source(src, DatedFetcher({}), first_run=False)
+    except RuntimeError as err:
+        assert "no meeting pages" in str(err)
+    else:
+        raise AssertionError("expected an error")

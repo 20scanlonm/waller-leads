@@ -56,6 +56,10 @@ class Fetcher:
                 if resp.status_code in (429, 502, 503, 504):
                     time.sleep(5 * (attempt + 1))
                     continue
+                if resp.status_code == 404:
+                    # Not there is a final answer: asking again only slows the run.
+                    last_error = requests.HTTPError(f"404 Client Error: Not Found for url: {url}", response=resp)
+                    break
                 resp.raise_for_status()
                 return resp
             except requests.RequestException as err:

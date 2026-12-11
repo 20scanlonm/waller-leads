@@ -20,9 +20,10 @@ import json
 import os
 import sys
 import traceback
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import requests
 import yaml
 
 from .docs import download
@@ -47,11 +48,58 @@ def save_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def dated_urls(dp: dict, first_run: bool, today: date | None = None) -> list[tuple[date, str]]:
+    """The meeting pages a board names by date, one per meeting day in the window.
+
+    dated_pages: {url: ".../ZBA-{Month}-{day}-{year}", weekday: thursday, weeks_back: 6, weeks_ahead: 5,
+                  first_weeks_back: 26}
+    {Month} is the month's name, {month} its number, {day} and {year} as written. The window looks back
+    first_weeks_back on a source's first run and weeks_back after that, and ahead weeks_ahead, since boards
+    post agendas before the meeting.
+    """
+    today = today or date.today()
+    weekday = WEEKDAYS.index(str(dp["weekday"]).lower())
+    back = dp.get("first_weeks_back", dp.get("weeks_back", 6)) if first_run else dp.get("weeks_back", 6)
+    start = today - timedelta(weeks=back)
+    end = today + timedelta(weeks=dp.get("weeks_ahead", 4))
+    day = start + timedelta(days=(weekday - start.weekday()) % 7)
+    out = []
+    while day <= end:
+        out.append((day, dp["url"].format(Month=day.strftime("%B"), month=day.month, day=day.day, year=day.year)))
+        day += timedelta(weeks=1)
+    return out
+
+
+def list_source(src: dict, fetcher: Fetcher, first_run: bool) -> list:
+    """The documents a source lists today. A source with dated_pages reads one page per meeting day."""
+    parse = PLATFORMS[src["platform"]]
+    if not src.get("dated_pages"):
+        return parse(src, fetcher.get(src["url"]).text)
+    items, pages = [], 0
+    for day, url in dated_urls(src["dated_pages"], first_run):
+        try:
+            html = fetcher.get(url).text
+        except requests.HTTPError as err:
+            if err.response is not None and err.response.status_code == 404:
+                continue  # no meeting that day, or not posted yet
+            raise
+        pages += 1
+        for it in parse(src | {"url": url}, html):
+            it.meeting_date = it.meeting_date or day.isoformat()
+            items.append(it)
+    if not pages:
+        # Not one meeting page in the window: the address pattern has probably changed.
+        raise RuntimeError(f"no meeting pages found from {src['dated_pages']['url']}")
+    return items
+
+
 def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
-    page = fetcher.get(src["url"])
-    items = PLATFORMS[src["platform"]](src, page.text)
-    new = [it for it in items if it.id not in seen]
     first_run = not seen
+    items = list_source(src, fetcher, first_run)
+    new = [it for it in items if it.id not in seen]
     if first_run:
         new = [it for it in new if not it.meeting_date or it.meeting_date >= EARLIEST[: len(it.meeting_date)]]
     new.sort(key=lambda it: it.meeting_date or "", reverse=True)

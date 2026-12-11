@@ -18,6 +18,7 @@ MONTHS = "january february march april may june july august september october no
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\b[\s,-]*(\d{4})", re.I)
 FULL_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2}),?\s+(\d{4})", re.I)
 NUMERIC = re.compile(r"\b(\d{1,2})[-./](\d{1,2})[-./](\d{4})\b")
+ISO = re.compile(r"(?<!\d)(20\d\d)[-_.](\d{1,2})[-_.](\d{1,2})(?!\d)")
 
 
 def guess_date(text: str) -> str | None:
@@ -26,6 +27,12 @@ def guess_date(text: str) -> str | None:
     if m:
         try:
             return datetime(int(m.group(3)), MONTHS.index(m.group(1).lower()) + 1, int(m.group(2))).date().isoformat()
+        except ValueError:
+            pass
+    m = ISO.search(text)
+    if m:
+        try:
+            return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date().isoformat()
         except ValueError:
             pass
     m = NUMERIC.search(text)

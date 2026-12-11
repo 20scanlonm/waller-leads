@@ -108,6 +108,51 @@ sources:
     split: tr
     skip_text: "^Meeting\\s+Description$"
 
+  # Pittsburgh's two boards give each meeting its own page, named by date; the agenda PDF on it lists every case
+  # with its address and what's proposed. dated_pages walks those pages (wl/run.py), so url is only the landing page.
+  - id: pittsburgh-zoning-board
+    name: Pittsburgh Zoning Board of Adjustment
+    county: Allegheny
+    state: PA
+    town: Pittsburgh
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.pittsburghpa.gov/Business-Development/City-Planning/City-Planning-Meeting-Calendar/ZBA-Agendas
+    dated_pages:
+      url: https://www.pittsburghpa.gov/Business-Development/City-Planning/City-Planning-Meeting-Calendar/ZBA-Agendas/ZBA-{Month}-{day}-{year}
+      weekday: thursday        # weekly; agendas go up about four weeks ahead
+      weeks_back: 3
+      weeks_ahead: 5
+      first_weeks_back: 26
+    link_href: "zba-agenda[^/]*\\.pdf$"
+
+  - id: pittsburgh-planning-commission
+    name: Pittsburgh Planning Commission
+    county: Allegheny
+    state: PA
+    town: Pittsburgh
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.pittsburghpa.gov/Business-Development/City-Planning/City-Planning-Meeting-Calendar
+    dated_pages:
+      url: https://www.pittsburghpa.gov/Business-Development/City-Planning/City-Planning-Meeting-Calendar/PC-Agendas/Planning-Commission-{Month}-{day}-{year}
+      weekday: tuesday         # about every other Tuesday; agendas go up a week ahead
+      weeks_back: 3
+      weeks_ahead: 2
+      first_weeks_back: 26
+    link_href: "/planning-commission/.*(agenda|plan-of-lots)[^/]*\\.pdf$"
+
+  # Weirton (Hancock and Brooke counties). Its zoning board posts monthly; its planning commission stopped in 2024.
+  - id: weirton-wv
+    name: City of Weirton zoning and planning boards
+    county: Hancock
+    state: WV
+    town: Weirton
+    kind: town_agenda
+    platform: agenda_center
+    url: https://www.cityofweirton.com/AgendaCenter
+    boards: [zoning, planning]
+
   - id: wheeling-planning
     name: Wheeling Planning Commission
     county: Ohio
