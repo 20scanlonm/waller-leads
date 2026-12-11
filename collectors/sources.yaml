@@ -157,6 +157,78 @@ sources:
       first_weeks_back: 26
     link_href: "/planning-commission/.*(agenda|plan-of-lots)[^/]*\\.pdf$"
 
+  # Towns found by the roll call (wl/rollcall.py, state/towns.json) that post their agendas online.
+  - id: follansbee-city-broo
+    name: Follansbee, WV
+    county: Brooke
+    state: WV
+    town: Follansbee
+    kind: town_agenda
+    platform: linked_docs
+    url: https://thecityoffollansbee.com/agenda/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: benwood-city-mars
+    name: Benwood, WV
+    county: Marshall
+    state: WV
+    town: Benwood
+    kind: town_agenda
+    platform: linked_docs
+    url: https://benwoodwv.gov/agendas-minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: glen-dale-city-mars
+    name: Glen Dale, WV
+    county: Marshall
+    state: WV
+    town: Glen Dale
+    kind: town_agenda
+    platform: linked_docs
+    url: https://glendalewv.gov/agendas-minutes-{year}/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: moundsville-city-mars
+    name: Moundsville, WV
+    county: Marshall
+    state: WV
+    town: Moundsville
+    kind: town_agenda
+    platform: civic_clerk
+    url: https://moundsvillewv.portal.civicclerk.com/
+    tenant: moundsvillewv
+    boards:
+    - planning
+    - zoning
+    - council
+    - supervisors
+    - commissioners
+  - id: star-city-town-mono
+    name: Star City, WV
+    county: Monongalia
+    state: WV
+    town: Star City
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.starcitywv.com/minutes/
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+  - id: hundred-town-wetz
+    name: Hundred, WV
+    county: Wetzel
+    state: WV
+    town: Hundred
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.townofhundred.org/town-meeting-minutes
+    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
+    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
+    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
+
   # Weirton (Hancock and Brooke counties). Its zoning board posts monthly; its planning commission stopped in 2024.
   - id: weirton-wv
     name: City of Weirton zoning and planning boards

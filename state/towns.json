@@ -1,0 +1,400 @@
+{
+ "Brooke|WV|Beech Bottom|village": {
+  "agenda_page": "https://www.beechbottomwv.org/index.php?pg=meeting_minutes",
+  "boards": [
+   "Village Council",
+   "Village Water Board"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Meeting Minutes page lists council meeting minutes by date from 2025 back to 1953, though the site says not all minutes are fully posted yet. No planning commission or zoning board found in results; agendas themselves not seen, only minutes. Government page also lists ordinances. Site is linked from Wikipedia.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 0,
+   "final_url": "https://www.beechbottomwv.org/index.php?pg=meeting_minutes",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "website only",
+  "website": "https://www.beechbottomwv.org/"
+ },
+ "Brooke|WV|Bethany|town": {
+  "agenda_page": "https://www.bethanywv.org/",
+  "boards": [
+   "Town Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Town of Bethany, Brooke County WV. No dedicated agendas/minutes page found; the homepage links the latest Town Council agenda as PDFs (a 2026 agenda was shown). Minutes and a planning commission/zoning board were not seen. Do not confuse with Bethany OK (cityofbethany.org) or Bethany Beach DE.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 6,
+   "final_url": "https://www.bethanywv.org/",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "agendas, old",
+  "website": "https://www.bethanywv.org/"
+ },
+ "Brooke|WV|Follansbee|city": {
+  "agenda_page": "https://thecityoffollansbee.com/agenda/",
+  "boards": [
+   "City Council agendas (agenda page)",
+   "City Council approved minutes (https://thecityoffollansbee.com/council-minutes/)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site is thecityoffollansbee.com; an older 2016 document cites cityoffollansbee.net. No planning commission or zoning board agenda page found in results; the Agenda page is a list-style page for council. Searches were limited, so the agenda page's contents were not verified directly.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 6,
+   "final_url": "https://thecityoffollansbee.com/agenda/",
+   "links_2026": 1,
+   "newest_year": 2026,
+   "platform": "wordpress_files",
+   "scripted": false
+  },
+  "status": "posts agendas",
+  "website": "https://thecityoffollansbee.com/"
+ },
+ "Brooke|WV|Wellsburg|city": {
+  "agenda_page": null,
+  "boards": [
+   "Urban Renewal Authority (minutes page, marked under construction)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Current official site is cityofwellsburg.us (city hall 70 Town Square). Older state-hosted site at local.wv.gov/wellsburg is outdated. No council or planning commission agenda/minutes listing page found in searches; check the site's government section manually. Council meets 7 p.m. at City Hall.",
+  "page": null,
+  "status": "website only",
+  "website": "https://www.cityofwellsburg.us/"
+ },
+ "Brooke|WV|Windsor Heights|village": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "No official village website found in search results. Only directory listings (citydirectory.us, catic.com) and a MapQuest entry, which points to windsorheights.org; that domain's Agenda Center belongs to Windsor Heights, Iowa, so it was not recorded. Village council meets at the Windsor Heights Community Center per a 2013 news item. Town hall addresses vary across sources (208 Windy Hill Rd, 941 Windy Hill Rd, PO Box 186). Check with the village recorder by phone (304-394-1295 per directory listings) for agendas.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ },
+ "Hancock|WV|Chester|city": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "Website comes from Wikipedia's infobox listing; I could not open the site to confirm it. No agenda or minutes page was found in search results. Council meets at the municipal building, 600 Indiana Avenue. Search results also returned Chester, Vermont (chestervt.gov), which is a different town and was not recorded.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ },
+ "Hancock|WV|New Cumberland|city": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "Official WV city site found (homepage lists the council and water/sewer board meetings), but I could not find an agendas or minutes page in my searches. Avoid newcumberlandborough.com, which is New Cumberland Borough, Pennsylvania, a different municipality. Check the city site's menus or call City Hall for postings.",
+  "page": null,
+  "status": "website only",
+  "website": "https://www.cityofnewcumberland.net/"
+ },
+ "Hancock|WV|Weirton|city": {
+  "checked_at": "2026-12-11",
+  "sources": [
+   "weirton-wv"
+  ],
+  "status": "read directly"
+ },
+ "Marshall|WV|Benwood|city": {
+  "agenda_page": "https://benwoodwv.gov/agendas-minutes/",
+  "boards": [
+   "City Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Agendas & Minutes page links to year pages (2023-2026) listing council agendas and minutes; council meets 2nd and 4th Tuesdays at 5 PM. No planning commission or zoning board agenda found in results. Older benwoodwv.com site is outdated.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 40,
+   "final_url": "https://benwoodwv.gov/agendas-minutes/",
+   "links_2026": 2,
+   "newest_year": 2026,
+   "platform": "wordpress_files",
+   "scripted": false
+  },
+  "status": "posts agendas",
+  "website": "https://benwoodwv.gov/"
+ },
+ "Marshall|WV|Cameron|city": {
+  "agenda_page": null,
+  "boards": [
+   "City Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site found via Wikipedia's website field; city council minutes are posted as PDFs under cameronwv.com/minutes/ (dated 2013 to 2026). No agenda listing page was found, so agenda_page is null. Do not confuse with townofcameron.com, which belongs to a different Cameron (the Town of Cameron site with an Agendas & Minutes page). No planning commission or zoning board appeared in results.",
+  "page": null,
+  "status": "website only",
+  "website": "https://cameronwv.com"
+ },
+ "Marshall|WV|Glen Dale|city": {
+  "agenda_page": "https://glendalewv.gov/agendas-minutes-2026/",
+  "boards": [
+   "City Council",
+   "Criminal / Traffic Court"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Site nav has an \"Agendas & Minutes\" section; the 2026 page lists agendas and minutes by date with links. The homepage shows council and criminal/traffic court meetings. No planning commission or zoning board listing seen in results. Page is year-specific, so check for a 2027 version.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 50,
+   "final_url": "https://glendalewv.gov/agendas-minutes-2026/",
+   "links_2026": 118,
+   "newest_year": 2026,
+   "platform": "wordpress_files",
+   "scripted": false
+  },
+  "status": "posts agendas",
+  "website": "https://glendalewv.gov/"
+ },
+ "Marshall|WV|McMechen|city": {
+  "agenda_page": "https://cityofmcmechen.com/city-council",
+  "boards": [
+   "City Council (governing body)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "The city-council page says agendas are posted at the city building, not online; no online agenda or minutes archive found. No planning commission or zoning board page found. Meeting schedule conflicts: city site says 1st and 3rd Thursday; state local.wv.gov page says 1st and 3rd Tuesday. Mayor changed in 2025 (sources differ on name), so the site may be outdated.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 0,
+   "final_url": "https://cityofmcmechen.com/city-council",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "website only",
+  "website": "https://cityofmcmechen.com/"
+ },
+ "Marshall|WV|Moundsville|city": {
+  "agenda_page": "https://moundsvillewv.portal.civicclerk.com/",
+  "boards": [
+   "City Council (regular meetings and sub-committee meetings)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site cityofmoundsville.com has City Council agenda and minutes pages (/government/city-council/22, /government/city-council-meeting-minutes/23) that link out to the CivicClerk \"Agendas & Minutes\" portal, which lists many meetings. No planning commission agenda list found; the Planning Commission appears on the boards page (/government/boards-committees-and-commissions/232) only.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 0,
+   "final_url": "https://moundsvillewv.portal.civicclerk.com/",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": "civicclerk",
+   "scripted": true
+  },
+  "status": "posts agendas",
+  "website": "https://www.cityofmoundsville.com"
+ },
+ "Monongalia|WV|Blacksville|town": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "No official town website found in searches. Only a Facebook page (not recorded as official) and a directory listing pointing to it. The townofblackville.com result is Blackville, SC, a different town. Earlier GitHub notes say local.wv.gov/Blacksville returns 404 and no agendas were found. Town Hall is listed at PO Box 55, Blacksville WV 26521. Verify by phone or in person.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ },
+ "Monongalia|WV|Granville|town": {
+  "agenda_page": "https://townofgranvillewv.gov/city-council/",
+  "boards": [
+   "City Council (governing body)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site is WordPress. The City Council page has a \"City Council Agendas & Minutes\" section, and the site navigation shows the same link. No planning commission or zoning board agenda page turned up in searches. A /government/ page also carries a minutes-and-agendas heading, but its body returned a \"page not found\" message, so it is less reliable. Council meets 2nd and 4th Tuesdays at 7 p.m. at Town Hall, 1245 Main Street. The granvillewv.gov domain did not answer in an earlier check, so I did not record it.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 0,
+   "final_url": "https://townofgranvillewv.gov/city-council/",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "website only",
+  "website": "https://townofgranvillewv.gov/"
+ },
+ "Monongalia|WV|Morgantown|city": {
+  "checked_at": "2026-12-11",
+  "sources": [
+   "morgantown-wv"
+  ],
+  "status": "read directly"
+ },
+ "Monongalia|WV|Star City|town": {
+  "agenda_page": "https://www.starcitywv.com/minutes/",
+  "boards": [
+   "Town Council (council meeting minutes, organized by fiscal year)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Minutes page lists council meetings by fiscal year, July to June, with links to individual minutes. Search results showed no planning commission or zoning board page, and I did not confirm agendas are posted there. Recent results date to Sept 2026.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 17,
+   "final_url": "https://www.starcitywv.com/minutes/",
+   "links_2026": 2,
+   "newest_year": 2027,
+   "platform": "wordpress_files",
+   "scripted": false
+  },
+  "status": "posts agendas",
+  "website": "https://www.starcitywv.com"
+ },
+ "Monongalia|WV|Westover|city": {
+  "agenda_page": "https://www.westoverwv.org/government",
+  "boards": [
+   "City Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "The Government page links to \"Meeting Agendas\" and \"Meeting Minutes\" for City Council, which meets the 1st and 3rd Monday at 500 Dupont Road. No Planning Commission or Board of Zoning Appeals agendas appeared in results. Do not use westoveral.gov: that domain belongs to Westover, Alabama.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 5,
+   "final_url": "https://www.westoverwv.org/government",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "agendas, old",
+  "website": "https://www.westoverwv.org/"
+ },
+ "Ohio|WV|Bethlehem|village": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "Village in Ohio County, WV; site bethlehemwv.gov appeared in several listings but I could not confirm an agendas/minutes page on it. Found only an administration page (bethlehemwv.gov/administration/), which is not an agenda page. Ohio County Commission agendas are a county page, not recorded. Verify the site's menu for council or planning meeting pages.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ },
+ "Ohio|WV|Clearview|village": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "Village site is hosted on local.wv.gov. No agenda or minutes archive surfaced in searches. The Elected Officials page lists the council meeting as 3rd Wednesday, 7:30pm, but posts no documents. Village hall is 166 Clearview Ave, Wheeling. The ohiocountywv.gov listing is a county page, so I did not use it.",
+  "page": null,
+  "status": "website only",
+  "website": "https://local.wv.gov/clearview/Pages/default.aspx"
+ },
+ "Ohio|WV|Triadelphia|town": {
+  "agenda_page": "https://triadelphia.wv.gov/events/Pages/default.aspx",
+  "boards": [
+   "Town Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site is on the West Virginia state WV.gov platform. No dedicated agendas or minutes archive turned up. The Events page is the closest match and lists council meetings, but I did not confirm it posts agendas or minutes. The homepage says council meets the 1st and 3rd Wednesday at 7:00pm. A Notices page also exists. The Ohio County calendar entry is a county page, so I did not use it.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 0,
+   "final_url": "https://triadelphia.wv.gov/events/Pages/default.aspx",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "website only",
+  "website": "https://triadelphia.wv.gov/"
+ },
+ "Ohio|WV|Valley Grove|village": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "Official village site is on the state local.wv.gov platform. No agendas or minutes page found in search results. Council meets 7:30 PM on the second Wednesday monthly; contact is PO Box 103 or 304-547-1550. Check the site's navigation for an agenda page, or call the village.",
+  "page": null,
+  "status": "website only",
+  "website": "https://local.wv.gov/valleygrove/Pages/default.aspx"
+ },
+ "Ohio|WV|West Liberty|town": {
+  "agenda_page": null,
+  "boards": [
+   "Town Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site is westlibertywv.gov (Ohio County, WV). No agenda or minutes archive page was found in search results. Town council meets 2nd and 4th Mondays at 7:30 pm at the municipal office, and recent agendas are posted outside the municipal building. Ignore cityofwestlibertyia.org, which is West Liberty, Iowa.",
+  "page": null,
+  "status": "website only",
+  "website": "https://www.westlibertywv.gov/"
+ },
+ "Ohio|WV|Wheeling|city": {
+  "checked_at": "2026-12-11",
+  "sources": [
+   "wheeling-planning"
+  ],
+  "status": "read directly"
+ },
+ "Wetzel|WV|Hundred|town": {
+  "agenda_page": "https://www.townofhundred.org/town-meeting-minutes",
+  "boards": [
+   "Town Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Lists council meeting minutes by date for 2024 and 2025 (newest first). No planning commission or zoning board page found. Council meets 1st and 3rd Mondays at 6pm. Page title in search index reads \"Business Directory,\" so the page may be mislabeled.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 48,
+   "final_url": "https://www.townofhundred.org/town-meeting-minutes",
+   "links_2026": 0,
+   "newest_year": 2025,
+   "platform": null,
+   "scripted": false
+  },
+  "status": "posts agendas",
+  "website": "https://www.townofhundred.org/"
+ },
+ "Wetzel|WV|New Martinsville|city": {
+  "agenda_page": null,
+  "boards": [
+   "City Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Website comes only from a Wikipedia infobox listing; I could not open it or find an agenda/minutes page on it. Agendas appear in news coverage, and a third-party site (mytownview) lists meetings but is not an official source. Verify the city's agenda page directly.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ },
+ "Wetzel|WV|Paden City|city": {
+  "agenda_page": "https://cityofpadencity.com/",
+  "boards": [
+   "City Council"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Official site's home page links to an \"Agendas & Meeting Minutes\" section, but I did not see that subpage's exact URL, so the home page is recorded. Site also has a City Council Meeting Agendas & Minutes link. Planning commission/zoning board not seen. padencity.org appears only in directories and Wikipedia, so it is unverified.",
+  "page": {
+   "checked": "ok",
+   "doc_links": 7,
+   "final_url": "https://cityofpadencity.com/",
+   "links_2026": 0,
+   "newest_year": null,
+   "platform": "wordpress_files",
+   "scripted": false
+  },
+  "status": "agendas, old",
+  "website": "https://cityofpadencity.com/"
+ },
+ "Wetzel|WV|Pine Grove|town": {
+  "agenda_page": null,
+  "boards": [
+   "Town Council (governing body; Mayor and Council)"
+  ],
+  "checked_at": "2026-12-11",
+  "note": "Town site is hosted on the state local.wv.gov platform; its homepage and About, Contact, and Elected Officials pages turned up in search, but no agenda or minutes listing page was found, so agenda_page is null. A second domain, townofpinegrove.com, also showed a Town Council About page; its status as official is unconfirmed. Town Hall is at 992 North Fork Road. Verify agendas by phone (304-889-3351) or at the Town Hall.",
+  "page": null,
+  "status": "website only",
+  "website": "https://local.wv.gov/pinegrove/Pages/default.aspx"
+ },
+ "Wetzel|WV|Smithfield|town": {
+  "agenda_page": null,
+  "boards": [],
+  "checked_at": "2026-12-11",
+  "note": "No town-owned website found for Smithfield, Wetzel County WV. Roadsidethoughts says it knows of no website for Smithfield. CATIC and citydirectory.us list a town hall phone and a directory page, not an official site. Search hits for Smithfield VA and a townofsmithfield.com domain belong to other towns and were excluded. Wetzel County's site is a county page, so it was not recorded.",
+  "page": null,
+  "status": "no website",
+  "website": null
+ }
+}
