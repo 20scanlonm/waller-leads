@@ -21,9 +21,10 @@ MONTH = (r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug
          r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
 MONTH_YEAR = re.compile(r"\b" + MONTH + r"[\s,_-]*((?:19|20)\d{2})\b", re.I)
 FULL_DATE = re.compile(r"\b" + MONTH + r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{2})\b", re.I)
-NUMERIC = re.compile(r"(?<!\d)(\d{1,2})[-./](\d{1,2})[-./]((?:19|20)\d{2})(?!\d)")
-COMPACT = re.compile(r"(?<!\d)(\d{2})(\d{2})(20\d{2})(?!\d)")            # 12152026
-SHORT_YEAR = re.compile(r"(?<!\d)(\d{1,2})[-./](\d{1,2})[-./](\d{2})(?!\d)")   # 10-7-26
+# The same mark must sit between all three numbers, so a folder and a file name ("09/7-28-26") can't blend into a date.
+NUMERIC = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2((?:19|20)\d{2})(?!\d)")
+COMPACT = re.compile(r"(?<!\d)(\d{2})()(\d{2})(20\d{2})(?!\d)")            # 12152026
+SHORT_YEAR = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2(\d{2})(?!\d)")   # 10-7-26
 # Words on a link that say nothing about the document, so its file name is the better title.
 EMPTY_LABEL = re.compile(r"^(copy document link|view|view (the )?(agenda|minutes|file|document|pdf)|download|click here|"
                          r"here|pdf|read more|open)$", re.I)
@@ -40,11 +41,12 @@ def _day(year: int, month: int, day: int) -> str | None:
         return None
 
 
-def guess_date(text: str) -> str | None:
+def guess_date(text: str, loose: bool = True) -> str | None:
     """Pull a meeting date out of a link's words or file name, if there is one.
 
     Tries the clearest spellings first: "December 8, 2026", then 12-08-2026, then the same two inside a file name
-    (December-8-2026, 12082026), then 12-8-26, and last a bare month and year ("January2026" gives 2026-01)."""
+    (December-8-2026, 12082026), then 12-8-26, and last a bare month and year ("January2026" gives 2026-01).
+    With loose=False only four-digit years count; that's for whole addresses, where folder names look like dates."""
     spaced = re.sub(r"[-_+]|%20", " ", text)
     for candidate in (text, spaced):
         m = FULL_DATE.search(candidate)
@@ -52,16 +54,22 @@ def guess_date(text: str) -> str | None:
             return found
         if candidate is text:
             m = NUMERIC.search(text)
-            if m and (found := _day(int(m.group(3)), int(m.group(1)), int(m.group(2)))):
+            if m and (found := _day(int(m.group(4)), int(m.group(1)), int(m.group(3)))):
                 return found
-    for pattern, century in ((COMPACT, 0), (SHORT_YEAR, 2000)):
+    for pattern, century in ((COMPACT, 0), (SHORT_YEAR, 2000)) if loose else ():
         for m in pattern.finditer(text):
-            if found := _day(int(m.group(3)) + century, int(m.group(1)), int(m.group(2))):
+            if found := _day(int(m.group(4)) + century, int(m.group(1)), int(m.group(3))):
                 return found
     m = MONTH_YEAR.search(spaced)
     if m:
         return f"{m.group(2)}-{_month(m.group(1)):02d}"
     return None
+
+
+def link_date(label: str, href: str) -> str | None:
+    """A link's date: from its words and the file's own name first, then (four-digit years only) the whole address."""
+    path = unquote(href.split("?")[0])
+    return guess_date(f"{label} {path.rstrip('/').rsplit('/', 1)[-1]}") or guess_date(path, loose=False)
 
 
 def file_title(href: str) -> str:
@@ -102,5 +110,5 @@ def list_items(source: dict, html: str) -> list[Item]:
         title = name if EMPTY_LABEL.match(label) and name else label
         doc_type = "minutes" if re.search(r"minute", f"{label} {name}", re.I) else "agenda"
         items.append(Item(source["id"], url, title, source.get("name", ""),
-                          guess_date(label + " " + unquote(href.split("?")[0])), doc_type))
+                          link_date(label, href), doc_type))
     return items

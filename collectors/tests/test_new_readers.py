@@ -105,6 +105,17 @@ def test_dates_are_read_from_links_and_file_names(text, want):
     assert guess_date(text) == want
 
 
+def test_a_folder_name_never_blends_into_a_date():
+    from wl.platforms.linked_docs import link_date
+    # uploads/2026/09/ is when the file was posted. The meeting was July 28.
+    assert link_date("View Minutes", "https://scott-twp.com/wp-content/uploads/2026/09/7-28-26-Stamped-Minutes.pdf") == "2026-07-28"
+    assert link_date("View Agenda", "https://scott-twp.com/wp-content/uploads/2026/09/Agenda-9-8-2026-1.pdf") == "2026-09-08"
+    # Nothing in the words or the file name: a four-digit date elsewhere in the address still counts, a short one doesn't.
+    assert link_date("View", "https://example.org/meetings/11-12-2026/agenda.pdf") == "2026-11-12"
+    assert link_date("View", "https://example.org/wp-content/uploads/2026/09/7/agenda.pdf") is None
+    assert guess_date("09/7-28-26") == "2026-07-28"
+
+
 def test_a_link_that_only_says_view_takes_its_title_from_the_file():
     html = """<base href="https://www.twpusc.org/">
       <a href="Documents/Agenda and Minutes/2026/Agenda/Agenda 12.17.2026 - Regular Meeting.pdf?t=202612091538230">Copy document link</a>
