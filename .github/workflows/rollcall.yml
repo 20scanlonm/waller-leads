@@ -1,0 +1,70 @@
+name: Town roll call
+
+# By hand only: Actions tab, "Town roll call", Run workflow (pick the branch to save the results on).
+# For every town in the watched counties: does it post its agendas online, where, and on what system?
+# Results go to state/towns.json on the branch it ran on. Towns already checked are skipped unless "redo" is ticked.
+on:
+  workflow_dispatch:
+    inputs:
+      counties:
+        description: "Only these counties, separated by commas (blank = all watched counties)"
+        required: false
+        default: ""
+      limit:
+        description: "Most towns to look up this run (0 = no limit)"
+        required: false
+        default: "0"
+      cap:
+        description: "Most to spend on AI web searches, in dollars"
+        required: false
+        default: "15"
+      redo:
+        description: "Ask again about towns already checked"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # to save state/towns.json back to the branch
+
+concurrency:
+  group: rollcall-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rollcall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collectors/requirements.txt
+      - name: Install
+        run: pip install -r collectors/requirements.txt
+      - name: Roll call
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_ROLLCALL: ${{ inputs.cap }}
+          COUNTIES: ${{ inputs.counties }}
+          LIMIT: ${{ inputs.limit }}
+          REDO: ${{ inputs.redo }}
+        run: |
+          args=(--limit "$LIMIT")
+          if [ "$REDO" = "true" ]; then args+=(--redo); fi
+          IFS=',' read -ra cs <<< "$COUNTIES"
+          for c in "${cs[@]}"; do c="$(echo "$c" | xargs)"; [ -n "$c" ] && args+=(--county "$c"); done
+          python -m wl.rollcall "${args[@]}"
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "waller-leads-bot"
+          git config user.email "waller-leads-bot@users.noreply.github.com"
+          git add state/towns.json || true
+          if git diff --cached --quiet; then echo "Nothing new."; else
+            git commit -m "Town roll call $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi

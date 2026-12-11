@@ -77,3 +77,11 @@ def test_normalize_handles_text_shaped_output():
     assert reader.normalize(json.dumps([good])) == [good]
     assert reader.normalize(json.dumps({"projects": [good]})) == [good]
     assert reader.normalize("garbage") == []
+
+
+def test_a_spreadsheet_is_cut_between_rows():
+    import wl.reader as rd
+    rows = "\n".join(f"Project {i} | Applicant {i} | Butler | Somewhere | 1000000 | a long description of the work" for i in range(400))
+    parts = rd.chunks(rows, rd.SHEET_CHARS_PER_REQUEST)
+    assert len(parts) > 1 and all(len(p) <= rd.SHEET_CHARS_PER_REQUEST for p in parts)
+    assert all(line.startswith("Project ") for p in parts for line in p.strip().splitlines())

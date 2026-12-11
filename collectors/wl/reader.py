@@ -37,6 +37,7 @@ MODEL = os.environ.get("WL_READER_MODEL", "claude-haiku-5-5")
 PRICE_IN, PRICE_OUT = 0.10, 0.50
 MAX_CHARS_PER_REQUEST = 200_000   # about 55,000 tokens, well under the 100,000-token price step
 MAX_OUTPUT_TOKENS = 16_000
+SHEET_CHARS_PER_REQUEST = 12_000   # a spreadsheet is a project on every row, so read it a few dozen rows at a time
 API_URL = "https://api.anthropic.com/v1/messages"
 
 BUILDING_USES = ["church", "school", "college", "nonprofit", "medical", "senior_living", "office", "retail",
@@ -123,6 +124,8 @@ def chunks(text: str, size: int = MAX_CHARS_PER_REQUEST) -> list[str]:
     while start < len(text):
         end = min(len(text), start + size)
         cut = text.rfind("\n\n", start + size // 2, end) if end < len(text) else end
+        if cut <= start and end < len(text):
+            cut = text.rfind("\n", start + size // 2, end)  # one row per line (a spreadsheet): cut between rows
         end = cut if cut > start else end
         parts.append(text[start:end])
         start = end
@@ -175,6 +178,8 @@ def call_claude(api_key: str, header: str, text: str, post=requests.post) -> tup
         data = resp.json()
         usage = data.get("usage", {})
         cost = (usage.get("input_tokens", 0) * PRICE_IN + usage.get("output_tokens", 0) * PRICE_OUT) / 1_000_000
+        if data.get("stop_reason") == "max_tokens":
+            print("Warning: the answer ran out of room, so projects at the end of this part may be missing.")
         for block in data.get("content", []):
             if block.get("type") == "tool_use" and block.get("name") == "record_projects":
                 return normalize(block.get("input", {}).get("projects", [])), cost
@@ -230,7 +235,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"Document: {doc.get('title')} | type: {doc.get('doc_type')} | meeting date: {doc.get('meeting_date')}")
         mentions: list[dict] = []
         try:
-            for part in chunks(text):
+            size = SHEET_CHARS_PER_REQUEST if (doc.get("doc") or {}).get("kind") == "spreadsheet" else MAX_CHARS_PER_REQUEST
+            for part in chunks(text, size):
                 found, cost = call_claude(api_key, header, part)
                 spent += cost
                 mentions.extend(found)

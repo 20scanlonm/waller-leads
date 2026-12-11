@@ -25,6 +25,7 @@ FULL_DATE = re.compile(r"\b" + MONTH + r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?
 NUMERIC = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2((?:19|20)\d{2})(?!\d)")
 COMPACT = re.compile(r"(?<!\d)(\d{2})()(\d{2})(20\d{2})(?!\d)")            # 12152026
 SHORT_YEAR = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2(\d{2})(?!\d)")   # 10-7-26
+ISO = re.compile(r"(?<!\d)(20\d{2})([-_.])(\d{1,2})\2(\d{1,2})(?!\d)")            # 2026-12-10 (Pittsburgh's files)
 # Words on a link that say nothing about the document, so its file name is the better title.
 EMPTY_LABEL = re.compile(r"^(copy document link|view|view (the )?(agenda|minutes|file|document|pdf)|download|click here|"
                          r"here|pdf|read more|open)$", re.I)
@@ -56,6 +57,9 @@ def guess_date(text: str, loose: bool = True) -> str | None:
             m = NUMERIC.search(text)
             if m and (found := _day(int(m.group(4)), int(m.group(1)), int(m.group(3)))):
                 return found
+    m = ISO.search(text)
+    if m and (found := _day(int(m.group(1)), int(m.group(3)), int(m.group(4)))):
+        return found
     for pattern, century in ((COMPACT, 0), (SHORT_YEAR, 2000)) if loose else ():
         for m in pattern.finditer(text):
             if found := _day(int(m.group(4)) + century, int(m.group(1)), int(m.group(3))):

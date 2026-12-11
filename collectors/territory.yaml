@@ -26,7 +26,7 @@ office:
   lon: -80.283
 
 counties:
-  # Watched today. The first eight are also searched by the weekly news sweep, in this order.
+  # Watched today. All twelve are searched by the weekly news sweep, in this order.
   - {name: Washington, state: PA, miles: 1, leads: true, news: "Washington, Canonsburg, Peters Township, Cecil, North Strabane, McMurray"}
   - {name: Allegheny, state: PA, miles: 25, leads: true, news: "Pittsburgh and its suburbs"}
   - {name: Butler, state: PA, miles: 54, leads: true, news: "Butler, Cranberry Township, Zelienople, Mars, Slippery Rock"}
@@ -35,11 +35,11 @@ counties:
   - {name: Greene, state: PA, miles: 22, leads: true, news: "Waynesburg, Carmichaels"}
   - {name: Ohio, state: WV, miles: 20, leads: true, news: "Wheeling, Triadelphia"}
   - {name: Monongalia, state: WV, miles: 39, leads: true, news: "Morgantown, Star City, Cheat Lake"}
-  # Kept as leads when a statewide list names a project there, but no source of their own yet.
-  - {name: Brooke, state: WV, miles: 19, leads: true}
-  - {name: Hancock, state: WV, miles: 29, leads: true}
-  - {name: Marshall, state: WV, miles: 31, leads: true}
-  - {name: Wetzel, state: WV, miles: 44, leads: true}
+  # The northern panhandle and Wetzel: the news sweep, the state school list, and Weirton's zoning board (sources.yaml).
+  - {name: Brooke, state: WV, miles: 19, leads: true, news: "Wellsburg, Follansbee, Bethany, Beech Bottom"}
+  - {name: Hancock, state: WV, miles: 29, leads: true, news: "Weirton, Chester, New Cumberland, Newell"}
+  - {name: Marshall, state: WV, miles: 31, leads: true, news: "Moundsville, Glen Dale, McMechen, Benwood, Cameron"}
+  - {name: Wetzel, state: WV, miles: 44, leads: true, news: "New Martinsville, Paden City, Hundred"}
   # The rest of Waller's range, nearest first. Not watched yet.
   - {name: Jefferson, state: OH, miles: 31}
   - {name: Fayette, state: PA, miles: 36}

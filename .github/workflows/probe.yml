@@ -36,9 +36,17 @@ on:
         type: boolean
         default: false
       cap:
-        description: "Try sources: most to spend on AI reading, in dollars"
+        description: "Try sources or roll call: most to spend on AI, in dollars"
         required: false
         default: "0.50"
+      rollcall:
+        description: "Town roll call: counties, separated by commas ('all' = every watched county). Results print as JSON"
+        required: false
+        default: ""
+      rollcall_limit:
+        description: "Town roll call: most towns to look up (0 = no limit)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -87,8 +95,29 @@ jobs:
           LIST_ONLY: ${{ inputs.list_only }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WL_MAX_USD_PER_RUN: ${{ inputs.cap }}
+          PYTHONUNBUFFERED: "1"
         run: |
           if [ "$LIST_ONLY" = "true" ]; then python -m wl.trial --list $TRIAL; else python -m wl.trial $TRIAL; fi
+      - name: Town roll call
+        if: ${{ inputs.rollcall != '' }}
+        working-directory: collectors
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WL_MAX_USD_ROLLCALL: ${{ inputs.cap }}
+          COUNTIES: ${{ inputs.rollcall }}
+          LIMIT: ${{ inputs.rollcall_limit }}
+        run: |
+          # This job can't save to the repo, so the results print between markers for whoever runs it to save
+          # (the "Town roll call" job saves them itself, once it's on the main branch).
+          args=(--limit "${LIMIT:-0}")
+          if [ "$COUNTIES" != "all" ]; then
+            IFS=',' read -ra cs <<< "$COUNTIES"
+            for c in "${cs[@]}"; do c="$(echo "$c" | xargs)"; [ -n "$c" ] && args+=(--county "$c"); done
+          fi
+          python -m wl.rollcall "${args[@]}"
+          echo "=====TOWNS-JSON-BEGIN====="
+          cat ../state/towns.json
+          echo "=====TOWNS-JSON-END====="
       - name: Attach the results
         if: ${{ always() && inputs.trial != '' }}
         uses: actions/upload-artifact@v4

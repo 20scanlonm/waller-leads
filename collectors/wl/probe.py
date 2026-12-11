@@ -102,7 +102,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(resp.json(), indent=1)[: args.chars])
             except ValueError:
                 print(resp.text[: args.chars])
-        elif resp.content[:5] == b"%PDF-" or "pdf" in ctype:
+        elif resp.content[:5] == b"%PDF-" or "pdf" in ctype or ctype.endswith(("spreadsheetml.sheet", "excel")) \
+                or resp.url.lower().endswith(".xlsx"):
             from .docs import extract
             text, facts = extract(resp.content, ctype.lower())
             print(facts)

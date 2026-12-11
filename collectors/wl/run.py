@@ -20,13 +20,15 @@ import json
 import os
 import sys
 import traceback
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import requests
 import yaml
 
 from .docs import download
 from .fetch import Blocked, Fetcher
+from .item import Item
 from .platforms import PLATFORMS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +37,9 @@ DATA = ROOT / "data"
 STATE = ROOT / "state"
 EARLIEST = "2026-01-01"       # on a source's first run, download documents from this date on
 MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
+# A town's first run downloads and reads up to 60 documents, which can take several minutes.
+# When many towns are added at once, start only this many a night so the run stays inside its time limit.
+NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "6"))
 ALERT_AFTER_FAILURES = 2
 MAX_PAGES = 8                 # for feeds that hand out their list a page at a time (CivicClerk: 15 meetings a page)
 
@@ -48,28 +53,81 @@ def save_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
-def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+
+
+def dated_urls(dp: dict, first_run: bool, today: date | None = None) -> list[tuple[date, str]]:
+    """The meeting pages a board names by date, one per meeting day in the window.
+
+    dated_pages: {url: ".../ZBA-{Month}-{day}-{year}", weekday: thursday, weeks_back: 6, weeks_ahead: 5,
+                  first_weeks_back: 26}
+    {Month} is the month's name, {month} its number, {day} and {year} as written. The window looks back
+    first_weeks_back on a source's first run and weeks_back after that, and ahead weeks_ahead, since boards
+    post agendas before the meeting.
+    """
+    today = today or date.today()
+    weekday = WEEKDAYS.index(str(dp["weekday"]).lower())
+    back = dp.get("first_weeks_back", dp.get("weeks_back", 6)) if first_run else dp.get("weeks_back", 6)
+    start = today - timedelta(weeks=back)
+    end = today + timedelta(weeks=dp.get("weeks_ahead", 4))
+    day = start + timedelta(days=(weekday - start.weekday()) % 7)
+    out = []
+    while day <= end:
+        out.append((day, dp["url"].format(Month=day.strftime("%B"), month=day.month, day=day.day, year=day.year)))
+        day += timedelta(weeks=1)
+    return out
+
+
+def list_source(src: dict, fetcher: Fetcher, first_run: bool, seen: set[str] | frozenset = frozenset()) -> list:
+    """The documents a source lists today.
+
+    Most readers load the source's own page; a few (CivicClerk portals) load a feed that sits behind it, a page at a
+    time. A source with dated_pages reads one page per meeting day instead. documents: files the page no longer
+    links to (a county that shows only this month's agenda), read once.
+    """
     lister = PLATFORMS[src["platform"]]
-    # Most readers load the source's own page; a few (CivicClerk portals) load a feed that sits behind it.
-    # A few towns start a new page every year; "{year}" in the address follows along.
-    src = src | {"url": src["url"].replace("{year}", str(date.today().year))}
-    page = fetcher.get(getattr(lister, "page_url", lambda s: s["url"])(src))
-    items = lister(src, page.text)
-    # A feed that comes a page at a time says where its next page is. Keep going until a page holds nothing new
-    # (every later page is older still), or MAX_PAGES.
-    next_page = getattr(lister, "next_page", None)
-    for _ in range(MAX_PAGES - 1 if next_page else 0):
-        more = next_page(page.text)
-        if not more:
-            break
-        page = fetcher.get(more)
-        batch = lister(src, page.text)
-        items += batch
-        if seen and all(it.id in seen for it in batch):
-            break
-    items = list({it.id: it for it in items}.values())
-    new = [it for it in items if it.id not in seen]
+    extra = [Item(src["id"], d["url"], d.get("title", ""), src.get("name", ""), d.get("date"), d.get("type", "agenda"))
+             for d in src.get("documents") or []]
+    if src.get("dated_pages"):
+        items, pages = [], 0
+        for day, url in dated_urls(src["dated_pages"], first_run):
+            try:
+                html = fetcher.get(url).text
+            except requests.HTTPError as err:
+                if err.response is not None and err.response.status_code == 404:
+                    continue  # no meeting that day, or not posted yet
+                raise
+            pages += 1
+            for it in lister(src | {"url": url}, html):
+                it.meeting_date = it.meeting_date or day.isoformat()
+                items.append(it)
+        if not pages:
+            # Not one meeting page in the window: the address pattern has probably changed.
+            raise RuntimeError(f"no meeting pages found from {src['dated_pages']['url']}")
+    else:
+        # A few towns start a new page every year; "{year}" in the address follows along.
+        src = src | {"url": src["url"].replace("{year}", str(date.today().year))}
+        page = fetcher.get(getattr(lister, "page_url", lambda s: s["url"])(src))
+        items = lister(src, page.text)
+        # A feed that comes a page at a time says where its next page is. Keep going until a page holds nothing new
+        # (every later page is older still), or MAX_PAGES.
+        next_page = getattr(lister, "next_page", None)
+        for _ in range(MAX_PAGES - 1 if next_page else 0):
+            more = next_page(page.text)
+            if not more:
+                break
+            page = fetcher.get(more)
+            batch = lister(src, page.text)
+            items += batch
+            if seen and all(it.id in seen for it in batch):
+                break
+    return list({it.id: it for it in items + extra}.values())
+
+
+def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> dict:
     first_run = not seen
+    items = list_source(src, fetcher, first_run, seen)
+    new = [it for it in items if it.id not in seen]
     if first_run:
         new = [it for it in new if not it.meeting_date or it.meeting_date >= EARLIEST[: len(it.meeting_date)]]
     new.sort(key=lambda it: it.meeting_date or "", reverse=True)
@@ -170,8 +228,14 @@ def main(argv: list[str] | None = None) -> int:
     lines = ["| Source | Found | New | Saved | Scanned (needs OCR) | Status |", "|---|---|---|---|---|---|"]
     alerts = []
 
+    started_new, waiting = 0, []
     for src in sources:
         sid = src["id"]
+        if sid not in seen_all and not args.only and not args.list_only:
+            if started_new >= NEW_SOURCES_PER_RUN:
+                waiting.append(src["name"])
+                continue
+            started_new += 1
         seen = set(seen_all.get(sid, []))
         h = health.get(sid, {})
         h["last_run"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -204,6 +268,9 @@ def main(argv: list[str] | None = None) -> int:
     save_json(STATE / "health.json", health)
     report = [f"## Collector run, {date.today().isoformat()}", "", *lines, "",
               f"Scanned or Word files read on retry this run: {fixed}"]
+    if waiting:
+        report += ["", f"New sources waiting their turn ({len(waiting)}; {NEW_SOURCES_PER_RUN} start each run): "
+                   + ", ".join(waiting)]
     if alerts:
         report += ["", "### Needs a look", *alerts]
     text = "\n".join(report) + "\n"

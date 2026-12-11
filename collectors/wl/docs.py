@@ -78,6 +78,52 @@ def word_text(content: bytes) -> str | None:
     return None
 
 
+BIG_SHEET_ROWS = 300   # past this, a spreadsheet keeps only its header and the rows that name a watched county
+
+
+def _is_spreadsheet(content: bytes, content_type: str) -> bool:
+    if "spreadsheet" in content_type or "excel" in content_type:
+        return True
+    if content[:2] != b"PK":
+        return False
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as z:
+            return "xl/workbook.xml" in z.namelist()
+    except zipfile.BadZipFile:
+        return False
+
+
+def sheet_text(content: bytes, counties: set[str] | None = None) -> tuple[str, int, int]:
+    """A spreadsheet as text, one line per row, cells split by " | ". Returns (text, rows in all, rows kept).
+
+    Statewide lists (a grant round with every county in it) run to hundreds of rows. Past BIG_SHEET_ROWS, only the
+    header row and the rows that name one of the watched counties are kept, so the reader isn't paid to read the
+    rest of the state.
+    """
+    import openpyxl
+
+    if counties is None:
+        from .territory import lead_counties
+        counties = lead_counties()
+    names = re.compile(r"\b(" + "|".join(re.escape(c) for c in sorted(counties)) + r")\b", re.I) if counties else None
+    wb = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    out, total, kept = [], 0, 0
+    for ws in wb.worksheets:
+        rows = [[("" if v is None else str(v)).strip() for v in row] for row in ws.iter_rows(values_only=True)]
+        rows = [r for r in rows if any(r)]
+        if not rows:
+            continue
+        total += len(rows)
+        big = len(rows) > BIG_SHEET_ROWS and names is not None
+        out.append(f"## Sheet: {ws.title}")
+        for i, r in enumerate(rows):
+            line = " | ".join(c for c in r if c)
+            if i == 0 or not big or names.search(line):
+                out.append(line)
+                kept += 1
+    return "\n".join(out), total, kept
+
+
 def extract(content: bytes, content_type: str) -> tuple[str, dict]:
     """Return (text, facts). facts says what kind of file it was and whether OCR or conversion is still needed."""
     if content[:5] == b"%PDF-" or "pdf" in content_type:
@@ -104,6 +150,12 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
         if text is None:
             return "", {"kind": content_type or "image", "pages": 1, "needs_ocr": True}
         return text, {"kind": content_type or "image", "pages": 1, "needs_ocr": False, "ocr": True}
+    if _is_spreadsheet(content, content_type):
+        try:
+            text, total, kept = sheet_text(content)
+        except Exception as err:
+            return "", {"kind": "spreadsheet", "pages": None, "needs_ocr": False, "error": f"unreadable spreadsheet: {err}"}
+        return text, {"kind": "spreadsheet", "pages": None, "needs_ocr": False, "rows": total, "rows_kept": kept}
     if "word" in content_type or content[:4] == b"\xd0\xcf\x11\xe0" or content[:2] == b"PK":
         text = word_text(content)
         if text is None:
