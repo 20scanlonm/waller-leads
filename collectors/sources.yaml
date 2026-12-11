@@ -588,17 +588,6 @@ sources:
     - council
     - supervisors
     - commissioners
-  - id: bell-acres-boro-alle
-    name: Bell Acres Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Bell Acres Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: http://bellacresborough.org/{year}-council-minutes/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: ben-avon-heights-boro-alle
     name: Ben Avon Heights Borough (Allegheny County)
     county: Allegheny
@@ -654,48 +643,6 @@ sources:
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: collier-town-alle
-    name: Collier Township (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Collier Township
-    kind: town_agenda
-    platform: agenda_center
-    url: https://colliertownship.net/AgendaCenter
-    boards: *id001
-  - id: coraopolis-boro-alle
-    name: Coraopolis Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Coraopolis Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://coraopolispa.com/meetings-agendas/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: crafton-boro-alle
-    name: Crafton Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Crafton Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://craftonborough.gov/agendasandminutes
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: dravosburg-boro-alle
-    name: Dravosburg Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Dravosburg Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://dravosburg.org/document-library/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: east-mckeesport-boro-alle
     name: East McKeesport Borough (Allegheny County)
     county: Allegheny
@@ -713,17 +660,6 @@ sources:
     kind: town_agenda
     platform: linked_docs
     url: http://eastpittsburghboro.com/council-meeting-schedule-minutes/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: forward-town-alle
-    name: Forward Township (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Forward Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://www.forwardtownship.com/agendas--minutes.html
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
@@ -799,17 +735,6 @@ sources:
     platform: agenda_center
     url: https://www.townofmccandless.org/AgendaCenter
     boards: *id001
-  - id: mckees-rocks-boro-alle
-    name: McKees Rocks Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: McKees Rocks Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://mckeesrockspa.us/blog/categories/meeting-agenda
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: mckeesport-city-alle
     name: McKeesport City (Allegheny County)
     county: Allegheny
@@ -848,17 +773,6 @@ sources:
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: ohio-town-alle
-    name: Ohio Township (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Ohio Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://www.ohiotwp.org/index.asp?SEC=8168E569-4F35-46D9-8C4A-26FAE9B983AA
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: pennsbury-village-boro-alle
     name: Pennsbury Village Borough (Allegheny County)
     county: Allegheny
@@ -870,15 +784,6 @@ sources:
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: pine-town-alle
-    name: Pine Township (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Pine Township
-    kind: town_agenda
-    platform: agenda_center
-    url: https://twp.pine.pa.us/AgendaCenter
-    boards: *id001
   - id: pitcairn-boro-alle
     name: Pitcairn Borough (Allegheny County)
     county: Allegheny
@@ -887,39 +792,6 @@ sources:
     kind: town_agenda
     platform: linked_docs
     url: https://pitcairnborough.us/index.php/government
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: port-vue-boro-alle
-    name: Port Vue Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Port Vue Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://portvue.org/local-government/meeting-minutes/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: reserve-town-alle
-    name: Reserve Township (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Reserve Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://reservetwp.com/board-of-commissioners-monthly-meetings/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
-  - id: rosslyn-farms-boro-alle
-    name: Rosslyn Farms Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Rosslyn Farms Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://rosslynfarmspa.gov/document_type/council-agenda/
     link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
     link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
     skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
@@ -932,17 +804,6 @@ sources:
     platform: agenda_center
     url: https://www.ross.pa.us/AgendaCenter
     boards: *id001
-  - id: sewickley-heights-boro-alle
-    name: Sewickley Heights Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Sewickley Heights Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://www.sewickleyheightsboro.com/generalgovernment/meeting-dates-and-times/borough-council
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: sewickley-boro-alle
     name: Sewickley Borough (Allegheny County)
     county: Allegheny
@@ -961,17 +822,6 @@ sources:
     platform: agenda_center
     url: https://www.shaler.org/AgendaCenter
     boards: *id001
-  - id: springdale-boro-alle
-    name: Springdale Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Springdale Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://springdaleborough.com/meeting-information/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: swissvale-boro-alle
     name: Swissvale Borough (Allegheny County)
     county: Allegheny
@@ -981,17 +831,6 @@ sources:
     platform: agenda_center
     url: https://www.swissvaleborough.com/AgendaCenter
     boards: *id001
-  - id: thornburg-boro-alle
-    name: Thornburg Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: Thornburg Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://thornburgborough.org/government/council-minutes/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
   - id: trafford-boro-alle
     name: Trafford Borough (Allegheny County)
     county: Allegheny
@@ -1043,17 +882,6 @@ sources:
     platform: agenda_center
     url: https://www.westmifflin.gov/AgendaCenter
     boards: *id001
-  - id: white-oak-boro-alle
-    name: White Oak Borough (Allegheny County)
-    county: Allegheny
-    state: PA
-    town: White Oak Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://whiteoakpa.gov/government/council-meetings-agendas/
-    link_text: agenda|minute|meeting|planning|zoning|council|supervisor|commission|20\d\d
-    link_href: \.(pdf|docx?)($|\?)|DocumentCenter/View|/ViewFile/
-    skip_text: (calendar|schedule|budget|audit|ordinance|application|newsletter|form|permit|fee|map|plan$)
 
   # Weirton (Hancock and Brooke counties). Its zoning board posts monthly; its planning commission stopped in 2024.
   - id: weirton-wv
