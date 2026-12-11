@@ -276,6 +276,11 @@ def mark_read_directly(results: dict, all_towns: list[dict]) -> int:
                     or results[t["key"]].get("sources") != ids):
             results[t["key"]] = {**results.get(t["key"], {}), "status": "read directly", "sources": ids}
             changed += 1
+        elif not ids and results.get(t["key"], {}).get("status") == "read directly":
+            r = results[t["key"]]
+            r.pop("sources", None)
+            r["status"] = status_of(r, r.get("page"))
+            changed += 1
     return changed
 
 
