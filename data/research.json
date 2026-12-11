@@ -133,6 +133,140 @@
   "researched_at": "2026-12-10T21:13:23+00:00",
   "summary": "The owner is the Monongalia County Board of Education (Monongalia County Schools), with Superintendent Dr. Eddie Campbell the person who presented the contract, reachable at 304-291-9210. The Mills Group (architect, managing principal Michael Mills, 304-296-1010) has a $100,000 design contract, and no general contractor is named in any source; call the superintendent's office and Mills Group to get in early. The Thrasher Group is named as engineer in the documents but the only source ties it to roof-repair timing, so confirm who prepared the auditorium plans before relying on it; the street ad"
  },
+ "0691b2568d9b": {
+  "address": {
+   "source_url": "https://www.228times.com/quincy-heights-retail-development-moves-one-step-closer-after-planning-commission-approval/",
+   "street": "Route 228 (Route 22 in one article), between Route 228 and the future Quincy Lofts apartments, near the Cranberry Township and Seven Fields border, Adams Township, Butler County, PA"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0508,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Glimcher Group Inc",
+    "phone": "(412) 765-3310",
+    "role": "developer",
+    "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/real-estate-development/glimcher-group-inc-0141-71105622",
+    "website": "glimchergroup.com"
+   },
+   {
+    "city": "Butler, PA (HQ Coraopolis, PA)",
+    "name": "LSSE Civil Engineers and Surveyors (Butler County office, 523 North Main Street, Butler, PA 16001)",
+    "phone": "724-287-6865",
+    "role": "civil_engineer",
+    "source_url": "https://lsse.com/contact/locations/",
+    "website": "lsse.com"
+   },
+   {
+    "city": "Coraopolis, PA",
+    "name": "LSSE (Lennon, Smith, Souleret Engineering, Inc.)",
+    "phone": "(412) 264-4400",
+    "role": "civil_engineer",
+    "source_url": "https://www.beavercountychamber.com/list/member/lsse-294",
+    "website": "lsse.com"
+   },
+   {
+    "name": "Goldberg, Kamin & Garvin, LLP",
+    "role": "attorney",
+    "source_url": "https://citizenportal.ai/articles/11400201/Pennsylvania/Butler-County/Adams/Adams-Township-grants-final-approval-to-Quincy-Heights-retail-development"
+   }
+  ],
+  "keys": [
+   "033e345695ea",
+   "0691b2568d9b",
+   "08d802679d0f",
+   "354538d02e49",
+   "5d0e1b04dd38",
+   "6b6235439d67",
+   "996faf896cd9",
+   "9ba2348e88dc",
+   "a096e27e1a0e",
+   "d00ab7a4fdf8",
+   "d5b9e5602c32",
+   "dc7cfdbae428"
+  ],
+  "last_seen_at_research": "2026-09-28",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-09-29",
+    "headline": "Adams Township Grants Final Approval to Quincy Heights Retail Development",
+    "url": "https://www.228times.com/adams-township-grants-final-approval-to-quincy-heights-retail-development",
+    "what_it_says": "Supervisors unanimously granted final approval to the retail development; plan calls for two buildings totaling about 21,000 sq ft; no tenants announced; developer working with staff on a unified sign plan."
+   },
+   {
+    "date": "2026-08 (approx.)",
+    "headline": "Quincy Heights Retail Development Moves One Step Closer After Planning Commission Approval",
+    "url": "https://www.228times.com/quincy-heights-retail-development-moves-one-step-closer-after-planning-commission-approval/",
+    "what_it_says": "Glimcher Group submitted the proposal; planning commission recommended preliminary and final land development approval; two retail buildings, about 21,000 sq ft, between Route 228 and future Quincy Lofts."
+   },
+   {
+    "date": "2026-09-28",
+    "headline": "Adams Township approves retail/commercial portion of Quincy Heights development",
+    "url": "https://www.butlereagle.com/20260928/adams-township-approves-retail-commercial-portion-of-quincy-heights-development/",
+    "what_it_says": "Final land development approval for retail portion on Sept. 28; Glimcher (printed 'Glincher') manages retail portion; complex still seeking tenants."
+   }
+  ],
+  "owner": {
+   "kind": "developer",
+   "mailing_address": "500 Grant St Ste 2000, Pittsburgh, PA 15219",
+   "name": "Glimcher Group Inc (Glimcher Group)",
+   "phone": "(412) 765-3310",
+   "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/real-estate-development/glimcher-group-inc-0141-71105622",
+   "website": "glimchergroup.com"
+  },
+  "people": [
+   {
+    "name": "Robert (Rob) Glimcher",
+    "organization": "Glimcher Group Inc",
+    "phone": "(412) 765-3310",
+    "role": "developer",
+    "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/real-estate-development/glimcher-group-inc-0141-71105622",
+    "title": "President"
+   },
+   {
+    "name": "John Kamin",
+    "organization": "Goldberg, Kamin & Garvin, LLP",
+    "role": "attorney",
+    "source_url": "https://citizenportal.ai/articles/11400201/pennsylvania/butler-county/adams/adams-township-grants-final-approval-to-quincy-heights-retail-development",
+    "title": "Legal counsel for the Glimcher Group; attorney with Goldberg, Kamin & Garvin, LLP"
+   },
+   {
+    "name": "Robert Glimcher",
+    "organization": "Glimcher Group Inc",
+    "phone": "(412) 765-3310",
+    "role": "developer",
+    "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/real-estate-development/glimcher-group-inc-0141-71105622",
+    "title": "President"
+   },
+   {
+    "name": "Brock Glimcher",
+    "organization": "Glimcher Group",
+    "role": "developer",
+    "source_url": "https://www.zoominfo.com/p/Brock-Glimcher/9694273061",
+    "title": "Development Associate"
+   },
+   {
+    "name": "John Wright",
+    "organization": "LSSE",
+    "role": "civil_engineer",
+    "source_url": "https://citizenportal.ai/articles/8489536/pennsylvania/butler-county/adams/planners-review-quincy-heights-retail-sketch-request-traffic-study-and-note-multiple-draft-ordinances",
+    "title": "Senior Project Manager"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "0691b2568d9b",
+  "project_name": "Quincy Heights Retail Development",
+  "researched_at": "2026-12-11T03:49:37+00:00",
+  "size": {
+   "building_sqft": 21000,
+   "est_cost_usd": null,
+   "source_url": "https://www.228times.com/quincy-heights-retail-development-moves-one-step-closer-after-planning-commission-approval/"
+  },
+  "summary": "The retail portion is managed by the Glimcher Group (Pittsburgh; BBB lists Robert Glimcher as president at (412) 765-3310, website glimchergroup.com, though the 228 Times and BBB matches are not explicitly tied to this project in one source). Attorney John Kamin represented the applicant at the meetings; LSSE (Butler office, 724-287-6865) is the civil engineer per the county documents, but John Wright and the architect are not confirmed on any page I opened, and no general contractor has been announced. To reach the decision maker, call the Glimcher Group at (412) 765-3310 and ask for Robert G",
+  "version": 2
+ },
  "06cf58d2abb0": {
   "address": {
    "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/909",
@@ -525,14 +659,30 @@
  },
  "13ef5c31052a": {
   "address": {
-   "parcel": "256-K-20 (4.16 acres)",
-   "source_url": "https://wembleyclub.com/southfayette",
-   "street": "Newbury Market, South Fayette Township, PA (next to BJ's Wholesale Club, gas-station side; no street number found)"
+   "parcel": "256-K-20",
+   "source_url": "https://community.triblive.com/news/3879280",
+   "street": "Kensington Street, Newbury Market development (behind the BJ's Wholesale Club gas pumps), South Fayette Township, PA"
   },
-  "builder_already_chosen": false,
-  "cost_usd": 0.1013,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0388,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Latrobe, PA (Washington office in Eighty Four, PA)",
+    "name": "Gibson-Thomas Engineering",
+    "phone": "724-539-8562",
+    "role": "civil_engineer",
+    "source_url": "https://gibson-thomas.com/about-us/our-locations/",
+    "website": "https://gibson-thomas.com"
+   },
+   {
+    "city": "Chagrin Falls, OH",
+    "name": "The Wembley Club",
+    "phone": "440-543-8171",
+    "role": "owner",
+    "source_url": "https://southfayettepa.com/AgendaCenter/ViewFile/Item/9570?fileID=43275",
+    "website": "https://wembleyclub.com/southfayette"
+   },
    {
     "city": "Wexford / Lemont Furnace, PA",
     "name": "Gibson-Thomas Engineering Co., Inc.",
@@ -554,29 +704,46 @@
    {
     "headline": "The Wembley Club breaks ground, will open next fall in South Fayette",
     "url": "https://community.triblive.com/news/3879280",
-    "what_it_says": "Groundbreaking was held on a 4-acre site in Newbury Market; the 68,000 sq ft club was to include five indoor tennis courts and three paddle courts. Note: this article predates the 2026 SP-02-2026 application."
-   },
-   {
-    "date": "2026-09-25",
-    "headline": "Planning Commission accepts Wembley Arena expansion application, noting pickleball courts and building tweaks",
-    "url": "https://citizenportal.ai/articles/10555693/Pennsylvania/Allegheny-County/South-Fayette/Planning-Commission-accepts-Wembley-Arena-expansion-application-noting-pickleball-courts-and-building-tweaks",
-    "what_it_says": "Planning commission accepted SP022026 for review (parcel 256 K 20, Zone PED); staff said the project had an approved plan and developer's agreement and construction had been delayed by supply-chain problems."
+    "what_it_says": "Reports a 68,000-square-foot racquet and fitness club on a 4-acre site in Newbury Market, with a groundbreaking held Sept. 8 and opening planned for the following fall."
    },
    {
     "date": "2026-10-23",
     "headline": "South Fayette planning commission recommends Wembley Arena expansion with hydrant condition",
     "url": "https://citizenportal.ai/articles/11418722/pennsylvania/allegheny-county/south-fayette/south-fayette-planning-commission-recommends-wembley-arena-expansion-with-hydrant-condition",
-    "what_it_says": "Planning commission voted Oct. 22, 2026 to recommend approval, subject to the Gibson-Thomas review letter dated Oct. 19, 2026 and a rear hydrant condition."
+    "what_it_says": "Says the planning commission recommended approval of SP-02-2026 on Oct. 22, 2026, subject to the GTE review letter and a fire-department hydrant condition. No builder is mentioned."
+   },
+   {
+    "date": "2026-09-25",
+    "headline": "Planning Commission accepts Wembley Arena expansion application, noting pickleball courts and building tweaks",
+    "url": "https://citizenportal.ai/articles/10555693/Pennsylvania/Allegheny-County/South-Fayette/Planning-Commission-accepts-Wembley-Arena-expansion-application-noting-pickleball-courts-and-building-tweaks",
+    "what_it_says": "Says staff noted the project already had an approved plan and developer's agreement and that construction had been underway but delayed by supply-chain problems."
    }
   ],
   "owner": {
    "kind": "business",
    "mailing_address": "8345 Woodberry Blvd, Chagrin Falls, OH 44023",
-   "name": "The Wembley Club (owners Dave and Kelly Barr)",
-   "source_url": "https://wembleyclub.com/club-staff/",
-   "website": "https://wembleyclub.com"
+   "name": "The Wembley Club (Wembley Arena Club)",
+   "phone": "440-543-8171",
+   "source_url": "https://southfayettepa.com/AgendaCenter/ViewFile/Item/9570?fileID=43275",
+   "website": "https://wembleyclub.com/southfayette"
   },
   "people": [
+   {
+    "email": "dave@wembleyclub.com",
+    "name": "David Barr",
+    "organization": "The Wembley Club",
+    "phone": "440-543-8171",
+    "role": "owner",
+    "source_url": "https://southfayettepa.com/AgendaCenter/ViewFile/Item/9570?fileID=43275",
+    "title": "Contact for the South Fayette plan (per 2024 GTE review letter); speaks for the club at groundbreaking"
+   },
+   {
+    "name": "Mark Gera, PE",
+    "organization": "Gibson-Thomas Engineering",
+    "role": "civil_engineer",
+    "source_url": "https://www.bbb.org/us/pa/latrobe/profile/engineering/gibson-thomas-engineering-0141-71055715",
+    "title": "President"
+   },
    {
     "email": "dave@wembleyclub.com",
     "name": "David (Dave) Barr",
@@ -608,10 +775,17 @@
     "title": "Engineer's Representative (Gibson-Thomas review letters, 2024)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "13ef5c31052a",
   "project_name": "SP-02-2026 Wembley Arena Club Court Expansion",
-  "researched_at": "2026-12-10T19:43:39+00:00",
-  "summary": "The Wembley Club (owners Dave and Kelly Barr; David Barr is the contact on township correspondence) is the owner and operator, reachable at its Chagrin Falls office line (440) 543-8171 or through wembleyclub.com; no South Fayette-specific phone was found. Gibson-Thomas Engineering appears in the record as South Fayette Township's review engineer rather than confirmed plan preparer, so confirm the applicant's engineer from the application's agent authorization or LD plan title block, and no architect or general contractor was identified in the pages reviewed."
+  "researched_at": "2026-12-11T03:49:34+00:00",
+  "size": {
+   "building_sqft": 68000,
+   "est_cost_usd": null,
+   "source_url": "https://community.triblive.com/news/3879280"
+  },
+  "summary": "The owner is The Wembley Club (wembleyclub.com, 440-543-8171 as printed on the 2024 Gibson-Thomas letter), with David Barr named as its contact for the South Fayette plan; the civil engineer is Gibson-Thomas Engineering (gibson-thomas.com, 724-539-8562). No architect, project manager, or chosen general contractor was found on the pages reviewed, so to reach the decision maker, call David Barr at the club and ask Gibson-Thomas for the design team and bid timeline.",
+  "version": 2
  },
  "17a1ff93d7f8": {
   "address": {
@@ -690,11 +864,11 @@
  },
  "19b0575cef59": {
   "address": {
-   "source_url": "https://citizenportal.ai/articles/10900830/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-survey-and-size-contingencies",
+   "source_url": "https://citizenportal.ai/articles/10065365/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-contingencies",
    "street": "748 Dinnerbell Road, Saxonburg, PA 16056 (Jefferson Township, Butler County)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0516,
+  "cost_usd": 0.0996,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -708,43 +882,40 @@
     "date": "2026-05-11",
     "headline": "Thoma Meat Market setback modification approved with survey and size contingencies",
     "url": "https://citizenportal.ai/articles/10900830/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-survey-and-size-contingencies",
-    "what_it_says": "Brad Thoma asked for a 10-foot side-yard setback instead of 40 feet for a proposed structure at 748 Dinnerbell Road; the board approved it contingent on a survey and a possible 15-foot minimum setback. This article does not name the plan number, so the link to #26204 is inferred from the address and the same setback-related project."
-   },
-   {
-    "date": "2026-05-11",
-    "headline": "Board backs setback modification for Thoma Meat Market with survey and setback conditions",
-    "url": "https://citizenportal.ai/articles/9723443/pennsylvania/butler-county/jefferson/board-backs-setback-modification-for-thoma-meat-market-with-survey-and-setback-conditions",
-    "what_it_says": "The Planning Commission and Board approved the Thoma setback request at 748 Dinnerbell Road contingent on surveying the western property line and reducing the building footprint for at least a 15-foot setback. Project match to #26204 is inferred, not stated on the page."
+    "what_it_says": "Township approved a 10-foot side-yard setback instead of 40 feet for a proposed structure at 748 Dinnerbell Road, contingent on surveying the western property lines and considering a 15-foot minimum setback."
    }
   ],
   "owner": {
    "kind": "business",
-   "mailing_address": "748 Dinnerbell Rd, Saxonburg, PA 16056",
-   "name": "Thoma Meat Market Inc. (dba Thoma Meat Market)",
-   "phone": "(724) 352-2020",
-   "source_url": "https://www.yellowpages.com/butler-pa/meat-markets",
-   "website": "https://www.thomameat.com/"
+   "mailing_address": "748 Dinnerbell Road, Saxonburg, PA 16056",
+   "name": "Thoma Meat Market Inc. (d/b/a Thoma Meat Market)",
+   "phone": "+1 (724) 352-2020",
+   "source_url": "https://maps.apple.com/place?place-id=I72FF4B7F66981C56",
+   "website": "thomameat.com"
   },
   "people": [
-   {
-    "name": "Brad Thoma",
-    "organization": "Thoma Meat Market",
-    "role": "owner",
-    "source_url": "https://citizenportal.ai/articles/10065365/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-contingencies",
-    "title": "Presented the setback modification request for his business at 748 Dinnerbell Road to the township"
-   },
    {
     "name": "Brian Thoma",
     "organization": "Thoma Meat Market Inc.",
     "role": "owner",
-    "source_url": "https://www.dnb.com/business-directory/company-profiles.thoma_meat_market_inc.8a3926033ee02c5925e32b6edf52820a.html",
-    "title": "Listed as key principal"
+    "source_url": "https://www.bbb.org/us/pa/saxonburg/profile/meat-retail/thoma-meat-market-0141-71115089",
+    "title": "Key principal / business management"
+   },
+   {
+    "name": "Brad Thoma",
+    "organization": "Thoma Meat Market",
+    "role": "other",
+    "source_url": "https://citizenportal.ai/articles/10065365/Pennsylvania/Butler-County/Jefferson/Thoma-Meat-Market-setback-modification-approved-with-contingencies",
+    "title": "Presented the setback modification request for the proposed structure at 748 Dinnerbell Road"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "19b0575cef59",
   "project_name": "Thoma Meat Market",
-  "researched_at": "2026-12-10T19:34:23+00:00",
-  "summary": "The owner is Thoma Meat Market Inc. at 748 Dinnerbell Road, Saxonburg, run by the Thoma family (Brad Thoma presented the township setback request; Brian Thoma is listed as key principal), with the phone (724) 352-2020 and website thomameat.com. To reach them, call the market or Brad Thoma directly; no civil engineer, architect, or general contractor was named in the sources I could open, so ask the owner or the county planning department (724.284.5300) for the plan's engineer and whether a builder is selected."
+  "researched_at": "2026-12-11T03:48:31+00:00",
+  "size": null,
+  "summary": "Thoma Meat Market Inc. (Saxonburg, PA; principal Brian Thoma, per BBB and D&B listings) is the business behind plan #26204, reachable at (724) 352-2020. Next step: call that number and ask for Brian or Brad Thoma to confirm the storage building's design firm, size, and whether a GC has been picked; the plan's engineer and architect were not found in any page reviewed.",
+  "version": 2
  },
  "1ad39692c26a": {
   "address": {
@@ -1047,12 +1218,24 @@
  "257ed3f392a9": {
   "address": {
    "source_url": "https://www.freeport.k12.pa.us/services/business-office-page/business-office-bid-notices-and-rfps",
-   "street": "625 South Pike Road, Sarver, PA 16055"
+   "street": "625 South Pike Road, Sarver, PA 16055 (Buffalo Township, Butler County)"
   },
   "builder_already_chosen": false,
-  "cost_usd": 0.1194,
+  "cost_usd": 0.048,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Sharon, PA (also Pittsburgh office)",
+    "name": "HHSDR Architects/Engineers",
+    "phone": "724-981-8820",
+    "role": "architect",
+    "source_url": "https://www.freeport.k12.pa.us/services/business-office-page/business-office-bid-notices-and-rfps"
+   },
+   {
+    "name": "Massaro Construction Group",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260902/freeport-school-officials-expect-high-school-project-to-be-bid-in-november/"
+   },
    {
     "city": "Sharon, PA",
     "name": "HHSDR Architects/Engineers, Inc.",
@@ -1060,11 +1243,6 @@
     "role": "architect",
     "source_url": "https://hhsdr.com/contact-us/",
     "website": "https://hhsdr.com"
-   },
-   {
-    "name": "Massaro Construction Group",
-    "role": "builder",
-    "source_url": "https://www.butlereagle.com/20260902/freeport-school-officials-expect-high-school-project-to-be-bid-in-november/"
    }
   ],
   "keys": [
@@ -1075,26 +1253,27 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-12-10",
-    "headline": "Freeport $55M school project in limbo",
-    "url": "https://www.butlereagle.com/20261210/freeport-55m-school-project-in-limbo/",
-    "what_it_says": "At the Dec. 9 board meeting the board voted 5-4 against the proposed contracts being bid for the roughly $55 million high school renovation; the project is architect HHSDR with construction manager Massaro Construction Group."
-   },
-   {
     "date": "2026-09-02",
     "headline": "Freeport school officials expect high school project to be bid in November",
     "url": "https://www.butlereagle.com/20260902/freeport-school-officials-expect-high-school-project-to-be-bid-in-november/",
-    "what_it_says": "School officials, HHSDR and Massaro presented a timeline with bid openings expected Nov. 11 and bid awards Dec. 9, with on-site work starting Jan. 7, 2027."
+    "what_it_says": "Presented Sept. 2 2026 by HHSDR and construction manager Massaro; bid openings expected Nov. 11 with awards Dec. 9 and on-site work starting Jan. 7, 2027. Conflicts with the district bid notice date of Nov. 18, 2026."
    },
    {
-    "headline": "Bid Notice - Freeport Area High School Renovations Project",
+    "date": "2025-08-14",
+    "headline": "Freeport School Board advances first phase of major high school renovation",
+    "url": "https://www.butlereagle.com/20250814/freeport-school-board-advances-first-phase-of-major-high-school-renovation/",
+    "what_it_says": "Describes the $55.37 million project approved 5-4 and a $12 million bond resolution for phase one; HHSDR architects were already working on design."
+   },
+   {
+    "date": "2026",
+    "headline": "Freeport Area School District bid notice - Additions & Alterations to the Freeport Area High School",
     "url": "https://www.freeport.k12.pa.us/services/business-office-page/business-office-bid-notices-and-rfps",
-    "what_it_says": "District will receive bids for Additions & Alterations to the Freeport Area High School at 625 South Pike Road, Sarver, PA 16055, on Nov. 18, 2026; contracts 1-6 follow HHSDR contract documents; pre-bid conference Nov. 4, 2026."
+    "what_it_says": "District will receive bids Nov. 18, 2026 for seven separate contracts including General Construction, HVAC, Plumbing, Electrical, Food Service, Technology and Asbestos Removal; contract documents by HHSDR; pre-bid conference Nov. 4 per legal notice."
    }
   ],
   "owner": {
    "kind": "school",
-   "mailing_address": "PO Box C, Freeport, PA 16229",
+   "mailing_address": "621 South Pike Road, Sarver, PA 16055",
    "name": "Freeport Area School District",
    "phone": "724-295-5141",
    "source_url": "https://www.freeport.k12.pa.us/services/business-office-page",
@@ -1104,9 +1283,25 @@
    {
     "name": "Ian M. Magness",
     "organization": "Freeport Area School District",
-    "role": "other",
+    "role": "owner",
     "source_url": "https://resources.finalsite.net/images/v1781186614/freeportk12paus/xnkwqjwrvtl5uah8hxby/2026-2027MIDDLESCHOOLSTUDENTHANDBOOK.pdf",
     "title": "Superintendent"
+   },
+   {
+    "email": "bwalker@freeport.k12.pa.us",
+    "name": "Bradley T. Walker",
+    "organization": "Freeport Area School District",
+    "phone": "724-295-5141, ext 1226",
+    "role": "owner",
+    "source_url": "https://www.freeport.k12.pa.us/services/business-office-page/business-office-bid-notices-and-rfps",
+    "title": "Director of Finance & Operations (bid contact)"
+   },
+   {
+    "name": "Vincent Ordinario",
+    "organization": "HHSDR Architects/Engineers",
+    "role": "architect",
+    "source_url": "https://triblive.com/local/valley-news-dispatch/high-school-renovation-options-and-cost-cutting-measures-remain-under-consideration-at-freeport-area-school-district/",
+    "title": "President"
    },
    {
     "email": "bwalker@freeport.k12.pa.us",
@@ -1116,19 +1311,19 @@
     "role": "other",
     "source_url": "https://www.freeport.k12.pa.us/services/business-office-page/business-office-bid-notices-and-rfps",
     "title": "Director of Finance and Operations (business manager)"
-   },
-   {
-    "name": "Vincent Ordinario",
-    "organization": "HHSDR Architects & Engineers",
-    "role": "architect",
-    "source_url": "https://triblive.com/local/valley-news-dispatch/high-school-renovation-options-and-cost-cutting-measures-remain-under-consideration-at-freeport-area-school-district/",
-    "title": "President"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "257ed3f392a9",
   "project_name": "Additions and Alterations to Freeport Area High School",
-  "researched_at": "2026-12-10T19:43:39+00:00",
-  "summary": "The owner is Freeport Area School District (724-295-5141), with Superintendent Ian Magness and Director of Finance and Operations Brad Walker as the decision-makers; HHSDR Architects/Engineers (724-981-8820, hhsdr.com) is the architect and Massaro Construction Group is listed as construction manager. No civil engineer or surveyor and no parcel number were found, and no general contractor has been awarded (the board rejected the bid contracts on Dec. 9, 2026), so contact Brad Walker to ask for the civil engineer and the status of rebidding."
+  "researched_at": "2026-12-11T03:49:14+00:00",
+  "size": {
+   "building_sqft": null,
+   "est_cost_usd": 55370000,
+   "source_url": "https://www.butlereagle.com/20250814/freeport-school-board-advances-first-phase-of-major-high-school-renovation/"
+  },
+  "summary": "The owner is Freeport Area School District (621 South Pike Road, Sarver; 724-295-5141), with Superintendent Ian M. Magness and Director of Finance & Operations Bradley T. Walker as the people to reach; the architect is HHSDR Architects/Engineers (Sharon office 724-981-8820), and bids for the separate contracts were due Nov. 18, 2026, so no general contractor is yet chosen. Contact Walker at bwalker@freeport.k12.pa.us to confirm the civil engineer or surveyor (a 2025 article says MDM Surveyors was recommended for survey work, but that does not show they prepared the plans).",
+  "version": 2
  },
  "269b1111e64f": {
   "address": null,
@@ -1567,12 +1762,18 @@
   "address": {
    "parcel": "230-S7/1-0000",
    "source_url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_03182026-467",
-   "street": "1304 East Cruikshank Road, Middlesex Township, Butler County, PA (per township agenda; Butler Eagle article places the school on Old Route 8)"
+   "street": "1304 East Cruikshank Road, Middlesex Township (Butler), PA 16002"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.134,
+  "cost_usd": 0.0513,
   "dropped_unsourced": 0,
-  "firms": [],
+  "firms": [
+   {
+    "name": "Herbert, Rowland & Grubic",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260226/holy-sepulcher-school-planning-building-addition/"
+   }
+  ],
   "keys": [
    "315263cadc63",
    "3a194c513c62",
@@ -1587,22 +1788,41 @@
     "date": "2026-02-26",
     "headline": "Holy Sepulcher School planning building addition",
     "url": "https://www.butlereagle.com/20260226/holy-sepulcher-school-planning-building-addition/",
-    "what_it_says": "Township planning commission gave the addition plans a green light on Feb. 25, 2026; the addition is roughly 7,000 sq ft, mainly classrooms, with parking and landscaping changes, and the school hopes to start after the school year. No general contractor named."
-   },
-   {
-    "headline": "Butler County Planning Commission minutes, March 18, 2026",
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "what_it_says": "County review of Holy Sepulcher #26060 Land Development (Building Addition to School) recorded 'No comments'; the county list did not name the applicant's engineer."
+    "what_it_says": "Planning commission approved plans for an addition mainly for classrooms, with parking and landscaping changes; township engineer estimated about 7,000 sq ft; school hopes to build after the school year and finish before the next year; plan goes to supervisors. No cost or contractor stated."
    }
   ],
   "owner": {
    "kind": "church",
-   "name": "Saint Mark the Evangelist Parish (Holy Sepulcher campus; school operated under the parish and Diocese of Pittsburgh) - owner not confirmed by a deed or permit page",
+   "mailing_address": "1304 E. Cruikshank Road, Butler, PA 16002",
+   "name": "Holy Sepulcher Church / Saint Mark the Evangelist Parish (school operated under Diocese of Pittsburgh school system; property owner not confirmed in documents)",
    "phone": "724-625-1665",
-   "source_url": "https://container.parishesonline.com/bulletins/14/1775/20250914B.pdf",
-   "website": "www.saintmark.org"
+   "source_url": "https://saintmark.org/about-holy-sepulcher",
+   "website": "https://holysepulcher.org"
   },
   "people": [
+   {
+    "email": "jcorrell@holysepulcher.org",
+    "name": "Jim (James) Correll",
+    "organization": "Holy Sepulcher Catholic School",
+    "phone": "724-586-5022 x3202",
+    "role": "owner",
+    "source_url": "https://www.holysepulcher.org/holy-sepulcher-catholic-school/about-us/faculty-staff",
+    "title": "Principal, Holy Sepulcher Catholic School"
+   },
+   {
+    "name": "Fr. Charles Bober",
+    "organization": "Holy Sepulcher Church",
+    "role": "owner",
+    "source_url": "https://www.butlereagle.com/20220802/barbara-gaynord/",
+    "title": "Pastor (as named in a 2022 obituary notice; verify current pastor)"
+   },
+   {
+    "name": "Jeff Mikelsic",
+    "organization": "Herbert, Rowland & Grubic",
+    "role": "civil_engineer",
+    "source_url": "https://www.butlereagle.com/20260226/holy-sepulcher-school-planning-building-addition/",
+    "title": "Township engineer (reviewing, not confirmed as plan preparer)"
+   },
    {
     "email": "jtosto@saintmark.org",
     "name": "Joan Tosto",
@@ -1631,20 +1851,34 @@
     "title": "Director of Operations / Pastoral Associate"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "315263cadc63",
   "project_name": "Holy Sepulcher",
-  "researched_at": "2026-12-10T19:33:39+00:00",
-  "summary": "The school is run by Saint Mark the Evangelist Parish (Holy Sepulcher campus, Diocese of Pittsburgh), reachable at 724-625-1665 or www.saintmark.org, and the business manager Joan Tosto (jtosto@saintmark.org) is the most direct contact for a bid-stage conversation, with Pastor Rev. Charles Bober as the decision-maker. The civil engineer who prepared the land development plans and the architect were not found: Herbert, Rowland & Grubic is named only as the township's engineer (Jeff Mikelsic), not as the applicant's engineer, so ask Tosto who prepared the plans and whether a contractor has been "
+  "researched_at": "2026-12-11T03:48:07+00:00",
+  "size": {
+   "building_sqft": 7000,
+   "est_cost_usd": null,
+   "source_url": "https://www.butlereagle.com/20260226/holy-sepulcher-school-planning-building-addition/"
+  },
+  "summary": "The school is run by Holy Sepulcher Catholic School (principal Jim Correll, 724-586-5022 ext. 3202) under the parish that runs the Holy Sepulcher church campus; the property owner is not explicitly named in the documents, so confirm with the parish office (724-625-1665) or the diocese. The township engineer (Herbert, Rowland & Grubic, Jeff Mikelsic) is the only engineer named, but he is the township's reviewer, so ask the school who prepared the plans; no architect, GC, or cost was found.",
+  "version": 2
  },
  "31aceb708a77": {
   "address": {
    "source_url": "https://www.cranberrytownship.org/m/newsflash/home/detail/7132",
-   "street": "20400 Route 19, Cranberry Township, PA 16066 (near Route 19 and Dutilh Road, near Home Depot)"
+   "street": "20400 Route 19 (intersection of Route 19 and Dutilh Road), Cranberry Township, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1331,
+  "cost_usd": 0.0513,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Pittsburgh, PA",
+    "name": "Bohler",
+    "role": "other",
+    "source_url": "https://bohlerengineering.com/blog/news/cranberry-township-continues-to-attract-growth-with-major-mixed-use-and-residential-developments/",
+    "website": "https://bohlerengineering.com"
+   },
    {
     "city": "Pittsburgh",
     "name": "Bohler Engineering (Pittsburgh team)",
@@ -1664,45 +1898,49 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-08-27",
-    "headline": "Ordinance updates, new development will be up for vote at Sept. 3 Cranberry Township meeting",
-    "url": "https://www.butlereagle.com/20260827/ordinance-updates-new-development-will-be-up-for-vote-at-sept-3-cranberry-township-meeting/",
-    "what_it_says": "Supervisors scheduled a vote on final land development for North Pointe at the Sept. 3 meeting; the project is a 16-acre mixed-use development being developed by ECHO Realty."
+    "date": "2026-07-27",
+    "headline": "North Pointe at Cranberry Clears Final Subdivision and Land Development Votes",
+    "url": "https://cranberrytownship.news/article/north-pointe-at-cranberry-clears-final-subdivision-and-land-development-votes-sk",
+    "what_it_says": "Commission voted 5-0 on July 27, 2026 for a four-lot subdivision of a 16.56-acre parcel at 20400 Route 19 and final land development for the infrastructure phase on about 16.9 acres."
    },
    {
+    "date": "2025-09-24",
     "headline": "North Point at Cranberry Agreement Approved",
     "url": "https://www.cranberrytownship.org/m/newsflash/home/detail/7132",
-    "what_it_says": "Board authorized an assignment from ECHO Realty L.P. to ECHO Cranberry North LLC; project is 16.56 acres at 20400 Route 19 with three retail spaces and about six acres of residential space; developer committed to Dutilh/Route 19 intersection improvements."
+    "what_it_says": "Supervisors authorized an assignment between ECHO Realty L.P. and ECHO Cranberry North LLC; the project includes three retail spaces and about six acres of residential space at 20400 Route 19."
    }
   ],
   "owner": {
    "kind": "developer",
    "mailing_address": "560 Epsilon Dr, Pittsburgh, PA 15238",
-   "name": "ECHO Realty L.P. (project entity: ECHO Cranberry North LLC)",
-   "source_url": "https://www.cranberrytownship.org/m/newsflash/home/detail/7132",
-   "website": "www.echorealty.com (from third-party listing, not verified on an official page)"
+   "name": "ECHO Realty L.P. (assignee: ECHO Cranberry North LLC)",
+   "phone": "412.968.1660",
+   "source_url": "https://www.echorealty.com/property/3311379",
+   "website": "https://www.echorealty.com"
   },
   "people": [
+   {
+    "name": "Philip Bishop",
+    "organization": "ECHO Realty",
+    "role": "developer",
+    "source_url": "https://www.butlereagle.com/20260730/north-pointe-development-planned-for-cranberry-township/",
+    "title": "Representative who presented the plans to the Cranberry Township Planning Advisory Commission"
+   },
    {
     "name": "Thomas Karet",
     "organization": "ECHO Realty",
     "role": "developer",
     "source_url": "https://www.loopnet.com/company/echo-realty/rqhn853l/",
     "title": "Founder and Chief Executive Officer"
-   },
-   {
-    "name": "Philip Bishop",
-    "organization": "ECHO Realty",
-    "role": "developer",
-    "source_url": "https://www.butlereagle.com/20260730/north-pointe-development-planned-for-cranberry-township/",
-    "title": "Representative of ECHO Realty (presented plans at July 27 2026 planning commission meeting)"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "31aceb708a77",
   "project_name": "North Pointe LLR",
-  "researched_at": "2026-12-10T21:13:01+00:00",
-  "summary": "The developer is ECHO Realty (Pittsburgh), operating through ECHO Cranberry North LLC, with Thomas Karet listed as founder and CEO and Philip Bishop as its representative before the township; the main contact number printed for the project is 412-850-5321. Next step: call ECHO at 412-850-5321 and ask for Karet's office or Bishop, and confirm the civil engineer of record (Bohler is named only as a land development consultant) and whether a general contractor has been picked, since the Sept. 3, 2026 supervisors vote is the key date."
+  "researched_at": "2026-12-11T03:49:56+00:00",
+  "size": null,
+  "summary": "The owner-developer is ECHO Realty L.P. (assigned to ECHO Cranberry North LLC), a Pittsburgh firm whose published main line is 412.968.1660; Philip Bishop is the named representative who presented the plans to the township. To reach the decision-maker, call ECHO's Pittsburgh office and ask for the principal over North Pointe, and contact Bohler, which the Bohler page says provides land development consulting on the project, to confirm who prepared the civil plans; no architect, general contractor, or building square footage/cost was found in the pages reviewed.",
+  "version": 2
  },
  "335ad2fd4681": {
   "address": {
@@ -2384,13 +2622,26 @@
  },
  "44f36d04ffc0": {
   "address": {
-   "source_url": "https://citizenportal.ai/articles/8120247/Pennsylvania/School-Districts/North-Allegheny-SD/North-Allegheny-board-hears-progress-update-on-multi-school-construction-Nash-pool-and-intermediate-school-plans",
-   "street": "Cumberland Road (intermediate high school location; full street number not found)"
+   "source_url": "https://www.northallegheny.org/our-district/administration",
+   "street": "North Allegheny Intermediate High School, Cumberland Road, McCandless area, Pittsburgh, PA (district address: 200 Hillvue Lane, Pittsburgh, PA 15237)"
   },
-  "builder_already_chosen": false,
-  "cost_usd": 0.0495,
+  "builder_already_chosen": null,
+  "cost_usd": 0.0382,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Conshohocken, PA (listed office; Pittsburgh office also listed)",
+    "name": "SchraderGroup \u2014 A Hord Coplan Macht Studio",
+    "phone": "+1 (215) 482-7440",
+    "role": "architect",
+    "source_url": "https://community.triblive.com/news/3958453",
+    "website": "https://sgarc.com/"
+   },
+   {
+    "name": "SitelogIQ",
+    "role": "other",
+    "source_url": "https://community.triblive.com/news/3958453"
+   },
    {
     "city": "Philadelphia (Pittsburgh office also listed)",
     "name": "SchraderGroup (A Hord Coplan Macht Studio)",
@@ -2398,11 +2649,6 @@
     "role": "architect",
     "source_url": "https://community.triblive.com/news/3958453",
     "website": "http://www.sgarc.com"
-   },
-   {
-    "name": "SitelogIQ",
-    "role": "other",
-    "source_url": "https://community.triblive.com/news/3958453"
    }
   ],
   "keys": [
@@ -2410,43 +2656,62 @@
   ],
   "last_seen_at_research": "2026-06-03",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "date": "2026-01-15",
+    "headline": "Design phase on track for construction projects in North Allegheny School District",
+    "url": "https://community.triblive.com/news/3958453",
+    "what_it_says": "Board approved SchraderGroup as architect for the intermediate and senior high school additions/renovations and SitelogIQ as construction manager; intermediate high school was still in concept/schematic phase with construction proposed for spring 2028 and completion in 2030."
+   }
+  ],
   "owner": {
    "kind": "school",
    "mailing_address": "200 Hillvue Lane, Pittsburgh, PA 15237",
    "name": "North Allegheny School District",
    "phone": "412-366-2100",
-   "source_url": "https://pa01001119.schoolwires.net/domain/1968",
-   "website": "https://www.northallegheny.org"
+   "source_url": "https://www.northallegheny.org/our-district/administration",
+   "website": "https://www.northallegheny.org/"
   },
   "people": [
+   {
+    "email": "dderamo@northallegheny.org",
+    "name": "Dr. David E. Deramo",
+    "organization": "North Allegheny School District",
+    "phone": "412-366-2100",
+    "role": "owner",
+    "source_url": "https://www.northallegheny.org/our-district/administration/superintendent-of-schools",
+    "title": "Superintendent of Schools"
+   },
+   {
+    "email": "khouser@northallegheny.org",
+    "name": "Kermit Houser",
+    "organization": "North Allegheny School District",
+    "role": "owner",
+    "source_url": "https://resources.finalsite.net/images/v1746194621/northalleghenyorg/ppyckqbwnaryfgzorfbp/NorthAlleghenyComprehensivePlan_2024-2027_1.pdf",
+    "title": "Director of Business Operations (per 2024-2027 comprehensive plan)"
+   },
+   {
+    "name": "Brandon Chabola",
+    "organization": "North Allegheny School District",
+    "role": "owner",
+    "source_url": "https://www.northallegheny.org/our-district/administration",
+    "title": "Director of Facilities (spelled as printed on district page; TribLive spells it Chabula)"
+   },
    {
     "name": "David E. Deramo",
     "organization": "North Allegheny School District",
     "role": "other",
     "source_url": "https://www.northallegheny.org/our-district/administration",
     "title": "Superintendent of Schools"
-   },
-   {
-    "name": "Brandon Chabola",
-    "organization": "North Allegheny School District",
-    "role": "other",
-    "source_url": "https://www.northallegheny.org/our-district/administration",
-    "title": "Director of Facilities"
-   },
-   {
-    "name": "Kermit Houser",
-    "organization": "North Allegheny School District",
-    "role": "other",
-    "source_url": "https://community.triblive.com/news/3866079",
-    "title": "Director of Finance (as named in news story, date unverified)"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "44f36d04ffc0",
   "project_name": "North Allegheny Intermediate School (new building)",
-  "researched_at": "2026-12-10T21:12:41+00:00",
-  "summary": ""
+  "researched_at": "2026-12-11T03:49:36+00:00",
+  "size": null,
+  "summary": "The North Allegheny School District (200 Hillvue Lane, Pittsburgh; 412-366-2100) owns the project, and Superintendent Dr. David E. Deramo is the top decision-maker, with Director of Facilities Brandon Chabola and Business Operations Director Kermit Houser as likely contacts. The architect appears to be SchraderGroup \u2014 A Hord Coplan Macht Studio (board-approved January 2026, covering the intermediate school work), with SitelogIQ approved as construction manager; reach out to the district facilities office and SchraderGroup's Pittsburgh office to confirm the new-building scope and bid timing.",
+  "version": 2
  },
  "4517df2e149a": {
   "address": {
@@ -2490,9 +2755,22 @@
    "street": "661 Greenbag Road, Morgantown, WV 26508"
   },
   "builder_already_chosen": false,
-  "cost_usd": 0.058,
+  "cost_usd": 0.1929,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Charleston, WV",
+    "name": "Williamson Shriver Architects, Inc. (listed in the SBA document as \"William Shriver Architects\")",
+    "phone": "(304) 345-1060",
+    "role": "architect",
+    "source_url": "https://wsarch.com/",
+    "website": "https://wsarch.com"
+   },
+   {
+    "name": "Civil engineer / surveyor",
+    "role": "civil_engineer",
+    "source_url": "https://www.state.wv.us/admin/purchase/Bids/FY2026/B_0403_DBS2600000001_001.pdf"
+   },
    {
     "city": "Charleston, WV",
     "name": "Williamson Shriver Architects, Inc.",
@@ -2509,27 +2787,37 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-09-09",
-    "headline": "Mon County Schools presents proposals to relocate maintenance and transportation department facilities",
-    "url": "https://wajr.com/2026/09/09/mon-county-schools-presents-proposals-to-relocate-maintenance-and-transportation-department-facilities/",
-    "what_it_says": "The Board did not vote on a facilities priority list that included a new roof and safe school improvements for Mountainview Elementary; a vote was expected within months."
-   },
-   {
-    "date": "2025-08-15",
-    "headline": "Advertisement for bids: Safe School Entrance and Addition at Mountainview Elementary School (Williamson Shriver Architects Project 2023-008)",
-    "url": "https://wvlegals.com/public-notice-25551/",
-    "what_it_says": "Bids were due September 16, 2025 at the Board office, with a mandatory general construction pre-bid at the school on August 26, 2025; no award is stated in this notice."
+    "date": "2025-11-03",
+    "headline": "Mon County Schools Superintendent Campbell to meet with School Building Authority to discuss Mountainview Elementary",
+    "url": "https://wajr.com/2025/11/03/mon-county-schools-superintendent-campbell-to-meet-with-school-building-authority-to-discuss-mountainview-elementary/",
+    "what_it_says": "Superintendent Campbell said he would go to Charleston to request financing for a new roof and safe school entrance and office improvements at Mountainview, tied to the Mountainview Connector Project."
    }
   ],
   "owner": {
    "kind": "school",
    "mailing_address": "1751 Earl L. Core Road, Morgantown, WV 26505",
-   "name": "Monongalia County Board of Education (Monongalia County Schools)",
+   "name": "Monongalia County Schools (Monongalia County Board of Education)",
    "phone": "304-291-9210",
-   "source_url": "https://www.boe.mono.k12.wv.us/page/contact-human-resources/",
-   "website": "https://www.boe.mono.k12.wv.us/"
+   "source_url": "https://www.boe.mono.k12.wv.us/page/superintendent/",
+   "website": "https://www.boe.mono.k12.wv.us"
   },
   "people": [
+   {
+    "name": "Dr. Eddie R. Campbell, Jr., Ed.D.",
+    "organization": "Monongalia County Schools",
+    "phone": "304-291-9210",
+    "role": "other",
+    "source_url": "https://www.boe.mono.k12.wv.us/page/superintendent/",
+    "title": "Superintendent of Monongalia County Schools"
+   },
+   {
+    "email": "gmartin@wsgarch.com",
+    "name": "Greg Martin, AIA, NCARB",
+    "organization": "Williamson Shriver Architects, Inc.",
+    "role": "architect",
+    "source_url": "https://www.state.wv.us/admin/purchase/Bids/FY2026/B_0403_DBS2600000001_001.pdf",
+    "title": "Architect / President"
+   },
    {
     "name": "Dr. Eddie R. Campbell, Jr.",
     "organization": "Monongalia County Schools",
@@ -2548,8 +2836,14 @@
   "plan_parties_seen": 0,
   "project_id": "45714383c6be",
   "project_name": "Mountainview Elementary School safe school entrance, roof, windows and foundation work",
-  "researched_at": "2026-12-10T21:07:02+00:00",
-  "summary": "The owner is the Monongalia County Board of Education (Monongalia County Schools), 1751 Earl L. Core Road, Morgantown, WV 26505, phone 304-291-9210, with Superintendent Dr. Eddie R. Campbell, Jr. as the lead decision-maker (verify, since a Sept. 2026 article names Deputy Superintendent Donna Talerico as superintendent). The architect is Williamson Shriver Architects, Inc. (Charleston, (304) 345-1060, wsarch.com); to reach the district, call 304-291-9210 and ask for the superintendent's office or the facilities/maintenance staff, and call the architect about the project team and bid status."
+  "researched_at": "2026-12-11T03:50:34+00:00",
+  "size": {
+   "building_sqft": 93786,
+   "est_cost_usd": 7168375,
+   "source_url": "https://sba.wv.gov/media/298/download?inline"
+  },
+  "summary": "Monongalia County Schools (superintendent Dr. Eddie R. Campbell, Jr., 304-291-9210) owns the project and is requesting $4.3M from the WV School Building Authority, with a $7.17M total budget and 93,786 sq ft building. The architect is Williamson Shriver Architects (304-345-1060, wsarch.com), and no civil engineer or general contractor is named in the sources, so next step is to call the district facilities office or the architect for the civil engineer, project manager, and bid schedule.",
+  "version": 2
  },
  "475985cf7a93": {
   "address": null,
@@ -2784,12 +3078,20 @@
  "51702cb94f76": {
   "address": {
    "source_url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections",
-   "street": "East McMurray Road, Peters Township, Washington County, PA (8-acre site)"
+   "street": "East McMurray Road, Peters Township, Washington County, PA (eight-acre site)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1285,
+  "cost_usd": 0.0503,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Roanoke, VA",
+    "name": "Smith/Packett (Smith Packett Med-Com, LLC)",
+    "phone": "(540) 774-7762",
+    "role": "developer",
+    "source_url": "https://business.roanokechamber.org/list/Details/smith-packett-med-com-llc-4711547?rendermode=print",
+    "website": "http://www.smithpackett.com"
+   },
    {
     "city": "Roanoke, VA",
     "name": "Smith/Packett",
@@ -2806,24 +3108,39 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-10-10",
-    "headline": "Planning commission approves 136-bed Smith Packet assisted-living project with conditions after neighborhood objections",
+    "date": "Oct 8, 2026 (vote)",
+    "headline": "Planning commission approves 136-bed Smith Packet assisted-living project with conditions",
     "url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections",
-    "what_it_says": "Planning Commission approved the land development on Oct. 8 for an eight-acre East McMurray Road site, subject to seven staff conditions; three-story, 101,000 sq ft, 136 residents, 72 parking spaces. No engineer, architect, or contractor named."
+    "what_it_says": "Planning Commission approved the land development for an 8-acre East McMurray Road site with seven conditions; the three-story, 101,000 sq ft building is designed for 136 residents with 72 parking spaces."
    },
    {
-    "date": "2026-09-16",
+    "date": "Sep 16, 2026",
     "headline": "Peters council takes action that could pave the way for assisted living facility",
     "url": "https://www.observer-reporter.com/news/local-news/2026/sep/16/peters-council-takes-action-that-could-pave-the-way-for-assisted-living-facility/",
-    "what_it_says": "Township Council approved the subdivision for the East McMurray Road parcel; planning commission was to decide the land development at its Oct. 8 meeting."
+    "what_it_says": "Township Council approved the subdivision plan for the East McMurray Road parcel; the planning commission was to decide on the facility on Oct. 8."
    }
   ],
   "owner": {
    "kind": "business",
-   "name": "Canonsburg AL Investors, LLC",
+   "name": "Canonsburg AL Investors, LLC (named on posted plan sheet; not confirmed as owner by a page I opened)",
    "source_url": "https://b2bhint.com/en/company/us-va/rock-hill-il-al-investors-llc--11424148"
   },
   "people": [
+   {
+    "name": "Hunter Smith",
+    "organization": "Smith/Packett",
+    "phone": "(540) 774-7762",
+    "role": "developer",
+    "source_url": "https://business.roanokechamber.org/list/Details/smith-packett-med-com-llc-4711547?rendermode=print",
+    "title": "President and Principal, Smith/Packett"
+   },
+   {
+    "name": "James R. Smith",
+    "organization": "Smith/Packett",
+    "role": "developer",
+    "source_url": "https://smithpackett.com/executive-team/",
+    "title": "Founder of Smith/Packett"
+   },
    {
     "name": "Hunter D. Smith",
     "organization": "Smith/Packett",
@@ -2842,8 +3159,14 @@
   "plan_parties_seen": 3,
   "project_id": "51702cb94f76",
   "project_name": "Smith Packett - East McMurray Assisted Living & Memory Care",
-  "researched_at": "2026-12-10T20:09:05+00:00",
-  "summary": "The project is attributed to Smith/Packett (Roanoke, VA), whose president and principal is Hunter D. Smith; the company main line is 540-774-7762 and the site is on East McMurray Road in Peters Township. The LLC named on the plan (Canonsburg AL Investors, LLC) appears in business registry listings tied to Smith/Packett officers, but no page I saw confirms it as the owner of this project, so verify with the township before contacting. No civil engineer, architect, parcel number, or general contractor was found in the pages reviewed."
+  "researched_at": "2026-12-11T03:48:55+00:00",
+  "size": {
+   "building_sqft": 101000,
+   "est_cost_usd": null,
+   "source_url": "https://citizenportal.ai/articles/10811446/Pennsylvania/Washington-County/Peters/Planning-commission-approves-136-bed-Smith-Packet-assistedliving-project-with-conditions-after-neighborhood-objections"
+  },
+  "summary": "Smith/Packett (Roanoke, VA; President Hunter Smith, phone (540) 774-7762) is the developer behind the project, and the posted plan sheet names Canonsburg AL Investors, LLC as an owner, which shares officers with Smith/Packett entities, though no page I opened confirms who will own or pay for the building. Next steps: call Smith/Packett at (540) 774-7762 and ask who holds title and who the civil engineer and architect are, because the plan sheet could not be opened and no engineer, architect, or general contractor was found.",
+  "version": 2
  },
  "578203b9c66a": {
   "address": {
@@ -3194,11 +3517,11 @@
  "620d499f4fe1": {
   "address": {
    "parcel": "230-2F92-14N",
-   "source_url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_07222026-493",
+   "source_url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_08192026-497",
    "street": "161 McFann Road, Valencia, PA 16059 (Middlesex Township, Butler County)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0389,
+  "cost_usd": 0.039,
   "dropped_unsourced": 0,
   "firms": [
    {
@@ -3220,13 +3543,20 @@
   "news": [],
   "owner": {
    "kind": "church",
-   "mailing_address": "161 McFann Rd, Valencia, PA 16059-1919",
-   "name": "Gospel Fellowship Presbyterian Church",
+   "mailing_address": "161 McFann Rd, Valencia, PA 16059",
+   "name": "Gospel Fellowship Presbyterian Church (Gospel Fellowship PCA), Valencia, PA",
    "phone": "724-898-3322",
    "source_url": "https://www.presbyteryoftheascension.org/ascension-churches",
    "website": "www.gospelfellowshippca.org"
   },
   "people": [
+   {
+    "name": "Rev. Matthew Everhard",
+    "organization": "Gospel Fellowship Presbyterian Church",
+    "role": "other",
+    "source_url": "https://podcasts.apple.com/us/podcast/gospel-fellowship-presbyterian-church/id1538491412",
+    "title": "Senior Pastor"
+   },
    {
     "email": "pastoreverhard@gmail.com",
     "name": "Rev. Dr. Matthew Everhard",
@@ -3236,15 +3566,22 @@
     "title": "Pastor (senior pastor per 2019 news; listed as HR contact for 2024 assistant pastor posting)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "620d499f4fe1",
   "project_name": "Gospel Fellowship Presbyterian Church Revised Final Land Development",
-  "researched_at": "2026-12-10T19:43:59+00:00",
-  "summary": "Gospel Fellowship Presbyterian Church (161 McFann Road, Valencia, PA; phone 724-898-3322; website www.gospelfellowshippca.org) owns the church and is the applicant for a 1,532 sq ft rear addition approved by Middlesex Township in August/September 2026. The pastor appears to be Rev. Dr. Matthew Everhard, but his current status is not confirmed by a 2026 source, so call the church at 724-898-3322 to confirm the decision-maker and ask for the civil engineer and architect, which I could not find in any source I opened."
+  "researched_at": "2026-12-11T03:49:57+00:00",
+  "size": {
+   "building_sqft": 1532,
+   "est_cost_usd": null,
+   "source_url": "https://www.middlesextownship.org/AgendaCenter/ViewFile/Agenda/_08192026-497"
+  },
+  "summary": "Gospel Fellowship Presbyterian Church (161 McFann Road, Valencia) is the applicant and owner, with Rev. Matthew Everhard listed as senior pastor; reach them at 724-898-3322 or through www.gospelfellowshippca.org. The township already approved the land development (Resolution 2026-21) in August 2026, and no civil engineer, architect, cost, or general contractor is named in the pages reviewed, so ask the church office for the design team and whether a builder has been picked.",
+  "version": 2
  },
  "6271056e0a3f": {
   "address": null,
   "builder_already_chosen": null,
-  "cost_usd": 0.1,
+  "cost_usd": 0.0359,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -3257,13 +3594,23 @@
   ],
   "last_seen_at_research": "2026-06-17",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "date": "2026-05-20",
+    "headline": "Commission releases major and minor-plan comments to municipalities",
+    "url": "https://citizenportal.ai/articles/9385854/pennsylvania/butler-county/commission-releases-major-and-minor-plan-comments-to-municipalities",
+    "what_it_says": "Staff comments from the May 20, 2026 Butler County Planning Commission meeting flagged missing DEP sanitary approvals for the Heritage Law Office #26100 land development; no owner, engineer, architect, or builder is named."
+   }
+  ],
   "owner": null,
   "people": [],
+  "plan_parties_seen": 0,
   "project_id": "6271056e0a3f",
   "project_name": "Heritage Law Office Land Development",
-  "researched_at": "2026-12-10T19:43:59+00:00",
-  "summary": "The county planning agenda confirms a Center Township land development for a new office building (#26100) and a related lot consolidation (#26099), but it names no owner, engineer, architect, or address. The owner and decision-maker are not identified on any page reviewed; a name-only match to Heritage Elder Law & Estate Planning was not confirmed as this project, so the next step is to ask Center Township or the Butler County Planning Department for the applicant and plan preparer named on the submittal."
+  "researched_at": "2026-12-11T03:49:57+00:00",
+  "size": null,
+  "summary": "The county planning records (Center Township, plan #26100 new office building and #26099 consolidation of two parcels) identify the project but name no owner, engineer, architect, developer, or builder, and give no address, parcel, size, or cost. Next step: ask Center Township for the land development application and the applicant/engineer named on the plan, or check the Butler County planning file for #26100 directly.",
+  "version": 2
  },
  "66123783bc18": {
   "address": {
@@ -3395,9 +3742,12 @@
   "summary": "The business is Apothecary Ale House & Cafe LLC at 227 Spruce St, with Grace Hutchens named as owner or co-owner in a 2021 Dominion Post article; the phone (304) 291-2291 is from Yelp, though Apple Maps lists (304) 291-0000. No civil engineer, architect, surveyor, or general contractor is named in any source for this conditional use, so the next step is to call the restaurant and ask Grace Hutchens who prepared the site and interior drawings."
  },
  "68ad3b0b6ac1": {
-  "address": null,
+  "address": {
+   "source_url": "https://www.waynesburg.edu/locations-and-campus-map",
+   "street": "Former Ray Hall site on the Waynesburg University campus (campus main address: 51 West College Street, Waynesburg, PA 15370)"
+  },
   "builder_already_chosen": null,
-  "cost_usd": 0.0507,
+  "cost_usd": 0.1103,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -3410,35 +3760,42 @@
     "date": "2026-06-18",
     "headline": "New dorm being built at Waynesburg University",
     "url": "https://www.observer-reporter.com/news/local-news/2026/jun/18/new-dorm-being-built-at-waynesburg-u/",
-    "what_it_says": "Reports construction is underway on the dorm replacing former Ray Hall, about 60 upperclassmen beds, total cost around $15 million including a $3 million parking lot, fully donor-funded; tentative plans have students moving in fall 2026-27. This article does not name a general contractor or engineer."
+    "what_it_says": "Says construction is underway on the dorm replacing Ray Hall, with a total cost of around $15 million including a $3 million parking lot, about 60 students, and donor funding."
    },
    {
-    "date": "2026-01-27",
-    "headline": "Waynesburg University says goodbye to Ray Hall",
-    "url": "https://theyellowjacket.org/waynesburg-university-says-goodbye-to-ray-hall/",
-    "what_it_says": "Student newspaper reports Ray Hall was demolished as phase two of a multi-phase project, the new suite-style hall is for about 60 students, and it was targeted to be ready at the end of 2027. Facilities director Tim Lucas is quoted on the demolition cleanup."
+    "date": "2026-09-14",
+    "headline": "WU adds new parking lot, works toward new dorm",
+    "url": "http://theyellowjacket.org/wu-adds-new-parking-lot-works-toward-new-dorm/",
+    "what_it_says": "Quotes Director of Planning and Facilities Management Timothy Lucas saying the project had moved to underground utilities and the concrete foundation, with the dorm housing 60 students."
    },
    {
-    "headline": "Waynesburg GROWS through donor support",
+    "headline": "Waynesburg GROWS",
     "url": "https://www.waynesburg.edu/our-story/waynesburg-grows",
-    "what_it_says": "University page describing a planned three-story suite-style residence hall on the former Ray Hall site, with completion targeted for the Fall 2028 semester and housing 60 students."
+    "what_it_says": "University page describing a planned three-story suite-style residence hall on the former Ray Hall site, with completion targeted for Fall 2028."
    }
   ],
   "owner": {
    "kind": "college",
    "mailing_address": "51 West College Street, Waynesburg, PA 15370",
-   "name": "Waynesburg University (named Waynesburg College in the county site-control entry)",
-   "phone": "724-627-8191",
-   "source_url": "https://www.waynesburg.edu/sites/default/files/2026-04/Resource%20Guide%2026-27%20Merged(2).pdf",
-   "website": "https://www.waynesburg.edu"
+   "name": "Waynesburg University (listed in county documents as Waynesburg College)",
+   "phone": "1-800-225-7393",
+   "source_url": "https://www.waynesburg.edu/locations-and-campus-map",
+   "website": "https://www.waynesburg.edu/"
   },
   "people": [
    {
     "name": "Douglas G. Lee",
     "organization": "Waynesburg University",
-    "role": "other",
+    "role": "owner",
     "source_url": "https://www.observer-reporter.com/news/local-news/2026/jun/18/new-dorm-being-built-at-waynesburg-u/",
     "title": "President, Waynesburg University"
+   },
+   {
+    "name": "Timothy Lucas",
+    "organization": "Waynesburg University",
+    "role": "other",
+    "source_url": "https://theyellowjacket.org/wu-adds-new-parking-lot-works-toward-new-dorm/",
+    "title": "Director of Planning and Facilities Management"
    },
    {
     "name": "Tim Lucas",
@@ -3448,18 +3805,25 @@
     "title": "Director of facilities and planning"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "68ad3b0b6ac1",
   "project_name": "Waynesburg University Dorm 2026",
-  "researched_at": "2026-12-10T19:44:20+00:00",
-  "summary": "Waynesburg University (the county listing calls the site-control party Waynesburg College) is the owner, with President Douglas G. Lee as the top decision maker and facilities director Tim Lucas as a project contact; the main line is 724-627-8191. The county agenda names no civil engineer, surveyor, or architect for this plan, and no general contractor was named in the sources, so call the university's facilities office and ask who prepared the June 2026 preliminary plan for Greene County Conservation District review."
+  "researched_at": "2026-12-11T03:50:17+00:00",
+  "size": {
+   "building_sqft": null,
+   "est_cost_usd": 15000000,
+   "source_url": "https://www.observer-reporter.com/news/local-news/2026/jun/18/new-dorm-being-built-at-waynesburg-u/"
+  },
+  "summary": "Waynesburg University (listed as Waynesburg College in the county packet) is the owner, funded by donors, with President Douglas G. Lee as the decision-maker; the main line is 1-800-225-7393 on waynesburg.edu, and Director of Planning and Facilities Management Timothy Lucas runs the project day to day. To reach them, call the university's main number and ask for Lee's office or Lucas in facilities. The county's June 2026 packet lists \"Less than 1000 square feet\" only as the area of interest, not the building size; no civil engineer, architect, or general contractor for this dorm appeared in th",
+  "version": 2
  },
  "6a362395ccb9": {
   "address": {
    "source_url": "https://www.hazelshousewv.com/hazels-house-website/about-us",
-   "street": "20 Scott Avenue, Morgantown, WV 26508 (mailing and campus address; the new day center is to be built adjacent to the campus)"
+   "street": "20 Scott Avenue, Morgantown, WV 26508"
   },
-  "builder_already_chosen": null,
-  "cost_usd": 0.0237,
+  "builder_already_chosen": false,
+  "cost_usd": 0.0367,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -3469,47 +3833,62 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
+    "date": "2026-07-23",
+    "headline": "New look, same mission: Hazel's House of Hope holds open house event",
+    "url": "https://www.mountainmedianews.com/new-look-same-mission-hazels-house-of-hope-holds-open-house-event/",
+    "what_it_says": "Bids were to be opened in the coming weeks for a project expanding the building footprint for dayroom offerings, supported by a $500,000 congressionally directed earmark. Figure is funding support, not a stated total budget; link to the 2026 day center is probable but not stated on this page."
+   },
+   {
     "date": "2026-01-10",
     "headline": "Hope and change: New management, facility upgrades underway at Hazel's House of Hope",
     "url": "https://www.dominionpost.com/2026/01/10/hope-and-change-new-management-facility-upgrades-underway-at-hazels-house-of-hope/",
-    "what_it_says": "Morgantown Community Resources, the nonprofit that owns the former Ramada Inn campus, was starting the bid process for an expansion of the building's footprint to house more day room offerings, with a $500,000 earmark supporting that work. The article does not say whether this is the same project as the new day center, so treat the link as unconfirmed."
+    "what_it_says": "MCR, the nonprofit owner of the former Ramada Inn and 10-acre campus, was initiating the bid process for an expansion of the building's footprint for more robust day room offerings, with the $500,000 earmark supporting that work."
    }
   ],
   "owner": {
    "kind": "nonprofit",
-   "mailing_address": "P.O. Box 1028, Dellslow, WV 26531",
+   "mailing_address": "P.O. Box 1028, Dellslow, WV 26531 (state filing); local office 20 Scott Ave, Ste 104, Morgantown, WV 26508",
    "name": "Morgantown Community Resources, Inc.",
-   "source_url": "https://apps.sos.wv.gov/business/corporations/organization.aspx?org=477728",
+   "source_url": "https://www.hazelshousewv.com/organizations/morgantown-community-resources",
    "website": "https://www.hazelshousewv.com/organizations/morgantown-community-resources"
   },
   "people": [
+   {
+    "name": "Deana Morrow",
+    "organization": "Morgantown Community Resources, Inc.",
+    "role": "owner",
+    "source_url": "https://www.dominionpost.com/2026/07/23/new-look-same-mission-hazels-house-of-hope-holds-open-house-event/",
+    "title": "President, Morgantown Community Resources (nonprofit board that owns and operates Hazel's House of Hope)"
+   },
+   {
+    "name": "Jeff Arnett",
+    "organization": "Monongalia County Commission",
+    "role": "owner",
+    "source_url": "https://wajr.com/2026/09/23/commissioners-in-mon-county-approve-funding-for-major-redevelopment-project/",
+    "title": "Monongalia County Commission President; Morgantown Community Resources board member; announced the new day center"
+   },
+   {
+    "name": "Jessica Thompson",
+    "organization": "Hazel's House of Hope",
+    "role": "other",
+    "source_url": "https://www.dominionpost.com/2026/01/10/hope-and-change-new-management-facility-upgrades-underway-at-hazels-house-of-hope/",
+    "title": "Director of Operations, Hazel's House of Hope"
+   },
    {
     "name": "Mark Nesselroad",
     "organization": "Morgantown Community Resources, Inc.",
     "role": "owner",
     "source_url": "https://apps.sos.wv.gov/business/corporations/organization.aspx?org=477728",
     "title": "President"
-   },
-   {
-    "name": "Jeff Arnett",
-    "organization": "Monongalia County Commission",
-    "role": "other",
-    "source_url": "https://wajr.com/2026/09/23/commissioners-in-mon-county-approve-funding-for-major-redevelopment-project/",
-    "title": "Monongalia County Commissioner; member of the Morgantown Community Resources board"
-   },
-   {
-    "name": "Jessica Thompson",
-    "organization": "Hazel's House of Hope",
-    "role": "other",
-    "source_url": "https://www.unitedwaympc.org/hazels-house-hope",
-    "title": "Director of Operations, Hazel's House of Hope"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "6a362395ccb9",
   "project_name": "Hazel's House of Hope day center",
-  "researched_at": "2026-12-10T21:12:33+00:00",
-  "summary": "The owner is Morgantown Community Resources, Inc., a nonprofit that owns the Hazel's House of Hope campus at 20 Scott Avenue; its president of record is Mark Nesselroad, and its Secretary of State record lists a principal office at 20 Scott Avenue, Suite 104. No civil engineer, architect, or builder was named in any page I reviewed, and no official phone number for the nonprofit was found on its own site (a MapQuest listing shows +1 (304) 284-0102, but that is a third-party directory, not the owner's page). To reach them, call or write to the nonprofit at 20 Scott Avenue and ask for the presid"
+  "researched_at": "2026-12-11T03:49:14+00:00",
+  "size": null,
+  "summary": "Morgantown Community Resources, Inc. (nonprofit owner of the 20 Scott Ave campus) is behind the day center; its president, Deana Morrow, is the named decision-maker, and Commissioner Jeff Arnett is an MCR board member who announced it. Next step: call the MCR office (304-284-0102 per MapQuest listing, unverified on the org's own site) or contact Jessica Thompson, Director of Operations, to ask for the design team and bid documents, since no engineer, architect, or GC was named in the sources.",
+  "version": 2
  },
  "6c9d60e2b41f": {
   "address": {
@@ -3944,9 +4323,17 @@
    "street": "180 Brickyard Road, Adams Township, Butler County, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1249,
-  "dropped_unsourced": 1,
+  "cost_usd": 0.0475,
+  "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Pittsburgh, PA (also Mars/Valencia, PA office)",
+    "name": "Hampton Technical Associates",
+    "phone": "(412) 781-9660",
+    "role": "civil_engineer",
+    "source_url": "https://www.lsrp.com/hamptontech.html",
+    "website": "https://www.hampton-technical.com"
+   },
    {
     "city": "Valencia, PA",
     "name": "Hampton Technical Associates, Inc.",
@@ -3966,18 +4353,24 @@
     "date": "2026-07-08",
     "headline": "Brickyard Park sketch plan proposes 90 apartments; owner calls units 'affordable'",
     "url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "what_it_says": "Hampton Technical Associates (Matthew Schmidt) presented a sketch plan for Brickyard Park Holdings at 180 Brickyard Road with four apartment buildings and 90 units; owner Charlie Vrabel spoke. No final land-development vote was taken."
+    "what_it_says": "Hampton Technical Associates presented a sketch plan for Brickyard Park Holdings at 180 Brickyard Road with four apartment buildings and 90 units; owner Charlie Vrabel described the units as affordable. No final vote was taken."
+   },
+   {
+    "date": "2026-10-07",
+    "headline": "Brickyard Holdings No. 4 mixed-use proposal at 180 Brickyard Road tabled",
+    "url": "https://citizenportal.ai/articles/12045484/pennsylvania/butler-county/adams/brickyard-holdings-no-4-mixeduse-proposal-at-180-brickyard-road-tabled",
+    "what_it_says": "The commission tabled a minor subdivision consolidating three parcels and a preliminary/final major land development for a mixed-use project at 180 Brickyard Road on a single motion."
    },
    {
     "date": "2026-11-04",
     "headline": "Brickyard Park Holdings No.4 proposes parcel consolidation and mixed-use development at 180 Brickyard Road",
     "url": "https://citizenportal.ai/articles/11729124/pennsylvania/butler-county/adams/brickyard-park-holdings-no4-proposes-parcel-consolidation-and-mixeduse-development-at-180-brickyard-road",
-    "what_it_says": "Scheduled for the Nov. 4, 2026 township meeting: a minor subdivision consolidating three parcels into one and a preliminary/final major land development for a mixed-use development at 180 Brickyard Road."
+    "what_it_says": "The township planning commission was scheduled to consider the minor subdivision and the mixed-use major land development at its Nov. 4, 2026 meeting; the agenda listed no cost."
    }
   ],
   "owner": {
-   "kind": "business",
-   "name": "Brickyard Park Holdings (Holdings No. 4)",
+   "kind": "developer",
+   "name": "Brickyard Park Holdings (owner Charlie Vrabel; legal entity not confirmed for this project)",
    "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable"
   },
   "people": [
@@ -3986,21 +4379,23 @@
     "organization": "Brickyard Park Holdings",
     "role": "owner",
     "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "title": "Owner (as named in planning meeting coverage)"
+    "title": "Owner"
    },
    {
     "name": "Matthew Schmidt",
-    "organization": "Hampton Technical Associates, Inc.",
-    "phone": "(412) 781-9660",
+    "organization": "Hampton Technical Associates",
     "role": "civil_engineer",
     "source_url": "https://citizenportal.ai/articles/9778104/Pennsylvania/Butler-County/Adams/Brickyard-Park-sketch-plan-proposes-90-apartments-owner-calls-units-affordable",
-    "title": "Presented the plans for Hampton Technical Associates at the township meeting"
+    "title": "Presented the sketch plan for the applicant (engineer)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "7c27dbf628ac",
   "project_name": "Brickyard Park Holding No 4",
-  "researched_at": "2026-12-10T19:43:59+00:00",
-  "summary": "The project is owned by Brickyard Park Holdings (No. 4) at 180 Brickyard Road, with Charlie Vrabel named as owner in township meeting coverage, and Hampton Technical Associates (Matthew Schmidt presenting) is the engineer of record shown in those meetings. No architect, general contractor, or parcel number was found; to reach the decision-maker, contact Hampton Technical at (412) 781-9660 or (724) 625-4544 and ask for Matthew Schmidt, and get Vrabel's contact through the township planning office (Adams Township Planning Commission, Mars, PA)."
+  "researched_at": "2026-12-11T03:49:57+00:00",
+  "size": null,
+  "summary": "Brickyard Park Holdings (owner Charlie Vrabel, per a July 2026 Adams Township planning article) is behind a 90-unit, four-building mixed-use project at 180 Brickyard Road, and its civil engineer appears to be Hampton Technical Associates (Matthew Schmidt presented the plan). To reach them, call Hampton Technical Associates at (412) 781-9660 or visit hampton-technical.com and ask for the Brickyard Park Holdings No. 4 engineering contact; no owner phone, website, building size, cost, or chosen general contractor was found.",
+  "version": 2
  },
  "7c8cc9e80952": {
   "address": {
@@ -4239,8 +4634,8 @@
    "street": "Porsche dealership site, Peters Township, Washington County, PA (exact street address and parcel not found)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0387,
-  "dropped_unsourced": 1,
+  "cost_usd": 0.1036,
+  "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Bethesda, MD",
@@ -4248,7 +4643,7 @@
     "phone": "301.979.7600",
     "role": "architect",
     "source_url": "https://penneydesigngroup.com/contact/",
-    "website": "penneydesigngroup.com"
+    "website": "https://penneydesigngroup.com/"
    }
   ],
   "keys": [
@@ -4257,10 +4652,14 @@
   "last_seen_at_research": "2026-12-10",
   "model": "claude-haiku-5-5",
   "news": [],
-  "owner": null,
+  "owner": {
+   "kind": "business",
+   "name": "Hanania Automotive Corp. (as named on the posted plan sheets; not confirmed on a page I opened)",
+   "source_url": "https://www.hananiaautos.com/porsche-pittsburgh-in-pittsburgh-pennsylvania/",
+   "website": "https://www.hananiaautos.com"
+  },
   "people": [
    {
-    "email": "jack@hananiaautos.com",
     "name": "Jack Hanania",
     "organization": "Hanania Automotive Group",
     "role": "owner",
@@ -4268,9 +4667,9 @@
     "title": "Founder and CEO"
    },
    {
+    "email": "jpenney@penneydesigngroup.com",
     "name": "Jon Penney, AIA, NCARB",
     "organization": "Penney Design Group",
-    "phone": "301.979.7600",
     "role": "architect",
     "source_url": "https://penneydesigngroup.com/team/jon-penney-aia-ncarb/",
     "title": "President"
@@ -4279,18 +4678,26 @@
   "plan_parties_seen": 3,
   "project_id": "859bccbe3d01",
   "project_name": "Porsche Dealership Land Development Plan",
-  "researched_at": "2026-12-10T20:26:44+00:00",
-  "summary": "The owner is Hanania Automotive Corp., led by founder and CEO Jack Hanania, and the architect is Penney Design Group, led by Jon Penney. To reach them early, call the owner at 904.594.1202 or the architect at 301.979.7600, and confirm the civil engineer (the plan sheet's \"Hanania\" entry looks wrong) and the November 12 versus December 10 review date with Peters Township Planning at 724-942-5005."
+  "researched_at": "2026-12-11T03:48:55+00:00",
+  "size": null,
+  "summary": "The owner is listed on the posted plans as Hanania Automotive Corp., which I could tie to the Hanania Automotive Group and its founder and CEO Jack Hanania; the plan-sheet phone (904.594.1202) and email were not on any page I opened, so confirm them with the owner before using. Next step: call Penney Design Group (301.979.7600) and ask for Jon Penney, and check with Peters Township Planning (724-942-5005) on the review status, since the posted November 12 date has passed; the civil engineer listed as \"Hanania\" in Sharpsburg could not be verified.",
+  "version": 2
  },
  "86a61ac4fb91": {
   "address": {
-   "source_url": "https://www.ucc.org/church/trinity-ucc-35/",
-   "street": "3712 Saxonburg Boulevard, Pittsburgh, PA 15238 (church's listed address; confirm this is the fire-damaged site)"
+   "source_url": "https://www.cbsnews.com/pittsburgh/news/indiana-township-trinity-united-church-of-christ-fire/",
+   "street": "Indiana Township, Allegheny County, PA (Dorseyville area; exact street not found in sources)"
   },
   "builder_already_chosen": false,
-  "cost_usd": 0.1258,
+  "cost_usd": 0.0353,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Canonsburg, PA",
+    "name": "980 Design, LLC (980design, llc)",
+    "role": "architect",
+    "source_url": "https://www.buildzoom.com/contractor/980-design-llc"
+   },
    {
     "city": "Canonsburg, PA",
     "name": "980 Design, LLC",
@@ -4305,21 +4712,26 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "approx. 10 days before 2026-12-10",
     "headline": "Congregation returns to Indiana Township church nearly 7 months after fire",
     "url": "https://www.wpxi.com/news/local/congregation-returns-indiana-township-church-nearly-7-months-after-fire/HCBD3T6FEVCCVPOKU3GXAOWSKE/",
-    "what_it_says": "Pastor Mears said the goal is to begin construction by spring or summer, with the project estimated to take slightly over three years; leaders have held discussions with an architect."
+    "what_it_says": "Pastor Mears says the goal is to start construction on the new church by spring or summer, with the project estimated to take slightly over three years."
    }
   ],
   "owner": {
    "kind": "church",
-   "mailing_address": "3712 Saxonburg Boulevard, Pittsburgh, PA 15238",
    "name": "Trinity United Church of Christ (Dorseyville, Indiana Township)",
    "phone": "(412) 767-4794",
-   "source_url": "https://www.ucc.org/church/trinity-ucc-35/",
-   "website": "http://www.trinity-uccpittsburgh.com"
+   "source_url": "https://www.trinity-uccpittsburgh.com/home",
+   "website": "https://www.trinity-uccpittsburgh.com/home"
   },
   "people": [
+   {
+    "name": "Dave Mears",
+    "organization": "Trinity United Church of Christ",
+    "role": "owner",
+    "source_url": "https://www.wtae.com/article/indiana-township-church-service-after-fire-destroys-building/71263969",
+    "title": "Pastor"
+   },
    {
     "name": "David R. Mears (Rev. Dave Mears)",
     "organization": "Trinity United Church of Christ",
@@ -4339,8 +4751,10 @@
   "plan_parties_seen": 0,
   "project_id": "86a61ac4fb91",
   "project_name": "Indiana Township church replacement building (congregation destroyed by fire)",
-  "researched_at": "2026-12-10T21:12:13+00:00",
-  "summary": "The owner is Trinity United Church of Christ (Dorseyville, Indiana Township), whose pastor is David R. Mears; its listed main phone is (412) 767-4794 and its site is trinity-uccpittsburgh.com. The architect is 980 Design, LLC of Canonsburg (1734 Route 980), but no phone, website, civil engineer, parcel number, or builder decision was found, so call the church office and ask Pastor Mears for the architect's contact and the civil engineer's name."
+  "researched_at": "2026-12-11T03:47:57+00:00",
+  "size": null,
+  "summary": "The owner is Trinity United Church of Christ (Dorseyville, Indiana Township), led by Pastor Dave Mears; its site lists (412) 767-4794. The architect is 980 Design, LLC of Canonsburg, but no phone or website for that firm appeared in the sources, and no civil engineer, budget, square footage, or general contractor was found, so call the church and ask for the building committee chair and the 980 Design project lead.",
+  "version": 2
  },
  "8ad129e3b652": {
   "address": {
@@ -4380,14 +4794,30 @@
  },
  "8e8502651a10": {
   "address": {
-   "parcel": "Documents list 11 parcels, including 140-008-01-00-0039-00 (shown on the Aug. 17, 2026 agenda for the 1034 Greenfield Dr. item) and 140-014-00-00-0021-00 and others as given in the project file.",
+   "parcel": "1.40-014-00-00-0021-00, 140-008-01-00-0039-00, 140-010-00-00-0009-00, 140-014-00-00-0003-00, 140-014-00-00-0004-00, 140-014-00-00-0005-00, 140-014-00-00-0008-03, 140-014-00-00-0019-01, 140-014-00-00-0021-00, 140-014-00-00-0025-00, 140-014-00-00-0029-00",
    "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_12212026-576",
-   "street": "1034 Greenfield Dr., Canonsburg, PA 15317 (as printed on the Cecil Township agendas; the Aug. 3, 2026 minutes give no street address)"
+   "street": "1034 Greenfield Dr., Canonsburg, PA 15317"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1261,
+  "cost_usd": 0.1278,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Homestead, PA",
+    "name": "GAI Consultants",
+    "phone": "412.476.2000",
+    "role": "civil_engineer",
+    "source_url": "https://gaiconsultants.com/about-gai/locations/",
+    "website": "https://gaiconsultants.com"
+   },
+   {
+    "city": "Dublin, OH",
+    "name": "T & R Properties, Inc.",
+    "phone": "(614) 923-4000",
+    "role": "developer",
+    "source_url": "https://www.bbb.org/us/oh/dublin/profile/apartments/t-r-properties-inc-0302-6005168",
+    "website": "https://www.trprop.com"
+   },
    {
     "city": "Homestead, PA",
     "name": "GAI Consultants, Inc.",
@@ -4422,23 +4852,46 @@
   ],
   "last_seen_at_research": "2026-12-21",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "date": "Aug 5, 2026",
+    "headline": "Cecil approves Cool Valley site plan",
+    "url": "https://www.observer-reporter.com/news/local-news/2026/aug/05/cecil-approves-cool-valley-site-plan/",
+    "what_it_says": "Board unanimously approved the illustrative site plan for the ~215-acre mixed-use project; developer T&R Properties Inc.; developer must return for approval of individual subdivisions and projects."
+   },
+   {
+    "date": "Jul 9, 2026",
+    "headline": "Developer touts revived Cool Valley mixed-use project",
+    "url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/",
+    "what_it_says": "T&R will build over 1,100,000 square feet across 215.9 acres; GAI's Keith Vasas is named as engineer."
+   },
+   {
+    "date": "Aug 4, 2026",
+    "headline": "Cecil supervisors approve Cool Valley illustrative site with 10 conditions",
+    "url": "https://citizenportal.ai/articles/9005239/pennsylvania/washington-county/cecil/cecil-supervisors-approve-cool-valley-illustrative-site-with-10-conditions",
+    "what_it_says": "Board approved Resolution 154-2026 with 10 conditions including PennDOT traffic improvements and a 50-foot buffer."
+   }
+  ],
   "owner": {
    "kind": "developer",
-   "mailing_address": "3895 Stoneridge Ln, Dublin, OH 43017",
-   "name": "T&R Properties, Inc.",
-   "phone": "+1 614-923-4000",
-   "source_url": "https://www.trprop.com/management.aspx",
-   "website": "https://www.trprop.com"
+   "name": "Cool Valley Development Company LLC",
+   "source_url": "https://www.ceciltownship-pa.gov/AgendaCenter/ViewFile/Agenda/_08032026-548"
   },
   "people": [
    {
     "name": "P. Ronald Sabatino",
-    "organization": "T&R Properties, Inc.",
-    "phone": "+1 614-923-4000",
+    "organization": "T & R Properties, Inc. (Dublin, OH; identified as developer in Observer-Reporter)",
+    "phone": "(614) 923-4000",
     "role": "developer",
-    "source_url": "https://www.trprop.com/management.aspx",
-    "title": "CEO and President of Development"
+    "source_url": "https://www.bbb.org/us/oh/dublin/profile/apartments/t-r-properties-inc-0302-6005168",
+    "title": "Owner & President (per BBB profile for T & R Properties, Inc.; ZoomInfo lists CEO)"
+   },
+   {
+    "name": "Keith Vasas",
+    "organization": "GAI Consultants",
+    "role": "civil_engineer",
+    "source_url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/",
+    "title": "Engineer, GAI Consultants"
    },
    {
     "name": "John Haynes",
@@ -4454,24 +4907,24 @@
     "role": "civil_engineer",
     "source_url": "https://citizenportal.ai/articles/9443466/Pennsylvania/Washington-County/Cecil-Bishop/Planning-Commission-recommends-Cool-Valley-illustrative-site-plan-to-supervisors-with-traffic-buffer-and-communication-conditions",
     "title": "Civil engineer (presented plan)"
-   },
-   {
-    "name": "Keith Vasas",
-    "organization": "GAI Consultants",
-    "role": "civil_engineer",
-    "source_url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/",
-    "title": "Engineer (quoted in news; name differs from Fasis in other coverage)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "8e8502651a10",
   "project_name": "Cool Valley Illustrative Site Plan",
-  "researched_at": "2026-12-10T19:34:06+00:00",
-  "summary": ""
+  "researched_at": "2026-12-11T03:48:31+00:00",
+  "size": {
+   "building_sqft": 1100000,
+   "est_cost_usd": null,
+   "source_url": "https://www.observer-reporter.com/news/local-news/2026/jul/09/developer-touts-revived-cool-valley-mixed-use-project/"
+  },
+  "summary": "The applicant of record is Cool Valley Development Company LLC, and press coverage ties the developer to T&R Properties, Inc.; the principal named on a T&R profile is P. Ronald Sabatino, Owner & President, and the company phone there is (614) 923-4000, though I did not confirm that this Dublin, Ohio company is the same entity as the Cecil project developer. The engineer is GAI Consultants (Keith Vasas quoted; Pittsburgh-area office at 412.476.2000); no architect, general contractor, or email was found, and the project was approved Aug. 3, 2026 but remains under appeal per December 2026 agenda,",
+  "version": 2
  },
  "8f10707b7ea9": {
   "address": null,
   "builder_already_chosen": null,
-  "cost_usd": 0.0364,
+  "cost_usd": 0.0257,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -4482,18 +4935,28 @@
   "news": [],
   "owner": {
    "kind": "business",
-   "mailing_address": "1 Woodlawn Rd, Aliquippa, PA 15001",
-   "name": "United States Gypsum Company (USG; inferred from the agenda title, not confirmed on an owner page)",
-   "phone": "+1 (724) 857-4300",
-   "source_url": "https://www.mapquest.com/us/pennsylvania/u-s-gypsum-439917186",
+   "mailing_address": "1 Woodlawn Road, Aliquippa, PA 15001",
+   "name": "United States Gypsum Company (USG; listed on the agenda as \"USG Company\")",
+   "phone": "(724) 857-4305",
+   "source_url": "https://www.beavercountychamber.com/list/member/united-states-gypsum-company-509",
    "website": "https://www.usg.com"
   },
-  "people": [],
+  "people": [
+   {
+    "name": "Jennifer Snee",
+    "organization": "United States Gypsum Company",
+    "role": "other",
+    "source_url": "https://www.beavercountychamber.com/list/member/united-states-gypsum-company-509",
+    "title": "Plant Manager"
+   }
+  ],
   "plan_parties_seen": 0,
   "project_id": "8f10707b7ea9",
   "project_name": "USG Company-New Gypsum Storage",
-  "researched_at": "2026-12-10T20:09:05+00:00",
-  "summary": "The December 2026 Beaver County Planning Commission agenda lists this project as a City of Aliquippa consistency letter, and the owner is most likely United States Gypsum Company, USG's Aliquippa plant, based on the agenda title and a third-party directory listing. To reach the decision-maker, call the Aliquippa plant at (724) 857-4300 and ask who manages facilities projects for the new storage building, then request the City of Aliquippa site plan to identify the civil engineer and parcel."
+  "researched_at": "2026-12-11T03:48:55+00:00",
+  "size": null,
+  "summary": "The project is listed only as a consistency/general comment letter for \\\"USG Company-New Gypsum Storage\\\" on the Beaver County Planning Commission's December 15, 2026 agenda, which names no engineer, architect, builder, address, size, or cost. The likely owner is United States Gypsum Company's Aliquippa plant (1 Woodlawn Road, (724) 857-4305 per the Beaver County Chamber listing, plant manager Jennifer Snee); confirm the storage project's site and design team through the Planning Commission file or the City of Aliquippa before contacting them.",
+  "version": 2
  },
  "9261f9d192c0": {
   "address": null,
@@ -4615,6 +5078,70 @@
   "project_name": "Catalyst Academy Charter School facilities purchase and capital improvements, 7601 Lemington Avenue",
   "researched_at": "2026-12-10T21:13:01+00:00",
   "summary": "Catalyst Academy Charter School (CEO/Founder Brian Smith) is the borrower behind the $17M bond approved May 28, 2026 to buy out its lease at 7601 Lemington Avenue and fund capital improvements. To reach them early, call the school at 412.684.2400 or email info@catalystacademy.org (printed on its contact page) and ask for Brian Smith; also confirm the street number, since the school lists 7061 Lemington Avenue, and ask who the architect, engineer, and owner's rep are, because no design team or general contractor was named in the sources reviewed."
+ },
+ "99120d7a70c0": {
+  "address": {
+   "source_url": "https://adamstwp.org/event/request-of-conditional-use-hearing-application/",
+   "street": "1011 Aster Way, Adams Township, PA (Route 228 Overlay District), near the Shell station"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0257,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "name": "Fahringer, McCarty, Grey Inc.",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260623/new-flynns-tire-auto-service-in-adams-township-granted-conditional-use-approval/"
+   }
+  ],
+  "keys": [
+   "99120d7a70c0"
+  ],
+  "last_seen_at_research": "2026-05-06",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-06-23",
+    "headline": "New Flynn's Tire & Auto Service in Adams Township granted conditional use approval",
+    "url": "https://www.butlereagle.com/20260623/new-flynns-tire-auto-service-in-adams-township-granted-conditional-use-approval/",
+    "what_it_says": "Board granted conditional use approval on June 22, 2026 for a new Flynn's auto care and tire shop along Aster Way near Route 228; the shop still needs land development approval. Operator reports 31 locations in western PA and eastern Ohio."
+   },
+   {
+    "headline": "Flynn's Tires Looking To Build In Adams Twp.",
+    "url": "https://wisr680.com/flynns-tires-looking-to-build-in-adams-twp/",
+    "what_it_says": "Describes the Aster Way store as 8,000 square feet with 12 service bays and about 45 parking spaces, beside the Shell station; a land development plan including a traffic study must still be approved before construction."
+   },
+   {
+    "headline": "Adams Township Supervisors Unanimously Approve Merger Agreement with Mars Borough",
+    "url": "https://www.228times.com/adams-township-supervisors-unanimously-approve-merger-agreement-with-mars-borough/",
+    "what_it_says": "Reports conditional approval for the Flynn's Tire & Auto Service facility, an approximately 8,000-square-foot building with 12 service bays on a 1.32-acre parcel near the Shell station; land development approval still required."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "name": "Flynn Properties, LLC (applicant on the conditional use request; Flynn's Tire & Auto is the tenant/operator)",
+   "source_url": "https://adamstwp.org/event/request-of-conditional-use-hearing-application/"
+  },
+  "people": [
+   {
+    "name": "Brian Almeter",
+    "organization": "Fahringer, McCarty, Grey Inc.",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260623/new-flynns-tire-auto-service-in-adams-township-granted-conditional-use-approval/",
+    "title": "Consultant who spoke for the Flynn's project before the board"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "99120d7a70c0",
+  "project_name": "Automotive Tire and Service",
+  "researched_at": "2026-12-11T03:49:14+00:00",
+  "size": {
+   "building_sqft": 8000,
+   "est_cost_usd": null,
+   "source_url": "https://www.228times.com/adams-township-supervisors-unanimously-approve-merger-agreement-with-mars-borough/"
+  },
+  "summary": "The May 6, 2026 agenda lists only \"Automotive Tire and Service\" under a conditional use hearing request, with no owner, engineer, or architect named. Later coverage ties a Route 228 tire/auto shop beside the Shell station to Flynn Properties, LLC at 1011 Aster Way, which is likely but not confirmed as the same project; to reach the owner, call the Adams Township Municipal Building at 724-625-2221 and ask for the land development file.",
+  "version": 2
  },
  "99f105fda859": {
   "address": {
@@ -4757,103 +5284,6 @@
   "project_name": "Meadow at Dutch Ridge",
   "researched_at": "2026-12-10T20:09:05+00:00",
   "summary": "The only confirmed source is the December 15, 2026 Beaver County Planning Commission agenda, which lists a Meadow at Dutch Ridge land development in Brighton Township for review and forwarding to the township; it names no owner, developer, engineer, architect, builder, or address. To reach the people behind it, ask Brighton Township (brightontwp.org) for the land development application and the Planning Commission packet, or ask the county planning office, which is where the plan is in review."
- },
- "9ba2348e88dc": {
-  "address": null,
-  "builder_already_chosen": null,
-  "cost_usd": 0.0509,
-  "dropped_unsourced": 0,
-  "firms": [
-   {
-    "city": "Pittsburgh, PA",
-    "name": "Glimcher Group Inc",
-    "phone": "(412) 765-3333",
-    "role": "developer",
-    "source_url": "https://www.loopnet.com/company/glimcher-group-inc/rdqsht2l/",
-    "website": "glimchergroup.com"
-   },
-   {
-    "city": "Coraopolis, PA",
-    "name": "LSSE (Lennon, Smith, Souleret Engineering, Inc.)",
-    "phone": "(412) 264-4400",
-    "role": "civil_engineer",
-    "source_url": "https://www.beavercountychamber.com/list/member/lsse-294",
-    "website": "lsse.com"
-   },
-   {
-    "name": "Goldberg, Kamin & Garvin, LLP",
-    "role": "attorney",
-    "source_url": "https://citizenportal.ai/articles/11400201/Pennsylvania/Butler-County/Adams/Adams-Township-grants-final-approval-to-Quincy-Heights-retail-development"
-   }
-  ],
-  "keys": [
-   "5d0e1b04dd38",
-   "6b6235439d67",
-   "996faf896cd9",
-   "9ba2348e88dc"
-  ],
-  "last_seen_at_research": "2026-08-19",
-  "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "headline": "Adams Township Grants Final Approval to Quincy Heights Retail Development",
-    "url": "https://www.228times.com/adams-township-grants-final-approval-to-quincy-heights-retail-development",
-    "what_it_says": "Supervisors gave final approval to the retail center, described as two buildings totaling about 21,000 square feet; the developer is working on a unified sign plan. No tenants were announced."
-   },
-   {
-    "headline": "Adams Township approves retail/commercial portion of Quincy Heights development",
-    "url": "https://www.butlereagle.com/20260928/adams-township-approves-retail-commercial-portion-of-quincy-heights-development/",
-    "what_it_says": "Supervisors gave final land development approval Sept. 28; the Glincher Group (spelled this way in the article) manages the retail portion and the complex was still looking for retail tenants."
-   },
-   {
-    "headline": "Planning commission approves Quincy Heights retail with engineer sign-off condition",
-    "url": "https://citizenportal.ai/articles/11074410/Pennsylvania/Butler-County/Adams/Planning-commission-approves-Quincy-Heights-retail-with-engineer-signoff-condition",
-    "what_it_says": "On Aug. 5, 2026 the planning commission approved the preliminary/final plan for two buildings including a restaurant and drive-thru, conditioned on resolving engineering items and engineer sign-off."
-   }
-  ],
-  "owner": {
-   "kind": "developer",
-   "mailing_address": "500 Grant St Suite 2000, Pittsburgh, PA 15219",
-   "name": "Glimcher Group Inc",
-   "phone": "(412) 765-3333",
-   "source_url": "https://www.loopnet.com/company/glimcher-group-inc/rdqsht2l/",
-   "website": "glimchergroup.com"
-  },
-  "people": [
-   {
-    "name": "Robert Glimcher",
-    "organization": "Glimcher Group Inc",
-    "phone": "(412) 765-3310",
-    "role": "developer",
-    "source_url": "https://www.bbb.org/us/pa/pittsburgh/profile/real-estate-development/glimcher-group-inc-0141-71105622",
-    "title": "President"
-   },
-   {
-    "name": "Brock Glimcher",
-    "organization": "Glimcher Group",
-    "role": "developer",
-    "source_url": "https://www.zoominfo.com/p/Brock-Glimcher/9694273061",
-    "title": "Development Associate"
-   },
-   {
-    "name": "John Kamin",
-    "organization": "Goldberg, Kamin & Garvin, LLP",
-    "role": "attorney",
-    "source_url": "https://www.228times.com/adams-township-grants-final-approval-to-quincy-heights-retail-development",
-    "title": "Legal counsel for the Glimcher Group"
-   },
-   {
-    "name": "John Wright",
-    "organization": "LSSE",
-    "role": "civil_engineer",
-    "source_url": "https://citizenportal.ai/articles/8489536/pennsylvania/butler-county/adams/planners-review-quincy-heights-retail-sketch-request-traffic-study-and-note-multiple-draft-ordinances",
-    "title": "Senior Project Manager"
-   }
-  ],
-  "project_id": "9ba2348e88dc",
-  "project_name": "Quincy Heights Retail Development",
-  "researched_at": "2026-12-10T19:43:59+00:00",
-  "summary": "The retail portion of Quincy Heights is being developed by the Glimcher Group (Pittsburgh; 500 Grant St Suite 2000; (412) 765-3333 per a directory listing, website glimchergroup.com), and its President Robert Glimcher is the principal to contact, with Brock Glimcher listed as a development associate. The civil engineer is LSSE (John Wright, senior project manager; (412) 264-4400; lsse.com), and John Kamin of Goldberg, Kamin & Garvin is the developer's counsel; no architect or general contractor was found, and the street address and parcel were not in the sources. Next step: call the Glimcher G"
  },
  "9d9a0d49b2c2": {
   "address": null,
@@ -5351,7 +5781,7 @@
    "street": "205 Currie Road, Slippery Rock, PA 16057 (campground address; the admin building's own site address is not confirmed)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1293,
+  "cost_usd": 0.051,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -5361,39 +5791,42 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-04-07",
-    "headline": "Planning Commission submits Coopers Lake land-development plans for review",
-    "url": "https://citizenportal.ai/articles/12644502/Pennsylvania/Butler-County/Worth/Planning-Commission-submits-Coopers-Lake-land-development-plans-for-review",
-    "what_it_says": "Township minutes of April 7, 2026 record that the Planning Commission submitted the Coopers Lake land-development plans for township review."
-   },
-   {
     "date": "2026-05-05",
     "headline": "Worth Township approves Coopers Lake land development plan; one supervisor abstains",
     "url": "https://citizenportal.ai/articles/12644519/Pennsylvania/Butler-County/Worth/Worth-Township-approves-Coopers-Lake-land-development-plan-one-supervisor-abstains",
-    "what_it_says": "Worth Township Board of Supervisors approved the Coopers Lake Land Development plan on May 5, 2026, after a Planning Commission recommendation, by a 2-0 vote with one abstention."
+    "what_it_says": "Worth Township supervisors approved the Coopers Lake Land Development plan on May 5, 2026, after a Planning Commission recommendation; one supervisor abstained. Does not name the engineer or architect."
+   },
+   {
+    "date": "2026-02-03",
+    "headline": "Coopers Lake president submitted land-development plan to building inspector but not township, supervisors say",
+    "url": "https://citizenportal.ai/articles/12644446/Pennsylvania/Butler-County/Worth/Coopers-Lake-president-submitted-landdevelopment-plan-to-building-inspector-but-not-township-supervisors-say",
+    "what_it_says": "Minutes say James Brezel, Coopers Lake president, submitted a plan to the township building inspector, but no plan had reached the township or county."
    }
   ],
   "owner": {
    "kind": "business",
    "mailing_address": "205 Currie Road, Slippery Rock, PA 16057",
-   "name": "Cooper's Lake Campground (Coopers Lake)",
+   "name": "Cooper's Lake Campground (Cooper's Lake Event Venue and Campground)",
    "phone": "724-368-8710",
-   "source_url": "https://www.cooperslake.com/clchome/reservations.php",
+   "source_url": "https://www.cooperslake.com/clchome/aboutus.php",
    "website": "https://www.cooperslake.com/"
   },
   "people": [
    {
     "name": "James Brezel",
-    "organization": "Coopers Lake",
+    "organization": "Cooper's Lake Campground",
     "role": "owner",
     "source_url": "https://citizenportal.ai/articles/12644446/Pennsylvania/Butler-County/Worth/Coopers-Lake-president-submitted-landdevelopment-plan-to-building-inspector-but-not-township-supervisors-say",
-    "title": "President, Coopers Lake"
+    "title": "President (as described in Worth Township news coverage of the land development filing)"
    }
   ],
+  "plan_parties_seen": 0,
   "project_id": "b52f3e4af544",
   "project_name": "Cooper Lake Admin Building",
-  "researched_at": "2026-12-10T19:44:20+00:00",
-  "summary": "The project appears to be a land development by Cooper's Lake Campground (Coopers Lake) in Worth Township, with James Brezel identified as its president in township coverage; the link between the county's \"Cooper Lake Admin Building #26084\" entry and the Coopers Lake land development is inferred from matching timing and township coverage, not stated on one page. No civil engineer, architect, or general contractor was named in the pages reviewed, and the admin building's own street address and parcel were not found. To reach the decision-maker, call Cooper's Lake at 724-368-8710 and ask for Jam"
+  "researched_at": "2026-12-11T03:50:17+00:00",
+  "size": null,
+  "summary": "The project appears tied to Cooper's Lake Campground at 205 Currie Road, Slippery Rock (724-368-8710, cooperslake.com), whose president James Brezel is named in township minutes coverage; the county minutes do not name an owner, engineer, or architect, and the link between the campground and the \"Cooper Lake Admin Building #26084\" is inferred from the matching name and township. To reach the decision-maker, call the campground at 724-368-8710 or ask Worth Township (815 West Park Road, Slippery Rock) for the land development plan's engineer of record.",
+  "version": 2
  },
  "b797246e7a70": {
   "address": {
@@ -5671,6 +6104,91 @@
   "researched_at": "2026-12-10T21:13:38+00:00",
   "summary": "Cranberry Township (Butler County) owns the project and its manager, Dan Santoro, decides it; reach him at 724-776-4806 x1106 via cranberrytownship.org. The architect is Designstream LLC (Pittsburgh, 412-325-2100, dsstudio.biz), contracted for design development, with Kevin Turkall quoted as its lead; no civil engineer for the plans, parcel number, or general contractor was found in the pages reviewed."
  },
+ "c15cf8c7ae0f": {
+  "address": {
+   "source_url": "https://www.butlereagle.com/20260824/flynn-tire-granted-final-approval-for-planned-adams-township-location/",
+   "street": "Aster Way, near Route 228, beside the Shell gas station, Adams Township, Butler County, PA (per news coverage; agenda lists location as Whitetail Meadow next to Shell on Route 228)"
+  },
+  "builder_already_chosen": null,
+  "cost_usd": 0.0494,
+  "dropped_unsourced": 0,
+  "firms": [
+   {
+    "city": "Monroeville, PA",
+    "name": "Fahringer, McCarty, Grey, Inc. (FMG)",
+    "phone": "(724) 327-0599",
+    "role": "civil_engineer",
+    "source_url": "https://www.mapquest.com/us/pennsylvania/fahringer-mccarty-grey-inc-409145245",
+    "website": "http://fmginc.us"
+   }
+  ],
+  "keys": [
+   "c15cf8c7ae0f"
+  ],
+  "last_seen_at_research": "2026-05-06",
+  "model": "claude-haiku-5-5",
+  "news": [
+   {
+    "date": "2026-08-24",
+    "headline": "Flynn Tire granted final approval for planned Adams Township location",
+    "url": "https://www.butlereagle.com/20260824/flynn-tire-granted-final-approval-for-planned-adams-township-location/",
+    "what_it_says": "Supervisors granted final land development approval for an 8,000 sq ft shop with 12 service bays and 43 parking spaces on a 1.32-acre parcel next to a Shell station; Joe Flynn estimated opening in mid-2027."
+   },
+   {
+    "date": "2026-06-23",
+    "headline": "New Flynn's Tire & Auto Service in Adams Township granted conditional use approval",
+    "url": "https://www.butlereagle.com/20260623/new-flynns-tire-auto-service-in-adams-township-granted-conditional-use-approval/",
+    "what_it_says": "Conditional use granted June 22 for a new auto care and tire shop on Aster Way; land development plans still needed planning commission and supervisor approval."
+   },
+   {
+    "headline": "Flynn Tire Service plan approved but cannot proceed to supervisors until property owner resolves debt",
+    "url": "https://citizenportal.ai/articles/11074407/Pennsylvania/Butler-County/Adams/Flynn-Tire-Service-plan-approved-but-cannot-proceed-to-supervisors-until-property-owner-resolves-debt",
+    "what_it_says": "Planning Commission approved the 8,000 sq ft Flynn Tire Service final minor land development on Aug. 5, 2026, with FMG's Jon Sweringen presenting; it was held pending the property owner resolving a debt to the township."
+   }
+  ],
+  "owner": {
+   "kind": "business",
+   "mailing_address": "P.O. Box 1050, Hermitage, PA 16148",
+   "name": "Flynn's Tire Group (Flynn's Tire & Auto Service)",
+   "phone": "724-906-8091",
+   "source_url": "https://www.flynnstire.com/contact/",
+   "website": "https://www.flynnstire.com"
+  },
+  "people": [
+   {
+    "name": "Joe Flynn",
+    "organization": "Flynn's Tire & Auto",
+    "role": "owner",
+    "source_url": "https://www.butlereagle.com/20260824/flynn-tire-granted-final-approval-for-planned-adams-township-location/",
+    "title": "President, Flynn's Tire"
+   },
+   {
+    "name": "Brian Almeter",
+    "organization": "Fahringer, McCarty, Grey, Inc. (FMG)",
+    "role": "civil_engineer",
+    "source_url": "https://www.butlereagle.com/20260623/new-flynns-tire-auto-service-in-adams-township-granted-conditional-use-approval/",
+    "title": "Consultant presenting the plan"
+   },
+   {
+    "name": "Jon Sweringen",
+    "organization": "FMG Inc.",
+    "role": "civil_engineer",
+    "source_url": "https://citizenportal.ai/articles/11074407/Pennsylvania/Butler-County/Adams/Flynn-Tire-Service-plan-approved-but-cannot-proceed-to-supervisors-until-property-owner-resolves-debt",
+    "title": "Presented plan to Planning Commission"
+   }
+  ],
+  "plan_parties_seen": 0,
+  "project_id": "c15cf8c7ae0f",
+  "project_name": "Automotive and Tire Center",
+  "researched_at": "2026-12-11T03:49:18+00:00",
+  "size": {
+   "building_sqft": 8000,
+   "est_cost_usd": null,
+   "source_url": "https://www.butlereagle.com/20260824/flynn-tire-granted-final-approval-for-planned-adams-township-location/"
+  },
+  "summary": "The project appears to be a Flynn's Tire & Auto Service shop, owned and run by Flynn's Tire Group under president Joe Flynn; the engineer is Fahringer, McCarty, Grey (FMG), with Brian Almeter and Jon Sweringen named. Caveat: the May 2026 agenda lists the sketch at Whitetail Meadow, while news reports place Flynn's on Aster Way beside the Shell station, so confirm with the township that they are the same project. To reach them, call Flynn's at 724-906-8091 or FMG at (724) 327-0599, and ask about the general contractor, since no page says one has been chosen.",
+  "version": 2
+ },
  "c36759410264": {
   "address": {
    "source_url": "https://peterstownship.com/DocumentCenter/View/7966/3136-01-Delallo-Project-Narrative",
@@ -5731,7 +6249,7 @@
  "c48fe0d84385": {
   "address": null,
   "builder_already_chosen": null,
-  "cost_usd": 0.0995,
+  "cost_usd": 0.0302,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -5740,45 +6258,38 @@
   ],
   "last_seen_at_research": "2026-03-18",
   "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "date": "2026-03-18",
-    "headline": "Butler County Planning Commission agenda, March 18, 2026 (Daycare # 26056, Zelienople)",
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Agenda/_03182026-677",
-    "what_it_says": "Lists 'Daycare # 26056' under Zelienople in Major Plans as a Land Development with NPDES permit and HOP comments. It gives no owner, engineer, architect, address, or parcel."
-   },
-   {
-    "date": "2026-03-18",
-    "headline": "Butler County Planning Commission minutes, March 18, 2026 (Daycare # 26056, Zelienople)",
-    "url": "https://butlercountypa.gov/AgendaCenter/ViewFile/Minutes/_03182026-677",
-    "what_it_says": "Records the Daycare # 26056 Land Development in Zelienople with NPDES permit and HOP comments, and a motion to release comments on major plans. It names no owner, engineer, architect, or contractor for the project."
-   }
-  ],
+  "news": [],
   "owner": null,
   "people": [],
+  "plan_parties_seen": 0,
   "project_id": "c48fe0d84385",
   "project_name": "Daycare",
-  "researched_at": "2026-12-10T19:34:33+00:00",
-  "summary": "The only sources I found are the Butler County Planning Commission agenda and minutes from March 18, 2026, which list \"Daycare # 26056\" as a Zelienople land development with NPDES and HOP comments but do not name the owner, developer, engineer, architect, address, or parcel. To reach the right people, Waller should contact the Butler County Planning Department (724.284.5300, 124 W. Diamond Street, Butler, PA 16003) or the Zelienople Borough office and ask for the land development submittal for #26056 and its applicant and engineer of record."
+  "researched_at": "2026-12-11T03:48:31+00:00",
+  "size": null,
+  "summary": "The only sources found are the Butler County Planning Commission's March 18, 2026 agenda and minutes, which list Daycare #26056 in Zelienople as a major land development needing an NPDES permit and HOP; neither names the owner, applicant, engineer, architect, address, size, cost, or contractor. To reach the people behind it, call the Butler County Planning Department at 724.284.5300 (the number printed on the agenda) and ask for the #26056 file, then check with Zelienople Borough for the land development submission.",
+  "version": 2
  },
  "c598f4a8c00a": {
-  "address": null,
+  "address": {
+   "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1184951",
+   "street": "Mars Area Centennial School, Adams Township, Butler County, PA (street address not found on the pages reviewed; district administration office is 545 Route 228, Mars, PA 16046)"
+  },
   "builder_already_chosen": false,
-  "cost_usd": 0.0372,
+  "cost_usd": 0.0368,
   "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Erie, PA",
     "name": "Roth Marz Partnership",
-    "phone": "(814) 860-8366",
+    "phone": "814-860-8366",
     "role": "architect",
-    "source_url": "https://www.rothmarz.com/expertise/architecture-services-pennsylvania",
+    "source_url": "https://www.rothmarz.com/contact",
     "website": "https://www.rothmarz.com"
    },
    {
     "name": "Thomas & Williamson Program Management",
     "role": "other",
-    "source_url": "https://www.butlereagle.com/20261013/mars-areas-elementary-expansion-delayed-centennial-school-project-gets-architect/"
+    "source_url": "https://www.butlereagle.com/20260312/population-growth-could-cause-more-mars-renovations/"
    }
   ],
   "keys": [
@@ -5791,13 +6302,19 @@
     "date": "2026-10-13",
     "headline": "Mars Area's elementary expansion delayed; centennial school project gets architect",
     "url": "https://www.butlereagle.com/20261013/mars-areas-elementary-expansion-delayed-centennial-school-project-gets-architect/",
-    "what_it_says": "The board voted 8-1 to approve an agreement with Roth Marz as architect for Centennial School renovations, and the superintendent said the firm will earn 6% of project cost."
+    "what_it_says": "The board voted 8-1 to approve an agreement with Roth Marz as architect for Centennial renovations; the firm will earn 6% of project cost, and the cost estimate awaits a design."
    },
    {
-    "date": "2026-03-10",
-    "headline": "Population growth could cause more Mars renovations",
-    "url": "https://www.butlereagle.com/20260312/population-growth-could-cause-more-mars-renovations/",
-    "what_it_says": "Thomas & Williamson presented options for the Centennial renovation, with completion possibly around early summer 2028 if bidding and construction were not delayed."
+    "date": "2026-08-14",
+    "headline": "Mars Elementary project to be completed early 2027",
+    "url": "https://www.butlereagle.com/20260814/mars-elementary-project-to-be-completed-early-2027/",
+    "what_it_says": "At that time the Centennial project was awaiting architect selection; site analysis was to start in June with hopes to bid in January 2027 and completion by June 2028."
+   },
+   {
+    "date": "2026-05-13",
+    "headline": "Mars Area receives renovation project updates at meeting",
+    "url": "https://www.butlereagle.com/20260513/mars-area-receives-renovation-project-updates-at-meeting/",
+    "what_it_says": "Thomas & Williamson presented on the potential Centennial expansion; renovations were expected to finish by June 2028 and the project was awaiting architect selection."
    }
   ],
   "owner": {
@@ -5805,10 +6322,41 @@
    "mailing_address": "545 Route 228, Mars, PA 16046",
    "name": "Mars Area School District",
    "phone": "(724) 625-1518",
-   "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1963836",
-   "website": "https://www.marsk12.org"
+   "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1184951",
+   "website": "http://www.marsk12.org"
   },
   "people": [
+   {
+    "email": "mgross@marsk12.org",
+    "name": "Dr. Mark A. Gross",
+    "organization": "Mars Area School District",
+    "phone": "(724) 625-1518",
+    "role": "owner",
+    "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1963836",
+    "title": "Superintendent"
+   },
+   {
+    "name": "Debbie Brandstetter",
+    "organization": "Mars Area School District",
+    "role": "owner",
+    "source_url": "https://www.butlereagle.com/20240206/23m-expansion-project-to-be-presented-to-school-board/",
+    "title": "District business manager (named in a 2024 article; confirm she still holds the role)"
+   },
+   {
+    "name": "Joel Marz",
+    "organization": "Roth Marz Partnership",
+    "phone": "814-860-8366",
+    "role": "architect",
+    "source_url": "https://www.rothmarz.com/contact",
+    "title": "Business Development Manager"
+   },
+   {
+    "name": "Jon Thomas",
+    "organization": "Thomas & Williamson Program Management",
+    "role": "other",
+    "source_url": "https://www.butlereagle.com/20260312/population-growth-could-cause-more-mars-renovations/",
+    "title": "Project manager, Thomas & Williamson Program Management (district's project manager per news report)"
+   },
    {
     "email": "mgross@marsk12.org",
     "name": "Dr. Mark Gross",
@@ -5817,44 +6365,23 @@
     "role": "owner",
     "source_url": "https://www.marsk12.org/apps/pages/index.jsp?uREC_ID=793260&type=d&pREC_ID=1963836",
     "title": "Superintendent (reported to retire; board approved search for successor)"
-   },
-   {
-    "name": "Debbie Brandstetter",
-    "organization": "Mars Area School District",
-    "role": "owner",
-    "source_url": "https://www.butlereagle.com/20250521/mars-delays-elementary-school-renovation/",
-    "title": "Business manager (named in May 2025 article; may be outdated)"
-   },
-   {
-    "email": "jmarz@rothmarz.com",
-    "name": "Joel Marz",
-    "organization": "Roth Marz Partnership",
-    "phone": "814-860-8366",
-    "role": "architect",
-    "source_url": "https://www.rothmarz.com/expertise/architecture-services-pennsylvania",
-    "title": "Partner and Business Development Manager"
-   },
-   {
-    "name": "Jon Thomas",
-    "organization": "Thomas & Williamson Program Management",
-    "role": "other",
-    "source_url": "https://www.butlereagle.com/20260312/population-growth-could-cause-more-mars-renovations/",
-    "title": "Thomas & Williamson Program Management; described as the district's project manager"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "c598f4a8c00a",
   "project_name": "Mars Area Centennial school proposed project",
-  "researched_at": "2026-12-10T21:12:33+00:00",
-  "summary": "The Mars Area School District (owner, 545 Route 228, Mars, PA; (724) 625-1518; marsk12.org) is behind the Centennial project, with Superintendent Dr. Mark Gross as the decision contact, though a Butler Eagle-linked report says he is retiring and a successor search was approved, so confirm who holds the role now. Roth Marz Partnership (Erie; (814) 860-8366; rothmarz.com) is the approved architect, with Joel Marz as business development contact; no civil engineer or surveyor was found, no general contractor has been chosen, and no project street address or parcel was found."
+  "researched_at": "2026-12-11T03:48:22+00:00",
+  "size": null,
+  "summary": "The owner is Mars Area School District (545 Route 228, Mars, PA 16046; (724) 625-1518; marsk12.org), and the decision-maker is Superintendent Dr. Mark A. Gross. The architect is Roth Marz Partnership (Erie; 814-860-8366; rothmarz.com), approved by the board in October 2026, and no civil engineer, GC, or street address for Centennial was found, so next step is to call the district business office at (724) 625-1518 and ask for the Centennial project's engineer and bid timeline.",
+  "version": 2
  },
  "c7d27855e04d": {
   "address": {
    "source_url": "https://agenda.cranberrytownship.org/agenda/cranberry/cranberry/meeting/details/877",
-   "street": "800 Commonwealth Drive, Cranberry Township, Butler County, PA (within the Thorn Hill Industrial Park, SU-1 zoning district)"
+   "street": "800 Commonwealth Drive, Cranberry Township, Butler County, PA (Thorn Hill Industrial Park, SU-1 zoning district)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0288,
+  "cost_usd": 0.0806,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -5867,7 +6394,7 @@
    {
     "headline": "Cranberry planners take 5-0 votes on Brookvue changes, loading docks and drive-thru zoning",
     "url": "https://cranberrytownship.news/",
-    "what_it_says": "Reports that September 28 Planning Advisory Commission minutes show 5-0 motions on the 800 Commonwealth loading docks, without stating what the motions said. Does not name an owner, engineer, architect, or contractor."
+    "what_it_says": "Reports that the September 28 Planning Advisory Commission minutes show 5-0 motions on the 800 Commonwealth loading docks, without stating the motion text, and that the item was on the draft November 5 supervisors agenda."
    }
   ],
   "owner": null,
@@ -5875,8 +6402,10 @@
   "plan_parties_seen": 0,
   "project_id": "c7d27855e04d",
   "project_name": "PR #LD-26-13 \u2013 800 Commonwealth Loading Docks \u2013 Preliminary/Final Land Development",
-  "researched_at": "2026-12-10T20:26:44+00:00",
-  "summary": "The Cranberry Township agendas confirm the application for a Preliminary and Final Land Development to build three loading docks at 800 Commonwealth Drive, but none of the pages I opened names the owner, developer, engineer, architect, or any contractor. A next step is to request the application file and plan set from Cranberry Township's planning and development office, which should list the applicant, engineer, and architect, or to check the Thorn Hill Industrial Park's owner (RIDC) and the Township's Resolution No. 2026-67 packet."
+  "researched_at": "2026-12-11T03:48:55+00:00",
+  "size": null,
+  "summary": "The township's agendas confirm the project is a Preliminary and Final Land Development for three loading docks at 800 Commonwealth Drive in Thorn Hill Industrial Park, but none of the pages I opened name the owner, developer, engineer, architect, or a general contractor. To reach the people behind it, request the application file from Cranberry Township's Planning and Development Services office (the agenda lists Ron Henshaw and Kristie Long as staff present) or check the Nov. 5 meeting's file packet for the applicant's name and plan preparer.",
+  "version": 2
  },
  "c7d5afec8e0d": {
   "address": {
@@ -6063,20 +6592,27 @@
  },
  "cc8300d032b5": {
   "address": {
-   "source_url": "https://www.rsd.k12.pa.us/riverviewjrsrhigh_home.aspx",
-   "street": "100 Hulton Rd, Oakmont, PA 15139"
+   "source_url": "https://www.rsd.k12.pa.us/ContactInformation.aspx",
+   "street": "100 Hulton Road, Oakmont, PA 15139 (Riverview Junior-Senior High School)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0487,
+  "cost_usd": 0.1172,
   "dropped_unsourced": 0,
   "firms": [
    {
     "city": "Pittsburgh, PA",
     "name": "Gateway Engineers",
-    "phone": "(412) 921-4030",
     "role": "civil_engineer",
     "source_url": "https://www.yellowpages.com/pittsburgh-pa/mip/gateway-engineers-482095356",
-    "website": "http://gatewayengineers.com"
+    "website": "gatewayengineers.com (from third-party listings)"
+   },
+   {
+    "city": "Pittsburgh, PA",
+    "name": "DRAW Collective",
+    "phone": "412-561-7117",
+    "role": "architect",
+    "source_url": "https://drawcollective.com/",
+    "website": "https://drawcollective.com/"
    }
   ],
   "keys": [
@@ -6084,16 +6620,53 @@
   ],
   "last_seen_at_research": "2026-11-18",
   "model": "claude-haiku-5-5",
-  "news": [],
+  "news": [
+   {
+    "headline": "Riverview School Board to discuss proposed multimillion-dollar junior-senior high school project",
+    "url": "https://community.triblive.com/c/oakmont-advance-leader/news/4062825",
+    "what_it_says": "District evaluating the building since June 2024 with Pittsburgh-based DRAW Collective; design includes auditorium, athletic/wrestling/PE space; Superintendent Neil English quoted. Article does not state a cost or contractor."
+   }
+  ],
   "owner": {
    "kind": "school",
    "mailing_address": "701 Tenth Street, Oakmont, PA 15139",
    "name": "Riverview School District",
-   "phone": "412.828.1800",
-   "source_url": "https://www.rsd.k12.pa.us/Businessoffice.aspx",
+   "phone": "412-828-1800",
+   "source_url": "https://www.rsd.k12.pa.us/ContactInformation.aspx",
    "website": "https://www.rsd.k12.pa.us"
   },
   "people": [
+   {
+    "name": "Dr. Neil English",
+    "organization": "Riverview School District",
+    "phone": "412-828-1800 x4080",
+    "role": "owner",
+    "source_url": "https://www.rsd.k12.pa.us/ContactInformation.aspx",
+    "title": "Superintendent"
+   },
+   {
+    "name": "Ms. Sheila R. Lubert",
+    "organization": "Riverview School District",
+    "phone": "412-828-1800 x 4020",
+    "role": "owner",
+    "source_url": "https://www.rsd.k12.pa.us/ContactInformation.aspx",
+    "title": "Director of Finance & Operations"
+   },
+   {
+    "name": "David Heath",
+    "organization": "Gateway Engineers",
+    "role": "civil_engineer",
+    "source_url": "https://citizenportal.ai/articles/12388423/pennsylvania/allegheny-county/oakmont/riverview-school-addition-would-add-auditorium-and-athletic-space",
+    "title": "Gateway Engineers representative (presented to Planning Commission)"
+   },
+   {
+    "name": "Sheena Sundin",
+    "organization": "DRAW Collective",
+    "phone": "412-561-7117",
+    "role": "architect",
+    "source_url": "https://aiapa.org/architect/draw-collective/",
+    "title": "Marketing Director"
+   },
    {
     "name": "Neil English",
     "organization": "Riverview School District",
@@ -6116,20 +6689,15 @@
     "role": "owner",
     "source_url": "https://www.rsd.k12.pa.us/Businessoffice.aspx",
     "title": "Director of Academics and Facilities"
-   },
-   {
-    "name": "David Heath",
-    "organization": "Gateway Engineers",
-    "role": "civil_engineer",
-    "source_url": "https://citizenportal.ai/articles/12388423/pennsylvania/allegheny-county/oakmont/riverview-school-addition-would-add-auditorium-and-athletic-space",
-    "title": "Gateway Engineers representative who presented the preliminary concept to the Planning Commission"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "cc8300d032b5",
   "project_name": "Riverview Junior/Senior High School auditorium and athletic addition",
-  "researched_at": "2026-12-10T21:12:15+00:00",
-  "summary": "Riverview School District (701 Tenth Street, Oakmont; 412.828.1800; rsd.k12.pa.us) owns the school, and its business and facilities leads (Sheila R. Lubert, Director of Finance & Operations; Dr. David Turk, Director of Academics and Facilities) plus Superintendent Neil English are the people to reach; the Planning Commission was told the project's initiation questions go to the district. Gateway Engineers (David Heath presented; main line (412) 921-4030, gatewayengineers.com) is the civil engineer; no architect, parcel number, or chosen general contractor was found in the sources."
+  "researched_at": "2026-12-11T03:48:07+00:00",
+  "size": null,
+  "summary": "The owner is Riverview School District (701 Tenth Street, Oakmont; 412-828-1800), and the decision-maker is Superintendent Dr. Neil English, with Director of Finance & Operations Sheila R. Lubert on the business side. Civil engineering is Gateway Engineers (representative David Heath, Pittsburgh; phone from third-party listings only), and DRAW Collective (412-561-7117, drawcollective.com) is the architect per a TribLive report; no contractor selection, cost, or parcel number was found, so call the district office or Gateway to confirm the next step before the formal application.",
+  "version": 2
  },
  "ce337725d5ad": {
   "address": {
@@ -6204,10 +6772,10 @@
  "ced96b3d3bff": {
   "address": {
    "source_url": "https://lawrencecounty.openpennsylvania.org/issues/amg-titanium-planned-land-development-in-neshannock-township",
-   "street": "Northgate Circle, Neshannock Township, Lawrence County, PA (no street number found)"
+   "street": "Northgate Circle (Northgate Industrial Park), Neshannock Township, Lawrence County, PA"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.1217,
+  "cost_usd": 0.0264,
   "dropped_unsourced": 0,
   "firms": [],
   "keys": [
@@ -6221,25 +6789,32 @@
     "date": "2026-07-16",
     "headline": "Brooks, Brown Announce $750,000 for AMG Titanium Expansion Project in Neshannock Township",
     "url": "https://www.senatorbrooks.com/2026/07/16/brooks-brown-announce-750000-for-amg-titanium-expansion-project-in-neshannock-township/",
-    "what_it_says": "A $750,000 RACP state grant went to the Lawrence County Economic Development Corporation for the Measel-Bruce Inc. AMG Titanium expansion; the project adds a 60,000 sq ft production facility and a 17,000 sq ft corporate office headquarters, with a total cost of $15.7 million."
+    "what_it_says": "State RACP grant of $750,000 went to Lawrence County Economic Development Corporation for the Measel-Bruce Inc. project; 60,000 sq ft production facility, 17,000 sq ft office headquarters, total cost $15.7 million."
    },
    {
-    "headline": "Grant will go to expand AMG Titanium in Neshannock",
-    "url": "https://www.ncnewsonline.com/news/local_news/grant-will-go-to-expand-amg-titanium-in-neshannock/article_1480c25c-b40b-4acf-ae60-b88d6548e0c2.html",
-    "what_it_says": "Reports a $750,000 state grant toward a roughly $15-million expansion in the Northgate Industrial Park, with the company planning to double production by 2028."
+    "date": "2026-05-05",
+    "headline": "AMG Titanium planned land development in Neshannock Township",
+    "url": "https://lawrencecounty.openpennsylvania.org/issues/amg-titanium-planned-land-development-in-neshannock-township",
+    "what_it_says": "AMG Titanium notified the county of a planned land development at Northgate Circle: a new manufacturing and office building, parking lots, utilities, and stormwater systems."
    }
   ],
   "owner": {
    "kind": "business",
-   "name": "Measel-Bruce Inc. (grant recipient: Lawrence County Economic Development Corporation)",
+   "name": "Measel-Bruce Inc.",
    "source_url": "https://www.senatorbrooks.com/2026/07/16/brooks-brown-announce-750000-for-amg-titanium-expansion-project-in-neshannock-township/"
   },
   "people": [],
   "plan_parties_seen": 0,
   "project_id": "ced96b3d3bff",
   "project_name": "Measel-Bruce / AMG Titanium expansion, Neshannock Township",
-  "researched_at": "2026-12-10T21:12:13+00:00",
-  "summary": "The project is tied to Measel-Bruce Inc. and AMG Titanium, with the $750,000 state grant itself going to the Lawrence County Economic Development Corporation; I found no official website, main phone, decision-maker, engineer, or architect on any page I could open. Next step: call the Lawrence County Economic Development Corporation or the Lawrence County Planning Commission to ask who prepared the Northgate Circle land development plans and who the owner's contact is, and check the Planning Commission's December 9, 2026 packet."
+  "researched_at": "2026-12-11T03:47:57+00:00",
+  "size": {
+   "building_sqft": 60000,
+   "est_cost_usd": 15700000,
+   "source_url": "https://www.senatorbrooks.com/2026/07/16/brooks-brown-announce-750000-for-amg-titanium-expansion-project-in-neshannock-township/"
+  },
+  "summary": "The owner of record is Measel-Bruce Inc. (AMG Titanium), with the Lawrence County Economic Development Corporation as the state grant recipient; no decision-maker, engineer, architect, or contractor was named on any page I opened, and no owner website or phone was printed. To reach them, call Lawrence County Economic Development Corp. or the Lawrence County Planning Commission staff about the Northgate Circle land development, and ask AMG Titanium's Neshannock project lead who selected the civil engineer and architect.",
+  "version": 2
  },
  "cfd6706853e9": {
   "address": {
@@ -7357,12 +7932,20 @@
  "f26222b98378": {
   "address": {
    "source_url": "https://www.senatorbrooks.com/2026/09/15/brooks-announces-more-than-1-6-million-for-lawrence-county-projects/",
-   "street": "Former R.E. Whittaker Roto Wash facility, New Castle City, Lawrence County, PA (street number not confirmed in sources)"
+   "street": "Former R.E. Whittaker Roto Wash facility, New Castle, PA (street number not confirmed by a page about this project)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0607,
+  "cost_usd": 0.0494,
   "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "New Castle, PA",
+    "name": "Lawrence County Economic Development Corporation",
+    "phone": "(724) 658-1488",
+    "role": "owner",
+    "source_url": "http://business.lawrencecounty.com/list/member/lawrence-county-economic-development-corporation-3578",
+    "website": "http://WWW.LAWRENCECOUNTY.COM"
+   },
    {
     "name": "Gibson-Thomas Engineering Company",
     "role": "other",
@@ -7374,38 +7957,35 @@
   ],
   "last_seen_at_research": "2026-09-15",
   "model": "claude-haiku-5-5",
-  "news": [
-   {
-    "date": "2026-01-22",
-    "headline": "Redevelopment Authority of Lawrence County minutes, January 22, 2026",
-    "url": "https://www.lawrencecountypa.gov/getmedia/8386ebb4-c091-4cd9-ad68-4832cdaa456c/MINUTES-01-22-2026-RALC.pdf",
-    "what_it_says": "The County engaged Gibson-Thomas Engineering Company as an as-needed structural engineer; minutes say it will help decide between full demolition/rebuild or saving some structures at the Whittaker Building project."
-   }
-  ],
+  "news": [],
   "owner": {
    "kind": "nonprofit",
-   "mailing_address": "325 East Washington Street, New Castle, PA 16101",
+   "mailing_address": "325 E. Washington Street, New Castle, PA 16101",
    "name": "Lawrence County Economic Development Corporation (LCEDC)",
-   "phone": "724-658-1488",
-   "source_url": "https://www.lawrencecounty.com/lcedc-fee-schedule",
-   "website": "https://www.lawrencecounty.com/"
+   "phone": "(724) 658-1488",
+   "source_url": "http://business.lawrencecounty.com/list/member/lawrence-county-economic-development-corporation-3578",
+   "website": "http://WWW.LAWRENCECOUNTY.COM"
   },
   "people": [
    {
-    "email": "richardson@lawrencecounty.com",
     "name": "Diane Richardson",
     "organization": "Lawrence County Economic Development Corporation",
-    "phone": "724-658-1488",
-    "role": "other",
-    "source_url": "https://dced.pa.gov/cedo/lawrence/",
-    "title": "Director (per 2026 press release); also listed as Director of Economic Development / Assistant Director on other LCEDC pages"
+    "role": "owner",
+    "source_url": "https://www.senatorbrooks.com/2026/09/15/brooks-announces-more-than-1-6-million-for-lawrence-county-projects/",
+    "title": "Director"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "f26222b98378",
   "project_name": "Wright Building redevelopment (former R.E. Whittaker Roto Wash site), New Castle",
-  "researched_at": "2026-12-10T21:12:15+00:00",
-  "summary": "The Lawrence County Economic Development Corporation (LCEDC), a private nonprofit at 325 East Washington Street, New Castle (724-658-1488), is the grant recipient behind this project, and Diane Richardson is the named director to contact. No page I saw names an architect, a civil engineer or surveyor for the new building, or a chosen general contractor; the only engineering firm found is Gibson-Thomas Engineering, a structural engineer the County retained that minutes link to the Whittaker project, so call LCEDC first to confirm the design team and bid schedule."
+  "researched_at": "2026-12-11T03:50:17+00:00",
+  "size": {
+   "building_sqft": 10500,
+   "est_cost_usd": null,
+   "source_url": "https://www.senatorbrooks.com/2026/09/15/brooks-announces-more-than-1-6-million-for-lawrence-county-projects/"
+  },
+  "summary": "The owner of record is the Lawrence County Economic Development Corporation (LCEDC), 325 E. Washington Street, New Castle, PA 16101, phone (724) 658-1488; its director, Diane Richardson, is named in the 2026 state grant release, so start with her at the LCEDC office. Sources found no engineer, architect, general contractor, parcel number, or street address tied specifically to this project, so those remain open; the R.E. Whittaker company's old Croton Avenue address appears in directory listings but was not confirmed as this site.",
+  "version": 2
  },
  "f3375f86cd74": {
   "address": null,
@@ -7665,13 +8245,26 @@
  },
  "ff2547bb1bf1": {
   "address": {
-   "source_url": "https://thedaonline.com/news/morgantown/east-end-village-starts-demolition-redevelopment-plans-for-apartment-and-retail-space/article_9b1101d2-6939-11ef-a9e3-0b9837390679.html",
-   "street": "Richwood Avenue, Morgantown, WV (project area starts at the Willey Street and Richwood Avenue intersection)"
+   "source_url": "https://www.dominionpost.com/2026/10/27/city-annulling-streets-in-east-end-village-development-area/",
+   "street": "Richwood Avenue, Morgantown, WV (project area roughly 10 acres; parcels consolidated into one parcel in Nov. 2023; no parcel number found)"
   },
   "builder_already_chosen": null,
-  "cost_usd": 0.0608,
-  "dropped_unsourced": 1,
+  "cost_usd": 0.048,
+  "dropped_unsourced": 0,
   "firms": [
+   {
+    "city": "Fairmont, WV",
+    "name": "Omni Associates-Architects, Inc.",
+    "phone": "(304) 367-1417",
+    "role": "architect",
+    "source_url": "https://business.marionchamber.com/list/member/omni-associates-architects-inc-345",
+    "website": "www.omniassociates.com"
+   },
+   {
+    "name": "Biafora Holdings",
+    "role": "developer",
+    "source_url": "https://www.dominionpost.com/2025/09/29/city-to-consider-tif-to-support-east-end-village-development/"
+   },
    {
     "city": "Morgantown, WV",
     "name": "Biafore Holdings / CMC Company LLC (Dave Biafora, manager)",
@@ -7686,39 +8279,46 @@
   "model": "claude-haiku-5-5",
   "news": [
    {
-    "date": "2026-09-23",
-    "headline": "Mon Commission approves additional support for East End Village development",
-    "url": "https://www.dominionpost.com/2026/09/23/mon-commission-approves-additional-support-for-east-end-village-development/",
-    "what_it_says": "County commission approved an additional $150,000 at MCDA's request; MCDA envisions about $120 million in investment."
+    "date": "2026-04-07",
+    "headline": "East End Village development project coming along in Morgantown",
+    "url": "https://wvmetronews.com/2026/04/07/east-end-village-development-project-coming-along-in-morgantown/",
+    "what_it_says": "Biafora Holdings and Omni Architects are developing potential concepts; plan lists a 100-room hotel, grocery, up to 30,000 sq ft retail, and up to 300 apartments."
    },
    {
     "date": "2026-10-27",
     "headline": "City annulling streets in East End Village development area",
     "url": "https://www.dominionpost.com/2026/10/27/city-annulling-streets-in-east-end-village-development-area/",
-    "what_it_says": "Morgantown City Council approved on first reading the annulment of several streets at MCDA's request, the final pre-development step per the Morgantown Area Partnership CEO."
-   },
-   {
-    "date": "2026-07-16",
-    "headline": "Bloom encouraged about East End Village progress after two hour session",
-    "url": "https://wajr.com/2026/07/16/bloom-encouraged-about-east-end-village-progress-after-two-hour-session/",
-    "what_it_says": "Session produced a new timeline; Biafore Holdings and Omni Architects developing concepts; a builder is referenced but none is named as chosen."
+    "what_it_says": "Council gave first-reading approval to annul portions of several streets at MCDA's request, described as the final pre-development step."
    }
   ],
   "owner": {
    "kind": "government",
-   "mailing_address": "265 Spruce Street, Suite 200, Morgantown, WV 26505",
+   "mailing_address": "238 High Street Suite 101, Morgantown, WV 26505",
    "name": "Monongalia County Development Authority (MCDA)",
-   "phone": "(304) 292-3311 x2",
-   "source_url": "https://business.morgantownchamber.org/list/member/monongalia-county-development-authority-5040437",
-   "website": "morgantownpartnership.com"
+   "source_url": "https://www.monongaliacounty.gov/contact_information_for_county_agencies_and_departments/",
+   "website": "http://www.itsmorgantown.com/"
   },
   "people": [
    {
     "name": "Russ Rogerson",
-    "organization": "Monongalia County Development Authority",
+    "organization": "Monongalia County Development Authority / Morgantown Area Partnership",
     "role": "owner",
-    "source_url": "https://www.dominionpost.com/2026/09/23/mon-commission-approves-additional-support-for-east-end-village-development/",
-    "title": "MCDA Executive Director (also President and CEO of Morgantown Area Partnership)"
+    "source_url": "https://www.dominionpost.com/2025/01/18/east-end-vision-taking-shape/",
+    "title": "President and CEO, Morgantown Area Partnership; represents the MCDA on the project"
+   },
+   {
+    "name": "Dave Biafora",
+    "organization": "Biafora Holdings (Metro Property Management)",
+    "role": "developer",
+    "source_url": "https://www.dominionpost.com/2025/09/29/city-to-consider-tif-to-support-east-end-village-development/",
+    "title": "Main developer / master developer"
+   },
+   {
+    "name": "Jay Rogers",
+    "organization": "Omni Associates - Architects, Inc.",
+    "role": "architect",
+    "source_url": "https://business.morgantownpartnership.com/list/Details/omni-associates-architects-inc-4350478",
+    "title": "Principal/Planning & Business Development; project manager and lead designer"
    },
    {
     "name": "David Biafora",
@@ -7726,20 +8326,18 @@
     "role": "developer",
     "source_url": "https://www.yahoo.com/news/articles/east-end-vision-taking-shape-033400764.html",
     "title": "Master developer / development partner"
-   },
-   {
-    "name": "Jay Rogers",
-    "organization": "Omni Associates - Architects, inc.",
-    "phone": "(304) 367-1417",
-    "role": "architect",
-    "source_url": "https://business.morgantownpartnership.com/list/Details/omni-associates-architects-inc-4350478?rendermode=print",
-    "title": "Principal/Planning & Business Development; project manager on East End Village"
    }
   ],
   "plan_parties_seen": 0,
   "project_id": "ff2547bb1bf1",
   "project_name": "East End Village mixed-use development",
-  "researched_at": "2026-12-10T21:12:56+00:00",
-  "summary": "The Monongalia County Development Authority owns the 10-acre site and is the main public party, with Executive Director Russ Rogerson as the decision-maker; the master developer is David Biafora (Biafore Holdings), and the architect is Omni Associates - Architects in Fairmont (Jay Rogers, project manager). Next steps: call MCDA at (304) 292-3311 x2 and ask Rogerson or Biafora who is selecting the general contractor and who the civil engineer or surveyor is, since no civil engineer or chosen builder appeared in the sources."
+  "researched_at": "2026-12-11T03:49:37+00:00",
+  "size": {
+   "building_sqft": null,
+   "est_cost_usd": 115000000,
+   "source_url": "https://www.dominionpost.com/2025/01/18/east-end-vision-taking-shape/"
+  },
+  "summary": "The owner is the Monongalia County Development Authority, which bought the land in 2020 and is led on this project by Russ Rogerson of the Morgantown Area Partnership, while master developer Dave Biafora (Biafora Holdings) and Omni Associates-Architects are designing the concepts. Next step: call the MCDA/Morgantown Area Partnership office to confirm the right phone and ask Rogerson and Biafora about the civil engineer, surveyor, and general contractor, since none were named in the sources reviewed.",
+  "version": 2
  }
 }

@@ -1,12 +1,34 @@
 {
+  "adams-twp-butler": {
+    "downloaded": 60,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 88,
+    "last_ok": "2026-12-11T03:40:06+00:00",
+    "last_run": "2026-12-11T03:40:06+00:00",
+    "needs_ocr": 0,
+    "new": 87
+  },
+  "adams-twp-planning": {
+    "downloaded": 2,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 2,
+    "last_ok": "2026-12-11T03:44:27+00:00",
+    "last_run": "2026-12-11T03:44:27+00:00",
+    "needs_ocr": 0,
+    "new": 2
+  },
   "beaver-county-planning": {
     "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 1,
-    "last_ok": "2026-12-10T20:22:53+00:00",
-    "last_run": "2026-12-10T20:22:53+00:00",
+    "last_ok": "2026-12-11T03:39:28+00:00",
+    "last_run": "2026-12-11T03:39:28+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -16,8 +38,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 21,
-    "last_ok": "2026-12-10T20:22:45+00:00",
-    "last_run": "2026-12-10T20:22:45+00:00",
+    "last_ok": "2026-12-11T03:39:22+00:00",
+    "last_run": "2026-12-11T03:39:22+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -27,21 +49,21 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 71,
-    "last_ok": "2026-12-10T20:22:48+00:00",
-    "last_run": "2026-12-10T20:22:48+00:00",
+    "last_ok": "2026-12-11T03:39:24+00:00",
+    "last_run": "2026-12-11T03:39:24+00:00",
     "needs_ocr": 0,
     "new": 0
   },
   "cranberry-twp": {
-    "downloaded": 8,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 8,
-    "last_ok": "2026-12-10T20:23:32+00:00",
-    "last_run": "2026-12-10T20:23:32+00:00",
+    "last_ok": "2026-12-11T03:39:42+00:00",
+    "last_run": "2026-12-11T03:39:42+00:00",
     "needs_ocr": 0,
-    "new": 8
+    "new": 0
   },
   "greene-county-planning": {
     "downloaded": 0,
@@ -49,8 +71,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 53,
-    "last_ok": "2026-12-10T20:22:55+00:00",
-    "last_run": "2026-12-10T20:22:55+00:00",
+    "last_ok": "2026-12-11T03:39:30+00:00",
+    "last_run": "2026-12-11T03:39:30+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -60,8 +82,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 15,
-    "last_ok": "2026-12-10T21:09:07+00:00",
-    "last_run": "2026-12-10T21:09:07+00:00",
+    "last_ok": "2026-12-11T03:39:40+00:00",
+    "last_run": "2026-12-11T03:39:40+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -71,10 +93,32 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 58,
-    "last_ok": "2026-12-10T20:22:46+00:00",
-    "last_run": "2026-12-10T20:22:46+00:00",
+    "last_ok": "2026-12-11T03:39:23+00:00",
+    "last_run": "2026-12-11T03:39:23+00:00",
     "needs_ocr": 0,
     "new": 0
+  },
+  "monongalia-county-planning": {
+    "downloaded": 9,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 72,
+    "last_ok": "2026-12-11T03:39:43+00:00",
+    "last_run": "2026-12-11T03:39:43+00:00",
+    "needs_ocr": 0,
+    "new": 9
+  },
+  "monongalia-county-staff-reports": {
+    "downloaded": 2,
+    "error": null,
+    "failed_downloads": 0,
+    "failures_in_row": 0,
+    "found": 2,
+    "last_ok": "2026-12-11T03:39:59+00:00",
+    "last_run": "2026-12-11T03:39:59+00:00",
+    "needs_ocr": 0,
+    "new": 2
   },
   "morgantown-wv": {
     "downloaded": 0,
@@ -82,8 +126,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 58,
-    "last_ok": "2026-12-10T20:22:51+00:00",
-    "last_run": "2026-12-10T20:22:51+00:00",
+    "last_ok": "2026-12-11T03:39:26+00:00",
+    "last_run": "2026-12-11T03:39:26+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -93,8 +137,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 1,
-    "last_ok": "2026-12-10T20:23:00+00:00",
-    "last_run": "2026-12-10T20:23:00+00:00",
+    "last_ok": "2026-12-11T03:39:34+00:00",
+    "last_run": "2026-12-11T03:39:34+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -104,8 +148,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 1,
-    "last_ok": "2026-12-10T20:23:02+00:00",
-    "last_run": "2026-12-10T20:23:02+00:00",
+    "last_ok": "2026-12-11T03:39:36+00:00",
+    "last_run": "2026-12-11T03:39:36+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -115,8 +159,8 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 55,
-    "last_ok": "2026-12-10T20:22:57+00:00",
-    "last_run": "2026-12-10T20:22:57+00:00",
+    "last_ok": "2026-12-11T03:39:32+00:00",
+    "last_run": "2026-12-11T03:39:32+00:00",
     "needs_ocr": 0,
     "new": 0
   },
@@ -126,20 +170,20 @@
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 0,
-    "last_ok": "2026-12-10T20:23:04+00:00",
-    "last_run": "2026-12-10T20:23:04+00:00",
+    "last_ok": "2026-12-11T03:39:38+00:00",
+    "last_run": "2026-12-11T03:39:38+00:00",
     "needs_ocr": 0,
     "new": 0
   },
   "wv-school-building-authority": {
-    "downloaded": 2,
+    "downloaded": 0,
     "error": null,
     "failed_downloads": 0,
     "failures_in_row": 0,
     "found": 2,
-    "last_ok": "2026-12-10T21:05:21+00:00",
-    "last_run": "2026-12-10T21:05:21+00:00",
+    "last_ok": "2026-12-11T03:40:05+00:00",
+    "last_run": "2026-12-11T03:40:05+00:00",
     "needs_ocr": 0,
-    "new": 2
+    "new": 0
   }
 }
