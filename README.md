@@ -94,7 +94,9 @@ Workers & Pages → Create → Import a repository → this repo. Project name `
 `npm run build`, deploy command `npx wrangler deploy`, root directory `app`, preview builds off, Protect with
 Cloudflare Access on. Then: the Access policy (who may sign in), `ACCESS_AUD` (the Access application's AUD tag),
 `MEMBERS` (`email:member:Name, ...`), and only after the sign-in works, the secrets `ANTHROPIC_API_KEY` and
-`APOLLO_API_KEY`. Outlook adds `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_TENANT` (docs/MAILBOX.md); the morning text
+`APOLLO_API_KEY`. All of these go in the **first** "Variables and Secrets" box on the Worker's Settings page. A second
+box with the same name sits further down under Build; it's only read while the app is being built, so a key saved
+there never reaches the running app (the app's Settings page shows what the running app can see). Outlook adds `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_TENANT` (docs/MAILBOX.md); the morning text
 adds `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (docs/TEXTS.md).
 
 ## How the app looks

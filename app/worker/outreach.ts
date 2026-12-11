@@ -202,7 +202,7 @@ export const DRAFT_ESTIMATE_USD = 0.03;
 
 /** One Claude call that must answer with the named tool. Retries when Claude is busy. */
 async function callTool(key: string | undefined, base: string | undefined, body: Record<string, unknown>, toolName: string): Promise<{ input: Record<string, unknown>; usd: number }> {
-  if (!key) throw new Error("Writing isn't switched on yet. The app's Claude key (ANTHROPIC_API_KEY) hasn't been added to the Worker in Cloudflare. The owner can add it: the steps are under Help, in Settings.");
+  if (!key) throw new Error("Writing isn't switched on yet. The running app can't see a Claude key (ANTHROPIC_API_KEY). It has to be saved in the Worker's own Variables and Secrets in Cloudflare, not the box of the same name under Build. The steps are under Help, in Settings.");
   let wait = 3000;
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch(`${(base ?? "https://api.anthropic.com").replace(/\/$/, "")}/v1/messages`, {

@@ -2487,18 +2487,23 @@ function settingsHtml() {
   const f = (k, label, ph = "") => `<label class="small">${esc(label)}<input class="inp" data-set="${k}" value="${esc(s[k] || "")}" placeholder="${esc(ph)}"></label>`;
   const on = `<span class="tag ok">${IC.check}On</span>`;
   const off = `<span class="tag no">${IC.warn}Off</span>`;
+  // The sign-in double-check: undefined means an older server that doesn't say, so the row is left out.
+  const checked = state.out.access_checked;
+  const missing = [state.out.writer_ready ? "" : "writing", state.apolloReady ? "" : "lookups", checked === false ? "check" : ""].filter(Boolean);
   return `<h2 id="settings">What's switched on</h2>
     <div class="panel box">
-      <p class="switch">${state.out.writer_ready ? on : off}<span><b>Writing</b> (Claude writes the emails, call notes and texts).${state.out.writer_ready ? "" : ` The app's Claude key isn't in Cloudflare yet, so nothing can be written.`}</span></p>
+      <p class="switch">${state.out.writer_ready ? on : off}<span><b>Writing</b> (Claude writes the emails, call notes and texts).${state.out.writer_ready ? "" : ` The running app can't see a Claude key, so nothing can be written.`}</span></p>
       <p class="switch">${state.apolloReady ? on : off}<span><b>Email lookups</b> (Apollo finds a person's email address).</span></p>
-      ${state.out.writer_ready && state.apolloReady ? "" : `<details class="howto"${state.out.writer_ready ? "" : " open"}><summary>How to switch ${!state.out.writer_ready && !state.apolloReady ? "them" : "it"} on</summary>
+      ${checked === undefined ? "" : `<p class="switch">${checked ? on : off}<span><b>Sign-in double-check</b> (the app checks each sign-in with Cloudflare itself).${checked ? "" : ` Right now it trusts Cloudflare's sign-in page alone.`}</span></p>`}
+      ${missing.length ? `<details class="howto" open><summary>How to switch ${missing.length > 1 ? "them" : "it"} on</summary>
         <ol>
-          <li>Sign in at dash.cloudflare.com and open <b>Workers &amp; Pages</b>, then <b>waller-leads</b>.</li>
-          <li>Open <b>Settings</b>, then <b>Variables and Secrets</b>. (The Worker's own list, not the one under Build.)</li>
-          <li>Tap <b>Add</b>. Choose the type <b>Secret</b>.${state.out.writer_ready ? "" : ` Name it <code>ANTHROPIC_API_KEY</code> and paste a Claude API key (made in the Claude Console, under API keys).`}${state.apolloReady ? "" : ` ${state.out.writer_ready ? "Name it" : "Add a second one named"} <code>APOLLO_API_KEY</code> with the key from Apollo.`}</li>
+          <li>Sign in at dash.cloudflare.com and open <b>Workers &amp; Pages</b>, then <b>waller-leads</b>, then <b>Settings</b>.</li>
+          <li>Go to the <b>top</b> of that page, to the first box named <b>Variables and Secrets</b>. A second box with the same name sits further down, under <b>Build</b>. That one is only used while the app is being built, so anything saved there never reaches the running app.</li>
+          ${missing.includes("writing") || missing.includes("lookups") ? `<li>Tap <b>Add</b> and choose the type <b>Secret</b>.${state.out.writer_ready ? "" : ` Name it <code>ANTHROPIC_API_KEY</code> and paste a Claude API key (made in the Claude Console, under API keys).`}${state.apolloReady ? "" : ` ${state.out.writer_ready ? "Name it" : "Add a second one named"} <code>APOLLO_API_KEY</code> with the key from Apollo.`}</li>` : ""}
+          ${missing.includes("check") ? `<li>Tap <b>Add</b> and choose the type <b>Text</b>. Name it <code>ACCESS_AUD</code>. Its value is the AUD tag of this app's Cloudflare Access application.</li>` : ""}
           <li>Tap <b>Deploy</b>. Come back here and reload: the switch above turns to On.</li>
         </ol>
-        <p class="small muted">The keys already saved in GitHub are for the daily lead run. The app itself keeps its own copies in Cloudflare.</p></details>`}
+        <p class="small muted">The keys saved in GitHub are for the daily lead run. The app keeps its own copies in Cloudflare, and they only count in that top box.</p></details>` : ""}
     </div>
     <h2>Who emails and letters come from</h2>
     <div class="panel box settings">

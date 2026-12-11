@@ -42,7 +42,9 @@ app on Cloudflare. They don't move by themselves, so moving while the app is sti
 6. **Logins:** add a `MEMBERS` variable: `email:member:Name` for each person who runs outreach, `email:viewer:Name`
    for anyone who only looks, separated by commas.
 7. **Keys, only after a private-window test shows the sign-in works:** `ANTHROPIC_API_KEY` and `APOLLO_API_KEY` as
-   Secrets on the Worker.
+   Secrets on the Worker: the first "Variables and Secrets" box at the top of its Settings page, not the box of the
+   same name under Build (that one is only read during a build). `ACCESS_AUD` and `MEMBERS` go in that same top box.
+   The app's own Settings page ("What's switched on") shows what the running app can see.
 8. **Outlook:** follow docs/MAILBOX.md, with the redirect address of the new app.
 8b. **Morning text:** follow docs/TEXTS.md (Twilio account, carrier registration, three secrets).
 9. **Settings in the app:** Settings and help (top right; "Help" on a phone, then "Go to settings") → who emails and letters come from, the signature, the return

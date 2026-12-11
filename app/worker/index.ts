@@ -1535,7 +1535,7 @@ async function outreachApi(req: Request, url: URL, env: Env, board: DurableObjec
   const fail = (e: unknown, status = 400) => json({ error: e instanceof Error ? e.message : String(e) }, status);
   if (req.method === "GET" && url.pathname === "/api/outreach") {
     const o = await board.outreach();
-    return json({ ...o, mailbox_connected: !!o.mailbox, outlook_ready: microsoftReady(env), texts_ready: textsReady(env), draft_estimate_usd: DRAFT_ESTIMATE_USD, answer_estimate_usd: ANSWER_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY, owner_name: env.OWNER_NAME, today: etDate() });
+    return json({ ...o, mailbox_connected: !!o.mailbox, outlook_ready: microsoftReady(env), texts_ready: textsReady(env), draft_estimate_usd: DRAFT_ESTIMATE_USD, answer_estimate_usd: ANSWER_ESTIMATE_USD, writer_ready: !!env.ANTHROPIC_API_KEY, access_checked: !!env.ACCESS_AUD, owner_name: env.OWNER_NAME, today: etDate() });
   }
   if (req.method !== "POST") return json({ error: "Not found" }, 404);
   if (who.role === "viewer") return json({ error: "Viewers can look but not run outreach." }, 403);
