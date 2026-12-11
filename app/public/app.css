@@ -149,7 +149,7 @@ button.more:hover { border-color: var(--ink-3); }
 .inp { margin: 4px 0; }
 .inp.big { font-weight: 600; }
 textarea { display: block; min-height: 96px; line-height: 1.5; resize: vertical; }
-::placeholder { color: var(--ink-3); opacity: 1; }
+::placeholder { color: #66727e; opacity: 1; }
 .lbl { display: block; margin: 16px 0 4px; font-weight: 600; }
 input[type=checkbox] { width: 22px; height: 22px; margin: 0 6px 0 0; vertical-align: -4px; accent-color: var(--blue); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
