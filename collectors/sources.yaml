@@ -1042,17 +1042,6 @@ sources:
     link_text: .
     link_href: \.(pdf|docx?)($|\?)
     skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
-  - id: clinton-town-butl
-    name: Clinton Township (Butler County)
-    county: Butler
-    state: PA
-    town: Clinton Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://myclintontwp.net/
-    link_text: agenda|minutes
-    link_href: \.(pdf|docx?)($|\?)
-    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
   - id: butler-city-butl
     name: Butler City (Butler County)
     county: Butler
@@ -1139,17 +1128,6 @@ sources:
     platform: linked_docs
     url: https://www.shenangotownship.org/government/agendas/{year}-meeting-agendas/
     link_text: .
-    link_href: \.(pdf|docx?)($|\?)
-    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
-  - id: waynesburg-boro-gree
-    name: Waynesburg Borough (Greene County)
-    county: Greene
-    state: PA
-    town: Waynesburg Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://waynesburgboro.com/council-meetings/
-    link_text: agenda|minutes
     link_href: \.(pdf|docx?)($|\?)
     skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
   - id: cherry-town-butl
@@ -1296,17 +1274,6 @@ sources:
     link_text: .
     link_href: /document/[a-z0-9-]*20\d\d
     skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
-  - id: deemston-boro-wash
-    name: Deemston Borough (Washington County)
-    county: Washington
-    state: PA
-    town: Deemston Borough
-    kind: town_agenda
-    platform: linked_docs
-    url: https://deemstonborough.org/documents/agendas-minutes/
-    link_text: .
-    link_href: /document/[a-z0-9-]*20\d\d
-    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
   - id: speers-boro-wash
     name: Speers Borough (Washington County)
     county: Washington
@@ -1350,17 +1317,6 @@ sources:
     url: https://houstonborough.org/category/agenda/
     link_text: .
     link_href: /agenda/20\d\d/\d\d/
-    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
-  - id: richhill-town-gree
-    name: Richhill Township (Greene County)
-    county: Greene
-    state: PA
-    town: Richhill Township
-    kind: town_agenda
-    platform: linked_docs
-    url: https://www.richhilltwp-pa.gov/minutes-agendas/
-    link_text: .
-    link_href: richhilltwp-pa\.gov/[a-z0-9-]*(agenda|minutes)[a-z0-9-]*/$
     skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
   - id: dep-permits-wash
     name: DEP permit applications (Washington County)
