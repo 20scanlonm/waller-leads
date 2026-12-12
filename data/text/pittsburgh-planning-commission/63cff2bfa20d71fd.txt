@@ -1,0 +1,1832 @@
+S77°51'08"E
+416.60'
+RADIUS=78.00'
+ARC LENGTH=40.46'
+CHORD BEARING=N88°12'47"E
+CHORD LENGTH=40.01'
+RADIUS=8,046.00'
+ARC LENGTH=129.88'
+CHORD BEARING=S77°23'23"E
+CHORD LENGTH=129.88'
+S12°08'52"W
+34.00'
+S81°13'07"E
+17.03'
+FOURTH STREET 40' R/W
+SECOND STREET 50' R/W
+DELAFIELD AVENUE 40' R/W
+FREEPORT ROAD 52' R/W
+LEXINGTON AVENUE 50' R/W
+VIRGINIA AVENUE 50' R/W
+CITY OF PITTSBURGH
+DBV 5701 PAGE 983
+P/O FIRST
+(ORDINANCE NO. 12 1904)
+BLOCK 171-B LOT 1-0-2
+CITY OF PITTSBURGH
+DBV 5701 PAGE 983
+P/O FIRST
+(ORDINANCE NO. 3 1901)
+BLOCK 171-B LOT 1-0-2
+CITY OF PITTSBURGH
+DBV 1092 PAGE 542
+P/O FIRST DESCRIBED
+BLOCK 171-B LOT 1-0-2
+DRAINAGE EASEMENT
+(ROUTE NO. 70 SEC NO. 26
+STATE HIGHWAY PLAN
+VOLUME 26 PAGES 1 - 45
+RECORDED 08/25/1961)
+DRAINAGE EASEMENT
+(ROUTE NO. 70 SEC NO. 26
+STATE HIGHWAY PLAN
+VOLUME 26 PAGES 1 - 45
+RECORDED 08/25/1961)
+WATERWORKS PHASE IIPLAN OF LOTSPARCEL 8-A
+PBV 141 PAGE 156
+RECORDED 08/28/1986
+ST MARGARET
+HOSPITAL PLAN
+PARCEL B
+PBV 171 PAGE 141
+RECORDED 07/25/1991
+N/F
+ST. MARGARET
+MEMORIAL HOSPITAL
+DBV 7404 PAGE 33
+BLOCK 171-A LOT 310
+PARCEL NO. 1
+N/F
+ST. MARGARET
+MEMORIAL HOSPITAL
+DBV 7404 PAGE 33
+BLOCK 171-A LOT 320
+PARCEL NO. 2
+ST MARGARET
+HOSPITAL PLANPARCEL A
+PBV 171 PAGE 141
+RECORDED 07/25/1991
+SR 0028 NB
+SR 0028 SB
+N/F
+WATER WORKS PHASE II
+DBV 6430 PAGE 328
+BLOCK 171-B LOT 100
+PARCEL 7-APBV 141
+PAGE 156
+PARCEL 2-APBV 141
+PAGE 156
+WATERWORKS PHASE IIPLAN OF LOTSPARCEL 1-A
+PBV 141 PAGE 156
+RECORDED 08/28/1986
+LOT NO. 5PBV 123PAGE 28
+REVISED WATER WORKS MALL
+PLAN OF LOTSLOT NO. 6
+PBV 123 PAGE 28
+RECORDED 07/30/1986
+LOT NO. 7PBV 123
+PAGE 28
+LOT NO. 4
+PBV 123 PAGE 28
+LOT NO. 3
+PBV 123 PAGE 28 REVISED WATER WORKS MALL
+PLAN OF LOTSLOT NO. 2
+PBV 123 PAGE 28
+RECORDED 07/30/1986
+FOX CHAPEL GETGO
+MINOR SUBDIVISION PLAN
+LOT 1
+PBV 257 PAGE 136RECORDED03/08/2007
+FOX CHAPEL GETGO
+MINOR SUBDIVISION PLAN
+LOT 2
+PBV 257 PAGE 136
+RECORDED 03/08/2007N/F
+WATER WORKSPHASE II
+DBV 6430 PAGE 328
+BLOCK 171-F LOT 75
+N/F
+WGW ASSOCIATES, LPDBV 11527 PAGE 324
+BLOCK 171-G LOT 45
+N/F
+GUMBERG ASSOCIATESCHAPEL SQUARE
+DBV 6732 PAGE 204
+BLOCK 171-G LOT 47
+N/F
+THE KROGER COMPANYDBV 13251 PAGE 468
+BLOCK 171-H LOT 310
+24' EASEMENT FOR
+INGRESS AND EGRESS
+(ST MARGARETHOSPITAL PLANPBV 171 PAGE 141
+RECORDED 07/25/1991)
+POND
+ASPHALT
+PARKING
+E NORTHERN DR  (ASPHALT)
+RAILROAD TRACKS
+30"
+OAK
+24"
+OAK10' CHAINLINK FENCE
+GATE
+10' CHAINLINK
+FENCE
+STONE
+BUILDING
+GATE
+STONE
+STEP
+CM
+FND IP
+3/8"
+REBAR
+COLLAPSING
+BRICK
+STRUCTURE
+CONCRETE
+BUILDING
+BUILT INTO
+SLOPE
+POND
+POND
+10' CHAINLINK FENCE
+10' CHAINLINK FENCE
+GATE
+ASPHALT PAV'T
+ASPHALT
+PARKING
+ASPHALT
+PARKING
+ASPHALT
+PARKING
+GATE
+ASPHALT
+PARKING
+ASPHALT
+PARKING
+ASPHALT PAV'T
+ASPHALT PAV'T
+ASPHALT PAV'T
+GATE
+RAILROAD TRACKS
+ASPHALT PAV'T
+ASPHALT PAV'T
+S79°14'42"E
+329.10' S70°17'52"E
+281.44'
+N12°08'52"E
+62.00'
+S77°51'08"E
+722.90'
+RADIUS=6,046.00'
+ARC LENGTH=289.30'
+CHORD BEARING=S79°13'22"E
+CHORD LENGTH=289.27'
+N16°16'30"E
+84.07'
+RADIUS=200.00'
+ARC LENGTH=132.22'
+CHORD BEARING=N35°12'50"E
+CHORD LENGTH=129.82'
+N32°59'24"W
+42.91'
+S68°35'32"E
+531.34'
+N08°44'13"E
+1,244.83'
+RADIUS=4,807.20'
+ARC LENGTH=160.45'
+CHORD BEARING=N69°37'10"W
+CHORD LENGTH=160.44'
+S21°24'28"W
+1,190.72'
+S09°24'23"W
+45.69'
+S80°35'37"E
+175.68'
+SR 0028 SB SR 0028 NB
+RADIUS=920.00'
+ARC LENGTH=118.68'
+CHORD BEARING=S76°53'53"E
+CHORD LENGTH=118.60'
+RADIUS=320.00'
+ARC LENGTH=196.80'
+CHORD BEARING=S55°35'03"E
+CHORD LENGTH=193.71'
+N52°02'04"E
+34.00'
+RADIUS=354.00'
+ARC LENGTH=98.23'
+CHORD BEARING=S30°00'58"E
+CHORD LENGTH=97.92'
+RADIUS=954.00'
+ARC LENGTH=123.07'
+CHORD BEARING=S18°22'15"E
+CHORD LENGTH=122.98'
+S14°40'31"E
+245.22'
+S00°23'22"W
+99.50'
+N88°39'40"W     1,027.22'N68°35'32"W     552.32'
+N68°35'32"W     831.93'
+ASPHALT PAV'T
+DRAINAGE EASEMENT
+(ROUTE NO. 70 SEC NO. 26
+STATE HIGHWAY PLAN
+VOLUME 26 PAGES 1 - 45
+RECORDED 08/25/1961)
+FND IP
+3/8"
+REBAR
+LOT NO. 8PBV 123
+PAGE 28
+LOT NO. 9PBV 123
+PAGE 28
+LOT NO. 10PBV 123
+PAGE 28
+6' CHAINLINK FENCE
+PARCEL 3-APBV 141
+PAGE 156
+PARCEL 6-APBV 141
+PAGE 156 PARCEL 5-APBV 141
+PAGE 156
+PARCEL 4-APBV 141
+PAGE 156
+LOT NO. 1PBV 123
+PAGE 28
+N68°35'32"W
+257.08'
+N21°24'28"E
+176.46'
+ASPINWALL
+DELAFIELD COMPANY
+PLAN NO. 1
+PBV 22 PAGE 66
+RECORDED 05/16/1905
+ASPINWALL
+DELAFIELD COMPANY
+PLAN NO. 1
+PBV 22 PAGE 66
+RECORDED 05/16/1905
+STATE ROUTE 0028
+VARIABLE R/W
+(ROUTE NO. 70 SEC NO. 26
+STATE HIGHWAY PLAN
+VOLUME 26 PAGES 1 - 45
+RECORDED 08/25/1961)
+VARIABLE WIDTH
+RIGHT-OF-WAY EASEMENT
+IN FAVOR OF J.J. GUMBERG CO.
+(DBV 10574 PG 478
+PURSUANT TO RESOLUTION
+NO. 524, APPROVED 05/25/1982)
+MEMORANDUM OF SUBLEASE
+ST. MARGARET MEMORIAL HOSPITAL
+(LESSOR)ST. MARGARET MEDICAL ARTS ASSOCIATES
+(LESSEE)DBV 6087 PAGE 867
+BLOCK 171-E LOT 225
+MEMORANDUM OF LEASE
+URBAN REDEVELOPMENT
+AUTHORITY OF PITTSBURGH
+(LESSOR)
+ST. MARGARET MEMORIAL HOSPITAL
+(LESSEE)
+DBV 5712 PAGE 767
+BLOCK 171-E LOT 150
+N68°39'48"W
+469.60'
+FND
+REBAR
+W/CAP
+ALLEGHNEY VALLEY EXPRESSWAY
+ALLEGHENY RIVER
+LEASE AGREEMENT
+CITY OF PITTSBURGH
+(LESSOR)
+URBAN REDEVELOPMENT
+AUTHORITY OF PITTSBURGH
+(LESSEE)
+DBV 5712 PAGE 813
+BLOCK 171-E LOT 150
+SET
+REBAR
+W/CAP
+CITY OF PITTSBURGH
+DBV 5701 PAGE 983
+P/O FIRST
+(ORDINANCE NO. 12 1904)
+BLOCK 171-E LOT 150
+S68°35'32"E    435.17'
+N21°24'28"E
+29.67'
+S68°35'32"E    456.66'
+1,193.58'
+51.25'
+LOT NO. 1
+899,266 SQ.FT.
+20.644 ACRES
+SET
+DRILL
+HOLE
+VARIABLE WIDTH
+RIGHT-OF-WAY EASEMENT
+IN FAVOR OF J.J. GUMBERG CO.
+(DBV 10574 PG 478
+PURSUANT TO RESOLUTION
+NO. 524, APPROVED 05/25/1982)
+LOT NO. 2
+1,793,050 SQ.FT.
+41.163 ACRES
+SET
+DRILL
+HOLE
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP FND
+REBAR
+W/CAPFND
+MAG
+NAIL
+S21°24'28"W
+6.90'
+N68°35'32"W
+14.71'
+N21°24'28"E
+6.90'
+FND
+REBAR
+W/CAP
+S21°24'28"W
+4.35'
+N68°35'32"W
+27.00'
+N21°24'28"E
+4.35'
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+FND
+REBAR
+W/CAP
+ALL DRAWINGS MUST BE SIGNED WITH A BLUE FELT TIP PEN ONLY
+CITY OF PITTSBURGH
+ATTEST:
+CHAIRMAN
+SECRETARY
+DEPARTMENT OF CITY PLANNING
+APPROVED
+ CITY PLANNING COMMISSION
+File name: I:\3200\3200-05 (City of Pittsburgh - Boundary)\06 Right-Of-Way\Cadd Files\Production Plans\Subdivision Plans\3200-05 - 171-B-1-0-2 & 171-E-150 - Subdivision.dwg  Jun 23, 2026-2:05pm
+Campbells Run Business Center
+300 Business Center Drive
+Suite 304
+Pittsburgh, PA 15205
+Office:  412-788-2433
+Fax:  412-788-2295
+www.mbe-eng.com
+bem
+monaloh basin
+engineers
+SCALE: AS SHOWN
+DATE: June 23, 2026
+DRAWN BY: BPP
+CHECKED BY: BMT
+APPROVED BY: BMT
+WATER TREATMENT PLANT
+PLAN OF SUBDIVISION
+PREPARED FOR
+CITY OF PITTSBURGH
+SITUATE IN
+12TH WARD, CITY OF PITTSBURGH
+ALLEGHENY COUNTY, PENNSYLVANIA
+REVISION
+DATEREV NO. DESCRIPTION
+1 OF 1
+SHEET NUMBER:
+3200-05
+PROJECT NUMBER:
+3200-05 - 171-B-1-0-2 &
+171-E-150 - Subdivision.dwg
+FILE NAME:
+N
+DETAIL "B"
+SCALE
+0 25 50 FEET
+DETAIL "A"
+SCALE
+0 25 50 FEET
+SEE DETAIL "B"
+SEE DETAIL "A"
+ PROPERTY INFORMATION
+Block & Lot :171-B-1-0-2 &
+171-E-150
+DBV 1092 Page 542 &
+DBV 5701 Page 983
+Owner Name
+City of Pittsburgh
+Property Address: 900 Freeport Road
+Pittsburgh, PA 15238
+SCALE
+0 200 400 FEET
+KNOW ALL MEN BY THESE PRESENTS, that We, The City of Pittsburgh, owners of the
+land shown on the Water Treatment Plant Plan of Subdivision, do hereby adopt this Plan as its
+Plan of Lots of its property, situate in the 12th Ward, City of Pittsburgh, Allegheny County,
+Pennsylvania.
+IN WITNESS WHEREOF I hereunto set my hand and seal this                       day
+of                                          20                .
+ATTEST:
+                                                                                                                                                           
+                Director of Finance                                                                       Mayor
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Before me, the subscriber, a Notary Public in and for said State and County, personally
+came the above named                                                                      , and acknowledged the
+foregoing release and dedication and plan to be (his, her, or their) act and deed, and desired the
+same to be recorded as such.
+WITNESS MY HAND AND NOTARIAL SEAL
+this                     day of                                                            20                .
+My commission expires:
+the                      day of                                                           20                .
+                                                                    
+                   Notary Public
+I,                                                                        of the City of Pittsburgh do hereby certify that the title of
+this property contained in the Water Treatment Plant Plan of Subdivision is in the name of the City of
+Pittsburgh as recorded in Deed Book Volume 1092 Page 542 and Deed Book Volume 5701 Page 983 in
+the Department of Real Estate. I further certify that there is no mortgage, lien or other encumbrance
+against this property.Recorder of Deed's Office.
+                                                                                                                                                           
+                          Witness                                                                 Director of Finance 
+I, Brody M. Tunno, a Registered Professional Engineer (or Surveyor) of the State of Pennsylvania, do
+hereby certify that this plan correctly represents the lots, lands, streets, ways, and highways, as surveyed
+and plotted by me for the owners or agents.
+                                                                                                                                                           
+                               Date                                                                Brody M. Tunno, PLS
+ Reg. No. SU075462
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Recorded in the Department of Real Estate of the County of Allegheny, Commonwealth of
+Pennsylvania in Plan Book Volume                            Page                            . 
+Given under my hand and seal this                   day of                                                            20             .
+                                                                                                                                                           
+                                                                                                                Recorder
+N
+VICINITY MAP
+SCALE: 1"=2000'
+SITE
+LOCATION
+LAND SURVEYOR
+TOTAL AREAS
+BLOCK 171-B LOT 1-0-2
+  DBV 1092 PAGE 542
+P/O FIRST DESCRIBED                                                   947,496 SQ. FT./21.752 ACRE
+  DBV 5701 PAGE 983
+P/O FIRST (ORDINANCE NO. 3 1901)                              407,260 SQ. FT./9.349 ACRE
+P/O FIRST (ORDINANCE NO. 12 1904)                          438,294 SQ. FT./10.062 ACRE
+BLOCK 171-E LOT 150
+    DBV 5701 PAGE 983
+      P/O/ FIRST (ORDINANCE NO. 12 1904)                          99,266 SQ. FT./20.644 ACRE
+TOTAL = 2,692,316 SQ. FT./61.807 ACRE
+DEPARTMENT OF
+REAL ESTATE
+REGISTERED
+PROFESSIONALC
+O
+MMONW E A L TH
+O
+F
+PENN S Y L V A N I A
+LAND
+SURVEYOR
+BRODY M. TUNNO
+No.SU075462
+06/23/2026
+
+N/F
+UNITED STATESOF AMERICA
+DBV 1214 PAGE 15
+BLOCK 122-K LOT 4
+N/F
+REDEVELOPMENT AUTHORITYOF ALLEGHENY COUNTYBLOCK 122-R LOT 20-0-3INSTR NO 2025-8095
+CITY OF PITTSBURGHP/O DBV 296 PAGE 49
+FIRST
+BLOCK 122-L LOT 50
+CITY OF PITTSBURGH
+P/O DBV 830 PAGE 384
+FIRST
+BLOCK 122-L-50 CITY OF PITTSBURGH
+P/O DBV 907 PAGE 197BLOCK 122-L LOT 50
+N/F
+DIAMOND BEACHLAND CO., LLC
+BLOCK 125-M LOT 150INSTR NO 2023-11648
+CITY OF PITTSBURGH
+P/O DBV 907 PAGE 197BLOCK 122-L LOT 50
+N/F
+ALLEGHENY VALLEY RAILROAD
+BLOCK 121-H LOT 200-9
+DBV 9571 PAGE 204
+N/F
+REDEVELOPMENT AUTHORITYOF ALLEGHENY COUNTY
+P/O BLOCK 125-C LOT 300INSTR NO 2025-8095
+N/F
+ALLEGHENY VALLEY RAILROAD
+BLOCK 121-H LOT 200-9
+DBV 9571 PAGE 204
+SAN VENT/CO
+WV
+SAN
+MH
+LP
+NO #
+DLCO
+129-360
+8' CHAINLINK FENCE
+8' CHAINLINK FENCE
+8' CHAINLINK FENCE
+8' CHAINLINK FENCE
+GATE
+ELECTRIC
+BOX
+BOLLARD
+CONC SIDEWALK
+INLET
+LOCK WAY
+CONC
+BARRIER
+WOODS
+ASPHALT
+GLM
+TELE
+MH
+FH
+WOOD FENCE
+ARMY CORPS
+PL PLAQUE
+M.P. 6
+STONE
+ARMY CORPS
+ENG MON 12/1991
+M.P. 6 
+RAILROAD TRACKS
+GATE GATE
+NO #
+LP
+8' CHAINLINK FENCE
+NO #
+8' CHAINLINK
+FENCE
+WOODS
+LOW WATER LINE
+POOL ELEV. = 721.00'
+(SEE GENERAL NOTES)
+ALLEGHENY RIVER
+REMAINING
+PARCEL A
+72,502 SQ.FT.
+1.664 ACRES
+LOT NO. 1
+215,878 SQ.FT.
+4.956 ACRES
+8' CHAINLINK
+FENCE
+8' CHAINLINK FENCE
+GATE
+GATE
+8' CHAINLINK FENCE
+ALLEGHENY RIVER
+LOW WATER LINE
+POOL ELEV. = 721.00'
+(SEE GENERAL NOTES)
+RAILROAD TRACKS
+GATE
+8' CHAINLINK FENCE
+GATE
+GATE
+GATE
+PIER
+PIER
+PIER
+N/F
+REDEVELOPMENT AUTHORITYOF ALLEGHENY COUNTYBLOCK 122-R LOT 20-0-3INSTR NO 2025-8095
+INLET
+INLETINLET
+INLET
+SET
+REBAR
+W/CAP
+25.53'
+SET
+REBAR
+W/CAP
+20.57'
+N/F
+ALLEGHENY VALLEY RAILROAD
+BLOCK 121-H LOT 200-9
+DBV 9571 PAGE 204
+REMAINING
+PARCEL B
+12,729 SQ.FT.
+0.292 ACRE
+INLET
+INLET
+CONC SIDEWALK
+INLET INLET
+WV SAN
+MH
+STONE
+BLDG
+STOCKPILE
+STORAGE
+SIDED
+BLDG
+BRICK
+BLDG
+STOCKPILE
+STORAGE
+SHED
+CONC
+BLOCK
+GARAGE
+STOCKPILE
+STORAGE
+STOCKPILE
+STORAGESTOCKPILE
+STORAGE
+CONC
+BLOCK
+BLDG
+CONC
+BLOCK
+BLDG
+WOODS
+ASPHALT
+ASPHALT
+GLM
+INLET
+INLET
+SAN
+MH
+BOLLARD
+BOLLARD
+(TYP)
+FH
+FH
+WV
+INLET INLET INLET
+SAN
+MH
+SAN
+MH
+BOLLARD
+(TYP)
+GATE
+SET
+MAG
+NAIL
+SET
+MAG
+NAIL
+LOCK WAY
+ASPHALT
+RADIUS=1,538.21'
+ARC LENGTH=232.18'
+CHORD BEARING=N72°20'12"W
+CHORD LENGTH=231.96'RADIUS=1,871.08'
+ARC LENGTH=119.09'
+CHORD BEARING=N66°11'21"W
+CHORD LENGTH=119.07'
+N76°39'39"W
+18.19'
+N14°22'55"E    139.85'
+RADIUS=2,897.93'
+ARC LENGTH=254.05'
+CHORD BEARING=S18°50'06"W
+CHORD LENGTH=253.97'
+S21°20'48"W
+7.86'
+N76°39'39"W
+44.95'
+N21°20'48"E
+16.27'
+RADIUS=2,831.93'
+ARC LENGTH=244.82'
+CHORD BEARING=N18°52'12"E
+CHORD LENGTH=244.74'
+405'±
+52'±
+698'±
+N20°05'54"E    263.57'
+N76°39'39"W     727.00'
+S11°30'50"W     303.53'
+S20°05'54"W    263.57'
+750'±
+N76°39'39"W     791.95'
+DEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLANDEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLAN
+N/F
+CITY OF PITTSBURGHBLOCK 82-H-1-0-2
+ALL DRAWINGS MUST BE SIGNED WITH A BLUE FELT TIP PEN ONLY
+CITY OF PITTSBURGH
+ATTEST:
+CHAIRMAN
+SECRETARY
+DEPARTMENT OF CITY PLANNING
+APPROVED
+ CITY PLANNING COMMISSION
+File name: I:\3200\3200-05 (City of Pittsburgh - Boundary)\06 Right-Of-Way\Cadd Files\Production Plans\Subdivision Plans\3200-05 - 122-L-50 (Bruecken Pump) - Subdivision.dwg  Jun 23, 2026-2:39pm
+Campbells Run Business Center
+300 Business Center Drive
+Suite 304
+Pittsburgh, PA 15205
+Office:  412-788-2433
+Fax:  412-788-2295
+www.mbe-eng.com
+bem
+monaloh basin
+engineers
+SCALE: AS SHOWN
+DATE: June 23, 2026
+DRAWN BY: BPP
+CHECKED BY: BMT
+APPROVED BY: BMT
+BRUECKEN PUMP STATION
+PLAN OF CONSOLIDATION AND SUBDIVISION
+PREPARED FOR
+CITY OF PITTSBURGH
+SITUATE IN
+21ST WARD, CITY OF PITTSBURGH
+ALLEGHENY COUNTY, PENNSYLVANIA
+REVISION
+DATEREV NO. DESCRIPTION
+1 OF 1
+SHEET NUMBER:
+3200-05
+PROJECT NUMBER:
+3200-05 - 122-L-50 (Bruecken
+Pump) - Subdivision.dwg
+FILE NAME:
+N
+ PROPERTY INFORMATION
+Block & Lot : 122-L-50
+DBV 296 Page 49,
+DBV 830 Page 304, &
+DBV 907 Page 197
+Owner Name
+City of Pittsburgh
+Property Address: 7777 - 7881 Lock Way East
+Pittsburgh, PA 15206
+SCALE
+0 60 120 FEET
+N
+VICINITY MAP
+SCALE: 1"=1000'
+SITE
+LOCATION
+LAND SURVEYOR
+DEPARTMENT OF
+REAL ESTATE
+KNOW ALL MEN BY THESE PRESENTS, that We, The City of Pittsburgh, owners of the
+land shown on the Bruecken Pump Plan of Subdivision, do hereby adopt this Plan as its Plan of
+Lots of its property, situate in the 12th Ward, City of Pittsburgh, Allegheny County, Pennsylvania.
+IN WITNESS WHEREOF I hereunto set my hand and seal this                       day
+of                                          20                .
+ATTEST:
+                                                                                                                                                           
+                Director of Finance                                                                       Mayor
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Before me, the subscriber, a Notary Public in and for said State and County, personally
+came the above named                                                                      , and acknowledged the
+foregoing release and dedication and plan to be (his, her, or their) act and deed, and desired the
+same to be recorded as such.
+WITNESS MY HAND AND NOTARIAL SEAL
+this                     day of                                                            20                .
+My commission expires:
+the                      day of                                                           20                .
+                                                                    
+                   Notary Public
+I,                                                                        of the City of Pittsburgh do hereby certify that the title of
+this property contained in the Bruecken Pump Station Plan of Subdivision is in the name of the City of
+Pittsburgh as recorded in Deed Book Volume 296 Page 49, Deed Book Volume 830 Page 304, and Deed
+Book Volume 907 Page 197 in the Department of Real Estate. I further certify that there is no mortgage,
+lien or other encumbrance against this property.Recorder of Deed's Office.
+                                                                                                                                                           
+                          Witness                                                                 Director of Finance 
+I, Brody M. Tunno, a Registered Professional Engineer (or Surveyor) of the State of Pennsylvania, do
+hereby certify that this plan correctly represents the lots, lands, streets, ways, and highways, as surveyed
+and plotted by me for the owners or agents.
+                                                                                                                                                           
+                               Date                                                                Brody M. Tunno, PLS
+ Reg. No. SU075462
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Recorded in the Department of Real Estate of the County of Allegheny, Commonwealth of
+Pennsylvania in Plan Book Volume                            Page                            . 
+Given under my hand and seal this                   day of                                                         20              .
+                                                                                                                                                           
+                                                                                                                Recorder
+GENERAL NOTES
+The Low Water Line is based on U.S. Army, Corps of Engineers Plan of
+Allegheny River  U.S. Harbor Lines, Abrogated 10-15-64, Approved by the
+Secretary of War on December 11,1941, Pool Elevation of 721.00' and LiDAR
+information from Pennsylvania Spatial Data Access (PASDA), United States
+Geological Survey (USGS) dated 2020.
+REGISTERED
+PROFESSIONALC
+O
+MMONWE A L TH
+O
+F
+PENN S Y L V A N I A
+LAND
+SURVEYOR
+BRODY M. TUNNO
+No.SU075462
+06/23/2026
+
+ADELAIDE STREET 50' R/W
+ADELAIDE STREET 50' R/W
+MILWAUKEE STREET 50' R/W
+FINLAND STREET 50' R/W
+CAMP STREET 50' R/W
+CITY OF PITTSBURGH
+P/O DBV 295 PAGE 331BLOCK 26-P LOT 250
+CITY OF PITTSBURGH
+P/O DBV 292 PAGE 227BLOCK 26-P LOT 250
+LOT 82
+T.A. GILLESPIE'S
+REVISEDPLAN OF LOTS
+LOT 98
+PBV 11 PAGE 196RECORDED 08/13/1891
+T.A. GILLESPIE'SREVISED
+PLAN OF LOTS
+PBV 11 PAGE 196
+RECORDED 08/13/1891
+LOT 1
+MRS. CLARISSA HERRONPLAN OF SUBDIVISIONPBV 5 PAGE 202
+RECORDED 09/10/1873
+W. A. JEFFERSONPLAN OF LOTS
+PBV 5 PAGE 256
+RECORDED 04/20/1874
+LOT 30
+FINLAND TERRACE PLANPBV 48 PAGE 21
+RECORDED 01/15/1952
+LOT 2
+LOT 3
+LOT 4
+LOT 1
+W. A. JEFFERSONPLAN OF LOTS
+PBV 5 PAGE 256
+RECORDED 04/20/1874
+LOT 2
+LOT 3
+LOT 4
+LOT 5
+LOT 6
+WICHITA WAY
+LOT 39
+LOT 38
+LOT 37
+LOT 36
+LOT 35
+LOT 34
+LOT 33
+LOT 32
+LOT 31
+LOT 29
+LOT 28
+LOT 27
+LOT 26
+LOT 74
+LOT 73
+LOT 71
+LOT 70
+LOT 72
+LOT 69
+LOT 68
+LOT 67
+LOT 66
+LOT 65
+LOT 64
+LOT 63
+LOT 62
+LOT 60
+LOT 61
+LOT 59
+LOT 58
+LOT 57LOT 56
+LOT 161LOT 160LOT 159
+LOT 158
+LOT 114
+FND
+IP
+FND
+X-CUT
+FND
+IP
+FND
+IP
+FND
+IP
+FND
+IP
+FND
+MAGNAIL
+FND
+X-CUT
+FND
+IP
+FND
+IP
+LOT 59
+ROBINSON BRO'SPLAN OF LOTS
+PBV 8 PAGE 35
+RECORDED 10/31/1889
+LOT 60
+LOT 61
+LOT 62
+LOT 63
+LOT 64
+LOT 65
+LOT 66
+LOT 67
+LOT 68
+LOT 69
+LOT 70
+LOT 71
+LOT 72
+LOT 73
+LOT 74
+LOT 75
+LOT 76
+T.A. GILLESPIE'SREVISED
+PLAN OF LOTS
+PBV 11 PAGE 196
+RECORDED 08/13/1891
+LOT 81
+LOT 80
+LOT 79
+LOT 77
+LOT 76
+LOT 75
+LOT NO. 1
+210,696 SQ.FT.
+4.837 ACRES
+LOT NO. 2
+285,319 SQ.FT.
+6.550 ACRES
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+T.A. GILLESPIE'SREVISED
+PLAN OF LOTS
+PBV 11 PAGE 196
+RECORDED 08/13/1891
+SET
+REBAR
+W/CAP
+MRS. CLARISSA HERRONPLAN OF SUBDIVISIONPBV 5 PAGE 202
+RECORDED 09/10/1873
+L2
+L3
+L4
+L5
+L6
+L7
+C1
+C2
+L8
+C3
+L9
+C4
+C5
+L10
+C6
+L11
+C7
+C8L12C9
+L13
+C10
+C11 C12
+C13
+L14
+L15
+L16
+C14
+L17
+C15
+C16
+C17
+L18
+C18
+L19 C19 L20 C20 L21
+C21
+L22
+C22
+L23L1
+L25
+C23
+L26
+C24
+L27C25L28C26
+L29
+C27
+L30
+C28
+C29
+C30
+L31
+C31
+L32
+L33
+L34
+C32
+C33
+C34
+C35
+L35
+C36 L36 C37
+C38
+L37
+C39
+L38
+C40
+C41
+L39
+C42
+L40
+C43
+C44
+L41
+L24
+N49°42'48"E    722.49'
+S54°21'12"E     511.76'
+S23°26'18"W     689.35'
+N64°42'12"W    553.39'
+N40°17'12"W    297.68'
+S23°54'W    735.34' (DEED)
+S53°51'E    551.44' (DEED)
+N50°10'E     531.10' (DEED)
+S39°50'E     328' (DEED)
+S50°10'W     236' (DEED)
+S64°15'E  100.64' (DEED)
+N33°31'E    278.18' (DEED)
+N51°41'W    347.86' (DEED)
+N64°15'E     483.28' (DEED)
+N33°31'E    278.18' (DEED)
+N51°41'W    347.86' (DEED)
+DEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLAN
+DEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLAN
+DEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLAN
+DEED LINES TO BE
+EXTINGUISHED BY THE
+RECORDING OF THIS PLAN
+ASPHALT
+PATHWAY
+WATER
+TOWER
+ASPHALT
+PATHWAY
+ASPHALT
+PATHWAY
+ASPHALT
+PATHWAY
+RESERVOIR
+ASPHALT
+PATHWAY
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+ALL DRAWINGS MUST BE SIGNED WITH A BLUE FELT TIP PEN ONLY
+CITY OF PITTSBURGH
+ATTEST:
+CHAIRMAN
+SECRETARY
+DEPARTMENT OF CITY PLANNING
+APPROVED
+ CITY PLANNING COMMISSION
+File name: C:\Users\bpitcher\AppData\Local\Temp\AcPublish_39644\3200-05 - 26-P-250 (Herron Hill Reservoir- Subdivision).dwg  Jun 23, 2026-2:19pm
+Campbells Run Business Center
+300 Business Center Drive
+Suite 304
+Pittsburgh, PA 15205
+Office:  412-788-2433
+Fax:  412-788-2295
+www.mbe-eng.com
+bem
+monaloh basin
+engineers
+SCALE: AS SHOWN
+DATE: June 23, 2026
+DRAWN BY: BPP
+CHECKED BY: BMT
+APPROVED BY: BMT
+HERRON HILL RESERVOIR
+PLAN OF CONSOLIDATION AND SUBDIVISION
+PREPARED FOR
+CITY OF PITTSBURGH
+SITUATE IN
+5TH WARD, CITY OF PITTSBURGH
+ALLEGHENY COUNTY, PENNSYLVANIA
+REVISION
+DATEREV NO. DESCRIPTION
+1 OF 2
+SHEET NUMBER:
+3200-05
+PROJECT NUMBER:
+3200-05 - 26-P-250 (Herron Hill
+Reservoir- Subdivision).dwg
+FILE NAME:
+N
+ PROPERTY INFORMATION
+Block & Lot: 26-P-50
+DBV 292 Page 227 &
+DBV 295 Page 331
+Owner Name
+City of Pittsburgh
+Property Address: 3430 - 3500 Milwaukee Street
+Pittsburgh, PA 15219
+SCALE
+0 60 120 FEET
+KNOW ALL MEN BY THESE PRESENTS, that We, The City of Pittsburgh, owners of the
+land shown on the Herron Hill Reservoir Plan of Subdivision, do hereby adopt this Plan as its
+Plan of Lots of its property, situate in the 5th Ward, City of Pittsburgh, Allegheny County,
+Pennsylvania.
+IN WITNESS WHEREOF I hereunto set my hand and seal this                       day
+of                                          20                .
+ATTEST:
+                                                                                                                                                           
+                Director of Finance                                                                       Mayor
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Before me, the subscriber, a Notary Public in and for said State and County, personally
+came the above named                                                                      , and acknowledged the
+foregoing release and dedication and plan to be (his, her, or their) act and deed, and desired the
+same to be recorded as such.
+WITNESS MY HAND AND NOTARIAL SEAL
+this                     day of                                                            20                .
+My commission expires:
+the                      day of                                                           20                .
+                                                                    
+                   Notary Public
+I,                                                                        of the City of Pittsburgh do hereby certify that the title of
+this property contained in the Herron Hill Reservoir Plan of Subdivision is in the name of the City of
+Pittsburgh as recorded in Deed Book Volume 292 Page 227 and Deed Book Volume 295 Page 331 in
+the Department of Real Estate. I further certify that there is no mortgage, lien or other encumbrance
+against this property.Recorder of Deed's Office.
+                                                                                                                                                           
+                          Witness                                                                 Director of Finance 
+I, Brody M. Tunno, a Registered Professional Engineer (or Surveyor) of the State of Pennsylvania, do
+hereby certify that this plan correctly represents the lots, lands, streets, ways, and highways, as surveyed
+and plotted by me for the owners or agents.
+                                                                                                                                                           
+                               Date                                                                Brody M. Tunno, PLS
+ Reg. No. SU075462
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Recorded in the Department of Real Estate of the County of Allegheny, Commonwealth of
+Pennsylvania in Plan Book Volume                            Page                            . 
+Given under my hand and seal this                   day of                                                            20                .
+                                                                                                                                                           
+                                                                                                                Recorder
+N
+VICINITY MAP
+SCALE: 1"=1000'
+SITE
+LOCATION AREA TOTALS
+BLOCK 26-P LOT 250
+  DBV 292 PAGE 227                            104,669 SQ. FT./  2.403 ACRE
+  DBV 295 PAGE 331                            463,110 SQ. FT./10.631 ACRE
+  STREET RIGHT-OF-WAYS                - 71,764 SQ. FT./  1.647 ACRE
+        TOTAL = 496,015 SQ. FT./11.387 ACRE
+  NEW LOT NO. 1                                  210,696 SQ. FT./  4.837 ACRE
+  NEW LOT NO. 2                                  285,319 SQ. FT./  6.550 ACRE
+        TOTAL = 496,015 SQ. FT./11.387 ACRE
+LAND SURVEYOR
+DEPARTMENT OF
+REAL ESTATE
+NOTE:
+FOR LOT NO. 1 AND LOT NO. 2
+DESCRIPTIONS SEE SHEET 2 OF 2
+REGISTERED
+PROFESSIONALC
+O
+MMONWE A L TH
+O
+F
+PENN S Y L V A N I A
+LAND
+SURVEYOR
+BRODY M. TUNNO
+No.SU075462
+06/23/2026
+
+BAILEY AVENUE
+60' R/W
+BELTZHOOVER AVENUE
+50' R/W
+BAILEY PARK
+LANE 29' R/W
+N/F DERRICK WILSONDBV 19338 PAGE 147BLOCK 3-N LOT 247
+BAILEY WAY 10' R/W
+BAILEY PARK
+PLAN OF LOTS
+PBV 276 PAGE 49
+N/F
+KEVIN JOHN
+DONOUGHE
+DBV 19291 PAGE 127
+BLOCK 3-N  LOT 246
+N/F
+BENJAMIN F. HANTZDBV 17616 PAGE 306BLOCK 3-N LOT 245N/F
+RYAN CHRISTOPHER
+BARLOW AND
+LEIGH ANNE BARLOW
+DBV 16603 PAGE 366
+BLOCK 3-N LOT 244
+N/F
+RICHARD DESHANTZDBV 16713 PAGE 533BLOCK 3-N LOT 243
+N/F
+DOUGLAS C. WILLIAMSAND KAREN A.SHASTRIDBV 18210 PAGE 393BLOCK 3-N LOT 242
+N/F
+CARL BANKS BEHLINGDBV 19182 PAGE 151BLOCK 3-N LOT 237
+N/F
+JESSE ANTHONY SALLY
+DBV 17231 PAGE 279BLOCK 3-N LOT 236
+N/F
+CHARLES J. CHOIDBV 18756 PAGE 158BLOCK 3-N LOT 234
+3-N-234
+ZUZU CIRCLEVARIABLE R/W
+N/F
+DAVID BETTS ANDANNE MUNDELL
+DBV 14822 PAGE 76BLOCK & LOT3-J-110
+SCIENCE STREET
+40' R/W
+MCLAIN AND
+MAPLES PLAN
+PBV 3 PAGE 234
+RECORDED 03/06/1868
+N/F
+DERRICK WILSONDBV 19338 PAGE 147
+BLOCK & LOT
+3-N-247
+N/F CITY OF PITTSBURGH
+TREASURER'SDB 15 PAGE 133
+BLOCK 3-N LOT 194
+N/F
+PEOPLES PARTNERSHIP, LLC
+DBV 17481 PAGE 19BLOCK 3-N LOT 193
+N/F HILLTOP
+REDEVLOPMENT, LLCDBV 115447 PAGE 75
+PARCEL 1 & 2
+BLOCK 3-N LOT 192
+HILLTOP
+CONSOLIDATION PLANPBV 279 PAGE 157
+RECORDED 04/04/2014
+N/F CITY OF PITTSBURGH
+TREASURER'SDB 15 PAGE 132
+BLOCK 3-N LOT 190
+N/F
+MOUNT WASHINGTON
+COMMUNITY DEVELOPMENT
+CORPORATION
+DBV 18398 PAGE 123BLOCK 3-N LOT 189
+N/F SSHT COMMUNITY
+PARTNERS, LLCDBV 16451 PAGE  1BLOCK 3-N LOT 187
+N/F BRUCE RICHARDSAND CAROL RICHARDSDBV 14926 PAGE 334BLOCK 3-N LOT 185
+N/F ROBERT RYAN RICHARDS
+DBV 18099 PAGE 301BLOCK 3-N LOT 184
+N/F IGOR KURNIKOV,
+MARRIED
+DBV 19238 PAGE 336BLOCK 3-P LOT 180
+N/F ALEXIS E. HENRY,AN UNMARRIED WOMAN
+DBV 18871 PAGE 240BLOCK 3-P LOT 179
+N/F SSHT COMMUNITY
+PARTNERS, LLC
+DBV 17851 PAGE  39BLOCK 3-P LOT 178
+N/F STEFAN A. DANN AND
+MEGHAN E. DANN, HUSBAND AND WIFE
+DBV 15811 PAGE  376BLOCK 3-P LOT 177
+N/F THE DANN FAMILY 2022 TRUST
+DATED AUGUST 10, 2022
+DBV 19268 PAGE  296BLOCK 3-P LOT 176N/F ANNA M. RUDOLPHDBV 17691 PAGE  118BLOCK 3-P LOT 175
+N/F HAKEIM HARRIS,
+A SINGLE MAN
+DBV 11617 PAGE  228BLOCK 3-P LOT 174
+N/F
+HAKEIM R. HARRISDBV 14956 PAGE  267BLOCK 3-P LOT 173
+N/F JENNIFER A. SABOM,AN UNMARRIED WOMAN
+DBV 18851 PAGE  263BLOCK 3-P LOT 172
+N/F MATTHEW SIMPSON
+AND MEGAN DUKEDBV 18826 PAGE  200BLOCK 3-P LOT 171
+N/F
+INDUSTRY ENTERPRISES, LLC
+DBV 16283 PAGE  63BLOCK 3-P LOT 170
+N/F KAY P. SHORT,
+UNMARRIED
+DBV 12192 PAGE  106BLOCK 3-P LOT 169
+N/F
+BRUCE P. WINTERHALTER,
+SINGLE
+DBV 11509 PAGE  363BLOCK 3-P LOT 168
+LOT NO 1
+MCLAIN AND
+MAPLES PLAN
+PBV 3 PAGE 234
+RECORDED 03/06/1868
+N/F
+CITY OF PITTSBURGHDBV 2523 PAGE 386
+BLOCK 3-J LOT 180-0-2
+CITY OF PITTSBURGH
+P/O DBV 959 PAGE 273
+BLOCK 3-J LOT 180-0-2
+CITY OF PITTSBURGHDBV 1636 PAGE 212
+SEVENTH
+BLOCK 3-J LOT 180-0-2
+FND
+MON
+FND
+IP
+FND
+IPP
+FND
+IP
+ASPHALT PAVEMENT
+DPW
+SURVEY
+DISC MON
+GRANDVIEW PARK
+ACCESS ROAD
+ASPHALTPAVEMENT
+BRICK
+BUILDING
+STEEL
+BLDG
+ASPHALT
+PAV'T
+GRAVEL
+DRIVEWAY
+10' CHAINLINK FENCE
+10' CHAINLINK FENCE
+N/F
+CITY OF PITTSBURGHORDINANCE NO. 640
+APPROVED 10/11/1927
+ORDINANCE BOOK 39 PAGE 189BLOCK 3-J LOT 180-0-2
+S23°58'06"W     370.12'
+N53°44'54"W     397.23'
+N00°11'22"E
+37.11'
+N53°44'54"W
+30.73'
+N25°40'06"E    578.48'
+S53°27'54"E    210.52'
+S32°00'06"W
+57.21'
+S74°11'54"E    234.24'
+N12°50'06"E
+76.49'
+S74°11'54"E
+48.00'
+N12°50'06"E
+13.51'
+S74°11'54"E
+22.00'
+N12°50'06"E
+12.30'
+S74°11'54"E
+2.00'
+N12°50'06"E
+87.71'
+S74°11'54"E
+75.52'
+S54°14'54"E
+105.48'
+S30°49'06"W
+84.00'
+S59°10'54"E
+36.00'
+N30°49'06"E
+82.16' S54°14'54"E
+48.06'
+S23°26'54"E
+99.49'
+S48°11'06"W     189.54'
+S06°40'54"E
+64.68'
+S20°38'54"E
+100.51'
+S55°31'15"E    356.04'
+N65°57'06"E    145.45'
+N55°05'W                                         869.8' (DEED)
+ROANOKE STREET 40' R/W
+REMAINING PORTION OF
+DBV 959 PAGE 274
+703,281 SQ.FT.
+16.145 ACRES
+LOT NO. 1
+94,811 SQ.FT.
+2.177 ACRES
+LOT NO 168
+LOT NO 167
+LOT NO 169LOT NO 170
+LOT NO 173
+N/F CITY OF PITTSBURGH
+TREASURER'SDB 16 PAGE 102BLOCK 3-N LOT 186
+JAMES F. GRIMES
+SUBDIVSION PLANPBV 4 PAGE 36
+RECORDED 07/20/1870
+LOT NO 2 LOT NO 3 LOT NO 4
+LOT NO 5
+LOTNO 6
+LOT NO 7
+LOT NO 8 LOT NO 9 LOT NO 37 LOT NO 36
+LOT NO 35
+LOT NO 34 LOT NO 33
+LOT NO 32
+LOT NO 31
+LOT NO 30
+N/F
+CITY OF PITTSBURGHDBV 2632 PAGE  413BLOCK 3-P LOT 166
+N/F
+BOARD OF PUBLIC EDUCATION
+OF THE SCHOOL DISTRICT
+OF PITTSBURGH
+BLOCK 3-P LOT 86
+N/F
+SCHOOL DISTRICTOF PITTSBURGHBLOCK 3-P LOT 160
+LOT NO 29 LOT NO 28
+LOT NO 27
+LOT NO 26 LOT NO 25
+LOT NO 24
+MCLAIN AND
+MAPLES PLAN
+PBV 3 PAGE 234
+RECORDED 03/06/1868
+HANOVER STREET
+40' R/W
+N/F
+CITY OF PITTSBURGHBLOCK 3-K LOT 30
+N/F
+WILLIAM SCHNEIDER
+DBV 19525 PAGE 198
+BLOCK 3-K LOT 20
+LOT NO 8
+LOT NO 9
+LOTNO 7
+LOT NO 6
+FND
+IPLOT NO 5
+LOT NO 4
+PWSA WATER LINE EASEMENT
+FND
+IP
+WATER
+TANK
+WATER
+TANK
+10' CHAINLINK FENCE
+LOT NO 3
+LOT NO 2
+LOT
+NO 1
+JOHN M. BROWNPLAN OF LOTS
+PBV 4 PAGE 172
+RECORDED 12/21/1871
+JOHN M. BROWNPLAN OF LOTS
+PBV 4 PAGE 172
+RECORDED 12/21/1871
+N/F
+CITY OF PITTSBURGH
+TREASURER'S
+DB 5 PAGE 482
+BLOCK 3-P LOT 85
+LOT NO 82
+LOT NO 87LOT NO 86
+LOT NO 85
+LOT NO 84LOT NO 83
+LOT NO 60
+ASPHALT
+PATHWAY
+ASPHALT
+PATHWAY
+ASPHALT
+PATHWAY
+N26°20'E    609' (DEED)
+S52°48'E    210.52' (DEED)
+S32°40'W
+57.21' (DEED)
+S73°32'E    234.24' (DEED)
+N13°30'E
+76.49' (DEED)
+S73°32'E
+48' (DEED)
+N13°30'E
+13.51' (DEED)
+S73°32'E
+22' (DEED)
+N13°30'E
+12.3' (DEED)
+N13°30'E
+87.71' (DEED)
+S73°32'E
+2' (DEED)
+S73°32'E
+75.52' (DEED)
+S55°35'E   105.48' (DEED)
+S31°29'W
+84' (DEED)
+S58°31'E
+36' (DEED)
+N31°29'E
+82.16' (DEED)
+S55°35'E
+48.06' (DEED)
+S22°47'E  99.49' (DEED)
+S48°51'W     140.63' (DEED)
+S06°01'E
+87.93' (DEED)
+S19°59'E
+83.05' (DEED)
+S54°51'E    104.55' (DEED)N25°09'E
+72.75' (DEED)
+S63°40'E
+24.28' (DEED)
+S25°09'W
+76.49' (DEED)
+S54°51'E    96' (DEED)
+N25°09'E
+103.17' (DEED)
+S85°E
+37.6' (DEED)
+N66°37'E
+54.8' (DEED)
+S85°E    141.8' (DEED)
+S02°27'W  129.2' (DEED)N13°29'W  110.6' (DEED)
+S19°36'W
+22.75' (DEED)
+S56°E
+29.8' (DEED)
+S66°37'W
+45.24' (DEED)
+S25°53'W     434.8' (DEED)
+N89°50'W     482.6' (DEED)N89°30'E     342.09' (DEED)
+N53°50'W    426.48' (DEED)
+S00°30'E    254.67' (DEED)
+S89°27'41"W     216.90'S89°27'41"W     607.21'
+N00°23'09"W    254.89'
+L1
+C1C2
+C3
+L2
+C4L3
+C5
+C6
+C7
+C8
+C9
+L4
+C10
+L5
+C11L6
+C12L7L8
+L9 L10
+C13 L11 C14
+L12
+C15
+L13
+C16
+C17
+C18
+C19
+C20
+L14
+C21
+L15
+C22
+C23 C24
+L16
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAP
+SET
+REBAR
+W/CAPTANK WAY
+10' R/W
+10'
+ALL DRAWINGS MUST BE SIGNED WITH A BLUE FELT TIP PEN ONLY
+CITY OF PITTSBURGH
+ATTEST:
+CHAIRMAN
+SECRETARY
+DEPARTMENT OF CITY PLANNING
+APPROVED
+ CITY PLANNING COMMISSION
+File name: C:\Users\bpitcher\AppData\Local\Temp\AcPublish_39644\3200-05 - 3-J-180-0-2 (Allentown Tanks) - Subdivision.dwg  Jun 23, 2026-2:22pm
+Campbells Run Business Center
+300 Business Center Drive
+Suite 304
+Pittsburgh, PA 15205
+Office:  412-788-2433
+Fax:  412-788-2295
+www.mbe-eng.com
+bem
+monaloh basin
+engineers
+SCALE: AS SHOWN
+DATE: June 23, 2026
+DRAWN BY: BPP
+CHECKED BY: BMT
+APPROVED BY: BMT
+ALLENTOWN TANKS
+PLAN OF SUBDIVISION
+PREPARED FOR
+CITY OF PITTSBURGH
+SITUATE IN
+18TH WARD, CITY OF PITTSBURGH
+ALLEGHENY COUNTY, PENNSYLVANIA
+REVISION
+DATEREV NO. DESCRIPTION
+1 OF 2
+SHEET NUMBER:
+3200-05
+PROJECT NUMBER:
+3200-05 - 3-J-180-0-2 (Allentown
+Tanks) - Subdivision.dwg
+FILE NAME:
+N
+ PROPERTY INFORMATION
+Block & Lot : P/O 3-J-180-0-2
+DBV 959 Page 274 &
+DBV 1636 Page 212
+Owner Name
+City of Pittsburgh
+Property Address: 459 Bailey Avenue
+Pittsburgh, PA 15210
+SCALE
+0 60 120 FEET
+I,                                                                        of the City of Pittsburgh do hereby certify that the
+title of this property contained in the Allentown Tanks Plan of Subdivision is in the name of the
+City of Pittsburgh as recorded in Deed Book Volume 959 Page 274 and Deed Book Volume 1636
+Page 212 in the Department of Real Estate. I further certify that there is no mortgage, lien or
+other encumbrance against this property.Recorder of Deed's Office.
+                                                                                                                                                           
+                          Witness                                                                 Director of Finance 
+I, Brody M. Tunno, a Registered Professional Engineer (or Surveyor) of the State of
+Pennsylvania, do hereby certify that this plan correctly represents the lots, lands, streets, ways,
+and highways, as surveyed and plotted by me for the owners or agents.
+                                                                                                                                                           
+                               Date                                                                Brody M. Tunno, PLS
+ Reg. No. SU075462
+N
+VICINITY MAP
+SCALE: 1"=1000'
+SITE
+LOCATION
+LAND SURVEYOR
+DEPARTMENT OF
+REAL ESTATE
+KNOW ALL MEN BY THESE PRESENTS, that We, The City of Pittsburgh, owners of the land
+shown on the Allentown Tanks Plan of Subdivision, do hereby adopt this Plan as its Plan of Lots of its
+property, situate in the 18th Ward, City of Pittsburgh, Allegheny County, Pennsylvania.
+IN WITNESS WHEREOF I hereunto set my hand and seal this             day
+of                                          20                .
+ATTEST:
+                                                                                                                               
+        Director of Finance                                                       Mayor
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Before me, the subscriber, a Notary Public in and for said State and County, personally came the
+above named                                                         , and acknowledged the foregoing release and
+dedication and plan to be (his, her, or their) act and deed, and desired the same to be recorded as such.
+WITNESS MY HAND AND NOTARIAL SEAL
+this                     day of                                                            20                .
+My commission expires:
+the                      day of                                                           20                .
+                                                                    
+                   Notary Public
+STATE OF PENNSYLVANIA )
+) SS.
+COUNTY OF ALLEGHENY )
+Recorded in the Department of Real Estate of the County of Allegheny, Commonwealth of
+Pennsylvania in Plan Book Volume                            Page                            . 
+Given under my hand and seal this                   day of                                                            20              .
+                                                                                                                                                           
+                                                                                                                Recorder
+FOR LOT NO. 1 AND REMAINING PORTION
+OF DBV 959 PAGE 274 DESCRIPTIONS
+SEE SHEET 2 OF 2
+NOTE
+THIS PLAN IS A SUBDIVISION OF A PORTION OF TAX PARCEL 0003-J-00180-0000-02 AS
+ACQUIRED BY THE CITY OF PITTSBURGH BY DBV 959 PAGE 273, RECORDED ON MAY
+31, 1897 IN THE ALLEGHENY COUNTY DEPARTMENT OF REAL ESTATE AND DBV 1636
+PAGE 212, RECORDED ON APRIL 08, 1919 IN THE ALLEGHENY COUNTY DEPARTMENT
+OF REAL ESTATE.
+REGISTERED
+PROFESSIONALC
+O
+MMONWE A L TH
+O
+F
+PENN S Y L V A N I A
+LAND
+SURVEYOR
+BRODY M. TUNNO
+No.SU075462
+06/23/2026
+
+EAST GENERAL ROBINSON STREET TO
+STATE ROUTE RAMP TO S..R. 0028  N.B. RAMP
+L/B#:009-E-102
+N/F:PBH1 LLC
+DB:15417 PG:268
+L/B#:009-E-089
+N/F:PBH1 LLC
+DB:18774 PG:447
+ACCESS TO GARAGE
+RIVER AVENUE VARIABLE WIDTH
+L/B#:009-E-115
+N/F:DUQUESNE
+LIGHT COMPANY
+30'
+30'VARIABLE
+WIDTH
+TO BE CONVEYED
+CONVEYED TO PBH1 LLC
+AREA FROM VACATED
+GOODRICH STREET
+1883 FT²
+0.043 Acres
+TO BE CONVEYED
+TO PBH1 LLC AREA
+FROM VACATED
+GOODRICH STREET
+811 FT²
+0.019 Acres
+L/B#:009-E-115
+N/F:DUQUESNE LIGHT COMPANY
+DB:19568 PG:180
+PARCEL 1
+PARCEL 2
+L/B#:009-E-113
+N/F:DUQUESNE
+LIGHT COMPANY
+DB:19568 PG:180
+9559.69 Sq. Feet
+℄ PRIVATE DRIVE 30' EASEMENT
+AREA TO BE
+CONVEYED
+TO PBH1 LLC
+SITUATE IN:
+VETERANS BRIDGE SUBSTATION
+PLAN OF LOTS
