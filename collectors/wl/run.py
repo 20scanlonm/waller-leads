@@ -18,15 +18,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import requests
 import yaml
+from bs4 import BeautifulSoup
 
-from .docs import download
+from .docs import county_lines, download
 from .fetch import Blocked, Fetcher
 from .item import Item
 from .platforms import PLATFORMS
@@ -39,7 +42,7 @@ EARLIEST = "2026-01-01"       # on a source's first run, download documents from
 MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
 # A town's first run downloads and reads up to 60 documents, which can take several minutes.
 # When many towns are added at once, start only this many a night so the run stays inside its time limit.
-NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "6"))
+NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "12"))
 ALERT_AFTER_FAILURES = 2
 MAX_PAGES = 8                 # for feeds that hand out their list a page at a time (CivicClerk: 15 meetings a page)
 
@@ -104,6 +107,22 @@ def list_source(src: dict, fetcher: Fetcher, first_run: bool, seen: set[str] | f
         if not pages:
             # Not one meeting page in the window: the address pattern has probably changed.
             raise RuntimeError(f"no meeting pages found from {src['dated_pages']['url']}")
+    elif src.get("pages_from"):
+        # The source's page only links to other pages that hold the files: one per board and year ("2026 Agendas").
+        # pages_from picks those links by their words; "{year}" in it follows along each January.
+        want = re.compile(src["pages_from"].replace("{year}", str(date.today().year)), re.I)
+        parent = fetcher.get(src["url"])
+        pages = []
+        for a in BeautifulSoup(parent.text, "html.parser").find_all("a", href=True):
+            if want.search(" ".join(a.get_text(" ").split())):
+                url = urljoin(parent.url, a["href"].strip())
+                if url not in pages:
+                    pages.append(url)
+        if not pages:
+            raise RuntimeError(f"no links matching /{want.pattern}/ on {src['url']}")
+        items = []
+        for url in pages:
+            items += lister(src | {"url": url}, fetcher.get(url).text)
     else:
         # A few towns start a new page every year; "{year}" in the address follows along.
         src = src | {"url": src["url"].replace("{year}", str(date.today().year))}
@@ -113,7 +132,7 @@ def list_source(src: dict, fetcher: Fetcher, first_run: bool, seen: set[str] | f
         # (every later page is older still), or MAX_PAGES.
         next_page = getattr(lister, "next_page", None)
         for _ in range(MAX_PAGES - 1 if next_page else 0):
-            more = next_page(page.text)
+            more = next_page(page.text, src)
             if not more:
                 break
             page = fetcher.get(more)
@@ -151,6 +170,10 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
             elif not list_only:
                 try:
                     text, facts = download(fetcher, it.url, src.get("follow"))
+                    if text and src.get("county_lines"):
+                        # A statewide list: keep only the rows for watched counties, so the reader isn't paid to read
+                        # the rest of the state.
+                        text, facts["lines"], facts["lines_kept"] = county_lines(text)
                     record["doc"] = facts
                     if text:
                         path = DATA / "text" / src["id"] / f"{it.id}.txt"

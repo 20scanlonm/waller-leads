@@ -886,6 +886,487 @@ sources:
     url: https://www.westmifflin.gov/AgendaCenter
     boards: *id001
 
+  # State grant awards (DCED's "Approved Projects" library): the Local Share Account lists (statewide, and the gaming
+  # funds list that carries the county LSAs such as Washington County's), CFA board approvals, multimodal and small
+  # water and sewer rounds. Each is a statewide PDF; only rows that name a watched county are kept for the reader.
+  # Washington County's own LSA site (racw.net) refuses automated readers, so this is the way in to those awards.
+  - id: dced-approved-projects
+    name: DCED approved projects (state grants)
+    county: Statewide
+    state: PA
+    kind: state_funding
+    platform: linked_docs
+    url: https://dced.pa.gov/librarys/approved_projects/
+    link_text: "approved projects 20(2[6-9]|[3-9]\\d)"
+    link_href: "dced\\.pa\\.gov/download/"
+    skip_text: "pipe|first industries|dairy|broadband|lebanon|monroe|luzerne|northampton|act 13|arpa|covid|energy|blight"
+    follow: "[?&]filename=[^&]+\\.(pdf|xlsx?)"
+    county_lines: true
+
+  # Ohio Township: the agendas page links one page per board and year ("2026 Agendas", "2026 Minutes"); the files
+  # sit on those. pages_from follows the current year's links.
+  - id: ohio-town-alle
+    name: Ohio Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Ohio Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.ohiotwp.org/index.asp?SEC=8168E569-4F35-46D9-8C4A-26FAE9B983AA
+    pages_from: "^{year} (agendas|minutes)$"
+    link_href: "/uploads/.*\\.(pdf|docx?)$"
+
+  # Second roll-call batch (Dec 12): towns whose agendas sit on WordPress "document" pages, year pages, or
+  # pages the first batch's filters missed. Then DEP permit applications for the six PA counties.
+  - id: mount-oliver-boro-alle
+    name: Mount Oliver Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Mount Oliver Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://mtoliver.com/resource-library/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: rochester-town-beav
+    name: Rochester Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Rochester Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.rochestertwp.org/minutes___agendas/index.php
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    strip_query: true
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: patterson-town-beav
+    name: Patterson Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Patterson Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://pattersontwp.com/agendas-meetings/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: slippery-rock-boro-butl
+    name: Slippery Rock Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Slippery Rock Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.slipperyrockboroughpa.gov/government/agendas_and_minutes.php
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    strip_query: true
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: coraopolis-boro-alle
+    name: Coraopolis Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Coraopolis Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://coraopolispa.com/meetings-agendas/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: tarentum-boro-alle
+    name: Tarentum Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Tarentum Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://tarentumboro.com/resources/meetings
+    link_text: agenda|minutes
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: dravosburg-boro-alle
+    name: Dravosburg Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Dravosburg Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://dravosburg.org/document-library/
+    link_text: .
+    link_href: (agenda|minute)[^/]*\.(pdf|docx?)$
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: wilkins-town-alle
+    name: Wilkins Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Wilkins Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://wilkinstownship.com/government/planning_commission/agendas___minutes.php
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    strip_query: true
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: stowe-town-alle
+    name: Stowe Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Stowe Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://stowetwp.net/meetings-old/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: etna-boro-alle
+    name: Etna Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Etna Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.etnaborough.org/index.php/about-etna/test
+    link_text: .
+    link_href: /images/.*\.pdf$
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: cross-creek-town-wash
+    name: Cross Creek Township (Washington County)
+    county: Washington
+    state: PA
+    town: Cross Creek Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.crosscreektwp.org/agenda
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: butler-city-butl
+    name: Butler City (Butler County)
+    county: Butler
+    state: PA
+    town: Butler City
+    kind: town_agenda
+    platform: linked_docs
+    url: https://cityofbutler.org/meetings/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: brighton-town-beav
+    name: Brighton Township (Beaver County)
+    county: Beaver
+    state: PA
+    town: Brighton Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://brightontwp.org/meetings-and-minutes/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: leet-town-alle-agendas
+    name: Leet Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Leet Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://leettownship.org/{year}-boc-meeting-agendas/
+    link_text: agenda
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: leet-town-alle-minutes
+    name: Leet Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Leet Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://leettownship.org/{year}-boc-meeting-minutes/
+    link_text: minutes
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: clay-town-butl
+    name: Clay Township (Butler County)
+    county: Butler
+    state: PA
+    town: Clay Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://claytwpbutler.com/{year}-agendas/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: donegal-town-butl
+    name: Donegal Township (Butler County)
+    county: Butler
+    state: PA
+    town: Donegal Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://donegaltwpbutler.com/{year}-meetings-%26-minutes
+    link_text: .
+    link_href: wsimg\.com/.*/downloads/
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: midway-boro-wash
+    name: Midway Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Midway Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://midwayborough.org/meetings-and-agendas/{year}-meeting-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: shenango-town-lawr
+    name: Shenango Township (Lawrence County)
+    county: Lawrence
+    state: PA
+    town: Shenango Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.shenangotownship.org/government/agendas/{year}-meeting-agendas/
+    link_text: .
+    link_href: \.(pdf|docx?)($|\?)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: cherry-town-butl
+    name: Cherry Township (Butler County)
+    county: Butler
+    state: PA
+    town: Cherry Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://cherrytownship.com/departments/public-meetings/
+    link_text: .
+    link_href: /meetings/[a-z0-9-]*20\d\d/?$
+    follow: storage\.googleapis\.com/.*\.(docx?|pdf)
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: edgeworth-boro-alle
+    name: Edgeworth Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Edgeworth Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://edgeworthborough.org/government/minutes/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: economy-boro-beav-council
+    name: Economy Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Economy Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.economyborough.org/borough-council-meeting-agenda/council-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: economy-boro-beav-planning
+    name: Economy Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Economy Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.economyborough.org/borough-council-meeting-agenda/planning-commission-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: connoquenessing-boro-butl
+    name: Connoquenessing Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Connoquenessing Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://connoquenessingboro.com/government/minutes/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: port-vue-boro-alle
+    name: Port Vue Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Port Vue Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://portvue.org/local-government/meeting-minutes/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: rosslyn-farms-boro-alle
+    name: Rosslyn Farms Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Rosslyn Farms Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://rosslynfarmspa.gov/document_type/council-agenda/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: springdale-boro-alle
+    name: Springdale Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Springdale Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://springdaleborough.com/meeting-information/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: thornburg-boro-alle
+    name: Thornburg Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Thornburg Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://thornburgborough.org/government/council-minutes/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: white-oak-boro-alle
+    name: White Oak Borough (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: White Oak Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://whiteoakpa.gov/government/council-meetings-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: baden-boro-beav
+    name: Baden Borough (Beaver County)
+    county: Beaver
+    state: PA
+    town: Baden Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://badenborough.com/council-meeting-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: harrisville-boro-butl
+    name: Harrisville Borough (Butler County)
+    county: Butler
+    state: PA
+    town: Harrisville Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://harrisvilleboroughpa.gov/documents/meeting-agendas/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: bentleyville-boro-wash
+    name: Bentleyville Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Bentleyville Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://bentleyvilleborough.com/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: speers-boro-wash
+    name: Speers Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Speers Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://speersborough.org/agenda/
+    link_text: .
+    link_href: /document/[a-z0-9-]*20\d\d
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: blaine-town-wash
+    name: Blaine Township (Washington County)
+    county: Washington
+    state: PA
+    town: Blaine Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://blainetownship.com/board-minutes-and-agendas/
+    link_text: minutes|agenda
+    link_href: blainetownship\.com/[a-z0-9-]*20\d\d[a-z0-9-]*/$
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: houston-boro-wash-minutes
+    name: Houston Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Houston Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://houstonborough.org/category/minutes/
+    link_text: .
+    link_href: /minutes/20\d\d/\d\d/
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: houston-boro-wash-agendas
+    name: Houston Borough (Washington County)
+    county: Washington
+    state: PA
+    town: Houston Borough
+    kind: town_agenda
+    platform: linked_docs
+    url: https://houstonborough.org/category/agenda/
+    link_text: .
+    link_href: /agenda/20\d\d/\d\d/
+    skip_text: budget|newsletter|recycl|calendar|meeting dates|schedule|fee|\btax|right.to.know|waste|grievance|polling|voting|notice of intent|application|policy
+  - id: dep-permits-wash
+    name: DEP permit applications (Washington County)
+    county: Washington
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Washington
+    url: https://permit-license-status.pa.gov/
+  - id: dep-permits-alle
+    name: DEP permit applications (Allegheny County)
+    county: Allegheny
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Allegheny
+    url: https://permit-license-status.pa.gov/
+  - id: dep-permits-butl
+    name: DEP permit applications (Butler County)
+    county: Butler
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Butler
+    url: https://permit-license-status.pa.gov/
+  - id: dep-permits-beav
+    name: DEP permit applications (Beaver County)
+    county: Beaver
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Beaver
+    url: https://permit-license-status.pa.gov/
+  - id: dep-permits-lawr
+    name: DEP permit applications (Lawrence County)
+    county: Lawrence
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Lawrence
+    url: https://permit-license-status.pa.gov/
+  - id: dep-permits-gree
+    name: DEP permit applications (Greene County)
+    county: Greene
+    state: PA
+    kind: state_permit
+    platform: dep_permits
+    dep_county: Greene
+    url: https://permit-license-status.pa.gov/
+
   # Weirton (Hancock and Brooke counties). Its zoning board posts monthly; its planning commission stopped in 2024.
   - id: weirton-wv
     name: City of Weirton zoning and planning boards

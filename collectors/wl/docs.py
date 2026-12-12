@@ -9,6 +9,7 @@ instead, and a later run tries again.
 from __future__ import annotations
 
 import io
+import json
 import re
 import shutil
 import subprocess
@@ -124,6 +125,23 @@ def sheet_text(content: bytes, counties: set[str] | None = None) -> tuple[str, i
     return "\n".join(out), total, kept
 
 
+def _json_lines(value, key: str = "", depth: int = 0) -> list[str]:
+    pad = "  " * depth
+    if isinstance(value, dict):
+        out = [f"{pad}{key}:"] if key else []
+        for k, v in value.items():
+            out += _json_lines(v, k, depth + (1 if key else 0))
+        return out
+    if isinstance(value, list):
+        out = [f"{pad}{key}:"] if key else []
+        for v in value:
+            out += _json_lines(v, "-", depth + (1 if key else 0))
+        return out
+    if value is None or value == "":
+        return []
+    return [f"{pad}{key}: {value}" if key else f"{pad}{value}"]
+
+
 def extract(content: bytes, content_type: str) -> tuple[str, dict]:
     """Return (text, facts). facts says what kind of file it was and whether OCR or conversion is still needed."""
     if content[:5] == b"%PDF-" or "pdf" in content_type:
@@ -139,6 +157,12 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
             elif ocr is None:
                 facts["needs_ocr"] = True
         return text, facts
+    if "json" in content_type or content[:1] in (b"{", b"["):
+        # A feed entry (a DEP permit application): one "field: value" line per fact, nested ones indented.
+        try:
+            return "\n".join(_json_lines(json.loads(content))), {"kind": "json", "pages": None, "needs_ocr": False}
+        except ValueError:
+            pass
     if "html" in content_type or content[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
         soup = BeautifulSoup(content, "html.parser")
         for tag in soup(["script", "style", "nav", "header", "footer"]):
@@ -162,6 +186,22 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
             return "", {"kind": "word", "pages": None, "needs_ocr": False, "needs_conversion": True}
         return text, {"kind": "word", "pages": None, "needs_ocr": False}
     return "", {"kind": content_type or "unknown", "pages": None, "needs_ocr": False, "error": "not a PDF or web page"}
+
+
+def county_lines(text: str, counties: set[str] | None = None, around: int = 2) -> tuple[str, int, int]:
+    """Only the lines of a statewide list that name a watched county, with `around` lines either side (a table row
+    in a PDF often wraps onto the next line). Returns (text, lines in all, lines kept)."""
+    if counties is None:
+        from .territory import lead_counties
+        counties = lead_counties()
+    names = re.compile(r"\b(" + "|".join(re.escape(c) for c in sorted(counties)) + r")\b", re.I)
+    lines = text.splitlines()
+    keep = set(range(min(3, len(lines))))   # the title and column headings
+    for i, line in enumerate(lines):
+        if names.search(line):
+            keep.update(range(max(0, i - around), min(len(lines), i + around + 1)))
+    kept = [lines[i] for i in sorted(keep)]
+    return "\n".join(kept), len(lines), len(kept)
 
 
 def first_link(html: str, base: str, pattern: str) -> str | None:
