@@ -115,6 +115,12 @@ def main(argv: list[str] | None = None) -> int:
                     print("  ..." + " ".join(text[max(0, at - 200): at + 500].split()) + "...")
             else:
                 print(text[: args.chars])
+        elif args.raw or args.find:
+            # Scripts and other text: show what's around each match (how to find a page's data feed).
+            hits = raw_hits(resp.text, args.raw or args.find)
+            print(f"--- text around /{args.raw or args.find}/: {len(hits)} places ---")
+            for h in hits:
+                print("  ..." + h + "...")
         else:
             print(resp.text[: args.chars])
     return 0
