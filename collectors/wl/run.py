@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 import yaml
 
-from .docs import download
+from .docs import county_lines, download
 from .fetch import Blocked, Fetcher
 from .item import Item
 from .platforms import PLATFORMS
@@ -151,6 +151,10 @@ def run_source(src: dict, fetcher: Fetcher, seen: set[str], list_only: bool) -> 
             elif not list_only:
                 try:
                     text, facts = download(fetcher, it.url, src.get("follow"))
+                    if text and src.get("county_lines"):
+                        # A statewide list: keep only the rows for watched counties, so the reader isn't paid to read
+                        # the rest of the state.
+                        text, facts["lines"], facts["lines_kept"] = county_lines(text)
                     record["doc"] = facts
                     if text:
                         path = DATA / "text" / src["id"] / f"{it.id}.txt"

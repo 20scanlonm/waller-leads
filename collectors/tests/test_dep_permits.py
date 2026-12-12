@@ -58,3 +58,13 @@ def test_year_first_file_names_get_a_date():
     from wl.platforms.linked_docs import guess_date
     assert guess_date("2026-Council-Minutes-Jan-5.pdf") == "2026-01-05"
     assert guess_date("2026-Council-Minutes-March-23") == "2026-03-23"
+
+
+def test_county_lines_keeps_watched_rows_and_their_neighbours():
+    from wl.docs import county_lines
+    text = "\n".join(["Approved Projects", "Applicant County Amount", "x",
+                      "Erie Borough", "Erie", "$1", "", "Some Township", "Butler", "$2", "a", "b", "c", "Lancaster City"])
+    out, total, kept = county_lines(text, {"Butler", "Washington"})
+    assert "Butler" in out and "Some Township" in out and "$2" in out and "Approved Projects" in out
+    assert "Lancaster" not in out and "Erie Borough" not in out
+    assert total == 14 and kept < total

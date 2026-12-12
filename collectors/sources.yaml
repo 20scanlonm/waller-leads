@@ -886,6 +886,23 @@ sources:
     url: https://www.westmifflin.gov/AgendaCenter
     boards: *id001
 
+  # State grant awards (DCED's "Approved Projects" library): the Local Share Account lists (statewide, and the gaming
+  # funds list that carries the county LSAs such as Washington County's), CFA board approvals, multimodal and small
+  # water and sewer rounds. Each is a statewide PDF; only rows that name a watched county are kept for the reader.
+  # Washington County's own LSA site (racw.net) refuses automated readers, so this is the way in to those awards.
+  - id: dced-approved-projects
+    name: DCED approved projects (state grants)
+    county: Statewide
+    state: PA
+    kind: state_funding
+    platform: linked_docs
+    url: https://dced.pa.gov/librarys/approved_projects/
+    link_text: "approved projects 20(2[6-9]|[3-9]\\d)"
+    link_href: "dced\\.pa\\.gov/download/"
+    skip_text: "pipe|first industries|dairy|broadband|lebanon|monroe|luzerne|northampton|act 13|arpa|covid|energy|blight"
+    follow: "[?&]filename=[^&]+\\.(pdf|xlsx?)"
+    county_lines: true
+
   # Second roll-call batch (Dec 12): towns whose agendas sit on WordPress "document" pages, year pages, or
   # pages the first batch's filters missed. Then DEP permit applications for the six PA counties.
   - id: mount-oliver-boro-alle

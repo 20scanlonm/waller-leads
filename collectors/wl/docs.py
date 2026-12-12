@@ -188,6 +188,22 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
     return "", {"kind": content_type or "unknown", "pages": None, "needs_ocr": False, "error": "not a PDF or web page"}
 
 
+def county_lines(text: str, counties: set[str] | None = None, around: int = 2) -> tuple[str, int, int]:
+    """Only the lines of a statewide list that name a watched county, with `around` lines either side (a table row
+    in a PDF often wraps onto the next line). Returns (text, lines in all, lines kept)."""
+    if counties is None:
+        from .territory import lead_counties
+        counties = lead_counties()
+    names = re.compile(r"\b(" + "|".join(re.escape(c) for c in sorted(counties)) + r")\b", re.I)
+    lines = text.splitlines()
+    keep = set(range(min(3, len(lines))))   # the title and column headings
+    for i, line in enumerate(lines):
+        if names.search(line):
+            keep.update(range(max(0, i - around), min(len(lines), i + around + 1)))
+    kept = [lines[i] for i in sorted(keep)]
+    return "\n".join(kept), len(lines), len(kept)
+
+
 def first_link(html: str, base: str, pattern: str) -> str | None:
     """The first link on a page whose address or words match the pattern."""
     want = re.compile(pattern, re.I)
