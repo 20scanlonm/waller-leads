@@ -18,13 +18,16 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import traceback
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import requests
 import yaml
+from bs4 import BeautifulSoup
 
 from .docs import county_lines, download
 from .fetch import Blocked, Fetcher
@@ -104,6 +107,22 @@ def list_source(src: dict, fetcher: Fetcher, first_run: bool, seen: set[str] | f
         if not pages:
             # Not one meeting page in the window: the address pattern has probably changed.
             raise RuntimeError(f"no meeting pages found from {src['dated_pages']['url']}")
+    elif src.get("pages_from"):
+        # The source's page only links to other pages that hold the files: one per board and year ("2026 Agendas").
+        # pages_from picks those links by their words; "{year}" in it follows along each January.
+        want = re.compile(src["pages_from"].replace("{year}", str(date.today().year)), re.I)
+        parent = fetcher.get(src["url"])
+        pages = []
+        for a in BeautifulSoup(parent.text, "html.parser").find_all("a", href=True):
+            if want.search(" ".join(a.get_text(" ").split())):
+                url = urljoin(parent.url, a["href"].strip())
+                if url not in pages:
+                    pages.append(url)
+        if not pages:
+            raise RuntimeError(f"no links matching /{want.pattern}/ on {src['url']}")
+        items = []
+        for url in pages:
+            items += lister(src | {"url": url}, fetcher.get(url).text)
     else:
         # A few towns start a new page every year; "{year}" in the address follows along.
         src = src | {"url": src["url"].replace("{year}", str(date.today().year))}

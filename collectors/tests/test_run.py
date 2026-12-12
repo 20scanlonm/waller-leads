@@ -144,3 +144,25 @@ def test_only_a_few_new_sources_start_each_run(tmp_path, monkeypatch):
     assert "t3" not in seen and "t4" not in seen  # still new next run
     run.main(["--only", "t4"])
     assert ran[-1] == "t4"                     # a single-source run is never held back
+
+
+def test_pages_from_lists_the_files_on_each_years_page():
+    from datetime import date as _d
+    yr = _d.today().year
+    pages = {
+        "https://t.example/agendas": f'<a href="?SEC=1">{yr} Agendas</a><a href="?SEC=2">{yr} Minutes</a>'
+                                      f'<a href="?SEC=9">{yr - 1} Agendas</a>',
+        "https://t.example/agendas?SEC=1": f'<a href="&#xA; /up/BOS_{yr}-03-02.pdf">March 2, {yr} BOS Order of Business</a>',
+        "https://t.example/agendas?SEC=2": f'<a href="/up/min.pdf">April 6, {yr} Minutes</a>',
+    }
+
+    class F:
+        def get(self, url):
+            r = type("R", (), {})()
+            r.text, r.url = pages[url], url
+            return r
+
+    src = {"id": "ohio", "name": "Ohio Twp", "platform": "linked_docs", "url": "https://t.example/agendas",
+           "pages_from": "{year} (agendas|minutes)", "link_href": r"\.pdf"}
+    items = run.list_source(src, F(), first_run=True)
+    assert sorted(i.url for i in items) == ["https://t.example/up/BOS_%d-03-02.pdf" % yr, "https://t.example/up/min.pdf"]

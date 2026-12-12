@@ -903,6 +903,19 @@ sources:
     follow: "[?&]filename=[^&]+\\.(pdf|xlsx?)"
     county_lines: true
 
+  # Ohio Township: the agendas page links one page per board and year ("2026 Agendas", "2026 Minutes"); the files
+  # sit on those. pages_from follows the current year's links.
+  - id: ohio-town-alle
+    name: Ohio Township (Allegheny County)
+    county: Allegheny
+    state: PA
+    town: Ohio Township
+    kind: town_agenda
+    platform: linked_docs
+    url: https://www.ohiotwp.org/index.asp?SEC=8168E569-4F35-46D9-8C4A-26FAE9B983AA
+    pages_from: "^{year} (agendas|minutes)$"
+    link_href: "/uploads/.*\\.(pdf|docx?)$"
+
   # Second roll-call batch (Dec 12): towns whose agendas sit on WordPress "document" pages, year pages, or
   # pages the first batch's filters missed. Then DEP permit applications for the six PA counties.
   - id: mount-oliver-boro-alle

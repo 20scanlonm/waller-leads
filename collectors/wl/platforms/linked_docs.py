@@ -101,7 +101,7 @@ def list_items(source: dict, html: str) -> list[Item]:
     root = urljoin(source["url"], base_tag["href"]) if base_tag else source["url"]
     for a in soup.find_all("a", href=True):
         text = " ".join(a.get_text(" ").split())
-        href = a["href"]
+        href = a["href"].strip()   # some sites put a line break before the address
         if href.startswith("#") or not want_href.search(href):
             continue
         label = text or href.rsplit("/", 1)[-1]
