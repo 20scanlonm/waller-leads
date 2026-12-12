@@ -42,7 +42,7 @@ EARLIEST = "2026-01-01"       # on a source's first run, download documents from
 MAX_DOWNLOADS_PER_RUN = 60    # stay polite on a site's first run
 # A town's first run downloads and reads up to 60 documents, which can take several minutes.
 # When many towns are added at once, start only this many a night so the run stays inside its time limit.
-NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "6"))
+NEW_SOURCES_PER_RUN = int(os.environ.get("WL_NEW_SOURCES_PER_RUN", "12"))
 ALERT_AFTER_FAILURES = 2
 MAX_PAGES = 8                 # for feeds that hand out their list a page at a time (CivicClerk: 15 meetings a page)
 
