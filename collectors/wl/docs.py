@@ -9,6 +9,7 @@ instead, and a later run tries again.
 from __future__ import annotations
 
 import io
+import json
 import re
 import shutil
 import subprocess
@@ -124,6 +125,23 @@ def sheet_text(content: bytes, counties: set[str] | None = None) -> tuple[str, i
     return "\n".join(out), total, kept
 
 
+def _json_lines(value, key: str = "", depth: int = 0) -> list[str]:
+    pad = "  " * depth
+    if isinstance(value, dict):
+        out = [f"{pad}{key}:"] if key else []
+        for k, v in value.items():
+            out += _json_lines(v, k, depth + (1 if key else 0))
+        return out
+    if isinstance(value, list):
+        out = [f"{pad}{key}:"] if key else []
+        for v in value:
+            out += _json_lines(v, "-", depth + (1 if key else 0))
+        return out
+    if value is None or value == "":
+        return []
+    return [f"{pad}{key}: {value}" if key else f"{pad}{value}"]
+
+
 def extract(content: bytes, content_type: str) -> tuple[str, dict]:
     """Return (text, facts). facts says what kind of file it was and whether OCR or conversion is still needed."""
     if content[:5] == b"%PDF-" or "pdf" in content_type:
@@ -139,6 +157,12 @@ def extract(content: bytes, content_type: str) -> tuple[str, dict]:
             elif ocr is None:
                 facts["needs_ocr"] = True
         return text, facts
+    if "json" in content_type or content[:1] in (b"{", b"["):
+        # A feed entry (a DEP permit application): one "field: value" line per fact, nested ones indented.
+        try:
+            return "\n".join(_json_lines(json.loads(content))), {"kind": "json", "pages": None, "needs_ocr": False}
+        except ValueError:
+            pass
     if "html" in content_type or content[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
         soup = BeautifulSoup(content, "html.parser")
         for tag in soup(["script", "style", "nav", "header", "footer"]):

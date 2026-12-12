@@ -25,6 +25,8 @@ FULL_DATE = re.compile(r"\b" + MONTH + r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?
 NUMERIC = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2((?:19|20)\d{2})(?!\d)")
 COMPACT = re.compile(r"(?<!\d)(\d{2})()(\d{2})(20\d{2})(?!\d)")            # 12152026
 SHORT_YEAR = re.compile(r"(?<!\d)(\d{1,2})([-./])(\d{1,2})\2(\d{2})(?!\d)")   # 10-7-26
+# The year first, then words, then the month and day: "2026-Council-Minutes-Jan-5" (City of Butler).
+YEAR_FIRST = re.compile(r"(?<!\d)(20\d{2})[-_ ](?:[a-z]+[-_ ]){0,4}?" + MONTH + r"[-_ .]+(\d{1,2})(?!\d)", re.I)
 ISO = re.compile(r"(?<!\d)(20\d{2})([-_.])(\d{1,2})\2(\d{1,2})(?!\d)")            # 2026-12-10 (Pittsburgh's files)
 # Words on a link that say nothing about the document, so its file name is the better title.
 EMPTY_LABEL = re.compile(r"^(copy document link|view|view (the )?(agenda|minutes|file|document|pdf)|download|click here|"
@@ -64,6 +66,9 @@ def guess_date(text: str, loose: bool = True) -> str | None:
         for m in pattern.finditer(text):
             if found := _day(int(m.group(4)) + century, int(m.group(1)), int(m.group(3))):
                 return found
+    m = YEAR_FIRST.search(text)
+    if m and (found := _day(int(m.group(1)), _month(m.group(2)), int(m.group(3)))):
+        return found
     m = MONTH_YEAR.search(spaced)
     if m:
         return f"{m.group(2)}-{_month(m.group(1)):02d}"

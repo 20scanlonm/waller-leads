@@ -60,7 +60,7 @@ def list_items(source: dict, text: str) -> list[Item]:
     return items
 
 
-def next_page(text: str) -> str | None:
+def next_page(text: str, source: dict | None = None) -> str | None:
     """The portal hands out 15 meetings at a time and says where the next 15 are."""
     try:
         return json.loads(text).get("@odata.nextLink") or None

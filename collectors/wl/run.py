@@ -113,7 +113,7 @@ def list_source(src: dict, fetcher: Fetcher, first_run: bool, seen: set[str] | f
         # (every later page is older still), or MAX_PAGES.
         next_page = getattr(lister, "next_page", None)
         for _ in range(MAX_PAGES - 1 if next_page else 0):
-            more = next_page(page.text)
+            more = next_page(page.text, src)
             if not more:
                 break
             page = fetcher.get(more)
